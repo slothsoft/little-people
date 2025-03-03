@@ -16,11 +16,29 @@ public class Storage<TItem> : IEnumerable<TItem>
     public void Add(TItem item) {
         _delegate ??= new List<TItem>();
         foreach (var hasCount in _delegate) {
-            if (hasCount.IsSame(item)) {
+            if (hasCount.IsSameAs(item)) {
                 hasCount.Count += item.Count;
                 return;
             }
         }
         _delegate.Add(item);
+    }
+    
+    public void Remove(TItem item) {
+        if (_delegate != null) {
+            foreach (var hasCount in _delegate) {
+                if (hasCount.IsSameAs(item)) {
+                    hasCount.Count -= item.Count;
+                    if (hasCount.Count <= 0) {
+                        if (hasCount.Count < 0) {
+                            Console.WriteLine($"Tried to remove too many {item}");
+                        }
+                        _delegate.Remove(hasCount);
+                    }
+                    return;
+                }
+            }
+            Console.WriteLine($"Could not find {item} to remove.");
+        }
     }
 }
