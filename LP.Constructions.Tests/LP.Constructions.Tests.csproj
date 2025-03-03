@@ -22,7 +22,7 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\LP.Constructions\LP.Constructions.csproj" />
+        <ProjectReference Include="..\LP.Constructions\LP.Constructions.csproj"/>
     </ItemGroup>
 
 </Project>

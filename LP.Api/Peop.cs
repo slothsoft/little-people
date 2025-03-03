@@ -1,16 +1,11 @@
-using LP.Resources;
-
 namespace LP;
 
-public class Peop : IGameObject, IHasCount, IHasInventory {
+public class Peop : IPeop, IHasStringify {
+    public string Id => Inventory.Stringify();
     public int Count { get; set; } = 1;
-    public Storage<IResource> Inventory { get; init; } = [];
-    
-    public bool IsSame(IHasCount other) {
-        return false;
-    }
-    
-    public Task UpdateAsync(long timePassedInMs) {
-        throw new NotImplementedException();
+    public IStorage<IResource> Inventory { get; init; } = new Storage<IResource>();
+
+    public string Stringify() {
+        return $"Peop{Inventory.Stringify()}";
     }
 }

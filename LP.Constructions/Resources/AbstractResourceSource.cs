@@ -1,5 +1,3 @@
-using LP.Resources;
-
 namespace LP.Constructions.Resources;
 
 public abstract class AbstractResourceSource : AbstractConstruction {
@@ -10,7 +8,7 @@ public abstract class AbstractResourceSource : AbstractConstruction {
         _recipes = recipes;
         _leftOverTimeInMs = new long[_recipes.Length];
     }
-    
+
     public override Task UpdateAsync(long timePassedInMs) {
         var remainingPeople = People.ToList();
         for (var i = 0; i < _recipes.Length; i++) {
@@ -20,14 +18,16 @@ public abstract class AbstractResourceSource : AbstractConstruction {
             if (peopleToDoRecipe.Length == 0) {
                 continue;
             }
-            
+
             var timeForOneExecution = recipe.TimeForOneExecution / peopleToDoRecipe.Select(p => p.Count).Sum();
             (var resourcesToCreate, _leftOverTimeInMs[i]) = _leftOverTimeInMs[i].CalculateTimesToExecute(timeForOneExecution);
             if (resourcesToCreate > 0) {
                 Inventory.Add(new Resource(recipe.OutputId, resourcesToCreate));
             }
+
             remainingPeople.RemoveAll(peopleToDoRecipe.Contains);
         }
+
         return Task.CompletedTask;
     }
 }

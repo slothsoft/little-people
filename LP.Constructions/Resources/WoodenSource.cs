@@ -1,5 +1,3 @@
-using LP.Resources;
-
 namespace LP.Constructions.Resources;
 
 public class WoodenSource : AbstractResourceSource {
@@ -9,5 +7,6 @@ public class WoodenSource : AbstractResourceSource {
     public WoodenSource() : base(
         new ResourceSourceRecipe(IResource.IdLog, TimeToForLogInMs, IResource.IdHatchet),
         new ResourceSourceRecipe(IResource.IdBranch, TimeToForBranchInMs)
-    ) {}
+    ) {
+    }
 }

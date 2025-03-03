@@ -1,10 +1,9 @@
-namespace LP.Resources;
+namespace LP;
 
-public record Resource(string Id, int Count = 1) : IResource {
-    
+public record Resource(string Id, int Count = 1) : IResource, IHasStringify {
     public int Count { get; set; } = Count;
-    
-    public bool IsSame(IHasCount other) {
-        return other is Resource otherResource && otherResource.Id == Id;
+
+    public string Stringify() {
+        return $"{Id}:{Count}";
     }
 }

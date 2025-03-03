@@ -22,7 +22,7 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\LP.Api\LP.Api.csproj" />
+        <ProjectReference Include="..\LP.Api\LP.Api.csproj"/>
     </ItemGroup>
 
 </Project>

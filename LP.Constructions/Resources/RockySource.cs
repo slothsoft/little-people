@@ -1,5 +1,3 @@
-using LP.Resources;
-
 namespace LP.Constructions.Resources;
 
 public class RockySource : AbstractResourceSource {
@@ -9,5 +7,6 @@ public class RockySource : AbstractResourceSource {
     public RockySource() : base(
         new ResourceSourceRecipe(IResource.IdBlock, TimeToForBlockInMs, IResource.IdPickaxe),
         new ResourceSourceRecipe(IResource.IdStone, TimeToForStoneInMs)
-    ) {}
+    ) {
+    }
 }
