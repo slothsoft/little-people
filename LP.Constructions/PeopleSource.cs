@@ -5,12 +5,16 @@ public class PeopleSource : AbstractConstruction {
 
     private long _leftOverTimeInMs;
 
-    public override Task UpdateAsync(long timePassedInMs) {
-        _leftOverTimeInMs += timePassedInMs;
+    public override Task UpdateSelfAsync(IUpdateContext context, long timePassedInMs) {
+        var entireWorkingTime = _leftOverTimeInMs + timePassedInMs;
         var timeForOneExecution = TimeToExecuteInMs;
-        (var timesItHappened, _leftOverTimeInMs) = _leftOverTimeInMs.CalculateTimesToExecute(timeForOneExecution);
-        if (timesItHappened > 0) {
-            People.Add(new Peop {Count = timesItHappened});
+        (var timesItHappened, _leftOverTimeInMs) = entireWorkingTime.CalculateTimesToExecute(timeForOneExecution);
+        foreach (var timeItHappened in timesItHappened) {
+            People.Add(new Peop {TimeLeftToSimulate = entireWorkingTime - timeItHappened});
+        }
+
+        if (timesItHappened.Count != 0) {
+            return context.UpdateGameObjectsFollowingAsync(this);
         }
 
         return Task.CompletedTask;

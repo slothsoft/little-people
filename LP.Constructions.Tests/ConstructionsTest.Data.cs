@@ -8,15 +8,29 @@ public partial class ConstructionsTest {
     public static IEnumerable<TestCaseData> CreateConstructionsData() {
         // PeopleSource
         yield return new ConstructionsTestCase(
-            new PeopleSource(),
-            [
+            gameObject: new PeopleSource(),
+            expectedPeople: [
                 new Peop {Count = (int) (ExecutionTimeInMs / PeopleSource.TimeToExecuteInMs)},
             ]
         );
+        // TODO: Wood and stone source
     }
 
     public static IEnumerable<TestCaseData> CreatePipelineData() {
-        yield break;
+        // PeopleSlide
+        var peopSlideOrigin = new PeopleSource();
+        var peopSlideTarget = new TestGameObject();
+        const int peopSlideLength = 9;
+        yield return new ConstructionsTestCase(
+            gameObjects: [peopSlideOrigin, new PeopSlide(peopSlideOrigin, peopSlideTarget, peopSlideLength), peopSlideTarget],
+            expectedPeople: [
+                // it takes 1s for the source to start producing people, after that it should be 9 second until they arrive at target
+                new Peop {
+                    Count = (int) ((ExecutionTimeInMs - PeopleSource.TimeToExecuteInMs - PeopSlide.TimeToExecutePerLengthInMs * peopSlideLength)
+                                   / (PeopSlide.TimeToExecutePerLengthInMs * peopSlideLength)),
+                },
+            ]
+        );
     }
 }
 
@@ -28,6 +42,9 @@ public class ConstructionsTestCase(
     : TestCaseData(displayName ?? gameObjects.Stringify(o => o.GetType().Name, " -> "), gameObjects, expectedPeople, expectedInventory) {
     public ConstructionsTestCase(IGameObject gameObject, ICollection<IPeop>? expectedPeople = null, ICollection<IResource>? expectedInventory = null,
         string? displayName = null)
-        : this([gameObject], expectedPeople, expectedInventory, displayName ?? gameObject.GetType().Name) {
+        : this([gameObject],
+            expectedPeople,
+            expectedInventory,
+            displayName ?? gameObject.GetType().Name) {
     }
 }

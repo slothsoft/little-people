@@ -5,7 +5,7 @@ public class ResourceSlide(IHasInventory Origin, IHasInventory Target, int Lengt
 
     private readonly IDictionary<IResource, long> _progress = new Dictionary<IResource, long>();
 
-    public override Task UpdateAsync(long timePassedInMs) {
+    public override Task UpdateSelfAsync(IUpdateContext context, long timePassedInMs) {
         var allResources = Origin.Inventory.Concat(Inventory).ToArray();
         foreach (var resource in allResources) {
             var progress = _progress.TryGetValue(resource, out var value) ? value : 0;

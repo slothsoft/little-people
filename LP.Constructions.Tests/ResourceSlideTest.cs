@@ -3,20 +3,20 @@ namespace LP.Constructions.Tests;
 public class ResourceSlideTest {
     private const int Length = 7;
 
-    private TestHasInventory _origin;
-    private TestHasInventory _target;
+    private TestGameObject _origin;
+    private TestGameObject _target;
     private ResourceSlide _classUnderTest;
 
     [SetUp]
     public void SetUp() {
-        _origin = new TestHasInventory();
-        _target = new TestHasInventory();
+        _origin = new TestGameObject();
+        _target = new TestGameObject();
         _classUnderTest = new ResourceSlide(_origin, _target, Length);
     }
 
     [Test]
     public void UpdateNoOriginNoTarget() {
-        _classUnderTest.UpdateAsync(Length * PeopSlide.TimeToExecutePerLengthInMs);
+        _classUnderTest.UpdateSelfAsync(Length * PeopSlide.TimeToExecutePerLengthInMs);
 
         Assert.Multiple(() => {
             Assert.That(_classUnderTest.Inventory, Is.Empty);
@@ -29,7 +29,7 @@ public class ResourceSlideTest {
     public void UpdateNothingWithOriginNoTarget() {
         var resource = new Resource(Guid.NewGuid().ToString());
         _origin.Inventory.Add(resource);
-        _classUnderTest.UpdateAsync(0);
+        _classUnderTest.UpdateSelfAsync(0);
 
         Assert.Multiple(() => {
             Assert.That(_classUnderTest.Inventory.CountElements(), Is.EqualTo(1));
@@ -46,7 +46,7 @@ public class ResourceSlideTest {
     public void UpdateHalfWithOriginNoTarget() {
         var resource = new Resource(Guid.NewGuid().ToString());
         _origin.Inventory.Add(resource);
-        _classUnderTest.UpdateAsync(Length * PeopSlide.TimeToExecutePerLengthInMs / 2);
+        _classUnderTest.UpdateSelfAsync(Length * PeopSlide.TimeToExecutePerLengthInMs / 2);
 
         Assert.Multiple(() => {
             Assert.That(_classUnderTest.Inventory.CountElements(), Is.EqualTo(1));
@@ -64,8 +64,8 @@ public class ResourceSlideTest {
     public void UpdateTwoHalfsWithOriginNoTarget() {
         var resource = new Resource(Guid.NewGuid().ToString());
         _origin.Inventory.Add(resource);
-        _classUnderTest.UpdateAsync(Length * PeopSlide.TimeToExecutePerLengthInMs / 2);
-        _classUnderTest.UpdateAsync(Length * PeopSlide.TimeToExecutePerLengthInMs / 2);
+        _classUnderTest.UpdateSelfAsync(Length * PeopSlide.TimeToExecutePerLengthInMs / 2);
+        _classUnderTest.UpdateSelfAsync(Length * PeopSlide.TimeToExecutePerLengthInMs / 2);
 
         Assert.Multiple(() => {
             Assert.That(_target.Inventory.CountElements(), Is.EqualTo(1));
@@ -94,7 +94,7 @@ public class ResourceSlideTest {
             Assert.That(_target.Inventory.CountElements(), Is.EqualTo(1));
         });
 
-        _classUnderTest.UpdateAsync(Length * PeopSlide.TimeToExecutePerLengthInMs / 2);
+        _classUnderTest.UpdateSelfAsync(Length * PeopSlide.TimeToExecutePerLengthInMs / 2);
 
         Assert.Multiple(() => {
             Assert.That(_origin.Inventory, Is.Empty);
@@ -114,7 +114,7 @@ public class ResourceSlideTest {
         var oPeop2 = new Resource(Guid.NewGuid().ToString());
         _origin.Inventory.Add(oPeop2);
 
-        _classUnderTest.UpdateAsync(Length * PeopSlide.TimeToExecutePerLengthInMs / 2);
+        _classUnderTest.UpdateSelfAsync(Length * PeopSlide.TimeToExecutePerLengthInMs / 2);
 
         Assert.Multiple(() => {
             Assert.That(_origin.Inventory, Is.Empty);

@@ -9,7 +9,7 @@ public abstract class AbstractResourceSource : AbstractConstruction {
         _leftOverTimeInMs = new long[_recipes.Length];
     }
 
-    public override Task UpdateAsync(long timePassedInMs) {
+    public override Task UpdateSelfAsync(IUpdateContext context, long timePassedInMs) {
         var remainingPeople = People.ToList();
         for (var i = 0; i < _recipes.Length; i++) {
             var recipe = _recipes[i];
@@ -20,7 +20,7 @@ public abstract class AbstractResourceSource : AbstractConstruction {
             }
 
             var timeForOneExecution = recipe.TimeForOneExecution / peopleToDoRecipe.Select(p => p.Count).Sum();
-            (var resourcesToCreate, _leftOverTimeInMs[i]) = _leftOverTimeInMs[i].CalculateTimesToExecute(timeForOneExecution);
+            (var resourcesToCreate, _leftOverTimeInMs[i]) = _leftOverTimeInMs[i].CalculateTimesToExecuteCount(timeForOneExecution);
             if (resourcesToCreate > 0) {
                 Inventory.Add(new Resource(recipe.OutputId, resourcesToCreate));
             }

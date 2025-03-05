@@ -29,32 +29,32 @@ public partial class ConstructionsTest {
 
         // update all the steps
         for (var i = 0; i < numberOfSteps; i++) {
-            gameObjects.UpdateAll(stepSizeInMs);
+            gameObjects.Update(stepSizeInMs);
         }
 
         // if the stops don't add up to the execution time, update a mini step for the rest of the miliseconds
         var restInMs = ExecutionTimeInMs % numberOfSteps;
         if (restInMs > 0) {
-            gameObjects.UpdateAll(restInMs);
+            gameObjects.Update(restInMs);
         }
     }
 
     private static void AssertInventory(IGameObject target, ICollection<IResource>? expectedInventory) {
         if (expectedInventory == null) {
-            Assert.That((target as IHasInventory)?.Inventory, Is.Empty.Or.Null);
+            Assert.That(target?.Inventory.Count(), Is.Null.Or.EqualTo(0));
         } else {
             var expectedInventoryString = expectedInventory.Stringify();
-            var actualInventoryString = ((IHasInventory) target).Inventory.Stringify();
+            var actualInventoryString = target.Inventory.Stringify();
             Assert.That(actualInventoryString, Is.EqualTo(expectedInventoryString));
         }
     }
 
     private static void AssertPeople(IGameObject target, ICollection<IPeop>? expectedPeople) {
         if (expectedPeople == null) {
-            Assert.That((target as IHasPeople)?.People, Is.Empty.Or.Null);
+            Assert.That(target?.People.Count(), Is.Null.Or.EqualTo(0));
         } else {
             var expectedPeopleString = expectedPeople.Stringify();
-            var actualPeopleString = ((IHasPeople) target).People.Stringify();
+            var actualPeopleString = target.People.Stringify();
             Assert.That(actualPeopleString, Is.EqualTo(expectedPeopleString));
         }
     }
@@ -80,7 +80,7 @@ public partial class ConstructionsTest {
     [Test]
     [TestCaseSource(nameof(CreatePipelineData))]
     [TestCaseSource(nameof(CreateConstructionsData))]
-    public void ManyBigSteps(string displayName, ICollection<IGameObject> gameObjects, ICollection<IPeop>? expectedPeople,
+    public void ManySmallSteps(string displayName, ICollection<IGameObject> gameObjects, ICollection<IPeop>? expectedPeople,
         ICollection<IResource>? expectedInventory) {
         // prepare
         Console.WriteLine(displayName);
