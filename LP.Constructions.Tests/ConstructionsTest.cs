@@ -53,10 +53,15 @@ public partial class ConstructionsTest {
         if (expectedPeople == null) {
             Assert.That(target?.People.Count, Is.Null.Or.EqualTo(0));
         } else {
-            var expectedPeopleString = expectedPeople.Stringify();
-            var actualPeopleString = target!.People.Stringify();
+            var expectedPeopleString = Stringify(expectedPeople);
+            var actualPeopleString = Stringify(target!.People);
             Assert.That(actualPeopleString, Is.EqualTo(expectedPeopleString));
         }
+    }
+
+    private static string Stringify(IEnumerable<IPeop> people)
+    {
+        return string.Join(", ", people.Select(p => p.Inventory.Stringify()));
     }
 
     [Test]

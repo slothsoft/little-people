@@ -88,4 +88,14 @@ public static class GameObjectUtils {
             .SelectMany(p => p.Targets)
             .SelectMany(o => o is IHasTargets has ? has.Targets : [o]);
     }
+
+    public static void MovePeopleTo(this IGameObject origin, IGameObject target)
+    {
+        foreach (var peop in origin.People)
+        {
+            peop.CurrentProgress = 0;
+            target.People.Add(peop);
+        }
+        origin.People.Clear();
+    }
 }

@@ -7,7 +7,8 @@ public class PeopleStorageTest : AbstractStorageTest<IPeop> {
 
     protected override IPeop CreateWithId(string id, int count = 1) {
         return new Peop {
-            Inventory = new Resource(id).InStorage<IResource>(),
+            Id = id,
+            Inventory = new Resource(Guid.NewGuid().ToString()).InStorage<IResource>(),
             Count = count,
         };
     }

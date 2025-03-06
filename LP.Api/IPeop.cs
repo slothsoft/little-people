@@ -1,12 +1,20 @@
 namespace LP;
 
 public interface IPeop : IHasIdAndCount, IHasInventory, IHasStringify {
-    // TODO: when updating, the people should get the time distance and get that removed by each construction they pass
-
     public long? TimeLeftToSimulate { get; set; }
+    public long? CurrentProgress { get; set; }
 
     string IHasStringify.Stringify() {
         var inventoryString = Inventory.Any() ? Inventory.Stringify() : "[]";
-        return $"Peop:{TimeLeftToSimulate}{inventoryString}";
+        return $"Peop(id={Id}, timeLeft={TimeLeftToSimulate}, inventory={inventoryString})";
+    }
+
+    bool IHasId.IsSameAs(IHasCount other)
+    {
+        if (GetType() != other.GetType()) return false;
+        if (Id == (other as IHasIdAndCount)?.Id) return true;
+        if (TimeLeftToSimulate != ((IPeop)other).TimeLeftToSimulate) return false;
+        if (CurrentProgress != ((IPeop)other).CurrentProgress) return false;
+        return Inventory.Stringify() == ((IPeop)other).Inventory.Stringify();
     }
 }
