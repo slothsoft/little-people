@@ -7,6 +7,6 @@ public interface IPeop : IHasIdAndCount, IHasInventory, IHasStringify {
 
     string IHasStringify.Stringify() {
         var inventoryString = Inventory.Any() ? Inventory.Stringify() : "[]";
-        return $"Peop:{TimeLeftToSimulate}ms{inventoryString}";
+        return $"Peop:{TimeLeftToSimulate}{inventoryString}";
     }
 }

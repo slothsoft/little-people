@@ -3,8 +3,12 @@ using System.Collections;
 namespace LP;
 
 public class Storage<TItem> : IStorage<TItem>
-    where TItem : class, IHasCount {
+    where TItem : class, IHasId, IHasCount {
+
     private IList<TItem>? _delegate;
+    int ICollection<TItem>.Count => _delegate?.Count ?? 0;
+    public bool IsReadOnly => false;
+
 
     public IEnumerator GetEnumerator() {
         return _delegate?.GetEnumerator() ?? Enumerable.Empty<TItem>().GetEnumerator();
@@ -27,21 +31,22 @@ public class Storage<TItem> : IStorage<TItem>
 
     public void Add(TItem item) {
         _delegate ??= new List<TItem>();
-        foreach (var hasCount in _delegate)
+        foreach (var hasCount in _delegate) {
             if (hasCount.IsSameAs(item)) {
                 hasCount.Count += item.Count;
                 return;
             }
+        }
 
         _delegate.Add(item);
     }
 
-    public void Remove(TItem item) {
+    public bool Remove(TItem item) {
         if (_delegate != null) {
             foreach (var hasCount in _delegate) {
                 if (hasCount == item) {
                     _delegate.Remove(hasCount);
-                    return;
+                    return true;
                 }
 
                 if (hasCount.IsSameAs(item)) {
@@ -54,11 +59,24 @@ public class Storage<TItem> : IStorage<TItem>
                         _delegate.Remove(hasCount);
                     }
 
-                    return;
+                    return true;
                 }
             }
 
             Console.WriteLine($"Could not find {item.TryStringify()} to remove.");
         }
+
+        return false;
+    }
+
+    public void Clear() {
+        _delegate?.Clear();
+    }
+    public bool Contains(TItem item) {
+        return _delegate?.Contains(item) ?? false;
+    }
+
+    public void CopyTo(TItem[] array, int arrayIndex) {
+        _delegate?.CopyTo(array, arrayIndex);
     }
 }

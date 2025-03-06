@@ -9,7 +9,7 @@ public partial class ConstructionsTest {
     [Test]
     [TestCaseSource(nameof(CreatePipelineData))]
     [TestCaseSource(nameof(CreateConstructionsData))]
-    public void OneLargeStep(string displayName, ICollection<IGameObject> gameObjects, ICollection<IPeop>? expectedPeople,
+    public void OneGiantStep(string displayName, ICollection<IGameObject?> gameObjects, ICollection<IPeop>? expectedPeople,
         ICollection<IResource>? expectedInventory) {
         // prepare
         Console.WriteLine(displayName);
@@ -24,7 +24,7 @@ public partial class ConstructionsTest {
         AssertInventory(target, expectedInventory);
     }
 
-    private static void UpdateInSteps(ICollection<IGameObject> gameObjects, int numberOfSteps) {
+    private static void UpdateInSteps(ICollection<IGameObject?> gameObjects, int numberOfSteps) {
         var stepSizeInMs = ExecutionTimeInMs / numberOfSteps;
 
         // update all the steps
@@ -39,22 +39,22 @@ public partial class ConstructionsTest {
         }
     }
 
-    private static void AssertInventory(IGameObject target, ICollection<IResource>? expectedInventory) {
+    private static void AssertInventory(IGameObject? target, ICollection<IResource>? expectedInventory) {
         if (expectedInventory == null) {
-            Assert.That(target?.Inventory.Count(), Is.Null.Or.EqualTo(0));
+            Assert.That(target?.Inventory.Count, Is.Null.Or.EqualTo(0));
         } else {
             var expectedInventoryString = expectedInventory.Stringify();
-            var actualInventoryString = target.Inventory.Stringify();
+            var actualInventoryString = target!.Inventory.Stringify();
             Assert.That(actualInventoryString, Is.EqualTo(expectedInventoryString));
         }
     }
 
-    private static void AssertPeople(IGameObject target, ICollection<IPeop>? expectedPeople) {
+    private static void AssertPeople(IGameObject? target, ICollection<IPeop>? expectedPeople) {
         if (expectedPeople == null) {
-            Assert.That(target?.People.Count(), Is.Null.Or.EqualTo(0));
+            Assert.That(target?.People.Count, Is.Null.Or.EqualTo(0));
         } else {
             var expectedPeopleString = expectedPeople.Stringify();
-            var actualPeopleString = target.People.Stringify();
+            var actualPeopleString = target!.People.Stringify();
             Assert.That(actualPeopleString, Is.EqualTo(expectedPeopleString));
         }
     }
@@ -62,7 +62,25 @@ public partial class ConstructionsTest {
     [Test]
     [TestCaseSource(nameof(CreatePipelineData))]
     [TestCaseSource(nameof(CreateConstructionsData))]
-    public void HundredBigSteps(string displayName, ICollection<IGameObject> gameObjects, ICollection<IPeop>? expectedPeople,
+    public void TwoLargeStep(string displayName, ICollection<IGameObject?> gameObjects, ICollection<IPeop>? expectedPeople,
+        ICollection<IResource>? expectedInventory) {
+        // prepare
+        Console.WriteLine(displayName);
+        var origin = gameObjects.First();
+        var target = gameObjects.Last();
+
+        // act
+        UpdateInSteps(gameObjects, 2);
+
+        // assert
+        AssertPeople(target, expectedPeople);
+        AssertInventory(target, expectedInventory);
+    }
+
+    [Test]
+    [TestCaseSource(nameof(CreatePipelineData))]
+    [TestCaseSource(nameof(CreateConstructionsData))]
+    public void HundredBigSteps(string displayName, ICollection<IGameObject?> gameObjects, ICollection<IPeop>? expectedPeople,
         ICollection<IResource>? expectedInventory) {
         // prepare
         Console.WriteLine(displayName);
@@ -80,7 +98,7 @@ public partial class ConstructionsTest {
     [Test]
     [TestCaseSource(nameof(CreatePipelineData))]
     [TestCaseSource(nameof(CreateConstructionsData))]
-    public void ManySmallSteps(string displayName, ICollection<IGameObject> gameObjects, ICollection<IPeop>? expectedPeople,
+    public void ManySmallSteps(string displayName, ICollection<IGameObject?> gameObjects, ICollection<IPeop>? expectedPeople,
         ICollection<IResource>? expectedInventory) {
         // prepare
         Console.WriteLine(displayName);

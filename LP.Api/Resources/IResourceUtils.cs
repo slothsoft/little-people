@@ -1,8 +1,8 @@
 namespace LP;
 
-public static class IResourceUtils {
+public static class ResourceUtils {
     public static IStorage<TItem> InStorage<TItem>(this TItem element)
-        where TItem : class, IHasCount {
+        where TItem : class, IHasId, IHasCount {
         return new Storage<TItem> {element};
     }
 }

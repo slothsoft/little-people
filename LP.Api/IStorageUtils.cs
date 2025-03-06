@@ -17,7 +17,7 @@ public static class StorageUtils {
         return (element as IHasStringify)?.Stringify() ?? element?.ToString() ?? element?.GetType().Name ?? "???";
     }
 
-    public static void AddRange<TElement>(this IStorage<TElement> storage, IEnumerable<TElement> elements) {
+    public static void AddRange<TElement>(this ICollection<TElement> storage, IEnumerable<TElement> elements) {
         foreach (var element in elements) {
             storage.Add(element);
         }
@@ -38,6 +38,23 @@ public static class StorageUtils {
     public static void RemoveRange<TElement>(this IStorage<TElement> storage, params TElement[] elements) {
         foreach (var element in elements) {
             storage.Remove(element);
+        }
+    }
+
+    public static void Merge<TElement>(this ICollection<TElement>? list)
+        where TElement : class, IHasId, IHasCount {
+        if (list == null) {
+            return;
+        }
+
+        var elements = list.ToArray();
+        var elementIds = elements.Select(e => e.Id).Distinct().ToHashSet();
+        list.Clear();
+
+        foreach (var elementId in elementIds) {
+            var element = elements.First(e => e.Id == elementId);
+            element.Count = elements.Where(e => e.Id == elementId).Sum(e => e.Count);
+            list.Add(element);
         }
     }
 }

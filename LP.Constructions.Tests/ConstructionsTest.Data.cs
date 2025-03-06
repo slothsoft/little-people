@@ -5,7 +5,7 @@ public partial class ConstructionsTest {
     private const int ExecutionTimeInSec = 100;
     private const int ExecutionTimeInMs = ExecutionTimeInSec * 1000;
 
-    public static IEnumerable<TestCaseData> CreateConstructionsData() {
+    private static IEnumerable<TestCaseData> CreateConstructionsData() {
         // PeopleSource
         yield return new ConstructionsTestCase(
             gameObject: new PeopleSource(),
@@ -16,7 +16,7 @@ public partial class ConstructionsTest {
         // TODO: Wood and stone source
     }
 
-    public static IEnumerable<TestCaseData> CreatePipelineData() {
+    private static IEnumerable<TestCaseData> CreatePipelineData() {
         // PeopleSlide
         var peopSlideOrigin = new PeopleSource();
         var peopSlideTarget = new TestGameObject();

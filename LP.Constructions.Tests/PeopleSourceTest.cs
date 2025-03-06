@@ -27,8 +27,7 @@ public class PeopleSourceTest {
         var source = new PeopleSource();
         source.UpdateSelf(3 * PeopleSource.TimeToExecuteInMs);
         Assert.That(source.People, Is.Not.Empty);
-        Assert.That(source.People.Count(), Is.EqualTo(1));
-        Assert.That(source.People.Single().Count, Is.EqualTo(3));
+        Assert.That(source.People.CountElements(), Is.EqualTo(3));
     }
 
     [Test]
@@ -40,6 +39,6 @@ public class PeopleSourceTest {
 
         source.UpdateSelf(PeopleSource.TimeToExecuteInMs / 2);
         Assert.That(source.People, Is.Not.Empty);
-        Assert.That(source.People.Count(), Is.EqualTo(1));
+        Assert.That(source.People, Has.Count.EqualTo(1));
     }
 }
