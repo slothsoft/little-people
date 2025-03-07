@@ -15,16 +15,14 @@ public abstract class AbstractResourceSource : AbstractConstruction {
             if (peopleToDoRecipe.Length == 0) {
                 continue;
             }
-
-            var entireAvailableTime = peopleToDoRecipe.Select(p => (p.CurrentProgress ?? 0) + p.Count * p.TimeLeftToSimulate).Sum()!.Value;
-            var resourcesToCreate = entireAvailableTime / recipe.TimeForOneExecution;
-            if (resourcesToCreate > 0) {
-                Inventory.Add(new Resource(recipe.OutputId, (int) resourcesToCreate));
-            }
-
             foreach (var peop in peopleToDoRecipe)
             {
-                peop.CurrentProgress = ((peop.CurrentProgress ?? 0) + peop.TimeLeftToSimulate) % recipe.TimeForOneExecution;
+                var entireAvailableTime = (peop.CurrentProgress ?? 0) + peop.Count * peop.TimeLeftToSimulate!.Value;
+                var resourcesToCreate = entireAvailableTime / recipe.TimeForOneExecution;
+                if (resourcesToCreate > 0) {
+                    Inventory.Add(new Resource(recipe.OutputId, (int) resourcesToCreate));
+                }
+                peop.CurrentProgress = entireAvailableTime % recipe.TimeForOneExecution;
             }
             remainingPeople.RemoveAll(peopleToDoRecipe.Contains);
         }
