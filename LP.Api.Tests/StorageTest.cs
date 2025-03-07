@@ -20,7 +20,7 @@ public abstract class AbstractStorageTest<TItem>
 
     [Test]
     public void StringifyNew() {
-        Assert.That(_storage.Stringify(), Is.EqualTo("null"));
+        Assert.That(_storage.Stringify(), Is.EqualTo("[]"));
     }
 
     [Test]

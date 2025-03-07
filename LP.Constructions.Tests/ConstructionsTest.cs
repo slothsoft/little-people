@@ -9,22 +9,24 @@ public partial class ConstructionsTest {
     [Test]
     [TestCaseSource(nameof(CreatePipelineData))]
     [TestCaseSource(nameof(CreateConstructionsData))]
-    public void OneGiantStep(string displayName, ICollection<IGameObject?> gameObjects, ICollection<IPeop>? expectedPeople,
+    public void OneGiantStep(string displayName, ICollection<IGameObject> gameObjects, ICollection<IPeop>? expectedPeople,
         ICollection<IResource>? expectedInventory) {
         // prepare
         Console.WriteLine(displayName);
         var origin = gameObjects.First();
         var target = gameObjects.Last();
-
+        var initialPeople = target.People.ToList();
+        var initialInventory = target.Inventory.ToList();
+        
         // act
         UpdateInSteps(gameObjects, 1);
 
-        // assert
-        AssertPeople(target, expectedPeople);
-        AssertInventory(target, expectedInventory);
+        // assert (null marks "we are not interested", so the assumption is the store didn't change)
+        AssertPeople(target, expectedPeople ?? initialPeople);
+        AssertInventory(target, expectedInventory ?? initialInventory);
     }
 
-    private static void UpdateInSteps(ICollection<IGameObject?> gameObjects, int numberOfSteps) {
+    private static void UpdateInSteps(ICollection<IGameObject> gameObjects, int numberOfSteps) {
         var stepSizeInMs = ExecutionTimeInMs / numberOfSteps;
 
         // update all the steps
@@ -39,82 +41,84 @@ public partial class ConstructionsTest {
         }
     }
 
-    private static void AssertInventory(IGameObject? target, ICollection<IResource>? expectedInventory) {
-        if (expectedInventory == null) {
-            Assert.That(target?.Inventory.Count, Is.Null.Or.EqualTo(0));
-        } else {
-            var expectedInventoryString = expectedInventory.Stringify();
-            var actualInventoryString = target!.Inventory.Stringify();
-            Assert.That(actualInventoryString, Is.EqualTo(expectedInventoryString));
-        }
+    private static void AssertInventory(IGameObject? target, ICollection<IResource> expectedInventory)
+    {
+        var expectedInventoryString = expectedInventory.Stringify();
+        var actualInventoryString = target!.Inventory.Stringify();
+        Console.WriteLine("Expected inventory: " + expectedInventoryString);
+        Assert.That(actualInventoryString, Is.EqualTo(expectedInventoryString));
     }
 
-    private static void AssertPeople(IGameObject? target, ICollection<IPeop>? expectedPeople) {
-        if (expectedPeople == null) {
-            Assert.That(target?.People.Count, Is.Null.Or.EqualTo(0));
-        } else {
-            var expectedPeopleString = Stringify(expectedPeople);
-            var actualPeopleString = Stringify(target!.People);
-            Assert.That(actualPeopleString, Is.EqualTo(expectedPeopleString));
-        }
+    private static void AssertPeople(IGameObject? target, ICollection<IPeop> expectedPeople)
+    {
+        var expectedPeopleString = Stringify(expectedPeople);
+        var actualPeopleString = Stringify(target!.People);
+        Console.WriteLine("Expected people: " + expectedPeopleString);
+        Assert.That(actualPeopleString, Is.EqualTo(expectedPeopleString));
     }
 
     private static string Stringify(IEnumerable<IPeop> people)
     {
-        return string.Join(", ", people.Select(p => p.Inventory.Stringify()));
+        return string.Join(", ", people.Select(p => p.Count + ": " + p.Inventory.Stringify()));
     }
 
     [Test]
     [TestCaseSource(nameof(CreatePipelineData))]
     [TestCaseSource(nameof(CreateConstructionsData))]
-    public void TwoLargeStep(string displayName, ICollection<IGameObject?> gameObjects, ICollection<IPeop>? expectedPeople,
+    public void TwoLargeStep(string displayName, ICollection<IGameObject> gameObjects, ICollection<IPeop>? expectedPeople,
         ICollection<IResource>? expectedInventory) {
         // prepare
         Console.WriteLine(displayName);
         var origin = gameObjects.First();
         var target = gameObjects.Last();
+        var initialPeople = target.People.ToList();
+        var initialInventory = target.Inventory.ToList();
 
         // act
         UpdateInSteps(gameObjects, 2);
 
         // assert
-        AssertPeople(target, expectedPeople);
-        AssertInventory(target, expectedInventory);
+        AssertPeople(target, expectedPeople ?? initialPeople);
+        AssertInventory(target, expectedInventory ?? initialInventory);
     }
 
     [Test]
     [TestCaseSource(nameof(CreatePipelineData))]
     [TestCaseSource(nameof(CreateConstructionsData))]
-    public void HundredBigSteps(string displayName, ICollection<IGameObject?> gameObjects, ICollection<IPeop>? expectedPeople,
+    public void HundredBigSteps(string displayName, ICollection<IGameObject> gameObjects, ICollection<IPeop>? expectedPeople,
         ICollection<IResource>? expectedInventory) {
         // prepare
         Console.WriteLine(displayName);
         var origin = gameObjects.First();
         var target = gameObjects.Last();
+        var initialPeople = target.People.ToList();
+        var initialInventory = target.Inventory.ToList();
 
         // act
         UpdateInSteps(gameObjects, ExecutionTimeInSec);
 
         // assert
-        AssertPeople(target, expectedPeople);
-        AssertInventory(target, expectedInventory);
+        AssertPeople(target, expectedPeople ?? initialPeople);
+        AssertInventory(target, expectedInventory ?? initialInventory);
     }
 
     [Test]
     [TestCaseSource(nameof(CreatePipelineData))]
     [TestCaseSource(nameof(CreateConstructionsData))]
-    public void ManySmallSteps(string displayName, ICollection<IGameObject?> gameObjects, ICollection<IPeop>? expectedPeople,
+    public void ManySmallSteps(string displayName, ICollection<IGameObject> gameObjects, ICollection<IPeop>? expectedPeople,
         ICollection<IResource>? expectedInventory) {
         // prepare
         Console.WriteLine(displayName);
         var origin = gameObjects.First();
         var target = gameObjects.Last();
+        var initialPeople = target.People.ToList();
+        var initialInventory = target.Inventory.ToList();
 
         // act (for 30 frames per second)
         UpdateInSteps(gameObjects, ExecutionTimeInSec * 30);
 
         // assert
-        AssertPeople(target, expectedPeople);
-        AssertInventory(target, expectedInventory);
+        AssertPeople(target, expectedPeople ?? initialPeople);
+        AssertInventory(target, expectedInventory ?? initialInventory);
     }
 }

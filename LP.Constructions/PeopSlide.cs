@@ -27,6 +27,7 @@ public class PeopSlide(IGameObject Origin, IGameObject Target, int Length) : Abs
                 Target.People.Add(peop);
                 peopLeftSlide = true;
             } else {
+                peop.TimeLeftToSimulate = 0;
                 peop.CurrentProgress = progress;
             }
         }

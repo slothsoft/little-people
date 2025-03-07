@@ -12,14 +12,14 @@ public class RockySourceTest {
     [Test]
     public void UpdateZero_Empty() {
         var source = new RockySource();
-        source.UpdateSelf(0);
+        source.Update(0);
         Assert.That(source.Inventory, Is.Empty);
     }
 
     [Test]
     public void UpdateWithoutPeople_Empty() {
         var source = new RockySource();
-        source.UpdateSelf(Math.Max(RockySource.TimeToForStoneInMs, RockySource.TimeToForBlockInMs));
+        source.Update(Math.Max(RockySource.TimeToForStoneInMs, RockySource.TimeToForBlockInMs));
         Assert.That(source.Inventory, Is.Empty);
     }
 
@@ -28,7 +28,7 @@ public class RockySourceTest {
         var source = new RockySource();
         source.People.Add(new Peop());
 
-        source.UpdateSelf(Math.Max(RockySource.TimeToForStoneInMs, RockySource.TimeToForBlockInMs));
+        source.Update(Math.Max(RockySource.TimeToForStoneInMs, RockySource.TimeToForBlockInMs));
 
         Assert.Multiple(() => {
             Assert.That(source.Inventory, Is.Not.Empty);
@@ -45,7 +45,7 @@ public class RockySourceTest {
         var source = new RockySource();
         source.People.Add(new Peop {Inventory = new Resource(IResource.IdPickaxe).InStorage<IResource>()});
 
-        source.UpdateSelf(Math.Max(RockySource.TimeToForStoneInMs, RockySource.TimeToForBlockInMs));
+        source.Update(Math.Max(RockySource.TimeToForStoneInMs, RockySource.TimeToForBlockInMs));
 
         Assert.Multiple(() => {
             Assert.That(source.Inventory, Is.Not.Empty);
@@ -62,7 +62,7 @@ public class RockySourceTest {
         var source = new RockySource();
         source.People.Add(new Peop {Inventory = new Resource(IResource.IdHatchet).InStorage<IResource>()});
 
-        source.UpdateSelf(Math.Max(RockySource.TimeToForStoneInMs, RockySource.TimeToForBlockInMs));
+        source.Update(Math.Max(RockySource.TimeToForStoneInMs, RockySource.TimeToForBlockInMs));
 
         Assert.Multiple(() => {
             Assert.That(source.Inventory, Is.Not.Empty);
@@ -83,7 +83,7 @@ public class RockySourceTest {
             Count = 2,
         });
 
-        source.UpdateSelf(2 * RockySource.TimeToForBlockInMs);
+        source.Update(2 * RockySource.TimeToForBlockInMs);
 
         Assert.Multiple(() => {
             Assert.That(source.Inventory, Is.Not.Empty);

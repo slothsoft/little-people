@@ -12,14 +12,14 @@ public class WoodenSourceTest {
     [Test]
     public void UpdateZero_Empty() {
         var source = new WoodenSource();
-        source.UpdateSelf(0);
+        source.Update(0);
         Assert.That(source.Inventory, Is.Empty);
     }
 
     [Test]
     public void UpdateWithoutPeople_Empty() {
         var source = new WoodenSource();
-        source.UpdateSelf(Math.Max(WoodenSource.TimeToForBranchInMs, WoodenSource.TimeToForLogInMs));
+        source.Update(Math.Max(WoodenSource.TimeForBranchInMs, WoodenSource.TimeForLogInMs));
         Assert.That(source.Inventory, Is.Empty);
     }
 
@@ -28,11 +28,11 @@ public class WoodenSourceTest {
         var source = new WoodenSource();
         source.People.Add(new Peop());
 
-        source.UpdateSelf(Math.Max(WoodenSource.TimeToForBranchInMs, WoodenSource.TimeToForLogInMs));
+        source.Update(WoodenSource.TimeForBranchInMs);
 
         Assert.Multiple(() => {
             Assert.That(source.Inventory, Is.Not.Empty);
-            Assert.That(source.Inventory.Count(), Is.EqualTo(1));
+            Assert.That(source.Inventory.Count, Is.EqualTo(1));
 
             var branch = source.Inventory.SingleOrDefault(i => i.Id == IResource.IdBranch);
             Assert.That(branch, Is.Not.Null);
@@ -45,7 +45,7 @@ public class WoodenSourceTest {
         var source = new WoodenSource();
         source.People.Add(new Peop {Inventory = new Resource(IResource.IdHatchet).InStorage<IResource>()});
 
-        source.UpdateSelf(Math.Max(WoodenSource.TimeToForBranchInMs, WoodenSource.TimeToForLogInMs));
+        source.Update(Math.Max(WoodenSource.TimeForBranchInMs, WoodenSource.TimeForLogInMs));
 
         Assert.Multiple(() => {
             Assert.That(source.Inventory, Is.Not.Empty);
@@ -62,7 +62,7 @@ public class WoodenSourceTest {
         var source = new WoodenSource();
         source.People.Add(new Peop {Inventory = new Resource(IResource.IdPickaxe).InStorage<IResource>()});
 
-        source.UpdateSelf(Math.Max(WoodenSource.TimeToForBranchInMs, WoodenSource.TimeToForLogInMs));
+        source.Update(Math.Max(WoodenSource.TimeForBranchInMs, WoodenSource.TimeForLogInMs));
 
         Assert.Multiple(() => {
             Assert.That(source.Inventory, Is.Not.Empty);
@@ -80,7 +80,7 @@ public class WoodenSourceTest {
         source.People.Add(new Peop {Count = 2});
         source.People.Add(new Peop {Inventory = new Resource(IResource.IdHatchet).InStorage<IResource>()});
 
-        source.UpdateSelf(2 * WoodenSource.TimeToForLogInMs);
+        source.Update(2 * WoodenSource.TimeForLogInMs);
 
         Assert.Multiple(() => {
             Assert.That(source.Inventory, Is.Not.Empty);

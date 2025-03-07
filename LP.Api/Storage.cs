@@ -9,7 +9,6 @@ public class Storage<TItem> : IStorage<TItem>
     int ICollection<TItem>.Count => _delegate?.Count ?? 0;
     public bool IsReadOnly => false;
 
-
     public IEnumerator GetEnumerator() {
         return _delegate?.GetEnumerator() ?? Enumerable.Empty<TItem>().GetEnumerator();
     }
@@ -18,11 +17,11 @@ public class Storage<TItem> : IStorage<TItem>
         return _delegate?.GetEnumerator() ?? Enumerable.Empty<TItem>().GetEnumerator();
     }
 
-    public string Stringify() {
+    public string Stringify()
+    {
+        // the list delegate is null, but the storage sure isn't
+        if (_delegate == null) return "[]";
         return _delegate.Stringify();
-    }
-    public int Count() {
-        return _delegate?.Count ?? 0;
     }
 
     public int CountElements(Func<TItem, bool> predicate) {

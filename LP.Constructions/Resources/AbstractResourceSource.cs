@@ -2,29 +2,30 @@ namespace LP.Constructions.Resources;
 
 public abstract class AbstractResourceSource : AbstractConstruction {
     private readonly ResourceSourceRecipe[] _recipes;
-    private readonly long[] _leftOverTimeInMs;
 
     public AbstractResourceSource(params ResourceSourceRecipe[] recipes) {
         _recipes = recipes;
-        _leftOverTimeInMs = new long[_recipes.Length];
     }
 
     public override Task UpdateSelfAsync(IUpdateContext context, long timePassedInMs) {
         var remainingPeople = People.ToList();
         for (var i = 0; i < _recipes.Length; i++) {
             var recipe = _recipes[i];
-            _leftOverTimeInMs[i] += timePassedInMs;
             var peopleToDoRecipe = remainingPeople.Where(p => recipe.ToolId == null || p.Inventory.Any(r => r.Id == recipe.ToolId)).ToArray();
             if (peopleToDoRecipe.Length == 0) {
                 continue;
             }
 
-            var timeForOneExecution = recipe.TimeForOneExecution / peopleToDoRecipe.Select(p => p.Count).Sum();
-            (var resourcesToCreate, _leftOverTimeInMs[i]) = _leftOverTimeInMs[i].CalculateTimesToExecuteCount(timeForOneExecution);
+            var entireAvailableTime = peopleToDoRecipe.Select(p => (p.CurrentProgress ?? 0) + p.Count * p.TimeLeftToSimulate).Sum()!.Value;
+            var resourcesToCreate = entireAvailableTime / recipe.TimeForOneExecution;
             if (resourcesToCreate > 0) {
-                Inventory.Add(new Resource(recipe.OutputId, resourcesToCreate));
+                Inventory.Add(new Resource(recipe.OutputId, (int) resourcesToCreate));
             }
 
+            foreach (var peop in peopleToDoRecipe)
+            {
+                peop.CurrentProgress = ((peop.CurrentProgress ?? 0) + peop.TimeLeftToSimulate) % recipe.TimeForOneExecution;
+            }
             remainingPeople.RemoveAll(peopleToDoRecipe.Contains);
         }
 

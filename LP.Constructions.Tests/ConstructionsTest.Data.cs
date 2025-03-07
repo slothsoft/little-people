@@ -1,3 +1,5 @@
+using LP.Constructions.Resources;
+
 namespace LP.Constructions.Tests;
 
 public partial class ConstructionsTest {
@@ -13,6 +15,64 @@ public partial class ConstructionsTest {
                 new Peop {Count = (int) (ExecutionTimeInMs / PeopleSource.TimeToExecuteInMs)},
             ]
         );
+        // RockySource
+        var rockyPeople = 3;
+        yield return new ConstructionsTestCase(
+            gameObject: new RockySource
+            {
+                People = {
+                    new Peop {Count = rockyPeople},
+                },   
+            },
+            expectedInventory: [
+                new Resource(IResource.IdStone) {Count = (int) (rockyPeople * ExecutionTimeInMs / RockySource.TimeToForStoneInMs)},
+            ],
+            displayName: nameof(RockySource) + "_SimplePeople"
+        );
+        var betterRockyPeople = 2;
+        yield return new ConstructionsTestCase(
+            gameObject: new RockySource
+            {
+                People = {
+                    new Peop
+                    {
+                        Count = betterRockyPeople, 
+                        Inventory = new Storage<IResource>
+                        {
+                            new Resource(IResource.IdPickaxe)
+                        },
+                    },
+                },   
+            },
+            expectedInventory: [
+                new Resource(IResource.IdBlock) {Count = (int) (betterRockyPeople * ExecutionTimeInMs / RockySource.TimeToForBlockInMs)},
+            ],
+            displayName: nameof(RockySource) + "_BetterPeople"
+        );
+        rockyPeople = 2;
+        betterRockyPeople = 1;
+        yield return new ConstructionsTestCase(
+            gameObject: new RockySource
+            {
+                People = {
+                    new Peop {Count = rockyPeople},
+                    new Peop
+                    {
+                        Count = betterRockyPeople, 
+                        Inventory = new Storage<IResource>
+                        {
+                            new Resource(IResource.IdPickaxe)
+                        },
+                    },
+                },   
+            },
+            expectedInventory: [
+                new Resource(IResource.IdStone) {Count = (int) (rockyPeople * ExecutionTimeInMs / RockySource.TimeToForStoneInMs)},
+                new Resource(IResource.IdBlock) {Count = (int) (betterRockyPeople * ExecutionTimeInMs / RockySource.TimeToForBlockInMs)},
+            ],
+            displayName: nameof(RockySource) + "_AnyPeople"
+        );
+        
         // TODO: Wood and stone source
     }
 
@@ -25,9 +85,10 @@ public partial class ConstructionsTest {
             gameObjects: [peopSlideOrigin, new PeopSlide(peopSlideOrigin, peopSlideTarget, peopSlideLength), peopSlideTarget],
             expectedPeople: [
                 // it takes 1s for the source to start producing people, after that it should be 9 second until they arrive at target
+                // but after these initial 10 seconds, people should start coming in each second 
                 new Peop {
-                    Count = (int) ((ExecutionTimeInMs - PeopleSource.TimeToExecuteInMs - PeopSlide.TimeToExecutePerLengthInMs * peopSlideLength)
-                                   / (PeopSlide.TimeToExecutePerLengthInMs * peopSlideLength)),
+                    Count = (int) ((ExecutionTimeInMs - PeopSlide.TimeToExecutePerLengthInMs * peopSlideLength)
+                                   / PeopleSource.TimeToExecuteInMs),
                 },
             ]
         );
