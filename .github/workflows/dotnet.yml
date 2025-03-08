@@ -26,6 +26,10 @@ jobs:
       run: dotnet build --no-restore
     - name: Test
       run: dotnet test --no-build --verbosity normal --collect:"XPlat Code Coverage"
+    - name: Install Report Generator
+      run: dotnet tool install --global dotnet-reportgenerator-globaltool --version <version-number>
+    - name: Merge Separate Test Coverage Files Into One
+      run: reportgenerator -reports:<base-directory>/**/coverage.cobertura.xml -targetdir:<output-directory>/CoverageReport -reporttypes:Cobertura  
       
     - uses: bibipkins/dotnet-test-reporter@v1.4.0
       with:
