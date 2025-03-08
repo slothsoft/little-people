@@ -25,7 +25,7 @@ jobs:
     - name: Build
       run: dotnet build --no-restore
     - name: Test
-      run: dotnet test --no-build --verbosity normal --collect:"XPlat Code Coverage"
+      run: dotnet test --no-build --verbosity normal --collect:"XPlat Code Coverage" --logger:console[;verbosity=minimal>]
     - name: Install Report Generator
       run: dotnet tool install --global dotnet-reportgenerator-globaltool --version 5.4.4
     - name: Merge Separate Test Coverage Files Into One
@@ -38,3 +38,12 @@ jobs:
         results-path: ./TestResults/*.trx
         coverage-path: ./TestResults/coverage.xml
         coverage-threshold: 80
+  
+    - name: Publish Test Results
+      uses: EnricoMi/publish-unit-test-result-action@v2
+      if: always()
+      with:
+        files: |
+          test-results/**/*.xml
+          test-results/**/*.trx
+          test-results/**/*.json
