@@ -25,7 +25,7 @@ public partial class ConstructionsTest {
                 },   
             },
             expectedInventory: [
-                new Resource(IResource.IdStone) {Count = (int) (rockyPeople * ExecutionTimeInMs / RockySource.TimeToForStoneInMs)},
+                new Resource(IResource.IdStone) {Count = (int) (rockyPeople * ExecutionTimeInMs / RockySource.TimeForStoneInMs)},
             ],
             displayName: nameof(RockySource) + "_SimplePeople"
         );
@@ -45,7 +45,7 @@ public partial class ConstructionsTest {
                 },   
             },
             expectedInventory: [
-                new Resource(IResource.IdBlock) {Count = (int) (betterRockyPeople * ExecutionTimeInMs / RockySource.TimeToForBlockInMs)},
+                new Resource(IResource.IdBlock) {Count = (int) (betterRockyPeople * ExecutionTimeInMs / RockySource.TimeForBlockInMs)},
             ],
             displayName: nameof(RockySource) + "_BetterPeople"
         );
@@ -67,13 +67,68 @@ public partial class ConstructionsTest {
                 },   
             },
             expectedInventory: [
-                new Resource(IResource.IdStone) {Count = (int) (rockyPeople * ExecutionTimeInMs / RockySource.TimeToForStoneInMs)},
-                new Resource(IResource.IdBlock) {Count = (int) (betterRockyPeople * ExecutionTimeInMs / RockySource.TimeToForBlockInMs)},
+                new Resource(IResource.IdStone) {Count = (int) (rockyPeople * ExecutionTimeInMs / RockySource.TimeForStoneInMs)},
+                new Resource(IResource.IdBlock) {Count = (int) (betterRockyPeople * ExecutionTimeInMs / RockySource.TimeForBlockInMs)},
             ],
             displayName: nameof(RockySource) + "_AnyPeople"
         );
-        
-        // TODO: Wood and stone source
+        // WoodenSource
+        var woodenPeople = 3;
+        yield return new ConstructionsTestCase(
+            gameObject: new WoodenSource
+            {
+                People = {
+                    new Peop {Count = woodenPeople},
+                },   
+            },
+            expectedInventory: [
+                new Resource(IResource.IdBranch) {Count = (int) (woodenPeople * ExecutionTimeInMs / WoodenSource.TimeForBranchInMs)},
+            ],
+            displayName: nameof(WoodenSource) + "_SimplePeople"
+        );
+        var betterWoodenPeople = 2;
+        yield return new ConstructionsTestCase(
+            gameObject: new WoodenSource
+            {
+                People = {
+                    new Peop
+                    {
+                        Count = betterWoodenPeople, 
+                        Inventory = new Storage<IResource>
+                        {
+                            new Resource(IResource.IdHatchet)
+                        },
+                    },
+                },   
+            },
+            expectedInventory: [
+                new Resource(IResource.IdLog) {Count = (int) (betterWoodenPeople * ExecutionTimeInMs / WoodenSource.TimeForLogInMs)},
+            ],
+            displayName: nameof(WoodenSource) + "_BetterPeople"
+        );
+        woodenPeople = 2;
+        betterWoodenPeople = 1;
+        yield return new ConstructionsTestCase(
+            gameObject: new WoodenSource
+            {
+                People = {
+                    new Peop {Count = woodenPeople},
+                    new Peop
+                    {
+                        Count = betterWoodenPeople, 
+                        Inventory = new Storage<IResource>
+                        {
+                            new Resource(IResource.IdHatchet)
+                        },
+                    },
+                },   
+            },
+            expectedInventory: [
+                new Resource(IResource.IdBranch) {Count = (int) (woodenPeople * ExecutionTimeInMs / WoodenSource.TimeForBranchInMs)},
+                new Resource(IResource.IdLog) {Count = (int) (betterWoodenPeople * ExecutionTimeInMs / WoodenSource.TimeForLogInMs)},
+            ],
+            displayName: nameof(WoodenSource) + "_AnyPeople"
+        );
     }
 
     private static IEnumerable<TestCaseData> CreatePipelineData() {

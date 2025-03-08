@@ -41,7 +41,7 @@ public partial class ConstructionsTest {
         }
     }
 
-    private static void AssertInventory(IGameObject? target, ICollection<IResource> expectedInventory)
+    private static void AssertInventory(IGameObject target, ICollection<IResource> expectedInventory)
     {
         var expectedInventoryString = expectedInventory.Stringify();
         var actualInventoryString = target!.Inventory.Stringify();
@@ -49,7 +49,7 @@ public partial class ConstructionsTest {
         Assert.That(actualInventoryString, Is.EqualTo(expectedInventoryString));
     }
 
-    private static void AssertPeople(IGameObject? target, ICollection<IPeop> expectedPeople)
+    private static void AssertPeople(IGameObject target, ICollection<IPeop> expectedPeople)
     {
         var expectedPeopleString = Stringify(expectedPeople);
         var actualPeopleString = Stringify(target!.People);

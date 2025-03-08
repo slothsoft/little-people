@@ -1,12 +1,12 @@
 namespace LP.Constructions.Resources;
 
 public class RockySource : AbstractResourceSource {
-    public const long TimeToForStoneInMs = 1000;
-    public const long TimeToForBlockInMs = 2000;
+    public const long TimeForStoneInMs = 1000;
+    public const long TimeForBlockInMs = 2000;
 
     public RockySource() : base(
-        new ResourceSourceRecipe(IResource.IdBlock, TimeToForBlockInMs, IResource.IdPickaxe),
-        new ResourceSourceRecipe(IResource.IdStone, TimeToForStoneInMs)
+        new ResourceSourceRecipe(IResource.IdBlock, TimeForBlockInMs, IResource.IdPickaxe),
+        new ResourceSourceRecipe(IResource.IdStone, TimeForStoneInMs)
     ) {
     }
 }

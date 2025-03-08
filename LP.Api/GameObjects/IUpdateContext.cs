@@ -2,7 +2,7 @@ namespace LP;
 
 public interface IUpdateContext {
 
-    ICollection<IGameObject?> GameObjects { get; }
+    ICollection<IGameObject> GameObjects { get; }
 
     public IEnumerable<IGameObject> FetchGameObjectsFollowing(IGameObject origin) {
         return GameObjects
