@@ -15,31 +15,31 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v4
-    - name: Setup .NET
+    - name: ✈️ Checkout
+      uses: actions/checkout@v4
+    - name: ©️ Setup .NET
       uses: actions/setup-dotnet@v4
       with:
         dotnet-version: 8.0.x
-    - name: Restore dependencies
+    - name: 🕸️ Restore dependencies
       run: dotnet restore
-    - name: Build
+    - name: 🏗️ Build
       run: dotnet build --no-restore
-    - name: Test
-      run: dotnet test --no-build --verbosity normal --collect:"XPlat Code Coverage" --logger:console[;verbosity=minimal>]
-    - name: Install Report Generator
+    - name: 🎢 Test
+      run: dotnet test --no-build --verbosity normal --collect:"XPlat Code Coverage" --logger:console
+    - name: 🧾 Install Report Generator
       run: dotnet tool install --global dotnet-reportgenerator-globaltool --version 5.4.4
-    - name: Merge Separate Test Coverage Files Into One
+    - name: 🥢 Merge Separate Test Coverage Files Into One
       run: reportgenerator -reports:./**/coverage.cobertura.xml -targetdir:./TestResults/coverage.xml -reporttypes:Cobertura  
-      
-    - uses: bibipkins/dotnet-test-reporter@v1.4.0
+    - name: 🐙 Add Report To Pull Request  
+      uses: bibipkins/dotnet-test-reporter@v1.4.0
       with:
         github-token: ${{ secrets.GITHUB_TOKEN }}
         comment-title: 'Unit Test Results'
-        results-path: ./TestResults/*.trx
+        results-path: ./**/TestResults/*.trx
         coverage-path: ./TestResults/coverage.xml
         coverage-threshold: 80
-  
-    - name: Publish Test Results
+    - name: 🎁 Publish Test Results
       uses: EnricoMi/publish-unit-test-result-action@v2
       if: always()
       with:
