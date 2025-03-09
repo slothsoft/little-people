@@ -28,3 +28,14 @@ jobs:
     - name: 🎢 Test
       run: dotnet test --no-build --verbosity normal --collect:"XPlat Code Coverage" --logger:trx --results-directory=../little-people/TestResults/
 
+    # https://seankilleen.com/2024/03/beautiful-net-test-reports-using-github-actions/
+    - name: Combine Coverage Reports
+      uses: danielpalme/ReportGenerator-GitHub-Action@5.2.4
+      with:
+        reports: "**/*.cobertura.xml"
+        targetdir: "${{ github.workspace }}" 
+        reporttypes: "Cobertura" 
+        verbosity: "Info" 
+        title: "Code Coverage" # Optional title.
+        tag: "${{ github.run_number }}_${{ github.run_id }}"
+        customSettings: ""
