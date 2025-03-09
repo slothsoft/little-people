@@ -26,11 +26,11 @@ jobs:
     - name: 🏗️ Build
       run: dotnet build --no-restore
     - name: 🎢 Test
-      run: dotnet test --no-build --verbosity normal --collect:"XPlat Code Coverage" --logger:console
+      run: dotnet test --no-build --verbosity normal --collect:"XPlat Code Coverage" --logger:trx
     - name: 🧾 Install Report Generator
       run: dotnet tool install --global dotnet-coverage
     - name: 🥢 Merge Separate Test Coverage Files Into One
-      run: dotnet coverage merge ./**/TestResults/**/*.cobertura.xml --output TestResults/coverage.xml --output-format xml
+      run: dotnet coverage merge ./**/TestResults/**/*.cobertura.xml --output ./TestResults/coverage.xml --output-format xml
     - name: 🧾 Install Report Generator
       run: dotnet tool install --global dotnet-trx-merge
     - name: 🥢 Merge Separate Test Coverage Files Into One
