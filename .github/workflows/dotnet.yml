@@ -8,13 +8,11 @@ on:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
-    
-permissions:
-  pull-requests: write
   
 jobs:
   build:
 
+    permissions: write-all
     runs-on: ubuntu-latest
 
     steps:
