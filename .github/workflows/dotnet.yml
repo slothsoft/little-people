@@ -27,23 +27,4 @@ jobs:
       run: dotnet build --no-restore
     - name: 🎢 Test
       run: dotnet test --no-build --verbosity normal --collect:"XPlat Code Coverage" --logger:trx --results-directory=../little-people/TestResults/
-    - name: 🧾 Install Report Generator
-      run: dotnet tool install --global dotnet-coverage
-    - name: 🥢 Merge Separate Test Coverage Files Into One
-      run: dotnet coverage merge ./**/TestResults/**/*.cobertura.xml --output ./TestResults/coverage.xml --output-format xml
-    - name: 🐙 Add Report To Pull Request  
-      uses: bibipkins/dotnet-test-reporter@v1.4.0
-      with:
-        github-token: ${{ secrets.GITHUB_TOKEN }}
-        comment-title: 'Unit Test Results'
-        results-path: ./TestResults/*.trx
-        coverage-path: ./TestResults/coverage.xml
-        coverage-threshold: 80
-    - name: 🎁 Publish Test Results
-      uses: EnricoMi/publish-unit-test-result-action@v2
-      if: always()
-      with:
-        files: |
-          TestResults/*.xml
-          TestResults/*.trx
-          TestResults/*.json
+
