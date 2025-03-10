@@ -1,0 +1,42 @@
+using LP.Constructions.Tests;
+
+namespace LP.Savegame.Tests;
+
+public class ConstructionsSaveTest
+{
+    private static int ExecutionTimeInMs => ConstructionsUpdateTest.ExecutionTimeInMs;
+    private static readonly int Seed = (int) DateTime.Now.ToBinary();
+    private static readonly Random Random = new(Seed);
+    
+    [Test]
+    [TestCaseSource(nameof(CreatePipelineData))]
+    [TestCaseSource(nameof(CreateConstructionsData))]
+    public void SaveAndLoadFromMemory(string displayName, ICollection<IConstruction> gameObjects, ICollection<IPeop>? expectedPeople,
+        ICollection<IResource>? expectedInventory) {
+        // prepare
+        var saveAtTime = Random.Next(0, ExecutionTimeInMs);
+        Console.WriteLine($"{displayName}: seed={Seed}, saveAtTime={saveAtTime}");
+        var origin = gameObjects.First();
+        var target = gameObjects.Last();
+        var initialPeople = target.People.ToList();
+        var initialInventory = target.Inventory.ToList();
+        
+        // act
+        gameObjects.Update(saveAtTime);
+        gameObjects.SaveAndLoadFromMemory();
+        gameObjects.Update(ExecutionTimeInMs - saveAtTime);
+
+        // assert 
+        AssertPeople(target, expectedPeople ?? initialPeople);
+        AssertInventory(target, expectedInventory ?? initialInventory);
+    }
+    
+    private static IEnumerable<TestCaseData> CreateConstructionsData() =>
+        ConstructionsUpdateTest.CreateConstructionsData();
+    private static IEnumerable<TestCaseData> CreatePipelineData() =>
+        ConstructionsUpdateTest.CreatePipelineData();
+    private static void AssertInventory(IConstruction target, ICollection<IResource> expectedInventory)
+        => ConstructionsUpdateTest.AssertInventory(target, expectedInventory);
+    private static void AssertPeople(IConstruction target, ICollection<IPeop> expectedPeople)
+        => ConstructionsUpdateTest.AssertPeople(target, expectedPeople);
+}

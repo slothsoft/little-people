@@ -1,6 +1,6 @@
 namespace LP.Constructions.Tests;
 
-public class TestGameObject(IStorage<IPeop>? people = null, IStorage<IResource>? inventory = null) : IGameObject {
+public class TestConstruction(IStorage<IPeop>? people = null, IStorage<IResource>? inventory = null) : IConstruction {
     public IStorage<IResource> Inventory { get; } = inventory ?? new Storage<IResource>();
     public IStorage<IPeop> People { get; } = people ?? new Storage<IPeop>();
 

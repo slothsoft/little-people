@@ -5,11 +5,11 @@ namespace LP.Constructions.Tests;
 ///     So we test all kind of structures and pipelines to test that this will work no matter if the time skip is 100s
 ///     or a couple ms.
 /// </summary>
-public partial class ConstructionsTest {
+public partial class ConstructionsUpdateTest {
     [Test]
     [TestCaseSource(nameof(CreatePipelineData))]
     [TestCaseSource(nameof(CreateConstructionsData))]
-    public void OneGiantStep(string displayName, ICollection<IGameObject> gameObjects, ICollection<IPeop>? expectedPeople,
+    public void OneGiantStep(string displayName, ICollection<IConstruction> gameObjects, ICollection<IPeop>? expectedPeople,
         ICollection<IResource>? expectedInventory) {
         // prepare
         Console.WriteLine(displayName);
@@ -26,7 +26,7 @@ public partial class ConstructionsTest {
         AssertInventory(target, expectedInventory ?? initialInventory);
     }
 
-    private static void UpdateInSteps(ICollection<IGameObject> gameObjects, int numberOfSteps) {
+    internal static void UpdateInSteps(ICollection<IConstruction> gameObjects, int numberOfSteps) {
         var stepSizeInMs = ExecutionTimeInMs / numberOfSteps;
 
         // update all the steps
@@ -41,7 +41,7 @@ public partial class ConstructionsTest {
         }
     }
 
-    private static void AssertInventory(IGameObject target, ICollection<IResource> expectedInventory)
+    internal static void AssertInventory(IConstruction target, ICollection<IResource> expectedInventory)
     {
         var expectedInventoryString = expectedInventory.Stringify();
         var actualInventoryString = target!.Inventory.Stringify();
@@ -49,7 +49,7 @@ public partial class ConstructionsTest {
         Assert.That(actualInventoryString, Is.EqualTo(expectedInventoryString));
     }
 
-    private static void AssertPeople(IGameObject target, ICollection<IPeop> expectedPeople)
+    internal static void AssertPeople(IConstruction target, ICollection<IPeop> expectedPeople)
     {
         var expectedPeopleString = Stringify(expectedPeople);
         var actualPeopleString = Stringify(target!.People);
@@ -57,7 +57,7 @@ public partial class ConstructionsTest {
         Assert.That(actualPeopleString, Is.EqualTo(expectedPeopleString));
     }
 
-    private static string Stringify(IEnumerable<IPeop> people)
+    internal static string Stringify(IEnumerable<IPeop> people)
     {
         return string.Join(", ", people.Select(p => p.Count + ": " + p.Inventory.Stringify()));
     }
@@ -65,7 +65,7 @@ public partial class ConstructionsTest {
     [Test]
     [TestCaseSource(nameof(CreatePipelineData))]
     [TestCaseSource(nameof(CreateConstructionsData))]
-    public void TwoLargeStep(string displayName, ICollection<IGameObject> gameObjects, ICollection<IPeop>? expectedPeople,
+    public void TwoLargeStep(string displayName, ICollection<IConstruction> gameObjects, ICollection<IPeop>? expectedPeople,
         ICollection<IResource>? expectedInventory) {
         // prepare
         Console.WriteLine(displayName);
@@ -85,7 +85,7 @@ public partial class ConstructionsTest {
     [Test]
     [TestCaseSource(nameof(CreatePipelineData))]
     [TestCaseSource(nameof(CreateConstructionsData))]
-    public void HundredBigSteps(string displayName, ICollection<IGameObject> gameObjects, ICollection<IPeop>? expectedPeople,
+    public void HundredBigSteps(string displayName, ICollection<IConstruction> gameObjects, ICollection<IPeop>? expectedPeople,
         ICollection<IResource>? expectedInventory) {
         // prepare
         Console.WriteLine(displayName);
@@ -105,7 +105,7 @@ public partial class ConstructionsTest {
     [Test]
     [TestCaseSource(nameof(CreatePipelineData))]
     [TestCaseSource(nameof(CreateConstructionsData))]
-    public void ManySmallSteps(string displayName, ICollection<IGameObject> gameObjects, ICollection<IPeop>? expectedPeople,
+    public void ManySmallSteps(string displayName, ICollection<IConstruction> gameObjects, ICollection<IPeop>? expectedPeople,
         ICollection<IResource>? expectedInventory) {
         // prepare
         Console.WriteLine(displayName);

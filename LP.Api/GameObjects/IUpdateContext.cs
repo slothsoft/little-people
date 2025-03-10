@@ -2,9 +2,9 @@ namespace LP;
 
 public interface IUpdateContext {
 
-    ICollection<IGameObject> GameObjects { get; }
+    ICollection<IConstruction> GameObjects { get; }
 
-    public IEnumerable<IGameObject> FetchGameObjectsFollowing(IGameObject origin) {
+    public IEnumerable<IConstruction> FetchGameObjectsFollowing(IConstruction origin) {
         return GameObjects
             .OfType<IHasOrigins>()
             .Where(p => p.Origins.Contains(origin))

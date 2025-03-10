@@ -2,15 +2,15 @@ using LP.Constructions.Resources;
 
 namespace LP.Constructions.Tests;
 
-public partial class ConstructionsTest {
+public partial class ConstructionsUpdateTest {
     // The tests contain the expected output after 100 seconds!
-    private const int ExecutionTimeInSec = 100;
-    private const int ExecutionTimeInMs = ExecutionTimeInSec * 1000;
+    internal const int ExecutionTimeInSec = 100;
+    internal const int ExecutionTimeInMs = ExecutionTimeInSec * 1000;
 
-    private static IEnumerable<TestCaseData> CreateConstructionsData() {
+    internal static IEnumerable<TestCaseData> CreateConstructionsData() {
         // PeopleSource
         yield return new ConstructionsTestCase(
-            gameObject: new PeopleSource(),
+            construction: new PeopleSource(),
             expectedPeople: [
                 new Peop {Count = (int) (ExecutionTimeInMs / PeopleSource.TimeToExecuteInMs)},
             ]
@@ -18,7 +18,7 @@ public partial class ConstructionsTest {
         // RockySource
         var rockyPeople = 3;
         yield return new ConstructionsTestCase(
-            gameObject: new RockySource
+            construction: new RockySource
             {
                 People = {
                     new Peop {Count = rockyPeople},
@@ -31,7 +31,7 @@ public partial class ConstructionsTest {
         );
         var betterRockyPeople = 2;
         yield return new ConstructionsTestCase(
-            gameObject: new RockySource
+            construction: new RockySource
             {
                 People = {
                     new Peop
@@ -52,7 +52,7 @@ public partial class ConstructionsTest {
         rockyPeople = 2;
         betterRockyPeople = 1;
         yield return new ConstructionsTestCase(
-            gameObject: new RockySource
+            construction: new RockySource
             {
                 People = {
                     new Peop {Count = rockyPeople},
@@ -75,7 +75,7 @@ public partial class ConstructionsTest {
         // WoodenSource
         var woodenPeople = 3;
         yield return new ConstructionsTestCase(
-            gameObject: new WoodenSource
+            construction: new WoodenSource
             {
                 People = {
                     new Peop {Count = woodenPeople},
@@ -88,7 +88,7 @@ public partial class ConstructionsTest {
         );
         var betterWoodenPeople = 2;
         yield return new ConstructionsTestCase(
-            gameObject: new WoodenSource
+            construction: new WoodenSource
             {
                 People = {
                     new Peop
@@ -109,7 +109,7 @@ public partial class ConstructionsTest {
         woodenPeople = 2;
         betterWoodenPeople = 1;
         yield return new ConstructionsTestCase(
-            gameObject: new WoodenSource
+            construction: new WoodenSource
             {
                 People = {
                     new Peop {Count = woodenPeople},
@@ -131,10 +131,10 @@ public partial class ConstructionsTest {
         );
     }
 
-    private static IEnumerable<TestCaseData> CreatePipelineData() {
+    internal static IEnumerable<TestCaseData> CreatePipelineData() {
         // PeopleSlide
         var peopSlideOrigin = new PeopleSource();
-        var peopSlideTarget = new TestGameObject();
+        var peopSlideTarget = new TestConstruction();
         const int peopSlideLength = 9;
         yield return new ConstructionsTestCase(
             gameObjects: [peopSlideOrigin, new PeopSlide(peopSlideOrigin, peopSlideTarget, peopSlideLength), peopSlideTarget],
@@ -151,16 +151,16 @@ public partial class ConstructionsTest {
 }
 
 public class ConstructionsTestCase(
-    ICollection<IGameObject> gameObjects,
+    ICollection<IConstruction> gameObjects,
     ICollection<IPeop>? expectedPeople = null,
     ICollection<IResource>? expectedInventory = null,
     string? displayName = null)
     : TestCaseData(displayName ?? gameObjects.Stringify(o => o.GetType().Name, " -> "), gameObjects, expectedPeople, expectedInventory) {
-    public ConstructionsTestCase(IGameObject gameObject, ICollection<IPeop>? expectedPeople = null, ICollection<IResource>? expectedInventory = null,
+    public ConstructionsTestCase(IConstruction construction, ICollection<IPeop>? expectedPeople = null, ICollection<IResource>? expectedInventory = null,
         string? displayName = null)
-        : this([gameObject],
+        : this([construction],
             expectedPeople,
             expectedInventory,
-            displayName ?? gameObject.GetType().Name) {
+            displayName ?? construction.GetType().Name) {
     }
 }

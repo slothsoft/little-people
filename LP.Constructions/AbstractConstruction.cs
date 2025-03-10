@@ -1,6 +1,6 @@
 namespace LP.Constructions;
 
-public abstract class AbstractConstruction : IGameObject {
+public abstract class AbstractConstruction : IConstruction {
     public IStorage<IPeop> People { get; } = new Storage<IPeop>();
     public IStorage<IResource> Inventory { get; } = new Storage<IResource>();
 

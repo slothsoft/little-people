@@ -1,6 +1,6 @@
 namespace LP.Constructions;
 
-public class PeopSlide(IGameObject Origin, IGameObject Target, int Length) : AbstractConstruction, IHasOrigins, IHasTargets {
+public class PeopSlide(IConstruction Origin, IConstruction Target, int Length) : AbstractConstruction, IHasOrigins, IHasTargets {
     public const long TimeToExecutePerLengthInMs = 1000;
 
     public override Task UpdateSelfAsync(IUpdateContext context, long _) {
@@ -39,6 +39,6 @@ public class PeopSlide(IGameObject Origin, IGameObject Target, int Length) : Abs
         return Task.CompletedTask;
     }
 
-    public IEnumerable<IGameObject> Origins => [Origin];
-    public IEnumerable<IGameObject> Targets => [Target];
+    public IEnumerable<IConstruction> Origins => [Origin];
+    public IEnumerable<IConstruction> Targets => [Target];
 }

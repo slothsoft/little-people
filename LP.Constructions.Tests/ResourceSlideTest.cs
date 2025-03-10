@@ -3,14 +3,14 @@ namespace LP.Constructions.Tests;
 public class ResourceSlideTest {
     private const int Length = 7;
 
-    private TestGameObject _origin;
-    private TestGameObject _target;
+    private TestConstruction _origin;
+    private TestConstruction _target;
     private ResourceSlide _classUnderTest;
 
     [SetUp]
     public void SetUp() {
-        _origin = new TestGameObject();
-        _target = new TestGameObject();
+        _origin = new TestConstruction();
+        _target = new TestConstruction();
         _classUnderTest = new ResourceSlide(_origin, _target, Length);
     }
 

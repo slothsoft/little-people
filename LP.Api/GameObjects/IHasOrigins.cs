@@ -1,5 +1,5 @@
 namespace LP;
 
-public interface IHasOrigins : IGameObject {
-    IEnumerable<IGameObject> Origins { get; }
+public interface IHasOrigins : IConstruction {
+    IEnumerable<IConstruction> Origins { get; }
 }
