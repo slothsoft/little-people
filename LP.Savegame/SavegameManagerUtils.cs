@@ -9,7 +9,7 @@ public static class SavegameManagerUtils
     {
         string json = JsonSerializer.Serialize(gameObjects);
         Console.WriteLine(json);
-        return manager;
+        return gameObjects;
     }
 
     public static ICollection<IConstruction> SaveAndLoadFromMemory(this ICollection<IConstruction> gameObjects)

@@ -29,6 +29,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.Savegame", "LP.Savegame\
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.Savegame.Tests", "LP.Savegame.Tests\LP.Savegame.Tests.csproj", "{827811C3-F875-4B14-8D7E-FF5E884DE67A}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.Services", "LP.Services\LP.Services.csproj", "{FB7837C4-13D5-4D1B-A0C0-B8497800A4C3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.Services.Tests", "LP.Services.Tests\LP.Services.Tests.csproj", "{1705F709-2A66-4983-BC14-829DD7F4C690}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -59,5 +63,13 @@ Global
 		{827811C3-F875-4B14-8D7E-FF5E884DE67A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{827811C3-F875-4B14-8D7E-FF5E884DE67A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{827811C3-F875-4B14-8D7E-FF5E884DE67A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FB7837C4-13D5-4D1B-A0C0-B8497800A4C3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FB7837C4-13D5-4D1B-A0C0-B8497800A4C3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FB7837C4-13D5-4D1B-A0C0-B8497800A4C3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FB7837C4-13D5-4D1B-A0C0-B8497800A4C3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1705F709-2A66-4983-BC14-829DD7F4C690}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1705F709-2A66-4983-BC14-829DD7F4C690}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1705F709-2A66-4983-BC14-829DD7F4C690}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1705F709-2A66-4983-BC14-829DD7F4C690}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

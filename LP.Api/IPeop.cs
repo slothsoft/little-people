@@ -9,12 +9,11 @@ public interface IPeop : IHasIdAndCount, IHasInventory, IHasStringify {
         return $"Peop(id={Id}, timeLeft={TimeLeftToSimulate}, inventory={inventoryString})";
     }
 
-    bool IHasId.IsSameAs(IHasCount other)
-    {
+    bool IHasId<string>.IsSameAs(IHasId<string> other) {
         if (GetType() != other.GetType()) return false;
         if (Id == (other as IHasIdAndCount)?.Id) return true;
-        if (TimeLeftToSimulate != ((IPeop)other).TimeLeftToSimulate) return false;
-        if (CurrentProgress != ((IPeop)other).CurrentProgress) return false;
-        return Inventory.Stringify() == ((IPeop)other).Inventory.Stringify();
+        if (TimeLeftToSimulate != ((IPeop) other).TimeLeftToSimulate) return false;
+        if (CurrentProgress != ((IPeop) other).CurrentProgress) return false;
+        return Inventory.Stringify() == ((IPeop) other).Inventory.Stringify();
     }
 }
