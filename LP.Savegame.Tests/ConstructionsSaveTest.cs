@@ -1,13 +1,14 @@
 using LP.Constructions.Tests;
+using LP.Services;
 
 namespace LP.Savegame.Tests;
 
-public class ConstructionsSaveTest
-{
+public class ConstructionsSaveTest {
     private static int ExecutionTimeInMs => ConstructionsUpdateTest.ExecutionTimeInMs;
     private static readonly int Seed = (int) DateTime.Now.ToBinary();
     private static readonly Random Random = new(Seed);
-    
+    private static readonly IGameContext GameContext = new GameContext(typeof(ConstructionsSaveTest).Assembly);
+
     [Test]
     [TestCaseSource(nameof(CreatePipelineData))]
     [TestCaseSource(nameof(CreateConstructionsData))]
@@ -20,23 +21,30 @@ public class ConstructionsSaveTest
         var target = gameObjects.Last();
         var initialPeople = target.People.ToList();
         var initialInventory = target.Inventory.ToList();
-        
+
         // act
         gameObjects.Update(saveAtTime);
-        gameObjects.SaveAndLoadFromMemory();
-        gameObjects.Update(ExecutionTimeInMs - saveAtTime);
+        var savedAndLoaded = GameContext.SaveAndLoadFromMemory(new Savegame {
+            GameObjects = gameObjects,
+        });
+
+        savedAndLoaded.GameObjects.Update(ExecutionTimeInMs - saveAtTime);
 
         // assert 
         AssertPeople(target, expectedPeople ?? initialPeople);
         AssertInventory(target, expectedInventory ?? initialInventory);
     }
-    
-    private static IEnumerable<TestCaseData> CreateConstructionsData() =>
-        ConstructionsUpdateTest.CreateConstructionsData();
-    private static IEnumerable<TestCaseData> CreatePipelineData() =>
-        ConstructionsUpdateTest.CreatePipelineData();
-    private static void AssertInventory(IConstruction target, ICollection<IResource> expectedInventory)
-        => ConstructionsUpdateTest.AssertInventory(target, expectedInventory);
-    private static void AssertPeople(IConstruction target, ICollection<IPeop> expectedPeople)
-        => ConstructionsUpdateTest.AssertPeople(target, expectedPeople);
+
+    private static IEnumerable<TestCaseData> CreateConstructionsData() {
+        return ConstructionsUpdateTest.CreateConstructionsData();
+    }
+    private static IEnumerable<TestCaseData> CreatePipelineData() {
+        return ConstructionsUpdateTest.CreatePipelineData();
+    }
+    private static void AssertInventory(IConstruction target, ICollection<IResource> expectedInventory) {
+        ConstructionsUpdateTest.AssertInventory(target, expectedInventory);
+    }
+    private static void AssertPeople(IConstruction target, ICollection<IPeop> expectedPeople) {
+        ConstructionsUpdateTest.AssertPeople(target, expectedPeople);
+    }
 }

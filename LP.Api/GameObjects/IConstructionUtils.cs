@@ -2,11 +2,11 @@ namespace LP;
 
 public static class ConstructionUtils {
     public static Task UpdateSelfAsync(this IConstruction construction, long timePassedInMs) {
-        return construction.UpdateSelfAsync(new SimpleUpdateContext([construction]), timePassedInMs);
+        return construction.UpdateSelfAsync(new UpdateContext([construction]), timePassedInMs);
     }
 
     public static void UpdateSelf(this IConstruction construction, long timePassedInMs) {
-        construction.UpdateSelf(new SimpleUpdateContext([construction]), timePassedInMs);
+        construction.UpdateSelf(new UpdateContext([construction]), timePassedInMs);
     }
 
     public static void UpdateSelf(this IConstruction construction, IUpdateContext context, long timePassedInMs) {
@@ -45,7 +45,7 @@ public static class ConstructionUtils {
                 .Concat(gameObjectsArray.FetchTargets())
                 .Distinct().ToArray();
 
-        return gameObjectsWithOriginsAndTargets.UpdateAsync(new SimpleUpdateContext(gameObjectsWithOriginsAndTargets), timePassedInMs);
+        return gameObjectsWithOriginsAndTargets.UpdateAsync(new UpdateContext(gameObjectsWithOriginsAndTargets), timePassedInMs);
     }
 
     internal static async Task UpdateAsync(this ICollection<IConstruction> gameObjects, IUpdateContext context, long timePassedInMs) {
@@ -89,13 +89,12 @@ public static class ConstructionUtils {
             .SelectMany(o => o is IHasTargets has ? has.Targets : [o]);
     }
 
-    public static void MovePeopleTo(this IConstruction origin, IConstruction target)
-    {
-        foreach (var peop in origin.People)
-        {
+    public static void MovePeopleTo(this IConstruction origin, IConstruction target) {
+        foreach (var peop in origin.People) {
             peop.CurrentProgress = 0;
             target.People.Add(peop);
         }
+
         origin.People.Clear();
     }
 }

@@ -2,12 +2,20 @@ using System.Collections;
 
 namespace LP;
 
-public class Storage<TItem> : IStorage<TItem>
+public record Storage<TItem> : IStorage<TItem>
     where TItem : class, IHasId, IHasCount {
 
     private IList<TItem>? _delegate;
     int ICollection<TItem>.Count => _delegate?.Count ?? 0;
     public bool IsReadOnly => false;
+
+    public Storage() {
+        // nothing special to do
+    }
+    
+    public Storage(IEnumerable<TItem> items) {
+        this.AddRange(items);
+    }
 
     public IEnumerator GetEnumerator() {
         return _delegate?.GetEnumerator() ?? Enumerable.Empty<TItem>().GetEnumerator();
@@ -17,8 +25,7 @@ public class Storage<TItem> : IStorage<TItem>
         return _delegate?.GetEnumerator() ?? Enumerable.Empty<TItem>().GetEnumerator();
     }
 
-    public string Stringify()
-    {
+    public string Stringify() {
         // the list delegate is null, but the storage sure isn't
         if (_delegate == null) return "[]";
         return _delegate.Stringify();

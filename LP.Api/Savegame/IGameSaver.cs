@@ -1,6 +1,5 @@
 namespace LP.Savegame;
 
-public interface IGameSaver
-{
-    Stream Save(ICollection<IConstruction> gameObjects);
+public interface IGameSaver {
+    Stream Save(IGameContext context, Savegame savegame);
 }

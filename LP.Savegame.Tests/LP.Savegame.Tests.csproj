@@ -22,9 +22,10 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\LP.Constructions.Tests\LP.Constructions.Tests.csproj" />
-      <ProjectReference Include="..\LP.Constructions\LP.Constructions.csproj" />
-      <ProjectReference Include="..\LP.Savegame\LP.Savegame.csproj" />
+        <ProjectReference Include="..\LP.Constructions.Tests\LP.Constructions.Tests.csproj"/>
+        <ProjectReference Include="..\LP.Constructions\LP.Constructions.csproj"/>
+        <ProjectReference Include="..\LP.Savegame\LP.Savegame.csproj"/>
+        <ProjectReference Include="..\LP.Services\LP.Services.csproj"/>
     </ItemGroup>
 
 </Project>

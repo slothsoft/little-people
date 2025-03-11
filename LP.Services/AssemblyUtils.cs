@@ -4,18 +4,19 @@ namespace LP.Services;
 
 public static class AssemblyUtils {
 
-    private static ICollection<Assembly>? _referencedAssemblies;
+    private static IDictionary<Assembly, ICollection<Assembly>> _referencedAssemblies = new Dictionary<Assembly, ICollection<Assembly>>();
 
     public static IEnumerable<Assembly> GetReferencedAssemblies(
         this AppDomain appDomain,
         Assembly? startAssembly = null,
         Func<Assembly, bool>? assemblyPredicate = null,
         Func<AssemblyName, bool>? namePredicate = null) {
-        if (_referencedAssemblies != null) {
-            return _referencedAssemblies;
+        startAssembly ??= Assembly.GetEntryAssembly()!;
+
+        if (_referencedAssemblies.TryGetValue(startAssembly, out var value)) {
+            return value;
         }
 
-        startAssembly ??= Assembly.GetEntryAssembly()!;
         assemblyPredicate ??= _ => true;
         namePredicate ??= _ => true;
 
@@ -32,7 +33,6 @@ public static class AssemblyUtils {
             }
 
             result[poppedAssembly.FullName!] = poppedAssembly;
-            Console.WriteLine(poppedAssembly.FullName + ": " + poppedAssembly);
 
             foreach (var reference in poppedAssembly.GetReferencedAssemblies()) {
                 if (!result.ContainsKey(reference.FullName) && namePredicate(reference)) {
@@ -41,7 +41,7 @@ public static class AssemblyUtils {
             }
         } while (stack.Count > 0);
 
-        _referencedAssemblies = result.Values;
-        return _referencedAssemblies;
+        _referencedAssemblies[startAssembly] = result.Values;
+        return result.Values;
     }
 }
