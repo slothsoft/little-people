@@ -1,13 +1,14 @@
+using LP.Constructions;
 using LP.Constructions.Resources;
 
-namespace LP.Constructions.Tests;
+namespace LP.TestHarness;
 
-public partial class ConstructionsUpdateTest {
+public class ConstructionsUpdateTestData {
     // The tests contain the expected output after 100 seconds!
-    internal const int ExecutionTimeInSec = 100;
-    internal const int ExecutionTimeInMs = ExecutionTimeInSec * 1000;
+    public const int ExecutionTimeInSec = 100;
+    public const int ExecutionTimeInMs = ExecutionTimeInSec * 1000;
 
-    internal static IEnumerable<TestCaseData> CreateConstructionsData() {
+    public static IEnumerable<TestCaseData> CreateConstructionsData() {
         // PeopleSource
         yield return new ConstructionsTestCase(
             construction: new PeopleSource(),
@@ -15,56 +16,52 @@ public partial class ConstructionsUpdateTest {
                 new Peop {Count = (int) (ExecutionTimeInMs / PeopleSource.TimeToExecuteInMs)},
             ]
         );
+
         // RockySource
         var rockyPeople = 3;
         yield return new ConstructionsTestCase(
-            construction: new RockySource
-            {
+            construction: new RockySource {
                 People = {
                     new Peop {Count = rockyPeople},
-                },   
+                },
             },
             expectedInventory: [
                 new Resource(IResource.IdStone) {Count = (int) (rockyPeople * ExecutionTimeInMs / RockySource.TimeForStoneInMs)},
             ],
             displayName: nameof(RockySource) + "_SimplePeople"
         );
+
         var betterRockyPeople = 2;
         yield return new ConstructionsTestCase(
-            construction: new RockySource
-            {
+            construction: new RockySource {
                 People = {
-                    new Peop
-                    {
-                        Count = betterRockyPeople, 
-                        Inventory = new Storage<IResource>
-                        {
-                            new Resource(IResource.IdPickaxe)
+                    new Peop {
+                        Count = betterRockyPeople,
+                        Inventory = new Storage<IResource> {
+                            new Resource(IResource.IdPickaxe),
                         },
                     },
-                },   
+                },
             },
             expectedInventory: [
                 new Resource(IResource.IdBlock) {Count = (int) (betterRockyPeople * ExecutionTimeInMs / RockySource.TimeForBlockInMs)},
             ],
             displayName: nameof(RockySource) + "_BetterPeople"
         );
+
         rockyPeople = 2;
         betterRockyPeople = 1;
         yield return new ConstructionsTestCase(
-            construction: new RockySource
-            {
+            construction: new RockySource {
                 People = {
                     new Peop {Count = rockyPeople},
-                    new Peop
-                    {
-                        Count = betterRockyPeople, 
-                        Inventory = new Storage<IResource>
-                        {
-                            new Resource(IResource.IdPickaxe)
+                    new Peop {
+                        Count = betterRockyPeople,
+                        Inventory = new Storage<IResource> {
+                            new Resource(IResource.IdPickaxe),
                         },
                     },
-                },   
+                },
             },
             expectedInventory: [
                 new Resource(IResource.IdStone) {Count = (int) (rockyPeople * ExecutionTimeInMs / RockySource.TimeForStoneInMs)},
@@ -72,56 +69,52 @@ public partial class ConstructionsUpdateTest {
             ],
             displayName: nameof(RockySource) + "_AnyPeople"
         );
+
         // WoodenSource
         var woodenPeople = 3;
         yield return new ConstructionsTestCase(
-            construction: new WoodenSource
-            {
+            construction: new WoodenSource {
                 People = {
                     new Peop {Count = woodenPeople},
-                },   
+                },
             },
             expectedInventory: [
                 new Resource(IResource.IdBranch) {Count = (int) (woodenPeople * ExecutionTimeInMs / WoodenSource.TimeForBranchInMs)},
             ],
             displayName: nameof(WoodenSource) + "_SimplePeople"
         );
+
         var betterWoodenPeople = 2;
         yield return new ConstructionsTestCase(
-            construction: new WoodenSource
-            {
+            construction: new WoodenSource {
                 People = {
-                    new Peop
-                    {
-                        Count = betterWoodenPeople, 
-                        Inventory = new Storage<IResource>
-                        {
-                            new Resource(IResource.IdHatchet)
+                    new Peop {
+                        Count = betterWoodenPeople,
+                        Inventory = new Storage<IResource> {
+                            new Resource(IResource.IdHatchet),
                         },
                     },
-                },   
+                },
             },
             expectedInventory: [
                 new Resource(IResource.IdLog) {Count = (int) (betterWoodenPeople * ExecutionTimeInMs / WoodenSource.TimeForLogInMs)},
             ],
             displayName: nameof(WoodenSource) + "_BetterPeople"
         );
+
         woodenPeople = 2;
         betterWoodenPeople = 1;
         yield return new ConstructionsTestCase(
-            construction: new WoodenSource
-            {
+            construction: new WoodenSource {
                 People = {
                     new Peop {Count = woodenPeople},
-                    new Peop
-                    {
-                        Count = betterWoodenPeople, 
-                        Inventory = new Storage<IResource>
-                        {
-                            new Resource(IResource.IdHatchet)
+                    new Peop {
+                        Count = betterWoodenPeople,
+                        Inventory = new Storage<IResource> {
+                            new Resource(IResource.IdHatchet),
                         },
                     },
-                },   
+                },
             },
             expectedInventory: [
                 new Resource(IResource.IdBranch) {Count = (int) (woodenPeople * ExecutionTimeInMs / WoodenSource.TimeForBranchInMs)},
@@ -131,7 +124,7 @@ public partial class ConstructionsUpdateTest {
         );
     }
 
-    internal static IEnumerable<TestCaseData> CreatePipelineData() {
+    public static IEnumerable<TestCaseData> CreatePipelineData() {
         // PeopleSlide
         var peopSlideOrigin = new PeopleSource();
         var peopSlideTarget = new TestConstruction();

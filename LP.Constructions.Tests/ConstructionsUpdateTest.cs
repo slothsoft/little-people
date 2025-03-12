@@ -1,3 +1,5 @@
+using LP.TestHarness;
+
 namespace LP.Constructions.Tests;
 
 /// <summary>
@@ -5,7 +7,10 @@ namespace LP.Constructions.Tests;
 ///     So we test all kind of structures and pipelines to test that this will work no matter if the time skip is 100s
 ///     or a couple ms.
 /// </summary>
-public partial class ConstructionsUpdateTest {
+public class ConstructionsUpdateTest {
+    private static int ExecutionTimeInMs => ConstructionsUpdateTestData.ExecutionTimeInMs;
+    private static int ExecutionTimeInSec => ConstructionsUpdateTestData.ExecutionTimeInSec;
+
     [Test]
     [TestCaseSource(nameof(CreatePipelineData))]
     [TestCaseSource(nameof(CreateConstructionsData))]
@@ -17,13 +22,20 @@ public partial class ConstructionsUpdateTest {
         var target = gameObjects.Last();
         var initialPeople = target.People.ToList();
         var initialInventory = target.Inventory.ToList();
-        
+
         // act
         UpdateInSteps(gameObjects, 1);
 
         // assert (null marks "we are not interested", so the assumption is the store didn't change)
-        AssertPeople(target, expectedPeople ?? initialPeople);
-        AssertInventory(target, expectedInventory ?? initialInventory);
+        target.AssertPeopleAre(expectedPeople ?? initialPeople);
+        target.AssertInventoryIs(expectedInventory ?? initialInventory);
+    }
+
+    private static IEnumerable<TestCaseData> CreateConstructionsData() {
+        return ConstructionsUpdateTestData.CreateConstructionsData();
+    }
+    private static IEnumerable<TestCaseData> CreatePipelineData() {
+        return ConstructionsUpdateTestData.CreatePipelineData();
     }
 
     internal static void UpdateInSteps(ICollection<IConstruction> gameObjects, int numberOfSteps) {
@@ -39,27 +51,6 @@ public partial class ConstructionsUpdateTest {
         if (restInMs > 0) {
             gameObjects.Update(restInMs);
         }
-    }
-
-    internal static void AssertInventory(IConstruction target, ICollection<IResource> expectedInventory)
-    {
-        var expectedInventoryString = expectedInventory.Stringify();
-        var actualInventoryString = target!.Inventory.Stringify();
-        Console.WriteLine("Expected inventory: " + expectedInventoryString);
-        Assert.That(actualInventoryString, Is.EqualTo(expectedInventoryString));
-    }
-
-    internal static void AssertPeople(IConstruction target, ICollection<IPeop> expectedPeople)
-    {
-        var expectedPeopleString = Stringify(expectedPeople);
-        var actualPeopleString = Stringify(target!.People);
-        Console.WriteLine("Expected people: " + expectedPeopleString);
-        Assert.That(actualPeopleString, Is.EqualTo(expectedPeopleString));
-    }
-
-    internal static string Stringify(IEnumerable<IPeop> people)
-    {
-        return string.Join(", ", people.Select(p => p.Count + ": " + p.Inventory.Stringify()));
     }
 
     [Test]
@@ -78,8 +69,8 @@ public partial class ConstructionsUpdateTest {
         UpdateInSteps(gameObjects, 2);
 
         // assert
-        AssertPeople(target, expectedPeople ?? initialPeople);
-        AssertInventory(target, expectedInventory ?? initialInventory);
+        target.AssertPeopleAre(expectedPeople ?? initialPeople);
+        target.AssertInventoryIs(expectedInventory ?? initialInventory);
     }
 
     [Test]
@@ -98,8 +89,8 @@ public partial class ConstructionsUpdateTest {
         UpdateInSteps(gameObjects, ExecutionTimeInSec);
 
         // assert
-        AssertPeople(target, expectedPeople ?? initialPeople);
-        AssertInventory(target, expectedInventory ?? initialInventory);
+        target.AssertPeopleAre(expectedPeople ?? initialPeople);
+        target.AssertInventoryIs(expectedInventory ?? initialInventory);
     }
 
     [Test]
@@ -118,7 +109,7 @@ public partial class ConstructionsUpdateTest {
         UpdateInSteps(gameObjects, ExecutionTimeInSec * 30);
 
         // assert
-        AssertPeople(target, expectedPeople ?? initialPeople);
-        AssertInventory(target, expectedInventory ?? initialInventory);
+        target.AssertPeopleAre(expectedPeople ?? initialPeople);
+        target.AssertInventoryIs(expectedInventory ?? initialInventory);
     }
 }

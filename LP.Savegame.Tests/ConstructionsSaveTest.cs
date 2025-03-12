@@ -1,10 +1,10 @@
-using LP.Constructions.Tests;
 using LP.Services;
+using LP.TestHarness;
 
 namespace LP.Savegame.Tests;
 
 public class ConstructionsSaveTest {
-    private static int ExecutionTimeInMs => ConstructionsUpdateTest.ExecutionTimeInMs;
+    private static int ExecutionTimeInMs => ConstructionsUpdateTestData.ExecutionTimeInMs;
     private static readonly int Seed = (int) DateTime.Now.ToBinary();
     private static readonly Random Random = new(Seed);
     private static readonly IGameContext GameContext = new GameContext(typeof(ConstructionsSaveTest).Assembly);
@@ -31,20 +31,14 @@ public class ConstructionsSaveTest {
         var target = savedAndLoaded.GameObjects.Last();
 
         // assert 
-        AssertPeople(target, expectedPeople ?? initialPeople);
-        AssertInventory(target, expectedInventory ?? initialInventory);
+        target.AssertPeopleAre(expectedPeople ?? initialPeople);
+        target.AssertInventoryIs(expectedInventory ?? initialInventory);
     }
 
     private static IEnumerable<TestCaseData> CreateConstructionsData() {
-        return ConstructionsUpdateTest.CreateConstructionsData();
+        return ConstructionsUpdateTestData.CreateConstructionsData();
     }
     private static IEnumerable<TestCaseData> CreatePipelineData() {
-        return ConstructionsUpdateTest.CreatePipelineData();
-    }
-    private static void AssertInventory(IConstruction target, ICollection<IResource> expectedInventory) {
-        ConstructionsUpdateTest.AssertInventory(target, expectedInventory);
-    }
-    private static void AssertPeople(IConstruction target, ICollection<IPeop> expectedPeople) {
-        ConstructionsUpdateTest.AssertPeople(target, expectedPeople);
+        return ConstructionsUpdateTestData.CreatePipelineData();
     }
 }

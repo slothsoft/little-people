@@ -1,3 +1,5 @@
+using LP.TestHarness;
+
 namespace LP.Constructions.Tests;
 
 public class ResourceSlideTest {

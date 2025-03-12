@@ -1,7 +1,6 @@
 using LP.Constructions.Registry;
-using LP.Constructions.Tests;
 
-namespace LP.Constructions;
+namespace LP.TestHarness;
 
 public class TestConstructionsExtension : IGameExtension {
 
