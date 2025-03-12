@@ -16,11 +16,10 @@ public class ConstructionsSaveTest {
         ICollection<IResource>? expectedInventory) {
         // prepare
         var saveAtTime = Random.Next(0, ExecutionTimeInMs);
-        Console.WriteLine($"{displayName}: seed={Seed}, saveAtTime={saveAtTime}");
-        var origin = gameObjects.First();
-        var target = gameObjects.Last();
-        var initialPeople = target.People.ToList();
-        var initialInventory = target.Inventory.ToList();
+        Console.WriteLine($"{displayName}: seed={Seed}, saveAtTime={saveAtTime}/{ExecutionTimeInMs} ({(int) (saveAtTime * 100.0 / ExecutionTimeInMs)}%)");
+        var initialTarget = gameObjects.Last();
+        var initialPeople = initialTarget.People.ToList();
+        var initialInventory = initialTarget.Inventory.ToList();
 
         // act
         gameObjects.Update(saveAtTime);
@@ -29,6 +28,7 @@ public class ConstructionsSaveTest {
         });
 
         savedAndLoaded.GameObjects.Update(ExecutionTimeInMs - saveAtTime);
+        var target = savedAndLoaded.GameObjects.Last();
 
         // assert 
         AssertPeople(target, expectedPeople ?? initialPeople);

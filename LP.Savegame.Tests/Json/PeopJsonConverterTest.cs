@@ -21,6 +21,27 @@ public class PeopJsonConverterTest {
                 CurrentProgress = 456,
                 TimeLeftToSimulate = 789,
             });
+
+        yield return new TestCaseData("\"1234567890:123:456:789:(abcd:111)\"",
+            new Peop("1234567890") {
+                Count = 123,
+                CurrentProgress = 456,
+                TimeLeftToSimulate = 789,
+                Inventory = new Storage<IResource> {
+                    new Resource("abcd", 111),
+                },
+            });
+
+        yield return new TestCaseData("\"1234567890:123:456:789:(abcd:111|defg:222)\"",
+            new Peop("1234567890") {
+                Count = 123,
+                CurrentProgress = 456,
+                TimeLeftToSimulate = 789,
+                Inventory = new Storage<IResource> {
+                    new Resource("abcd", 111),
+                    new Resource("defg", 222),
+                },
+            });
     }
 
     [Test]
@@ -31,6 +52,6 @@ public class PeopJsonConverterTest {
 
         var actual = JsonSerializer.Deserialize<IPeop>(input, options);
 
-        Assert.That(actual, Is.EqualTo(expected));
+        Assert.That(actual.Stringify(), Is.EqualTo(expected.Stringify()));
     }
 }

@@ -1,8 +1,14 @@
 namespace LP.Constructions.Tests;
 
 public class TestConstruction(IStorage<IPeop>? people = null, IStorage<IResource>? inventory = null) : IConstruction {
-    public IStorage<IResource> Inventory { get; } = inventory ?? new Storage<IResource>();
-    public IStorage<IPeop> People { get; } = people ?? new Storage<IPeop>();
+
+    public TestConstruction() : this(null) {
+        // for json serialization
+    }
+
+    public string Id { get; set; } = Guid.NewGuid().ToString();
+    public IStorage<IResource> Inventory { get; set; } = inventory ?? new Storage<IResource>();
+    public IStorage<IPeop> People { get; set; } = people ?? new Storage<IPeop>();
 
     public Task UpdateSelfAsync(IUpdateContext context, long timePassedInMs) {
         return Task.CompletedTask; // nothing to do

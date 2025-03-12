@@ -12,7 +12,7 @@ public record Storage<TItem> : IStorage<TItem>
     public Storage() {
         // nothing special to do
     }
-    
+
     public Storage(IEnumerable<TItem> items) {
         this.AddRange(items);
     }
@@ -84,5 +84,18 @@ public record Storage<TItem> : IStorage<TItem>
 
     public void CopyTo(TItem[] array, int arrayIndex) {
         _delegate?.CopyTo(array, arrayIndex);
+    }
+
+    public virtual bool Equals(Storage<TItem>? other) {
+        if (other == null) return false;
+        return Normalize(_delegate).SequenceEqual(Normalize(other._delegate));
+    }
+
+    private static IEnumerable<TItem> Normalize(IEnumerable<TItem>? e) {
+        return e?.OrderBy(d => d.Id) ?? Enumerable.Empty<TItem>();
+    }
+
+    public override int GetHashCode() {
+        return Normalize(_delegate).GetHashCode();
     }
 }

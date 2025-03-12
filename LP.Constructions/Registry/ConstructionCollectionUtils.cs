@@ -10,7 +10,6 @@ public static class ConstructionCollectionUtils {
         where TConstruction : class, IConstruction {
         var result = new ConstructionDescriptor(
             Id: "slothsoft." + typeof(TConstruction).Name.PascalCaseToKebabCase(),
-            Mapper: new PropertyToDictionaryMapper<TConstruction>(),
             Factory: factory,
             ConstructionType: typeof(TConstruction)) {
         };

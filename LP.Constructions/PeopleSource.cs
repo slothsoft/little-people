@@ -3,12 +3,12 @@ namespace LP.Constructions;
 public class PeopleSource : AbstractConstruction {
     public const long TimeToExecuteInMs = 1000;
 
-    private long _leftOverTimeInMs;
+    public long LeftOverTimeInMs { get; set; }
 
     public override Task UpdateSelfAsync(IUpdateContext context, long timePassedInMs) {
-        var entireWorkingTime = _leftOverTimeInMs + timePassedInMs;
+        var entireWorkingTime = LeftOverTimeInMs + timePassedInMs;
         var timeForOneExecution = TimeToExecuteInMs;
-        (var timesItHappened, _leftOverTimeInMs) = entireWorkingTime.CalculateTimesToExecute(timeForOneExecution);
+        (var timesItHappened, LeftOverTimeInMs) = entireWorkingTime.CalculateTimesToExecute(timeForOneExecution);
         foreach (var timeItHappened in timesItHappened) {
             People.Add(new Peop {TimeLeftToSimulate = entireWorkingTime - timeItHappened});
         }
