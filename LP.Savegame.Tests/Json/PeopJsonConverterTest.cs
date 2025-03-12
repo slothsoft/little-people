@@ -52,6 +52,7 @@ public class PeopJsonConverterTest {
 
         var actual = JsonSerializer.Deserialize<IPeop>(input, options);
 
+        Assert.That(actual, Is.Not.Null);
         Assert.That(actual.Stringify(), Is.EqualTo(expected.Stringify()));
     }
 }
