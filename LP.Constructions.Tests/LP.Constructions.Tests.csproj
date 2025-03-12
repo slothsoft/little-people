@@ -23,6 +23,11 @@
 
     <ItemGroup>
         <ProjectReference Include="..\LP.Constructions\LP.Constructions.csproj"/>
+        <ProjectReference Include="..\LP.TestHarness\LP.TestHarness.csproj"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <Folder Include="TestHarness\"/>
     </ItemGroup>
 
 </Project>

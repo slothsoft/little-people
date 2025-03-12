@@ -1,6 +1,6 @@
 namespace LP;
 
-public interface IGameObject : IHasInventory, IHasPeople {
+public interface IGameObject {
 
     Task UpdateSelfAsync(IUpdateContext context, long timePassedInMs);
 }

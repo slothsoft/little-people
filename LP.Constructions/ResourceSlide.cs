@@ -5,6 +5,13 @@ public class ResourceSlide(IHasInventory Origin, IHasInventory Target, int Lengt
 
     private readonly IDictionary<IResource, long> _progress = new Dictionary<IResource, long>();
 
+    public ResourceSlide() : this(null!, null!, -1) {
+    }
+
+    public IHasInventory Origin { get; init; } = Origin;
+    public IHasInventory Target { get; init; } = Target;
+    public int Length { get; init; } = Length;
+
     public override Task UpdateSelfAsync(IUpdateContext context, long timePassedInMs) {
         var allResources = Origin.Inventory.Concat(Inventory).ToArray();
         foreach (var resource in allResources) {

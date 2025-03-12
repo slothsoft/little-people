@@ -1,16 +1,18 @@
+using LP.TestHarness;
+
 namespace LP.Constructions.Tests;
 
 public class PeopSlideTest {
     private const int Length = 7;
 
-    private TestGameObject _origin;
-    private TestGameObject _target;
+    private TestConstruction _origin;
+    private TestConstruction _target;
     private PeopSlide _classUnderTest;
 
     [SetUp]
     public void SetUp() {
-        _origin = new TestGameObject();
-        _target = new TestGameObject();
+        _origin = new TestConstruction();
+        _target = new TestConstruction();
         _classUnderTest = new PeopSlide(_origin, _target, Length);
     }
 

@@ -1,0 +1,58 @@
+using System.Text.Json;
+
+namespace LP.Savegame.Tests.Json;
+
+public class PeopJsonConverterTest {
+    [Test]
+    [TestCaseSource(nameof(CreateJsonData))]
+    public void Serialize(string expected, IPeop input) {
+        var options = new JsonSerializerOptions();
+        options.Converters.Add(new PeopJsonConverter());
+
+        var actual = JsonSerializer.Serialize(input, options);
+
+        Assert.That(actual, Is.EqualTo(expected));
+    }
+
+    internal static IEnumerable<TestCaseData> CreateJsonData() {
+        yield return new TestCaseData("\"1234567890:123:456:789:()\"",
+            new Peop("1234567890") {
+                Count = 123,
+                CurrentProgress = 456,
+                TimeLeftToSimulate = 789,
+            });
+
+        yield return new TestCaseData("\"1234567890:123:456:789:(abcd:111)\"",
+            new Peop("1234567890") {
+                Count = 123,
+                CurrentProgress = 456,
+                TimeLeftToSimulate = 789,
+                Inventory = new Storage<IResource> {
+                    new Resource("abcd", 111),
+                },
+            });
+
+        yield return new TestCaseData("\"1234567890:123:456:789:(abcd:111|defg:222)\"",
+            new Peop("1234567890") {
+                Count = 123,
+                CurrentProgress = 456,
+                TimeLeftToSimulate = 789,
+                Inventory = new Storage<IResource> {
+                    new Resource("abcd", 111),
+                    new Resource("defg", 222),
+                },
+            });
+    }
+
+    [Test]
+    [TestCaseSource(nameof(CreateJsonData))]
+    public void Deserialize(string input, IPeop expected) {
+        var options = new JsonSerializerOptions();
+        options.Converters.Add(new PeopJsonConverter());
+
+        var actual = JsonSerializer.Deserialize<IPeop>(input, options);
+
+        Assert.That(actual, Is.Not.Null);
+        Assert.That(actual.Stringify(), Is.EqualTo(expected.Stringify()));
+    }
+}

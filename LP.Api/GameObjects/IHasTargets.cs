@@ -1,5 +1,5 @@
 namespace LP;
 
-public interface IHasTargets : IGameObject {
-    IEnumerable<IGameObject> Targets { get; }
+public interface IHasTargets : IConstruction {
+    IEnumerable<IConstruction> Targets { get; }
 }

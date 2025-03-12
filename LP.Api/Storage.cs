@@ -2,12 +2,20 @@ using System.Collections;
 
 namespace LP;
 
-public class Storage<TItem> : IStorage<TItem>
+public record Storage<TItem> : IStorage<TItem>
     where TItem : class, IHasId, IHasCount {
 
     private IList<TItem>? _delegate;
     int ICollection<TItem>.Count => _delegate?.Count ?? 0;
     public bool IsReadOnly => false;
+
+    public Storage() {
+        // nothing special to do
+    }
+
+    public Storage(IEnumerable<TItem> items) {
+        this.AddRange(items);
+    }
 
     public IEnumerator GetEnumerator() {
         return _delegate?.GetEnumerator() ?? Enumerable.Empty<TItem>().GetEnumerator();
@@ -17,8 +25,7 @@ public class Storage<TItem> : IStorage<TItem>
         return _delegate?.GetEnumerator() ?? Enumerable.Empty<TItem>().GetEnumerator();
     }
 
-    public string Stringify()
-    {
+    public string Stringify() {
         // the list delegate is null, but the storage sure isn't
         if (_delegate == null) return "[]";
         return _delegate.Stringify();
@@ -77,5 +84,18 @@ public class Storage<TItem> : IStorage<TItem>
 
     public void CopyTo(TItem[] array, int arrayIndex) {
         _delegate?.CopyTo(array, arrayIndex);
+    }
+
+    public virtual bool Equals(Storage<TItem>? other) {
+        if (other == null) return false;
+        return Normalize(_delegate).SequenceEqual(Normalize(other._delegate));
+    }
+
+    private static IEnumerable<TItem> Normalize(IEnumerable<TItem>? e) {
+        return e?.OrderBy(d => d.Id) ?? Enumerable.Empty<TItem>();
+    }
+
+    public override int GetHashCode() {
+        return Normalize(_delegate).GetHashCode();
     }
 }

@@ -1,24 +1,24 @@
 namespace LP;
 
-public static class GameObjectUtils {
-    public static Task UpdateSelfAsync(this IGameObject gameObject, long timePassedInMs) {
-        return gameObject.UpdateSelfAsync(new SimpleUpdateContext([gameObject]), timePassedInMs);
+public static class ConstructionUtils {
+    public static Task UpdateSelfAsync(this IConstruction construction, long timePassedInMs) {
+        return construction.UpdateSelfAsync(new UpdateContext([construction]), timePassedInMs);
     }
 
-    public static void UpdateSelf(this IGameObject gameObject, long timePassedInMs) {
-        gameObject.UpdateSelf(new SimpleUpdateContext([gameObject]), timePassedInMs);
+    public static void UpdateSelf(this IConstruction construction, long timePassedInMs) {
+        construction.UpdateSelf(new UpdateContext([construction]), timePassedInMs);
     }
 
-    public static void UpdateSelf(this IGameObject gameObject, IUpdateContext context, long timePassedInMs) {
-        gameObject.UpdateSelfAsync(context, timePassedInMs).Wait();
+    public static void UpdateSelf(this IConstruction construction, IUpdateContext context, long timePassedInMs) {
+        construction.UpdateSelfAsync(context, timePassedInMs).Wait();
     }
 
-    public static void Update(this IGameObject gameObject, long timePassedInMs) {
-        gameObject.UpdateAsync(timePassedInMs).Wait();
+    public static void Update(this IConstruction construction, long timePassedInMs) {
+        construction.UpdateAsync(timePassedInMs).Wait();
     }
 
-    public static Task UpdateAsync(this IGameObject gameObject, long timePassedInMs) {
-        var gameObjects = new List<IGameObject> {gameObject};
+    public static Task UpdateAsync(this IConstruction construction, long timePassedInMs) {
+        var gameObjects = new List<IConstruction> {construction};
         return gameObjects.UpdateAsync(timePassedInMs);
     }
 
@@ -27,7 +27,7 @@ public static class GameObjectUtils {
     /// </summary>
     /// <param name="gameObjects"></param>
     /// <param name="timePassedInMs"></param>
-    public static void Update(this IEnumerable<IGameObject> gameObjects, long timePassedInMs) {
+    public static void Update(this IEnumerable<IConstruction> gameObjects, long timePassedInMs) {
         gameObjects.UpdateAsync(timePassedInMs).Wait();
     }
 
@@ -36,7 +36,7 @@ public static class GameObjectUtils {
     /// </summary>
     /// <param name="gameObjects"></param>
     /// <param name="timePassedInMs"></param>
-    public static Task UpdateAsync(this IEnumerable<IGameObject> gameObjects, long timePassedInMs) {
+    public static Task UpdateAsync(this IEnumerable<IConstruction> gameObjects, long timePassedInMs) {
         // try to fetch the entire network of game objects
         var gameObjectsArray = gameObjects.ToArray();
         var gameObjectsWithOriginsAndTargets =
@@ -45,10 +45,10 @@ public static class GameObjectUtils {
                 .Concat(gameObjectsArray.FetchTargets())
                 .Distinct().ToArray();
 
-        return gameObjectsWithOriginsAndTargets.UpdateAsync(new SimpleUpdateContext(gameObjectsWithOriginsAndTargets), timePassedInMs);
+        return gameObjectsWithOriginsAndTargets.UpdateAsync(new UpdateContext(gameObjectsWithOriginsAndTargets), timePassedInMs);
     }
 
-    internal static async Task UpdateAsync(this ICollection<IGameObject> gameObjects, IUpdateContext context, long timePassedInMs) {
+    internal static async Task UpdateAsync(this ICollection<IConstruction> gameObjects, IUpdateContext context, long timePassedInMs) {
         // update the time of all the people 
         foreach (var peop in gameObjects.FetchPeople()) {
             peop.TimeLeftToSimulate = timePassedInMs;
@@ -71,31 +71,30 @@ public static class GameObjectUtils {
         }
     }
 
-    public static IEnumerable<IPeop> FetchPeople(this IEnumerable<IGameObject> gameObjects) {
+    public static IEnumerable<IPeop> FetchPeople(this IEnumerable<IConstruction> gameObjects) {
         return gameObjects.SelectMany(p => p.People);
     }
 
-    public static IEnumerable<IGameObject> FetchOrigins(this IEnumerable<IGameObject> gameObjects) {
+    public static IEnumerable<IConstruction> FetchOrigins(this IEnumerable<IConstruction> gameObjects) {
         return gameObjects
             .OfType<IHasOrigins>()
             .SelectMany(p => p.Origins)
             .SelectMany(o => o is IHasOrigins has ? has.Origins : [o]);
     }
 
-    public static IEnumerable<IGameObject> FetchTargets(this IEnumerable<IGameObject> gameObjects) {
+    public static IEnumerable<IConstruction> FetchTargets(this IEnumerable<IConstruction> gameObjects) {
         return gameObjects
             .OfType<IHasTargets>()
             .SelectMany(p => p.Targets)
             .SelectMany(o => o is IHasTargets has ? has.Targets : [o]);
     }
 
-    public static void MovePeopleTo(this IGameObject origin, IGameObject target)
-    {
-        foreach (var peop in origin.People)
-        {
+    public static void MovePeopleTo(this IConstruction origin, IConstruction target) {
+        foreach (var peop in origin.People) {
             peop.CurrentProgress = 0;
             target.People.Add(peop);
         }
+
         origin.People.Clear();
     }
 }
