@@ -35,6 +35,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.Services.Tests", "LP.Ser
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.TestHarness", "LP.TestHarness\LP.TestHarness.csproj", "{70550072-9C30-436E-9426-160EB6C78AC7}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assembly-CSharp", "New Unity Project\Assembly-CSharp.csproj", "{B28FB5B2-6244-0C6B-A872-40DD957E5FE0}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -77,5 +79,9 @@ Global
 		{70550072-9C30-436E-9426-160EB6C78AC7}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{70550072-9C30-436E-9426-160EB6C78AC7}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{70550072-9C30-436E-9426-160EB6C78AC7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B28FB5B2-6244-0C6B-A872-40DD957E5FE0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B28FB5B2-6244-0C6B-A872-40DD957E5FE0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B28FB5B2-6244-0C6B-A872-40DD957E5FE0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B28FB5B2-6244-0C6B-A872-40DD957E5FE0}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
