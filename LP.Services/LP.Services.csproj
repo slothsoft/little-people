@@ -10,4 +10,9 @@
         <ProjectReference Include="..\LP.Api\LP.Api.csproj"/>
     </ItemGroup>
 
+    <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+        <Exec Command="xcopy /y $(ProjectDir)$(OutDir)$(TargetFileName) $(SolutionDir)LP.Game\Library\LP\"/>
+        <Exec Command="xcopy /y $(ProjectDir)$(OutDir)$(TargetFileName) $(SolutionDir)LP.Game\Packages\LP\"/>
+    </Target>
+
 </Project>
