@@ -1,5 +1,3 @@
-using System.Text.Json.Serialization;
-
 namespace LP.Constructions;
 
 public class PeopSlide(IConstruction Origin, IConstruction Target, int Length) : AbstractConstruction, IHasOrigins, IHasTargets {
@@ -8,9 +6,9 @@ public class PeopSlide(IConstruction Origin, IConstruction Target, int Length) :
     public PeopSlide() : this(null!, null!, -1) {
     }
 
-    public IConstruction Origin { get; init; } = Origin;
-    public IConstruction Target { get; init; } = Target;
-    public int Length { get; init; } = Length;
+    public IConstruction Origin { get; set; } = Origin;
+    public IConstruction Target { get; set; } = Target;
+    public int Length { get; set; } = Length;
 
     public override Task UpdateSelfAsync(IUpdateContext context, long _) {
         Origin.MovePeopleTo(this);
@@ -49,8 +47,6 @@ public class PeopSlide(IConstruction Origin, IConstruction Target, int Length) :
         return Task.CompletedTask;
     }
 
-    // TODO: [JsonIgnore] is really ugly at this point, because the project LP.Savegame is suppopsed to do the saving entirely
-    // I am not entirely sure how to fix it, though
-    [JsonIgnore] public IEnumerable<IConstruction> Origins => [Origin];
-    [JsonIgnore] public IEnumerable<IConstruction> Targets => [Target];
+    public IEnumerable<IConstruction> Origins => [Origin];
+    public IEnumerable<IConstruction> Targets => [Target];
 }

@@ -1,9 +1,22 @@
 namespace LP;
 
 public record Peop(string? Id = null) : IPeop {
-    public string Id { get; internal init; } = Id ?? Guid.NewGuid().ToString();
+    public string Id { get; set; } = Id ?? Guid.NewGuid().ToString();
     public int Count { get; set; } = 1;
-    public IStorage<IResource> Inventory { get; init; } = new Storage<IResource>();
+    public IStorage<IResource> Inventory { get; set; } = new Storage<IResource>();
     public long? TimeLeftToSimulate { get; set; }
     public long? CurrentProgress { get; set; }
+
+    string IHasStringify.Stringify() {
+        var inventoryString = Inventory.Any() ? Inventory.Stringify() : "[]";
+        return $"Peop(id={Id}, timeLeft={TimeLeftToSimulate}, inventory={inventoryString})";
+    }
+
+    bool IHasId<string>.IsSameAs(IHasId<string> other) {
+        if (GetType() != other.GetType()) return false;
+        if (Id == (other as IHasIdAndCount)?.Id) return true;
+        if (TimeLeftToSimulate != ((IPeop) other).TimeLeftToSimulate) return false;
+        if (CurrentProgress != ((IPeop) other).CurrentProgress) return false;
+        return Inventory.Stringify() == ((IPeop) other).Inventory.Stringify();
+    }
 }

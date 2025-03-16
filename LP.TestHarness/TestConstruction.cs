@@ -13,4 +13,8 @@ public class TestConstruction(IStorage<IPeop>? people = null, IStorage<IResource
     public Task UpdateSelfAsync(IUpdateContext context, long timePassedInMs) {
         return Task.CompletedTask; // nothing to do
     }
+
+    public bool IsSameAs(IHasId<string> other) {
+        return GetType() == other.GetType() && Id == other.Id;
+    }
 }

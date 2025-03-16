@@ -1,4 +1,4 @@
-using System.Text.Json;
+using Newtonsoft.Json;
 
 namespace LP.Savegame.Tests.Json;
 
@@ -6,10 +6,10 @@ public class ResourceJsonConverterTest {
     [Test]
     [TestCaseSource(nameof(CreateJsonData))]
     public void Serialize(string expected, IResource input) {
-        var options = new JsonSerializerOptions();
-        options.Converters.Add(new ResourceJsonConverter());
+        var settings = new JsonSerializerSettings();
+        settings.Converters.Add(new ResourceJsonConverter());
 
-        var actual = JsonSerializer.Serialize(input, options);
+        var actual = JsonConvert.SerializeObject(input, settings);
 
         Assert.That(actual, Is.EqualTo(expected));
     }
@@ -24,10 +24,10 @@ public class ResourceJsonConverterTest {
     [Test]
     [TestCaseSource(nameof(CreateJsonData))]
     public void Deserialize(string input, IResource expected) {
-        var options = new JsonSerializerOptions();
-        options.Converters.Add(new ResourceJsonConverter());
+        var settings = new JsonSerializerSettings();
+        settings.Converters.Add(new ResourceJsonConverter());
 
-        var actual = JsonSerializer.Deserialize<IResource>(input, options);
+        var actual = JsonConvert.DeserializeObject<IResource>(input, settings);
 
         Assert.That(actual, Is.EqualTo(expected));
     }

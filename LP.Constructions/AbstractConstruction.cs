@@ -1,14 +1,16 @@
-using System.Text.Json.Serialization;
-
 namespace LP.Constructions;
 
 public abstract class AbstractConstruction : IConstruction {
     private string? _id;
 
-    [JsonIgnore]
+    // TODO: [JsonIgnore]
     public string Id {
         get => _id ??= Guid.NewGuid().ToString();
         set => _id = value;
+    }
+
+    public bool IsSameAs(IHasId<string> other) {
+        return GetType() == other.GetType() && Id == other.Id;
     }
 
     public IStorage<IPeop> People { get; set; } = new Storage<IPeop>();

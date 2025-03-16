@@ -8,11 +8,11 @@ public static partial class StringUtils {
             return value;
         }
 
-        return PascalCase().Replace(value, "-$1")
+        return PascalCase
+            .Replace(value, "-$1")
             .Trim()
             .ToLower();
     }
 
-    [GeneratedRegex("(?<!^)([A-Z][a-z]|(?<=[a-z])[A-Z0-9])", RegexOptions.Compiled)]
-    private static partial Regex PascalCase();
+    private static Regex PascalCase = new("(?<!^)([A-Z][a-z]|(?<=[a-z])[A-Z0-9])", RegexOptions.Compiled);
 }

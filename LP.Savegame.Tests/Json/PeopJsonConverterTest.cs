@@ -1,4 +1,4 @@
-using System.Text.Json;
+using Newtonsoft.Json;
 
 namespace LP.Savegame.Tests.Json;
 
@@ -6,10 +6,10 @@ public class PeopJsonConverterTest {
     [Test]
     [TestCaseSource(nameof(CreateJsonData))]
     public void Serialize(string expected, IPeop input) {
-        var options = new JsonSerializerOptions();
-        options.Converters.Add(new PeopJsonConverter());
+        var settings = new JsonSerializerSettings();
+        settings.Converters.Add(new PeopJsonConverter());
 
-        var actual = JsonSerializer.Serialize(input, options);
+        var actual = JsonConvert.SerializeObject(input, settings);
 
         Assert.That(actual, Is.EqualTo(expected));
     }
@@ -47,10 +47,10 @@ public class PeopJsonConverterTest {
     [Test]
     [TestCaseSource(nameof(CreateJsonData))]
     public void Deserialize(string input, IPeop expected) {
-        var options = new JsonSerializerOptions();
-        options.Converters.Add(new PeopJsonConverter());
+        var settings = new JsonSerializerSettings();
+        settings.Converters.Add(new PeopJsonConverter());
 
-        var actual = JsonSerializer.Deserialize<IPeop>(input, options);
+        var actual = JsonConvert.DeserializeObject<IPeop>(input, settings);
 
         Assert.That(actual, Is.Not.Null);
         Assert.That(actual.Stringify(), Is.EqualTo(expected.Stringify()));

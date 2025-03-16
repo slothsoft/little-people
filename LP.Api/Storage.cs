@@ -30,7 +30,9 @@ public record Storage<TItem> : IStorage<TItem>
         if (_delegate == null) return "[]";
         return _delegate.Stringify();
     }
-
+    public int CountElements() {
+        return CountElements(_ => true);
+    }
     public int CountElements(Func<TItem, bool> predicate) {
         return _delegate?.Where(predicate).Select(e => e.Count).Sum() ?? 0;
     }
