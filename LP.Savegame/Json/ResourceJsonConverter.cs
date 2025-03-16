@@ -4,7 +4,7 @@ namespace LP.Savegame;
 
 internal class ResourceJsonConverter : JsonConverter<IResource> {
 
-    private const string Separator = ":";
+    private const char Separator = ':';
 
     public override IResource? ReadJson(JsonReader reader, Type objectType, IResource? existingValue, bool hasExistingValue, JsonSerializer serializer) {
         var split = reader.Value!.ToString()!.Split(Separator);

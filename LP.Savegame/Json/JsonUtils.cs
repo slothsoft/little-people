@@ -1,8 +1,8 @@
 namespace LP.Savegame;
 
 internal static class JsonUtils {
-    public const string CountSeparator = ":";
-    public const string StorageSeparator = "|";
+    public const char CountSeparator = ':';
+    public const char StorageSeparator = '|';
 
     public static string ToJson(this IResource resource) {
         return $"{resource.Id}{CountSeparator}{resource.Count}";

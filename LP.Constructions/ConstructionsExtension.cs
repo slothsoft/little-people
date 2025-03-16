@@ -6,6 +6,7 @@ namespace LP.Constructions;
 public class ConstructionsExtension : IGameExtension {
 
     public string Id { get; } = $"slothsoft.{nameof(ConstructionsExtension)}";
+    public ICollection<string> DependsOnExtensions { get; } = Array.Empty<string>();
 
     public void RegisterConstructions(IConstructionCollection constructionCollection) {
         constructionCollection.RegisterDefault<PeopleSource>();
@@ -14,5 +15,9 @@ public class ConstructionsExtension : IGameExtension {
         // constructionCollection.RegisterDefault<ResourceSlide>();
         constructionCollection.RegisterDefault<RockySource>();
         constructionCollection.RegisterDefault<WoodenSource>();
+    }
+
+    public void RegisterServices(IServiceCollection serviceCollection) {
+        // nothing to do
     }
 }

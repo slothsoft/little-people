@@ -20,7 +20,7 @@ public class AddTypeContractResolver : DefaultContractResolver {
 
     protected override IList<JsonProperty> CreateProperties(Type type, MemberSerialization memberSerialization) {
         var result = base.CreateProperties(type, memberSerialization);
-        if (type.IsAssignableTo(typeof(IConstruction)) && !type.IsAbstract) {
+        if (typeof(IConstruction).IsAssignableFrom(type) && !type.IsAbstract) {
             var constructionDescriptor = _constructionDescriptors.SingleOrDefault(d => d.ConstructionType == type)
                                          ?? throw new InvalidEnumArgumentException($"Could not find construction type with type {type.Name}!");
 
@@ -33,7 +33,7 @@ public class AddTypeContractResolver : DefaultContractResolver {
 
             // in the PeopSlide, origins and targets should not be serialized (since they are both just a single field)
             // TODO: maybe separate these above use cases into different contract resolvers?
-            if (type.IsAssignableTo(typeof(IConstruction)) && !type.IsAbstract) {
+            if (typeof(IConstruction).IsAssignableFrom(type) && !type.IsAbstract) {
                 foreach (var jsonProperty in result.Where(p => PeopSlideIgnoredProperties.Contains(p.PropertyName)).ToArray()) {
                     result.Remove(jsonProperty);
                 }

@@ -1,6 +1,6 @@
 namespace LP;
 
-public partial interface IResource {
+public static class ResourceIds {
     public const string IdBranch = "branch";
     public const string IdLog = "log";
     public const string IdStone = "stone";

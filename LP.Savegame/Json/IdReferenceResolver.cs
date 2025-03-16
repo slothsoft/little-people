@@ -37,6 +37,6 @@ public class IdReferenceResolver : IReferenceResolver {
     }
 
     public object ResolveReference(object context, string referenceId) {
-        return _references.GetValueOrDefault(referenceId)!;
+        return _references.TryGetValue(referenceId, out var result) ? result : null!;
     }
 }

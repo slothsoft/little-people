@@ -4,6 +4,7 @@
 #
 .utmp/
 /[Ll]ibrary/
+/Assets/CoreDLLs/*
 /[Tt]emp/
 /[Oo]bj/
 /[Bb]uild/

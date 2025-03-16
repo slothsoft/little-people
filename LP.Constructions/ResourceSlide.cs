@@ -8,9 +8,9 @@ public class ResourceSlide(IHasInventory Origin, IHasInventory Target, int Lengt
     public ResourceSlide() : this(null!, null!, -1) {
     }
 
-    public IHasInventory Origin { get; init; } = Origin;
-    public IHasInventory Target { get; init; } = Target;
-    public int Length { get; init; } = Length;
+    public IHasInventory Origin { get; set; } = Origin;
+    public IHasInventory Target { get; set; } = Target;
+    public int Length { get; set; } = Length;
 
     public override Task UpdateSelfAsync(IUpdateContext context, long timePassedInMs) {
         var allResources = Origin.Inventory.Concat(Inventory).ToArray();

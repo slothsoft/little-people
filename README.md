@@ -13,3 +13,5 @@
 - **Tilemaps**
     - [Unity Manual](https://learn.unity.com/tutorial/introduction-to-tilemaps#5f3597b2edbc2a1eb46e60a0)
     - [NotSlot's Unity Tilemap Guide](https://youtu.be/otQH2M-Lkd0?si=Xp4LCp8NLuGbyMGP)
+
+=> cmd.exe /c build-for-unity.bat

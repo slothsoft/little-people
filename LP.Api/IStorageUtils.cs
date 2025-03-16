@@ -10,7 +10,7 @@ public static class StorageUtils {
             return "null";
         }
 
-        return "[" + string.Join(separator, elements.Select(stringify).Order()) + "]";
+        return "[" + string.Join(separator, elements.Select(stringify).OrderBy(e => e)) + "]";
     }
 
     public static string TryStringify<TElement>(this TElement? element) {

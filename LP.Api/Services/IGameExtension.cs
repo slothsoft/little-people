@@ -2,15 +2,9 @@ namespace LP;
 
 public interface IGameExtension {
 
-    public string Id { get; }
+    string Id { get; }
+    ICollection<string> DependsOnExtensions { get; }
 
-    public ICollection<string> DependsOnExtensions => [];
-
-    public void RegisterConstructions(IConstructionCollection constructionCollection) {
-        // can be implemented
-    }
-
-    public void RegisterServices(IServiceCollection serviceCollection) {
-        // can be implemented
-    }
+    void RegisterConstructions(IConstructionCollection constructionCollection);
+    void RegisterServices(IServiceCollection serviceCollection);
 }

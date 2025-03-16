@@ -26,7 +26,7 @@ public class ConstructionsUpdateTestData {
                 },
             },
             expectedInventory: [
-                new Resource(IResource.IdStone) {Count = (int) (rockyPeople * ExecutionTimeInMs / RockySource.TimeForStoneInMs)},
+                new Resource(ResourceIds.IdStone) {Count = (int) (rockyPeople * ExecutionTimeInMs / RockySource.TimeForStoneInMs)},
             ],
             displayName: nameof(RockySource) + "_SimplePeople"
         );
@@ -38,13 +38,13 @@ public class ConstructionsUpdateTestData {
                     new Peop {
                         Count = betterRockyPeople,
                         Inventory = new Storage<IResource> {
-                            new Resource(IResource.IdPickaxe),
+                            new Resource(ResourceIds.IdPickaxe),
                         },
                     },
                 },
             },
             expectedInventory: [
-                new Resource(IResource.IdBlock) {Count = (int) (betterRockyPeople * ExecutionTimeInMs / RockySource.TimeForBlockInMs)},
+                new Resource(ResourceIds.IdBlock) {Count = (int) (betterRockyPeople * ExecutionTimeInMs / RockySource.TimeForBlockInMs)},
             ],
             displayName: nameof(RockySource) + "_BetterPeople"
         );
@@ -58,14 +58,14 @@ public class ConstructionsUpdateTestData {
                     new Peop {
                         Count = betterRockyPeople,
                         Inventory = new Storage<IResource> {
-                            new Resource(IResource.IdPickaxe),
+                            new Resource(ResourceIds.IdPickaxe),
                         },
                     },
                 },
             },
             expectedInventory: [
-                new Resource(IResource.IdStone) {Count = (int) (rockyPeople * ExecutionTimeInMs / RockySource.TimeForStoneInMs)},
-                new Resource(IResource.IdBlock) {Count = (int) (betterRockyPeople * ExecutionTimeInMs / RockySource.TimeForBlockInMs)},
+                new Resource(ResourceIds.IdStone) {Count = (int) (rockyPeople * ExecutionTimeInMs / RockySource.TimeForStoneInMs)},
+                new Resource(ResourceIds.IdBlock) {Count = (int) (betterRockyPeople * ExecutionTimeInMs / RockySource.TimeForBlockInMs)},
             ],
             displayName: nameof(RockySource) + "_AnyPeople"
         );
@@ -79,7 +79,7 @@ public class ConstructionsUpdateTestData {
                 },
             },
             expectedInventory: [
-                new Resource(IResource.IdBranch) {Count = (int) (woodenPeople * ExecutionTimeInMs / WoodenSource.TimeForBranchInMs)},
+                new Resource(ResourceIds.IdBranch) {Count = (int) (woodenPeople * ExecutionTimeInMs / WoodenSource.TimeForBranchInMs)},
             ],
             displayName: nameof(WoodenSource) + "_SimplePeople"
         );
@@ -91,13 +91,13 @@ public class ConstructionsUpdateTestData {
                     new Peop {
                         Count = betterWoodenPeople,
                         Inventory = new Storage<IResource> {
-                            new Resource(IResource.IdHatchet),
+                            new Resource(ResourceIds.IdHatchet),
                         },
                     },
                 },
             },
             expectedInventory: [
-                new Resource(IResource.IdLog) {Count = (int) (betterWoodenPeople * ExecutionTimeInMs / WoodenSource.TimeForLogInMs)},
+                new Resource(ResourceIds.IdLog) {Count = (int) (betterWoodenPeople * ExecutionTimeInMs / WoodenSource.TimeForLogInMs)},
             ],
             displayName: nameof(WoodenSource) + "_BetterPeople"
         );
@@ -111,14 +111,14 @@ public class ConstructionsUpdateTestData {
                     new Peop {
                         Count = betterWoodenPeople,
                         Inventory = new Storage<IResource> {
-                            new Resource(IResource.IdHatchet),
+                            new Resource(ResourceIds.IdHatchet),
                         },
                     },
                 },
             },
             expectedInventory: [
-                new Resource(IResource.IdBranch) {Count = (int) (woodenPeople * ExecutionTimeInMs / WoodenSource.TimeForBranchInMs)},
-                new Resource(IResource.IdLog) {Count = (int) (betterWoodenPeople * ExecutionTimeInMs / WoodenSource.TimeForLogInMs)},
+                new Resource(ResourceIds.IdBranch) {Count = (int) (woodenPeople * ExecutionTimeInMs / WoodenSource.TimeForBranchInMs)},
+                new Resource(ResourceIds.IdLog) {Count = (int) (betterWoodenPeople * ExecutionTimeInMs / WoodenSource.TimeForLogInMs)},
             ],
             displayName: nameof(WoodenSource) + "_AnyPeople"
         );

@@ -6,9 +6,9 @@ public class PeopSlide(IConstruction Origin, IConstruction Target, int Length) :
     public PeopSlide() : this(null!, null!, -1) {
     }
 
-    public IConstruction Origin { get; init; } = Origin;
-    public IConstruction Target { get; init; } = Target;
-    public int Length { get; init; } = Length;
+    public IConstruction Origin { get; set; } = Origin;
+    public IConstruction Target { get; set; } = Target;
+    public int Length { get; set; } = Length;
 
     public override Task UpdateSelfAsync(IUpdateContext context, long _) {
         Origin.MovePeopleTo(this);
