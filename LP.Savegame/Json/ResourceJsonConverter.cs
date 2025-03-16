@@ -1,5 +1,4 @@
-using System.Text.Json;
-using System.Text.Json.Serialization;
+using Newtonsoft.Json;
 
 namespace LP.Savegame;
 
@@ -7,12 +6,12 @@ internal class ResourceJsonConverter : JsonConverter<IResource> {
 
     private const string Separator = ":";
 
-    public override IResource Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) {
-        var split = reader.GetString()!.Split(Separator);
+    public override IResource? ReadJson(JsonReader reader, Type objectType, IResource? existingValue, bool hasExistingValue, JsonSerializer serializer) {
+        var split = reader.Value!.ToString()!.Split(Separator);
         return new Resource(split[0], int.Parse(split[1]));
     }
 
-    public override void Write(Utf8JsonWriter writer, IResource resource, JsonSerializerOptions options) {
-        writer.WriteStringValue(resource.ToJson());
+    public override void WriteJson(JsonWriter writer, IResource? value, JsonSerializer serializer) {
+        writer.WriteValue(value!.ToJson());
     }
 }

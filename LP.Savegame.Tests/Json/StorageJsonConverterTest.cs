@@ -1,4 +1,4 @@
-using System.Text.Json;
+using Newtonsoft.Json;
 
 namespace LP.Savegame.Tests.Json;
 
@@ -8,11 +8,16 @@ public class StorageJsonConverterTest {
     [TestCaseSource(nameof(CreateJsonData))]
     public void Serialize<TItem>(string expected, IStorage<TItem> input)
         where TItem : class, IHasId, IHasCount {
-        var options = new JsonSerializerOptions();
-        options.Converters.Add(new PeopJsonConverter());
-        options.Converters.Add(new ResourceJsonConverter());
+        var settings = new JsonSerializerSettings {
+            TypeNameHandling = TypeNameHandling.Auto,
+        };
 
-        var actual = JsonSerializer.Serialize(input, options);
+        settings.Converters.Add(new PeopJsonConverter());
+        settings.Converters.Add(new ResourceJsonConverter());
+        settings.Converters.Add(new StorageJsonConverter<IPeop>());
+        settings.Converters.Add(new StorageJsonConverter<IResource>());
+
+        var actual = JsonConvert.SerializeObject(input, settings);
 
         Assert.That(actual, Is.EqualTo(expected));
     }
@@ -49,12 +54,17 @@ public class StorageJsonConverterTest {
     [TestCaseSource(nameof(CreateJsonData))]
     public void Deserialize<TItem>(string input, IStorage<TItem> expected)
         where TItem : class, IHasId, IHasCount {
-        var options = new JsonSerializerOptions();
-        options.Converters.Add(new PeopJsonConverter());
-        options.Converters.Add(new ResourceJsonConverter());
+        var settings = new JsonSerializerSettings {
+            TypeNameHandling = TypeNameHandling.Auto,
+        };
 
-        var actual = (IStorage<TItem>) JsonSerializer.Deserialize(input, expected.GetType(), options)!;
+        settings.Converters.Add(new PeopJsonConverter());
+        settings.Converters.Add(new ResourceJsonConverter());
+        settings.Converters.Add(new StorageJsonConverter<IPeop>());
+        settings.Converters.Add(new StorageJsonConverter<IResource>());
 
-        Assert.That(actual.Stringify(), Is.EqualTo(expected.Stringify()));
+        var actual = JsonConvert.DeserializeObject<IStorage<TItem>>(input, settings);
+
+        Assert.That(actual!.Stringify(), Is.EqualTo(expected.Stringify()));
     }
 }

@@ -47,11 +47,6 @@ public class PeopSlide(IConstruction Origin, IConstruction Target, int Length) :
         return Task.CompletedTask;
     }
 
-    // TODO: [JsonIgnore] is really ugly at this point, because the project LP.Savegame is suppopsed to do the saving entirely
-    // I am not entirely sure how to fix it, though
-    /*[JsonIgnore]*/
     public IEnumerable<IConstruction> Origins => [Origin];
-
-    /*[JsonIgnore]*/
     public IEnumerable<IConstruction> Targets => [Target];
 }

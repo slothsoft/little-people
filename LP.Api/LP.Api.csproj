@@ -6,5 +6,4 @@
         <Nullable>enable</Nullable>
         <RootNamespace>LP</RootNamespace>
     </PropertyGroup>
-
 </Project>
