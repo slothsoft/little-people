@@ -21,7 +21,6 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Manual", "Manual", "{235B9DF2-4507-4AF4-BA90-4373B5CCBE88}"
 	ProjectSection(SolutionItems) = preProject
 		README.md = README.md
-		.github\workflows\dotnet.yml = .github\workflows\dotnet.yml
 		Manual\CreateConstruction.md = Manual\CreateConstruction.md
 	EndProjectSection
 EndProject
@@ -34,6 +33,20 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.Services.Tests", "LP.Services.Tests\LP.Services.Tests.csproj", "{1705F709-2A66-4983-BC14-829DD7F4C690}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.TestHarness", "LP.TestHarness\LP.TestHarness.csproj", "{70550072-9C30-436E-9426-160EB6C78AC7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.GameModes", "LP.GameModes\LP.GameModes.csproj", "{D3560FB3-1D4B-4AF0-8E3D-8F34506426C9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.GameModes.Tests", "LP.GameModes.Tests\LP.GameModes.Tests.csproj", "{292A1998-4127-4D66-A583-0A3EEE2703BA}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Build", "Build", "{8A017041-F522-4E96-B8AF-7EF238051D2C}"
+	ProjectSection(SolutionItems) = preProject
+		.github\workflows\dotnet.yml = .github\workflows\dotnet.yml
+		build-for-unity.bat = build-for-unity.bat
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Unity", "Unity", "{2EF445CA-A2BA-4832-A847-BA5BA5D462FE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.Game", "LP.Game\LP.Game.csproj", "{285B8330-BA67-8298-771B-2E72DC51BA0F}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -77,5 +90,20 @@ Global
 		{70550072-9C30-436E-9426-160EB6C78AC7}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{70550072-9C30-436E-9426-160EB6C78AC7}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{70550072-9C30-436E-9426-160EB6C78AC7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D3560FB3-1D4B-4AF0-8E3D-8F34506426C9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D3560FB3-1D4B-4AF0-8E3D-8F34506426C9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D3560FB3-1D4B-4AF0-8E3D-8F34506426C9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D3560FB3-1D4B-4AF0-8E3D-8F34506426C9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{292A1998-4127-4D66-A583-0A3EEE2703BA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{292A1998-4127-4D66-A583-0A3EEE2703BA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{292A1998-4127-4D66-A583-0A3EEE2703BA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{292A1998-4127-4D66-A583-0A3EEE2703BA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{285B8330-BA67-8298-771B-2E72DC51BA0F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{285B8330-BA67-8298-771B-2E72DC51BA0F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{285B8330-BA67-8298-771B-2E72DC51BA0F}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{285B8330-BA67-8298-771B-2E72DC51BA0F}.Release|Any CPU.Build.0 = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{285B8330-BA67-8298-771B-2E72DC51BA0F} = {2EF445CA-A2BA-4832-A847-BA5BA5D462FE}
 	EndGlobalSection
 EndGlobal
