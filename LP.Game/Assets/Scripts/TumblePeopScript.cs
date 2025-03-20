@@ -13,7 +13,6 @@ public class TumblerPeop : MonoBehaviour {
         }
     }
 
-
     private void Start() {
     }
 

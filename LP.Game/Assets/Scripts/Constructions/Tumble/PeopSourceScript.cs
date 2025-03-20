@@ -27,4 +27,6 @@ public class PeopSourceScript : MonoBehaviour {
             }
         }
     }
+
+    public PeopleSource Delegate => _construction;
 }
