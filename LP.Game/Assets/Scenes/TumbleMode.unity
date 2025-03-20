@@ -298,7 +298,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4580125305527943147}
-  - {fileID: 829109863}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &747785232
@@ -407,7 +406,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 747785231}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &829109864
 MonoBehaviour:
@@ -421,7 +420,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc06bc5859d43c0459db68efca7e49d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ScrollSpeed: 10
+  scrollSpeed: 10
+  minValue: 0
+  maxValue: 0
 --- !u!114 &829109865
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -435,8 +436,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   mouseButton: 1
-  mouseSensitivity: 0.05
-  invert: 1
 --- !u!1001 &4580125305527943146
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -527,5 +526,6 @@ Transform:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 829109863}
   - {fileID: 747785231}
   - {fileID: 41208249}
