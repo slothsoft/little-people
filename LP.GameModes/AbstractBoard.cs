@@ -5,11 +5,16 @@
 /// </summary>
 public abstract class AbstractBoard<TConstructionInfo> : IBoard {
 
-    protected IDictionary<(int X, int Y), TConstructionInfo> Constructions = new Dictionary<(int X, int Y), TConstructionInfo>();
-    protected IDictionary<(int X, int Y), Biom> Bioms = new Dictionary<(int X, int Y), Biom>();
+    protected readonly IDictionary<(int X, int Y), TConstructionInfo> Constructions = new Dictionary<(int X, int Y), TConstructionInfo>();
+    protected readonly IDictionary<(int X, int Y), Biom> Bioms = new Dictionary<(int X, int Y), Biom>();
+    protected readonly IDictionary<(int X, int Y), TileKind> TileKinds = new Dictionary<(int X, int Y), TileKind>();
 
     public Biom GetBiom(int tileX, int tileY) {
         return Bioms.TryGetValue((tileX, tileY), out var biom) ? biom : Biom.Rocky;
+    }
+
+    public TileKind GetTileKind(int tileX, int tileY) {
+        return TileKinds.TryGetValue((tileX, tileY), out var kind) ? kind : TileKind.Nothing;
     }
 
     public void AddConstruction(int x, int y, IConstruction construction) {

@@ -1,0 +1,43 @@
+using LP.TestHarness;
+
+namespace LP.GameModes.Tests;
+
+public class AbstractGameTest<TGame, TBoard>
+    where TGame : IGame<TBoard>, new()
+    where TBoard : IBoard {
+
+    private TGame _game;
+
+    [SetUp]
+    public void Setup() {
+        _game = new TGame();
+    }
+
+    [Test]
+    public void TestBoard() {
+        Assert.That(_game.Board, Is.Not.Null);
+        Assert.That(_game.Board.GetType(), Is.EqualTo(typeof(TBoard)));
+    }
+
+    [Test]
+    public void TestUpdate() {
+        var wasUpdated = new[] {false};
+        var construction = new TestConstruction(updateMethod: (_, __) => wasUpdated[0] = true);
+        _game.Board.AddConstruction(0, 0, construction);
+
+        Assert.That(wasUpdated[0], Is.False);
+        _game.Update(1);
+        Assert.That(wasUpdated[0], Is.True);
+    }
+
+    [Test]
+    public async Task TestUpdateAsync() {
+        var wasUpdated = new[] {false};
+        var construction = new TestConstruction(updateMethod: (_, __) => wasUpdated[0] = true);
+        _game.Board.AddConstruction(1, 1, construction);
+
+        Assert.That(wasUpdated[0], Is.False);
+        await _game.UpdateAsync(1);
+        Assert.That(wasUpdated[0], Is.True);
+    }
+}
