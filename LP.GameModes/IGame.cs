@@ -1,0 +1,11 @@
+namespace LP.GameModes;
+
+/// <summary>
+/// Everything a game needs, no matter the actual game mode.
+/// </summary>
+public interface IGame<TBoard> where TBoard : IBoard {
+
+    TBoard Board { get; }
+
+    Task UpdateAsync(float timePassedInSecs);
+}

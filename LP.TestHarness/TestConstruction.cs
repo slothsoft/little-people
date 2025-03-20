@@ -1,6 +1,7 @@
 namespace LP.TestHarness;
 
-public class TestConstruction(IStorage<IPeop>? people = null, IStorage<IResource>? inventory = null) : IConstruction {
+public class TestConstruction(IStorage<IPeop>? people = null, IStorage<IResource>? inventory = null, Action<IUpdateContext, long>? updateMethod = null)
+    : IConstruction {
 
     public TestConstruction() : this(null) {
         // for json serialization
@@ -11,6 +12,7 @@ public class TestConstruction(IStorage<IPeop>? people = null, IStorage<IResource
     public IStorage<IPeop> People { get; set; } = people ?? new Storage<IPeop>();
 
     public Task UpdateSelfAsync(IUpdateContext context, long timePassedInMs) {
+        updateMethod?.Invoke(context, timePassedInMs);
         return Task.CompletedTask; // nothing to do
     }
 

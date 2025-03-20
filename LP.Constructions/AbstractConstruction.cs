@@ -3,7 +3,6 @@ namespace LP.Constructions;
 public abstract class AbstractConstruction : IConstruction {
     private string? _id;
 
-    // TODO: [JsonIgnore]
     public string Id {
         get => _id ??= Guid.NewGuid().ToString();
         set => _id = value;
