@@ -4,5 +4,19 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
-  m_configObjects: {}
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/Title.unity
+    guid: 70c0b11f27016e148b691be393a39f2d
+  - enabled: 1
+    path: Assets/Scenes/TumbleMode.unity
+    guid: f05ae176f725b8740a3f6a6da3d42cab
+  - enabled: 1
+    path: Assets/Scenes/Options.unity
+    guid: dabd3b124b571bd45958ba3c84fbd935
+  m_configObjects:
+    com.unity.addressableassets: {fileID: 11400000, guid: cf5f80bd283b0784c9fe93755ebc8800,
+      type: 2}
+    com.unity.localization.settings: {fileID: 11400000, guid: fc14d5cec7260c843994ad9a03eb0ae7,
+      type: 2}
+  m_UseUCBPForAssetBundles: 0
