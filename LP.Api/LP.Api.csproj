@@ -9,6 +9,6 @@
     </PropertyGroup>
 
     <Target Name="PostBuild" AfterTargets="PostBuildEvent">
-        <Exec Command="xcopy /y $(ProjectDir)$(OutDir)$(TargetFileName) $(SolutionDir)LP.Game\Assets\CoreDLLs\"/>
+        <Exec Command="copy /Y $(ProjectDir)$(OutDir)$(TargetFileName) $(SolutionDir)LP.Game\Assets\CoreDLLs\"/>
     </Target>
 </Project>
