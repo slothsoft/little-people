@@ -20,6 +20,11 @@ public class Title : MonoBehaviour
         SceneManager.LoadScene("TumbleMode", LoadSceneMode.Single);
     }
     
+    public static void Options()
+    {
+        SceneManager.LoadScene("Options", LoadSceneMode.Single);
+    }
+    
     public static void QuitGame()
     {
         Application.Quit();
