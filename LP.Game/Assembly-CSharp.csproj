@@ -46,14 +46,16 @@
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.0.42f1\Editor\Data\Tools\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Assets\Scripts\ZoomCameraScript.cs" />
+    <Compile Include="Assets\Scripts\Common\PanCameraScript.cs" />
+    <Compile Include="Assets\Scripts\PlayerPrefsConstants.cs" />
     <Compile Include="Assets\Scripts\Constructions\Tumble\PeopSourceScript.cs" />
     <Compile Include="Assets\Scripts\GameObjectScript.cs" />
-    <Compile Include="Assets\Scripts\PanCameraScript.cs" />
+    <Compile Include="Assets\Scripts\Common\ZoomCameraScript.cs" />
+    <Compile Include="Assets\Scripts\Options.cs" />
     <Compile Include="Assets\Scripts\TumblePeopScript.cs" />
+    <Compile Include="Assets\Scripts\Common\LocalizeDropdown.cs" />
     <Compile Include="Assets\Scripts\Constructions\RandomSprite.cs" />
-    <Compile Include="Assets\Scripts\LocalizeDropdown.cs" />
-    <Compile Include="Assets\Options.cs" />
+    <Compile Include="Assets\Scripts\OptionLanguageChange.cs" />
     <Compile Include="Assets\Scripts\Title.cs" />
     <Compile Include="Assets\Scripts\SpriteConstants.cs" />
     <Compile Include="Assets\Scripts\TumbleBoardScript.cs" />
@@ -423,14 +425,14 @@
     <Reference Include="LP.Api">
       <HintPath>S:\Development\workspaces\slothsoft\little-people\LittlePeople\LP.Game\Assets\CoreDLLs\LP.Api.dll</HintPath>
     </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>S:\Development\workspaces\slothsoft\little-people\LittlePeople\LP.Game\Library\PackageCache\com.unity.nuget.newtonsoft-json@74deb55db2a0\Runtime\Newtonsoft.Json.dll</HintPath>
+    </Reference>
     <Reference Include="Mono.Cecil">
       <HintPath>S:\Development\workspaces\slothsoft\little-people\LittlePeople\LP.Game\Library\PackageCache\com.unity.nuget.mono-cecil@d6f9955a5d5f\Mono.Cecil.dll</HintPath>
     </Reference>
     <Reference Include="LP.Services">
       <HintPath>S:\Development\workspaces\slothsoft\little-people\LittlePeople\LP.Game\Assets\CoreDLLs\LP.Services.dll</HintPath>
-    </Reference>
-    <Reference Include="Newtonsoft.Json">
-      <HintPath>S:\Development\workspaces\slothsoft\little-people\LittlePeople\LP.Game\Library\PackageCache\com.unity.nuget.newtonsoft-json@74deb55db2a0\Runtime\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="netstandard">
       <HintPath>C:\Program Files\Unity\Hub\Editor\6000.0.42f1\Editor\Data\NetStandard\ref\2.1.0\netstandard.dll</HintPath>
@@ -882,17 +884,17 @@
     <Reference Include="Unity.Collections.Editor">
       <HintPath>S:\Development\workspaces\slothsoft\little-people\LittlePeople\LP.Game\Library\ScriptAssemblies\Unity.Collections.Editor.dll</HintPath>
     </Reference>
-    <Reference Include="Unity.2D.Tilemap.Extras.Editor">
-      <HintPath>S:\Development\workspaces\slothsoft\little-people\LittlePeople\LP.Game\Library\ScriptAssemblies\Unity.2D.Tilemap.Extras.Editor.dll</HintPath>
-    </Reference>
     <Reference Include="Unity.Profiling.Core">
       <HintPath>S:\Development\workspaces\slothsoft\little-people\LittlePeople\LP.Game\Library\ScriptAssemblies\Unity.Profiling.Core.dll</HintPath>
     </Reference>
-    <Reference Include="Unity.Multiplayer.Center.Common">
-      <HintPath>S:\Development\workspaces\slothsoft\little-people\LittlePeople\LP.Game\Library\ScriptAssemblies\Unity.Multiplayer.Center.Common.dll</HintPath>
+    <Reference Include="Unity.2D.Tilemap.Extras.Editor">
+      <HintPath>S:\Development\workspaces\slothsoft\little-people\LittlePeople\LP.Game\Library\ScriptAssemblies\Unity.2D.Tilemap.Extras.Editor.dll</HintPath>
     </Reference>
     <Reference Include="Unity.AI.Navigation.Updater">
       <HintPath>S:\Development\workspaces\slothsoft\little-people\LittlePeople\LP.Game\Library\ScriptAssemblies\Unity.AI.Navigation.Updater.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.Multiplayer.Center.Common">
+      <HintPath>S:\Development\workspaces\slothsoft\little-people\LittlePeople\LP.Game\Library\ScriptAssemblies\Unity.Multiplayer.Center.Common.dll</HintPath>
     </Reference>
     <Reference Include="Unity.TextMeshPro">
       <HintPath>S:\Development\workspaces\slothsoft\little-people\LittlePeople\LP.Game\Library\ScriptAssemblies\Unity.TextMeshPro.dll</HintPath>

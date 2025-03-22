@@ -132,6 +132,7 @@ GameObject:
   - component: {fileID: 3003539}
   - component: {fileID: 3003538}
   - component: {fileID: 3003541}
+  - component: {fileID: 3003542}
   m_Layer: 5
   m_Name: Dropdown (Legacy)
   m_TagString: Untagged
@@ -158,8 +159,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 68.5542, y: 162.62814}
-  m_SizeDelta: {x: 160, y: 30}
+  m_AnchoredPosition: {x: 60.73419, y: 161.62814}
+  m_SizeDelta: {x: 184, y: 45}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &3003538
 MonoBehaviour:
@@ -216,7 +217,19 @@ MonoBehaviour:
       m_Image: {fileID: 0}
   m_OnValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 3003542}
+        m_TargetAssemblyTypeName: OptionLanguageChange, Assembly-CSharp
+        m_MethodName: OnChange
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_AlphaFadeSpeed: 0.15
 --- !u!114 &3003539
 MonoBehaviour:
@@ -270,6 +283,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   tableReference:
     m_TableCollectionName: Options
+--- !u!114 &3003542
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3003535}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3da92dddf0b7eb04f9eb10e0d9516101, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &3794062
 GameObject:
   m_ObjectHideFlags: 0
@@ -305,9 +330,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -144.9621, y: 160.62814}
+  m_AnchoredPosition: {x: -124.06055, y: 160.62814}
   m_SizeDelta: {x: 140, y: 34}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 0.64929676, y: 0.49999997}
 --- !u!114 &3794064
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1497,10 +1522,10 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 14
+    m_FontSize: 28
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
+    m_MinSize: 2
     m_MaxSize: 40
     m_Alignment: 3
     m_AlignByGeometry: 0
