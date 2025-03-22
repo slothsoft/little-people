@@ -50,6 +50,7 @@
     <Compile Include="Assets\Scripts\Constructions\RandomSprite.cs" />
     <Compile Include="Assets\Scripts\Constructions\Tumble\PeopSourceScript.cs" />
     <Compile Include="Assets\Scripts\GameObjectScript.cs" />
+    <Compile Include="Assets\Scripts\Title.cs" />
     <Compile Include="Assets\Scripts\SpriteConstants.cs" />
     <Compile Include="Assets\Scripts\PanCameraScript.cs" />
     <Compile Include="Assets\Scripts\TumblePeopScript.cs" />

@@ -116,6 +116,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2fb6863938bec3e429c1df9abc7c4226, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  unslicedSprite: {fileID: 7885327197245548320, guid: d10050c54417b65448c6fb78e52a8ba8,
+  unslicedSprite: {fileID: 7885327197245548320, guid: a5747caeae1d32b4b989714065a234f3,
     type: 3}
   tileWidth: 16
