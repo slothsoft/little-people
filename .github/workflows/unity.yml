@@ -3,7 +3,11 @@
 
 name: Unity 🖼
 
-on: [push, pull_request]
+on:
+  workflow_run:
+    workflows: [".NET 🕸"]
+    types:
+      - completed
 
 jobs:
   build:
@@ -21,6 +25,12 @@ jobs:
           key: Library-${{ hashFiles('LP.Game/Assets/**', 'LP.Game/Packages/**', 'LP.Game/ProjectSettings/**') }}
           restore-keys: |
             Library-
+            
+      # we need to download the core DLLs to make this build work
+      - uses: actions/download-artifact@v4
+        with:
+          name: core-dlls
+          path: LP.Game/Assets/CoreDLLs/
             
 #      - name: 🎢 Test
 #        uses: game-ci/unity-test-runner@v4
