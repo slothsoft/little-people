@@ -12,6 +12,7 @@ on:
 
 permissions:
   actions: read
+  contents: read # the actions permission removed this one, see https://github.com/actions/checkout/issues/445
 
 jobs:
   build:
