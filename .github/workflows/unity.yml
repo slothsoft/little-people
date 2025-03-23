@@ -32,6 +32,8 @@ jobs:
         with:
           name: core-dlls
           path: LP.Game/Assets/CoreDLLs/
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
       
       #      - name: 🎢 Test
       #        uses: game-ci/unity-test-runner@v4
