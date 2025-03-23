@@ -13,7 +13,7 @@ jobs:
   build:
 
     permissions: write-all
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
 
     steps:
       - name: ✈️ Checkout

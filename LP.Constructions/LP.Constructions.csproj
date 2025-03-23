@@ -13,6 +13,6 @@
     </ItemGroup>
 
     <Target Name="PostBuild" AfterTargets="PostBuildEvent">
-        <Exec Command="copy /Y $(ProjectDir)$(OutDir)$(TargetFileName) $(SolutionDir)LP.Game\Assets\CoreDLLs\"/>
+        <Copy SourceFiles="$(ProjectDir)$(OutDir)$(TargetFileName)" DestinationFolder="$(SolutionDir)LP.Game\Assets\CoreDLLs\"/>
     </Target>
 </Project>
