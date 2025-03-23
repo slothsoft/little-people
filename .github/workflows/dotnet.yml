@@ -1,13 +1,14 @@
 # This workflow will build a .NET project
 # For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-net
 
-name: .NET
+name: .NET 🕸
 
 on:
   push:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
+  workflow_dispatch:
 
 jobs:
   build:
@@ -28,6 +29,13 @@ jobs:
         run: dotnet build --no-restore
       - name: 🎢 Test
         run: dotnet test --no-build --verbosity normal --collect:"XPlat Code Coverage" --logger:trx --results-directory=../little-people/TestResults/
+
+      # If the tests were good, we can upload the DLLs for the Unity build
+      - name: 🎁 Upload DLLs
+        uses: actions/upload-artifact@v4
+        with:
+          name: core-dlls
+          path: LP.Game/Assets/CoreDLLs/
       
       # For the entire test reporting workflow see: shttps://seankilleen.com/2024/03/beautiful-net-test-reports-using-github-actions/
       - name: 🥢 Combine Coverage Reports

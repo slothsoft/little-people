@@ -12,4 +12,8 @@
         <ProjectReference Include="..\LP.Api\LP.Api.csproj"/>
         <ProjectReference Include="..\LP.Constructions\LP.Constructions.csproj"/>
     </ItemGroup>
+
+    <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+        <Copy SourceFiles="$(ProjectDir)$(OutDir)$(TargetFileName)" DestinationFolder="$(SolutionDir)LP.Game\Assets\CoreDLLs\"/>
+    </Target>
 </Project>
