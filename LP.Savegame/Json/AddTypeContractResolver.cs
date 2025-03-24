@@ -60,7 +60,7 @@ public class AddTypeContractResolver : DefaultContractResolver {
         public object GetValue(object target) {
             return descriptor.Id;
         }
-        public void SetValue(object target, object value) {
+        public void SetValue(object target, object? value) {
         }
     }
 

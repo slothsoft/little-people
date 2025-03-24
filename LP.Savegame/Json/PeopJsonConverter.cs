@@ -8,7 +8,7 @@ internal class PeopJsonConverter : JsonConverter<IPeop> {
     public override IPeop? ReadJson(JsonReader reader, Type objectType, IPeop? existingValue, bool hasExistingValue, JsonSerializer serializer) {
         var value = reader.Value?.ToString();
         if (string.IsNullOrEmpty(value)) return null;
-        var split = value.Split([CountSeparator], 5);
+        var split = value!.Split([CountSeparator], 5);
         var inventoryLength = split[4].Length - 2;
         var inventory = inventoryLength > 0 ? split[4].Substring(1, inventoryLength) : string.Empty;
         return new Peop(split[0]) {

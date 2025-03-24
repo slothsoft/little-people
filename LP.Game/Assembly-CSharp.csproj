@@ -47,16 +47,22 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\Scripts\Common\PanCameraScript.cs" />
-    <Compile Include="Assets\Scripts\PlayerPrefsConstants.cs" />
+    <Compile Include="Assets\Scripts\Options\Options.cs" />
     <Compile Include="Assets\Scripts\Constructions\Tumble\PeopSourceScript.cs" />
-    <Compile Include="Assets\Scripts\GameObjectScript.cs" />
+    <Compile Include="Assets\Scripts\Common\RandomSprite.cs" />
+    <Compile Include="Assets\Scripts\Bioms\BiomTileVisualizer.cs" />
+    <Compile Include="Assets\Scripts\Common\DualGridTilemap.cs" />
     <Compile Include="Assets\Scripts\Common\ZoomCameraScript.cs" />
-    <Compile Include="Assets\Scripts\Options.cs" />
+    <Compile Include="Assets\Scripts\Common\RequireInterfaceDrawer.cs" />
+    <Compile Include="Assets\Scripts\Bioms\BoardTileMatrix.cs" />
+    <Compile Include="Assets\Scripts\Bioms\PlaceholderTileMatrix.cs" />
     <Compile Include="Assets\Scripts\TumblePeopScript.cs" />
     <Compile Include="Assets\Scripts\Common\LocalizeDropdown.cs" />
     <Compile Include="Assets\Scripts\Constructions\RandomSprite.cs" />
-    <Compile Include="Assets\Scripts\OptionLanguageChange.cs" />
-    <Compile Include="Assets\Scripts\Title.cs" />
+    <Compile Include="Assets\Scripts\Options\OptionLanguageChange.cs" />
+    <Compile Include="Assets\Scripts\Options\PlayerPrefsConstants.cs" />
+    <Compile Include="Assets\Scripts\Title\Title.cs" />
+    <Compile Include="Assets\Scripts\Common\RequireInterfaceAttribute.cs" />
     <Compile Include="Assets\Scripts\SpriteConstants.cs" />
     <Compile Include="Assets\Scripts\TumbleBoardScript.cs" />
     <Reference Include="UnityEngine">

@@ -1,0 +1,135 @@
+using System;
+using System.Collections.Generic;
+using JetBrains.Annotations;
+using LP;
+using UnityEngine;
+using UnityEngine.Tilemaps;
+
+public class DualGridTilemap : MonoBehaviour {
+
+    public interface ITileMatrix {
+        int GetStartX();
+        int GetEndX();
+        
+        int GetStartY();
+        int GetEndY();
+        
+        object GetTileIdentifier(int x, int y);
+    }
+        
+    public interface ITileVisualizer {
+        bool HasTileFor(object tileIdentifier);
+        Sprite GetTile(object tileIdentifier, int tileIndex);
+    }
+        
+    /// <summary>
+    /// These are the x|y offsets of the neighboring tiles from placement to display tile.
+    /// </summary>
+    private static Vector3Int NeighborTopLeft = new(1, 0, 0);
+    private static Vector3Int NeighborTopRight = new(0, 0, 0);
+    private static Vector3Int NeighborBottomRight = new(0, 1, 0);
+    private static Vector3Int NeighborBottomLeft = new(1, 1, 0);
+
+    /// <summary>
+    /// Maps the neighbors to the index of the tile that shows the correct image. The tilemap looks like this:
+    /// +-------------------+
+    /// |  0 |  1 |  2 |  3 |
+    /// +-------------------+
+    /// |  4 |  5 |  6 |  7 |
+    /// +-------------------+
+    /// |  8 |  9 | 10 | 11 |
+    /// +-------------------+
+    /// | 12 | 13 | 14 | 15 |
+    /// +-------------------+
+    ///
+    /// To access the bools, part the tile in 4 parts like this:
+    /// +--------+                                               +-----+
+    /// | TL TR  |    => e.g.  true true false false =>          | X X | 
+    /// | BL BR  |                                               |     |
+    /// +--------+                                               +-----+
+    /// </summary>
+    private static Dictionary<(bool TopLeft, bool TopRight, bool BottomRight, bool BottomLeft), int> neighborsToTile = new() {
+           {(false, false, false, true), 0}, // bottom left only
+           {(false, true, true, false), 1}, // right side
+           {(true, false, true, true), 2}, // all except top right
+           {(false, false, true, true), 3}, // bottom side
+           {(true, false, true, false), 4}, // diagonal top left to bottom right 
+           {(false, true, true, true), 5}, // all except top left
+           {(true, true, true, true), 6}, // all
+           {(true, true, false, true), 7}, // all except bottom right
+           {(false, true, false, false), 8}, // top right only
+           {(true, true, false, false), 9}, // top side
+           {(true, true, true, false), 10}, // all except bottom left
+           {(true, false, false, true), 11}, // left side
+           {(false, false, false, false), 12}, // none
+           {(false, false, true, false), 13}, // bottom right
+           {(false, true, false, true), 14}, // diagonal top right to bottom left 
+           {(true, false, false, false), 15}, // top left
+        };
+    
+    [SerializeField]
+    [RequireInterface(typeof(ITileMatrix))]
+    private UnityEngine.Object matrixObject; 
+    private ITileMatrix Matrix => matrixObject as ITileMatrix;
+    
+    public BiomTileVisualizer[] visualizers;
+    
+    void Start() {
+        if (Matrix  == null) return;
+        RefreshTilemap();
+    }
+
+    // The tiles on the display tilemap will recalculate themselves based on the placeholder tilemap
+    [ContextMenu("Refresh Tilemap")]
+    public void RefreshTilemap() {
+        if (Matrix ==null) throw new Exception("Matrix is null"); 
+        for (var x = Matrix.GetStartX(); x <= Matrix.GetEndX(); x++) {
+            for (var y = Matrix.GetStartY(); y <= Matrix.GetEndY(); y++) {
+                RefreshTile(new Vector3Int(x, y, 0));
+            }
+        }
+    }
+    
+    private void RefreshTile(Vector3Int position) {
+        foreach (var visualizer in visualizers) {
+            var tile = CalculateTile(visualizer, position);
+            if (tile != null) {
+                var objToSpawn = new UnityEngine.GameObject {
+                    transform = {
+                        parent = transform,
+                        position = new Vector3Int(position.x, -position.y, 0),
+                    },
+                };
+                var spriteRenderer = objToSpawn.AddComponent<SpriteRenderer>();
+                spriteRenderer.sprite = tile;
+            }
+        }
+    }
+    
+    [CanBeNull]
+    private Sprite CalculateTile(ITileVisualizer visualizer, Vector3Int position) {
+        var tileObject = Matrix.GetTileIdentifier(position.x, position.y);
+        var topRight = HasTileFor(visualizer, position - NeighborTopRight);
+        var topLeft = HasTileFor(visualizer, position - NeighborTopLeft);
+        var botRight = HasTileFor(visualizer, position - NeighborBottomRight);
+        var botLeft = HasTileFor(visualizer, position - NeighborBottomLeft);
+
+        if (!topRight && !topLeft && !botRight && !botLeft) {
+            return null;
+        }
+        
+        var neighbors = (topLeft, topRight, botRight, botLeft);
+            
+        var sprite = visualizer.GetTile(tileObject, neighborsToTile[neighbors]);
+        if (sprite == null) {
+            return null;
+        }
+        
+        return sprite;
+    }
+
+    private bool HasTileFor(ITileVisualizer visualizer, Vector3Int position) {
+        var tileObject = Matrix.GetTileIdentifier(position.x, position.y);
+        return tileObject != null && visualizer.HasTileFor(tileObject);
+    }
+}

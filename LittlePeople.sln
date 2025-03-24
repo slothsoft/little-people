@@ -41,7 +41,6 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Build", "Build", "{8A017041-F522-4E96-B8AF-7EF238051D2C}"
 	ProjectSection(SolutionItems) = preProject
 		.github\workflows\dotnet.yml = .github\workflows\dotnet.yml
-		build-for-unity.bat = build-for-unity.bat
 		.github\workflows\unity.yml = .github\workflows\unity.yml
 	EndProjectSection
 EndProject
