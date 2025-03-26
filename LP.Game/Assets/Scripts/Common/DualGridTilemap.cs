@@ -118,8 +118,6 @@ namespace LP.Game.Common {
             }
             
             var neighbors = (topLeft, topRight, botRight, botLeft);
-            print($"position={position}, topRight={topRight}, topLeft={topLeft}, botLeft={botLeft}, botRight={botRight}, tileIdentifier={tileObject}, tileIndex={neighborsToTile[neighbors]}");
-
             var sprite = visualizer.GetTile(tileObject, neighborsToTile[neighbors]);
             if (sprite == null) {
                 return null;
