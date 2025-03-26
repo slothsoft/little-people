@@ -12,12 +12,11 @@ internal class SavegameManager : IGameSaver, IGameLoader {
         return new MemoryStream(Encoding.UTF8.GetBytes(json ?? ""));
     }
 
-    private JsonSerializerSettings CreateJsonSettings(IGameContext context) {
+    private static JsonSerializerSettings CreateJsonSettings(IGameContext context) {
         var constructionDescriptors = context.Constructions.FindAll().ToArray();
 
         var options = new JsonSerializerSettings {
             Formatting = WriteIndented ? Formatting.Indented : Formatting.None,
-            ReferenceResolver = new IdReferenceResolver(),
             ReferenceResolverProvider = () => new IdReferenceResolver(),
             ContractResolver = new AddTypeContractResolver(constructionDescriptors),
             PreserveReferencesHandling = PreserveReferencesHandling.Objects,

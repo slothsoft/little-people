@@ -1,7 +1,7 @@
 using Assets.Scripts;
 using UnityEngine;
 
-public class GameObject : MonoBehaviour {
+public class RandomSprite : MonoBehaviour {
     public Sprite unslicedSprite;
     public int tileWidth = SpriteConstants.TileWidth;
 
