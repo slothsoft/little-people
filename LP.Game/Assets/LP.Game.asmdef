@@ -1,0 +1,24 @@
+{
+    "name": "LP.Game",
+    "rootNamespace": "LP.Game",
+    "references": [
+        "GUID:eec0964c48f6f4e40bc3ec2257ccf8c5",
+        "GUID:3a9781db4804a9945b9883f3a7c46d45",
+        "GUID:613783dc1674e844b87788ea74ede0f6"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "LP.Api.dll",
+        "LP.Constructions.dll",
+        "LP.GameModes.dll",
+        "LP.Savegame.dll",
+        "LP.Services.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
