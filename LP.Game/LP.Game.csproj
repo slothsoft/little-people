@@ -48,13 +48,13 @@
   <ItemGroup>
     <Compile Include="Assets\Scripts\Common\PanCameraScript.cs" />
     <Compile Include="Assets\Scripts\Common\RandomSpriteOfGiven.cs" />
+    <Compile Include="Assets\Editor\RequireInterfaceAttribute.cs" />
+    <Compile Include="Assets\Editor\RequireInterfaceDrawer.cs" />
     <Compile Include="Assets\Scripts\Options\Options.cs" />
-    <Compile Include="Assets\blaladas.cs" />
     <Compile Include="Assets\Scripts\Bioms\BiomTileVisualizer.cs" />
     <Compile Include="Assets\Scripts\Common\DualGridTilemap.cs" />
     <Compile Include="Assets\Scripts\Constructions\Tumble\PeopleSource.cs" />
     <Compile Include="Assets\Scripts\Common\ZoomCameraScript.cs" />
-    <Compile Include="Assets\Scripts\Common\RequireInterfaceDrawer.cs" />
     <Compile Include="Assets\Scripts\Bioms\BoardTileMatrix.cs" />
     <Compile Include="Assets\Scripts\Bioms\PlaceholderTileMatrix.cs" />
     <Compile Include="Assets\Scripts\AssemblyInfo.cs" />
@@ -70,7 +70,6 @@
     <Compile Include="Assets\Scripts\Title\Title.cs" />
     <Compile Include="Assets\Scripts\Constructions\Tumble\TumbleOnlyConstruction.cs" />
     <Compile Include="Assets\Scripts\Constructions\ConstructionConstants.cs" />
-    <Compile Include="Assets\Scripts\Common\RequireInterfaceAttribute.cs" />
     <Compile Include="Assets\Sprites\SpriteConstants.cs" />
     <Compile Include="Assets\Scripts\Constructions\Tumble\WoodenSource.cs" />
     <None Include="Assets\LP.Game.asmdef" />
