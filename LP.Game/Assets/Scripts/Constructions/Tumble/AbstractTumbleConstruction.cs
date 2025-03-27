@@ -4,7 +4,7 @@ using LP;
 using LP.Game.Constructions;
 using LP.Game.Tumble;
 
-public abstract class TumbleConstructionScript<TConstruction> : MonoBehaviour where TConstruction : IConstruction {
+public abstract class AbstractTumbleConstruction<TConstruction> : MonoBehaviour where TConstruction : IConstruction {
 
     private readonly TConstruction _construction;
     private readonly bool _dropPeople;
@@ -12,7 +12,7 @@ public abstract class TumbleConstructionScript<TConstruction> : MonoBehaviour wh
     public GameObject createdPeop;
     public GameObject createdResource;
 
-    public TumbleConstructionScript(TConstruction construction, bool dropPeople, bool dropInventory) {
+    public AbstractTumbleConstruction(TConstruction construction, bool dropPeople, bool dropInventory) {
         _construction = construction;
         _dropPeople = dropPeople;
         _dropInventory = dropInventory;
