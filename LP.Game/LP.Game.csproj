@@ -47,25 +47,31 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\Scripts\Common\PanCameraScript.cs" />
+    <Compile Include="Assets\Scripts\Common\RandomSpriteOfGiven.cs" />
+    <Compile Include="Assets\Editor\RequireInterfaceAttribute.cs" />
+    <Compile Include="Assets\Editor\RequireInterfaceDrawer.cs" />
     <Compile Include="Assets\Scripts\Options\Options.cs" />
-    <Compile Include="Assets\Scripts\Constructions\Tumble\PeopSourceScript.cs" />
-    <Compile Include="Assets\Scripts\Common\RandomSprite.cs" />
     <Compile Include="Assets\Scripts\Bioms\BiomTileVisualizer.cs" />
     <Compile Include="Assets\Scripts\Common\DualGridTilemap.cs" />
+    <Compile Include="Assets\Scripts\Constructions\Tumble\PeopleSource.cs" />
     <Compile Include="Assets\Scripts\Common\ZoomCameraScript.cs" />
-    <Compile Include="Assets\Scripts\Common\RequireInterfaceDrawer.cs" />
     <Compile Include="Assets\Scripts\Bioms\BoardTileMatrix.cs" />
     <Compile Include="Assets\Scripts\Bioms\PlaceholderTileMatrix.cs" />
-    <Compile Include="Assets\Scripts\TumblePeopScript.cs" />
     <Compile Include="Assets\Scripts\AssemblyInfo.cs" />
+    <Compile Include="Assets\Scripts\Tumble\TumblePeopScript.cs" />
     <Compile Include="Assets\Scripts\Common\LocalizeDropdown.cs" />
-    <Compile Include="Assets\Scripts\Constructions\RandomSprite.cs" />
+    <Compile Include="Assets\PlayerController.cs" />
+    <Compile Include="Assets\Scripts\Tumble\TumbleResourceScript.cs" />
+    <Compile Include="Assets\Scripts\Common\RandomSlicedSprite.cs" />
     <Compile Include="Assets\Scripts\Options\OptionLanguageChange.cs" />
+    <Compile Include="Assets\Scripts\Constructions\Tumble\RockySource.cs" />
+    <Compile Include="Assets\Scripts\Constructions\Tumble\AbstractTumbleConstruction.cs" />
     <Compile Include="Assets\Scripts\Options\PlayerPrefsConstants.cs" />
     <Compile Include="Assets\Scripts\Title\Title.cs" />
-    <Compile Include="Assets\Scripts\Common\RequireInterfaceAttribute.cs" />
-    <Compile Include="Assets\Scripts\SpriteConstants.cs" />
-    <Compile Include="Assets\Scripts\TumbleBoardScript.cs" />
+    <Compile Include="Assets\Scripts\Constructions\Tumble\TumbleOnlyConstruction.cs" />
+    <Compile Include="Assets\Scripts\Constructions\ConstructionConstants.cs" />
+    <Compile Include="Assets\Sprites\SpriteConstants.cs" />
+    <Compile Include="Assets\Scripts\Constructions\Tumble\WoodenSource.cs" />
     <None Include="Assets\LP.Game.asmdef" />
     <Reference Include="UnityEngine">
       <HintPath>C:\Program Files\Unity\Hub\Editor\6000.0.42f1\Editor\Data\Managed\UnityEngine\UnityEngine.dll</HintPath>
