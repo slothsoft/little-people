@@ -57,10 +57,12 @@
     <Compile Include="Assets\Scripts\Constructions\Tumble\PeopleSourceScript.cs" />
     <Compile Include="Assets\Scripts\Bioms\BoardTileMatrix.cs" />
     <Compile Include="Assets\Scripts\Bioms\PlaceholderTileMatrix.cs" />
-    <Compile Include="Assets\Scripts\TumblePeopScript.cs" />
     <Compile Include="Assets\Scripts\Constructions\Tumble\TumbleConstructionScript.cs" />
     <Compile Include="Assets\Scripts\AssemblyInfo.cs" />
+    <Compile Include="Assets\Scripts\Tumble\TumblePeopScript.cs" />
     <Compile Include="Assets\Scripts\Common\LocalizeDropdown.cs" />
+    <Compile Include="Assets\PlayerController.cs" />
+    <Compile Include="Assets\Scripts\Tumble\TumbleResourceScript.cs" />
     <Compile Include="Assets\Scripts\Common\RandomSlicedSprite.cs" />
     <Compile Include="Assets\Scripts\Options\OptionLanguageChange.cs" />
     <Compile Include="Assets\Scripts\Constructions\Tumble\RockySourceScript.cs" />

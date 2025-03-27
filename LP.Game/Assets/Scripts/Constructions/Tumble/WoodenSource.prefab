@@ -118,5 +118,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 979797febf254fcebc97d0987579618a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  createdObject: {fileID: 6818918659577078639, guid: d75495ea9ce4aa346b49f95aec612b29,
+  createdPeop: {fileID: 6818918659577078639, guid: b8f14f4b224c2ed4f914b3c304043af9,
+    type: 3}
+  createdResource: {fileID: 6818918659577078639, guid: d75495ea9ce4aa346b49f95aec612b29,
     type: 3}

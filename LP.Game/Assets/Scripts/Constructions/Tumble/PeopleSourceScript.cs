@@ -5,5 +5,9 @@ namespace LP.Game.Constructions.Tumble {
 
         public PeopleSourceScript() : base(new PeopleSource(), true, false) {
         }
+        
+        protected override bool AllowPeopDropin() {
+            return false;
+        }
     }
 }

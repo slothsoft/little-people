@@ -8,10 +8,9 @@ using Random = UnityEngine.Random;
 public class RandomSlicedSprite : MonoBehaviour {
 
     private static readonly IDictionary<string, Sprite> Sprites = new Dictionary<string, Sprite>();
-    private static readonly IDictionary<string, Vector2[]> Polygons = new Dictionary<string, Vector2[]>();
     private const char SuffixSprite = 's';
     private const char SuffixCollider = 'c';
-    
+
     public Sprite unslicedSprite;
     public Sprite unslicedColliderSprite;
     public int tileWidth = SpriteConstants.TileWidth;
@@ -35,80 +34,52 @@ public class RandomSlicedSprite : MonoBehaviour {
         return result;
     }
 
-    private Sprite CreateRendererSprite(int indexToTake) {
+    private Sprite CreateRendererSprite(int indexToTake) => CreateSprite(unslicedSprite, indexToTake);
+
+    private Sprite CreateCollisionSprite(int indexToTake) => CreateSprite(unslicedColliderSprite, indexToTake, true);
+
+    private Sprite CreateSprite(Sprite sprite, int indexToTake, bool generatePhysicsShape = false) {
         return Sprite.Create(
-            unslicedSprite.texture,
-            new Rect(unslicedSprite.rect.x + indexToTake * tileWidth, unslicedSprite.rect.y, tileWidth, tileWidth),
+            sprite.texture,
+            new Rect(sprite.rect.x + indexToTake * tileWidth, sprite.rect.y, tileWidth, tileWidth),
             Vector2.one * 0.5f,
-            unslicedSprite.pixelsPerUnit);
+            sprite.pixelsPerUnit,
+            1U,
+            SpriteMeshType.Tight,
+            Vector4.zero,
+            generatePhysicsShape
+        );
     }
-    
-    private Sprite CreateCollisionSprite(int indexToTake) {
-        return Sprite.Create(
-            unslicedColliderSprite.texture,
-            new Rect(unslicedColliderSprite.rect.x + indexToTake * tileWidth, unslicedColliderSprite.rect.y, tileWidth, tileWidth),
-            Vector2.one * 0.5f,
-            unslicedColliderSprite.pixelsPerUnit);
-    }
-    
+
     private void CreateColliderComponent(int indexToTake) {
-        var key = $"{unslicedSprite.name}-{indexToTake}";
-        if (Polygons.TryGetValue(key, out var polygon)) {
-            var polygonCollider = gameObject.AddComponent<PolygonCollider2D>();
-            polygonCollider.SetPath(0, polygon);
-            return;
-        }
-        
         var collisionSprite = GetSprite(indexToTake, SuffixCollider, CreateCollisionSprite);
-        var allPixels = FetchAllOpaquePixels(collisionSprite)
-            .ToArray();
-        
-        print("polygon1: " + string.Join(", ", allPixels));
-        
-        allPixels = allPixels.Select(p => p - collisionSprite.rect.position).ToArray();
-        
-        
-        print("polygon2: " + string.Join(", ", allPixels));
-        
-        // first find the top row and last row
-        var maxY = allPixels.Select(p => p.y).Max();
-        var minY = allPixels.Select(p => p.y).Min();
+        var polygonCollider = gameObject.AddComponent<PolygonCollider2D>();
+        polygonCollider.pathCount = collisionSprite.GetPhysicsShapeCount();
 
-        var topRight = allPixels.Where(v => Mathf.Approximately(v.y, maxY)).Select(v => v.x).Min();
-        var topLeft = allPixels.Where(v => Mathf.Approximately(v.y, maxY)).Select(v => v.x).Max();
-        var bottomLeft = allPixels.Where(v => Mathf.Approximately(v.y, minY)).Select(v => v.x).Max();
-        var bottomRight = allPixels.Where(v => Mathf.Approximately(v.y, minY)).Select(v => v.x).Min();
-        
-        print("polygon3: " + string.Join(", ", new[] {topRight, topLeft, bottomLeft, bottomRight}));
-        
-        // stash polygon
-        var stashedPolygon = new Vector2[] {
-            new(topRight / collisionSprite.rect.width, minY / collisionSprite.rect.height), // top left
-            new(topLeft / collisionSprite.rect.width, minY / collisionSprite.rect.height), // top right
-            new(bottomLeft / collisionSprite.rect.width, maxY / collisionSprite.rect.height), // bottom right
-            new(bottomRight / collisionSprite.rect.width, maxY / collisionSprite.rect.height), // bottom left
-        };
-        
-        Polygons.Add(key, stashedPolygon);
-        print("polygon3: " + string.Join(", ", stashedPolygon));
-        
-        var stashedCollider = gameObject.AddComponent<PolygonCollider2D>();
-        stashedCollider.SetPath(0, stashedPolygon);
+        var points = new List<Vector2>();
+        var simplifiedPoints = new List<Vector2>();
+
+        for (var i = 0; i < polygonCollider.pathCount; i++) {
+            collisionSprite.GetPhysicsShape(i, points);
+            NormalizePoints(points, simplifiedPoints);
+            polygonCollider.SetPath(i, simplifiedPoints);
+        }
     }
-
-    private static IEnumerable<Vector2> FetchAllOpaquePixels(Sprite sprite) {
-        var startX = sprite.rect.x;
-        var endX = sprite.rect.x + sprite.rect.width;
-        var startY = sprite.rect.y;
-        var endY = sprite.rect.y + sprite.rect.height;
-
-        for (var y = startY; y <= endY; y++) {
-            for (var x = startX; x <= endX; x++) {
-                var pixel = sprite.texture.GetPixel((int)x, (int)y);
-                if (pixel.a >= 1) {
-                    yield return new Vector2(x, y);
-                }
-            }
+    
+    private void NormalizePoints(List<Vector2> points, List<Vector2> simplifiedPoints) {
+        LineUtility.Simplify(points, 0.2f, points);
+        
+        // it seems the polygon is about 2 pixels to big, so correct that for now
+        var centerX = points.Select(p => p.x).Average();
+        var centerY = points.Select(p => p.y).Average();
+        var twoPixels = 2.0f / tileWidth;
+        foreach (var point in points) {
+            // if smaller than center, move to right, if bigger move to left
+            var changeX = point.x < centerX ? twoPixels : -twoPixels;
+            // if smaller than center, move down, if bigger move up
+            var changeY = point.y < centerY ? twoPixels : -twoPixels;
+            
+            simplifiedPoints.Add(point + new Vector2(changeX, changeY));
         }
     }
 }
