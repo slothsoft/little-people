@@ -5,10 +5,15 @@ name: .NET 🕸
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "**" ]
   pull_request:
     branches: [ "main" ]
   workflow_dispatch:
+
+
+permissions:
+  actions: write
+  contents: read
 
 jobs:
   build:
@@ -73,3 +78,12 @@ jobs:
         with:
           recreate: false
           path: code-coverage-results.md
+      
+      # now trigger Unity workflow on the same branch (!)  
+      # https://github.com/yakubique/trigger-github-workflow
+      - name: 🖼 Trigger Unity Workflow
+        uses: yakubique/trigger-github-workflow@v1
+        with:
+          repository: slothsoft/little-people
+          ref: ${{ github.head_ref || github.ref_name }}
+          workflow: unity.yaml

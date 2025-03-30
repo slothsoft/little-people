@@ -4,10 +4,6 @@
 name: Unity 🖼
 
 on:
-  workflow_run:
-    workflows: [ ".NET 🕸" ]
-    types:
-      - completed
   workflow_dispatch:
 
 permissions:
