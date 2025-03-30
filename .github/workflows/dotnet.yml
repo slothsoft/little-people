@@ -80,10 +80,8 @@ jobs:
           path: code-coverage-results.md
       
       # now trigger Unity workflow on the same branch (!)  
-      # https://github.com/yakubique/trigger-github-workflow
+      # https://github.com/step-security/workflow-dispatch
       - name: 🖼 Trigger Unity Workflow
-        uses: yakubique/trigger-github-workflow@v1
+        uses: step-security/workflow-dispatch@v1
         with:
-          repository: slothsoft/little-people
-          ref: ${{ github.head_ref || github.ref_name }}
-          workflow: unity.yaml
+          workflow: unity.yml
