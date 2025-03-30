@@ -1,7 +1,11 @@
-﻿<Project>
-    <Import Project="./Common.targets"/>
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <TargetFramework>net8.0</TargetFramework> <!--different from library -->
+        <LangVersion>latest</LangVersion>
+        <Nullable>enable</Nullable>
+
         <IsPackable>false</IsPackable>
         <IsTestProject>true</IsTestProject>
     </PropertyGroup>
