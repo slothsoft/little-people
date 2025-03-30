@@ -36,7 +36,7 @@ jobs:
         with:
           name: core-dlls
           path: LP.Game/Assets/CoreDLLs/
-          run-id: ${{ github.event.workflow_run.id }}
+          run-id: ${{ github.event.inputs.run-id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
       
       #      - name: 🎢 Test
