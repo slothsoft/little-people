@@ -1,3 +1,4 @@
+#if UNITY_EDITOR
 using UnityEngine;
 
 /// <summary>
@@ -17,3 +18,4 @@ public class RequireInterfaceAttribute : PropertyAttribute
         this.requiredType = type;
     }
 }
+#endif

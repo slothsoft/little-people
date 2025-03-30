@@ -1,18 +1,15 @@
 {
     "name": "LP.Game.Tests",
-    "rootNamespace": "",
+    "rootNamespace": "LP.Game.Tests",
     "references": [
-        "UnityEngine.TestRunner",
-        "UnityEditor.TestRunner",
-        "LP.Game"
+        "GUID:8b8bd98488905e94ca08de4470b89721",
+        "GUID:27619889b8ba8c24980f49ee34dbb44a"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
     "overrideReferences": true,
-    "precompiledReferences": [
-        "nunit.framework.dll"
-    ],
+    "precompiledReferences": [],
     "autoReferenced": false,
     "defineConstraints": [
         "UNITY_INCLUDE_TESTS"

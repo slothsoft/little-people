@@ -32,7 +32,8 @@ jobs:
             Library-
       
       # we need to download the core DLLs to make this build work
-      - uses: actions/download-artifact@v4
+      - name: 🎁 Download DLLs
+        uses: actions/download-artifact@v4
         with:
           name: core-dlls
           path: LP.Game/Assets/CoreDLLs/
