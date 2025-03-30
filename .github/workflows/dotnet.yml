@@ -84,9 +84,9 @@ jobs:
       - name: 🖼 Trigger Unity Workflow
         run: |
           curl --request POST https://api.github.com/repos/slothsoft/little-people/actions/workflows/unity.yml/dispatches \
-          --header "Accept: application/vnd.github+json" \
-          --header "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}"
-          --header "X-GitHub-Api-Version: 2022-11-28" 
-          --data '{"ref":"${{ github.head_ref || github.ref_name }}"}'
-          --fail
+            --header "Accept: application/vnd.github+json" \
+            --header "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            --header "X-GitHub-Api-Version: 2022-11-28" \
+            --data '{"ref":"${{ github.head_ref || github.ref_name }}"}' \
+            --fail
           
