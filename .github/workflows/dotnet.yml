@@ -88,6 +88,6 @@ jobs:
             --header "Accept: application/vnd.github+json" \
             --header "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
             --header "X-GitHub-Api-Version: 2022-11-28" \
-            --data '{"ref":"${{ github.head_ref || github.ref_name }}", "inputs": { "run-id": "${{ github.event.workflow_run.id }}" }}' \
+            --data '{"ref":"${{ github.head_ref || github.ref_name }}", "inputs": { "run-id": "${{ github.run_id }}" }}' \
             --fail
           
