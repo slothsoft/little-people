@@ -1,19 +1,12 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project>
+    <Import Project="../Build/Common.targets"/>
 
     <PropertyGroup>
-        <ImplicitUsings>enable</ImplicitUsings>
-        <RootNamespace>LP</RootNamespace>
-        <TargetFramework>net481</TargetFramework>
-        <LangVersion>latest</LangVersion>
-        <Nullable>enable</Nullable>
+        <RootNamespace>LP.GameModes</RootNamespace>
     </PropertyGroup>
 
     <ItemGroup>
         <ProjectReference Include="..\LP.Api\LP.Api.csproj"/>
         <ProjectReference Include="..\LP.Constructions\LP.Constructions.csproj"/>
     </ItemGroup>
-
-    <Target Name="PostBuild" AfterTargets="PostBuildEvent">
-        <Copy SourceFiles="$(ProjectDir)$(OutDir)$(TargetFileName)" DestinationFolder="$(SolutionDir)LP.Game\Assets\CoreDLLs\"/>
-    </Target>
 </Project>
