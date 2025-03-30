@@ -8,7 +8,6 @@ on:
     inputs:
       run-id:
         required: true
-        default: ${{ github.event.workflow_run.id }}
         description: The run where the DLLs are at
 
 permissions:
