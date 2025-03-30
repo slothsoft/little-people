@@ -72,7 +72,10 @@
     <Compile Include="Assets\Scripts\Constructions\ConstructionConstants.cs" />
     <Compile Include="Assets\Sprites\SpriteConstants.cs" />
     <Compile Include="Assets\Scripts\Constructions\Tumble\WoodenSource.cs" />
+    <None Include="Assets\Resources\PerformanceTestRunSettings.json" />
+    <None Include="Assets\AddressableAssetsData\link.xml" />
     <None Include="Assets\LP.Game.asmdef" />
+    <None Include="Assets\Resources\PerformanceTestRunInfo.json" />
     <Reference Include="UnityEngine">
       <HintPath>C:\Program Files\Unity\Hub\Editor\6000.0.42f1\Editor\Data\Managed\UnityEngine\UnityEngine.dll</HintPath>
     </Reference>
