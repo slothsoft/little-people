@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: ad880a3d301b02a43bbf3e8abc1e60e3
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - createdPeop: {fileID: 6818918659577078639, guid: f668c9598b32b714897db07ead538527,
+      type: 3}
+  - createdResource: {fileID: 6818918659577078639, guid: 1863e45dcae1f0245af4154754552ea6,
+      type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

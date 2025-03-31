@@ -1,10 +1,9 @@
 {
     "name": "LP.Game.Tests",
-    "rootNamespace": "",
+    "rootNamespace": "LP.Game.Tests",
     "references": [
-        "UnityEngine.TestRunner",
-        "UnityEditor.TestRunner",
-        "LP.Game"
+        "GUID:27619889b8ba8c24980f49ee34dbb44a",
+        "GUID:997397606c365234a99a371c5aa43968"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

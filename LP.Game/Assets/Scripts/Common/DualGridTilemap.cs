@@ -72,7 +72,10 @@ namespace LP.Game.Common {
             {(true, false, false, false), 15}, // top left
         };
 
-        [SerializeField] [RequireInterface(typeof(ITileMatrix))]
+        [SerializeField]
+#if UNITY_EDITOR
+        [RequireInterface(typeof(ITileMatrix))]
+#endif
         private UnityEngine.Object matrixObject;
         private ITileMatrix Matrix => matrixObject as ITileMatrix;
 

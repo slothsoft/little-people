@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 5585673824582643611}
   - component: {fileID: 84578610141758521}
   - component: {fileID: 5951179876191446447}
-  - component: {fileID: 449420922666306979}
   m_Layer: 0
   m_Name: RockySource
   m_TagString: Untagged
@@ -78,12 +77,13 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -1114466421, guid: 2a6b2acc6dfc65e48b2a420d1f6a4a4e, type: 3}
+  m_Sprite: {fileID: 6222959705101395530, guid: 1a5646b7565eab04aaac412f801c0059,
+    type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 3, y: 1}
+  m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -98,27 +98,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 633609766231461671}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2fb6863938bec3e429c1df9abc7c4226, type: 3}
+  m_Script: {fileID: 11500000, guid: 90b5acafcc9a643498b520a6b0e97711, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  unslicedSprite: {fileID: -8371130300471741316, guid: ea1ced4f805fb014380f357d81612646,
+  createdPeop: {fileID: 6818918659577078639, guid: f668c9598b32b714897db07ead538527,
     type: 3}
-  unslicedColliderSprite: {fileID: -3259378374341993470, guid: ea1ced4f805fb014380f357d81612646,
-    type: 3}
-  tileWidth: 16
---- !u!114 &449420922666306979
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 633609766231461671}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f794f0b240b46a482214bf5c9652fb6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  createdPeop: {fileID: 6818918659577078639, guid: b8f14f4b224c2ed4f914b3c304043af9,
-    type: 3}
-  createdResource: {fileID: 6818918659577078639, guid: d75495ea9ce4aa346b49f95aec612b29,
+  createdResource: {fileID: 6818918659577078639, guid: 1863e45dcae1f0245af4154754552ea6,
     type: 3}

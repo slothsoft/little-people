@@ -13,21 +13,21 @@ MonoBehaviour:
   m_Name: Localization-Assets-Shared
   m_EditorClassIdentifier: 
   m_GroupName: Localization-Assets-Shared
-  m_GUID: eae1700bcee908d469c9560213bb12bb
+  m_GUID: 6ba6e416016be9741ba3a84fdfaf00ca
   m_SerializeEntries:
-  - m_GUID: 7505bdc9459c1384ea536ae08bd453fd
-    m_Address: Assets/Localization/Title Shared Data.asset
-    m_ReadOnly: 1
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: d4e54dd50716faa4dac7e44c48268f6f
+  - m_GUID: 456a4bac745171249a9904bef15f09c6
     m_Address: Assets/Localization/Options Shared Data.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 77e36cb920fd5a949a21da89f5eefd36
+    m_Address: Assets/Localization/Title Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
-  m_Settings: {fileID: 11400000, guid: 15111ca90e9ccc1409704bfec55f3090, type: 2}
+  m_Settings: {fileID: 11400000, guid: b249478045b7c49499b1c6c9f87b1ed7, type: 2}
   m_SchemaSet:
     m_Schemas:
-    - {fileID: 11400000, guid: 4da7987b3338f1e499d6b4dbc9ae870f, type: 2}
-    - {fileID: 11400000, guid: 0815f8e417b043949aa646f2fe742078, type: 2}
+    - {fileID: 11400000, guid: 219536c002c82114583a0980a35a482f, type: 2}
+    - {fileID: 11400000, guid: 11ac06bf6cf81634d8e5e0009d78105c, type: 2}

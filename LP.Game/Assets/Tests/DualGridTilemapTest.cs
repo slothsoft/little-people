@@ -1,6 +1,5 @@
-using System;
 using NUnit.Framework;
-using LP.Game.Common;
+using System;
 
 namespace LP.Game.Common.Tests {
     public class DualGridTilemapTest {
