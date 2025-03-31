@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: Placeholders_0
   m_EditorClassIdentifier: 
-  m_Sprite: {fileID: 8805542071277956023, guid: d83cdde339493fc40aee79d2a1dd809e,
+  m_Sprite: {fileID: 8805542071277956023, guid: 07745daeb7c55e04db0498adf7010aae,
     type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:

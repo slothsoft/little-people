@@ -13,6 +13,8 @@ GameObject:
   - component: {fileID: 2278100049296797556}
   - component: {fileID: 4182430969179081759}
   - component: {fileID: 7139880018197395733}
+  - component: {fileID: 1478531693210783747}
+  - component: {fileID: -6939438183974031502}
   m_Layer: 0
   m_Name: Board
   m_TagString: Untagged
@@ -56,12 +58,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 679456909781273869}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b41a1c1591fc6f44ca08565f61aea4cd, type: 3}
+  m_Script: {fileID: 11500000, guid: 112f93572f980e042843f8a6783d6853, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  matrixObject: {fileID: 4182430969179081759}
-  visualizers:
-  - {fileID: 7139880018197395733}
+  scrollSpeed: 10
+  minValue: 0.1
+  maxValue: 10
 --- !u!114 &4182430969179081759
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -71,9 +73,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 679456909781273869}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c8a102315ed64c119c3ce41b5a00ce64, type: 3}
+  m_Script: {fileID: 11500000, guid: 74bb88215738d724ea18581855e4c1da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  mouseButton: 1
 --- !u!114 &7139880018197395733
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -83,14 +86,41 @@ MonoBehaviour:
   m_GameObject: {fileID: 679456909781273869}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 34dd31bb71874d4a919246ee13fefd45, type: 3}
+  m_Script: {fileID: 11500000, guid: 73cc850b470ca28498a761fdf461a184, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  matrixObject: {fileID: -6939438183974031502}
+  visualizers:
+  - {fileID: 1478531693210783747}
+--- !u!114 &1478531693210783747
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 679456909781273869}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d18c1590dbb1cf440bb973d12c17cb1a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   biomIndex: 0
   unslicedSprites:
-  - {fileID: 21300000, guid: e8efad175882f694d9ea92459ed7300e, type: 3}
-  - {fileID: 21300000, guid: 99baf38d0bc733143b0fb03125a6e56e, type: 3}
-  - {fileID: 21300000, guid: abd471466030ec646afba63e635dd414, type: 3}
-  - {fileID: 21300000, guid: 49b33ad34f9e9954f85a7af19b209328, type: 3}
+  - {fileID: 4121469745323514232, guid: f242527b027e56143a5d4130c232704a, type: 3}
+  - {fileID: -1854641307036296165, guid: fe95b2959d648aa49b81c3ba3bf0d604, type: 3}
+  - {fileID: -92612755902556761, guid: f84ab7daef838a34cab1cb5d526e7655, type: 3}
+  - {fileID: -8204471505470263099, guid: c9dc799d60cb44849a315b616a52b7ba, type: 3}
   tileWidth: 16
   tileHeight: 16
+--- !u!114 &-6939438183974031502
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 679456909781273869}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 176bc93e50b2d7941b34268172c9ae29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

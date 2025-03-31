@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Options Shared Data
   m_EditorClassIdentifier: 
   m_TableCollectionName: Options
-  m_TableCollectionNameGuidString: d4e54dd50716faa4dac7e44c48268f6f
+  m_TableCollectionNameGuidString: 456a4bac745171249a9904bef15f09c6
   m_Entries:
   - m_Id: 11226353664
     m_Key: language
@@ -31,15 +31,19 @@ MonoBehaviour:
     m_Key: back
     m_Metadata:
       m_Items: []
+  - m_Id: 3454290817748992
+    m_Key: test
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
-    rid: 8972807034843169039
+    rid: 8972807249653137481
   references:
     version: 2
     RefIds:
-    - rid: 8972807034843169039
+    - rid: 8972807249653137481
       type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables,
         asm: Unity.Localization}
       data:
-        m_CustomEpoch: 1742626587187
+        m_CustomEpoch: 1743451005435

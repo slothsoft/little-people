@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 468a46d0ae32c3544b7d98094e6448a9, type: 3}
   m_Name: AddressableAssetSettings
   m_EditorClassIdentifier: 
-  m_DefaultGroup: 0b4d969013ea1f541b9ba71791dd0ec6
+  m_DefaultGroup: b835a7af687f80a459a26b14bd67fba6
   m_currentHash:
     serializedVersion: 2
-    Hash: 32749aa5a2162bcbe0156b836cbbdfd5
+    Hash: 00000000000000000000000000000000
   m_OptimizeCatalogSize: 0
   m_BuildRemoteCatalog: 0
   m_CatalogRequestsTimeout: 0
@@ -59,11 +59,16 @@ MonoBehaviour:
   m_BuildAddressablesWithPlayerBuild: 0
   m_overridePlayerVersion: '[UnityEditor.PlayerSettings.bundleVersion]'
   m_GroupAssets:
-  - {fileID: 11400000, guid: 3fd697086091fe848823f499587be73b, type: 2}
   - {fileID: 11400000, guid: d023b53f818694741b89e3859876dd25, type: 2}
-  - {fileID: 11400000, guid: 47bdb859c2574a84eb4b2982fcdde141, type: 2}
-  - {fileID: 11400000, guid: 0e0601a1e57048844a3edb1c0acf492d, type: 2}
   - {fileID: 11400000, guid: 3e0c3c1145d6bd44a8137787daf0845f, type: 2}
+  - {fileID: 11400000, guid: 889486c192268654693ea2412bed63ac, type: 2}
+  - {fileID: 11400000, guid: 0e0601a1e57048844a3edb1c0acf492d, type: 2}
+  - {fileID: 11400000, guid: 3fd697086091fe848823f499587be73b, type: 2}
+  - {fileID: 11400000, guid: 4fbf2d7ec27278546a2434bb878414d2, type: 2}
+  - {fileID: 11400000, guid: 738a14b45fe5fe644825963247ee3308, type: 2}
+  - {fileID: 11400000, guid: 0fa2401138d7db24ba63590ee8ca6f94, type: 2}
+  - {fileID: 11400000, guid: 47bdb859c2574a84eb4b2982fcdde141, type: 2}
+  - {fileID: 11400000, guid: 96cd0c69e2be36144b55cba4c045113a, type: 2}
   m_BuildSettings:
     m_LogResourceManagerExceptions: 1
     m_BundleBuildPath: Temp/com.unity.addressables/AssetBundles
@@ -106,6 +111,7 @@ MonoBehaviour:
     - Locale
     - Locale-en
     - Locale-de
+    - Preload
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: db2d535c6aee7e34a98cb02d76ffc8b7, type: 2}
@@ -115,7 +121,7 @@ MonoBehaviour:
     m_ClassName: 
   m_ActivePlayerDataBuilderIndex: 2
   m_DataBuilders:
-  - {fileID: 11400000, guid: d88773c4f68ae7d4bac74eb62d682ee7, type: 2}
-  - {fileID: 11400000, guid: 9e897c01487ac3d41abb741be9b85317, type: 2}
-  - {fileID: 11400000, guid: 25fa10d416f8d2b4187b052030c4ec25, type: 2}
+  - {fileID: 11400000, guid: 0b7d20d4ba3c2e544b2e207544cea643, type: 2}
+  - {fileID: 11400000, guid: b59642060bc0c7f4e8066cc480c86429, type: 2}
+  - {fileID: 11400000, guid: 648271a61c3cd9743b6771e4064cc3bf, type: 2}
   m_ActiveProfileId: bfd2f54c95a6f6043a83a21e6ba68137

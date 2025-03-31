@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Title Shared Data
   m_EditorClassIdentifier: 
   m_TableCollectionName: Title
-  m_TableCollectionNameGuidString: 7505bdc9459c1384ea536ae08bd453fd
+  m_TableCollectionNameGuidString: 77e36cb920fd5a949a21da89f5eefd36
   m_Entries:
   - m_Id: 31245766656
     m_Key: start
@@ -31,15 +31,19 @@ MonoBehaviour:
     m_Key: working-title
     m_Metadata:
       m_Items: []
+  - m_Id: 3462459182845952
+    m_Key: test2
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
-    rid: 8972807034843169028
+    rid: 8972807249653137480
   references:
     version: 2
     RefIds:
-    - rid: 8972807034843169028
+    - rid: 8972807249653137480
       type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables,
         asm: Unity.Localization}
       data:
-        m_CustomEpoch: 1742624651143
+        m_CustomEpoch: 1743450989995

@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 283083437788056945}
   - component: {fileID: 8873404107037298126}
-  - component: {fileID: 5388465752526695905}
   m_Layer: 0
   m_Name: Branch
   m_TagString: Untagged
@@ -77,7 +76,8 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 1605386642, guid: 2a6b2acc6dfc65e48b2a420d1f6a4a4e, type: 3}
+  m_Sprite: {fileID: -4117945363604636114, guid: 1a5646b7565eab04aaac412f801c0059,
+    type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -88,20 +88,3 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &5388465752526695905
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 198114440440060111}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2fb6863938bec3e429c1df9abc7c4226, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  unslicedSprite: {fileID: 9188993890971629821, guid: eda5707de53b1fa4a96daf8a922cb21d,
-    type: 3}
-  unslicedColliderSprite: {fileID: -5794200017451074435, guid: eda5707de53b1fa4a96daf8a922cb21d,
-    type: 3}
-  tileWidth: 16

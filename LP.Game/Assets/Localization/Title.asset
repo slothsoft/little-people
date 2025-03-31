@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5be51871efa6c3e4eae1703925c8f5ac, type: 3}
   m_Name: Title
   m_EditorClassIdentifier: 
-  m_SharedTableData: {fileID: 11400000, guid: 7505bdc9459c1384ea536ae08bd453fd, type: 2}
+  m_SharedTableData: {fileID: 11400000, guid: 77e36cb920fd5a949a21da89f5eefd36, type: 2}
   m_Tables:
-  - {fileID: 11400000, guid: df1dc9d405bfc2c4dbd781105b6a27c7, type: 2}
-  - {fileID: 11400000, guid: 2fa4f7b20d06a8c41a9708fefcc44876, type: 2}
+  - {fileID: 11400000, guid: 5fab9728bc59554429b7ea974bef8a30, type: 2}
+  - {fileID: 11400000, guid: a5aa5876e08285d44b146bc5b9092a15, type: 2}
   m_Extensions: []
   m_Group: String Table
   references:

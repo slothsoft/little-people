@@ -13,23 +13,23 @@ MonoBehaviour:
   m_Name: Localization-String-Tables-English (en)
   m_EditorClassIdentifier: 
   m_GroupName: Localization-String-Tables-English (en)
-  m_GUID: a59d30dc9b70e9c45b22318983fd9a5f
+  m_GUID: 7213d35ed1ecead41b8637fe872a3942
   m_SerializeEntries:
-  - m_GUID: 7cf732828ab6d0b46946db1830b474a9
-    m_Address: Options_en
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale-en
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: df1dc9d405bfc2c4dbd781105b6a27c7
+  - m_GUID: 5fab9728bc59554429b7ea974bef8a30
     m_Address: Title_en
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d9a8b8b0c21ac9d409001ddc1a37ef2c
+    m_Address: Options_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
-  m_Settings: {fileID: 11400000, guid: 15111ca90e9ccc1409704bfec55f3090, type: 2}
+  m_Settings: {fileID: 11400000, guid: b249478045b7c49499b1c6c9f87b1ed7, type: 2}
   m_SchemaSet:
     m_Schemas:
-    - {fileID: 11400000, guid: e1c4db21715a5b64383cc7d6575cea06, type: 2}
-    - {fileID: 11400000, guid: 93fa587b16cefdc4dadd482a7d9d50cb, type: 2}
+    - {fileID: 11400000, guid: 80b629cd9c67936449e8a16e4039b58d, type: 2}
+    - {fileID: 11400000, guid: 59ecaddd5a3b0064ca069117d1b09073, type: 2}
