@@ -17,6 +17,23 @@ public class ConstructionsUpdateTestData {
             ]
         );
 
+        // ResourceSource
+        var resourceId = ResourceIds.IdHatchet;
+        yield return new ConstructionsTestCase(
+            construction: new ResourceSource(resourceId),
+            expectedInventory: [
+                new Resource(resourceId, (int) (ExecutionTimeInMs / PeopleSource.TimeToExecuteInMs)),
+            ]
+        );
+
+        resourceId = ResourceIds.IdLog;
+        yield return new ConstructionsTestCase(
+            construction: new ResourceSource(resourceId),
+            expectedInventory: [
+                new Resource(resourceId, (int) (ExecutionTimeInMs / PeopleSource.TimeToExecuteInMs)),
+            ]
+        );
+
         // RockySource
         var rockyPeople = 3;
         yield return new ConstructionsTestCase(
@@ -130,15 +147,66 @@ public class ConstructionsUpdateTestData {
         var peopSlideTarget = new TestConstruction();
         const int peopSlideLength = 9;
         yield return new ConstructionsTestCase(
-            gameObjects: [peopSlideOrigin, new PeopSlide(peopSlideOrigin, peopSlideTarget, peopSlideLength), peopSlideTarget],
+            gameObjects: [
+                peopSlideOrigin,
+                new GeneralSlide(peopSlideOrigin, peopSlideTarget, peopSlideLength, GeneralSlide.SlideType.People),
+                peopSlideTarget,
+            ],
             expectedPeople: [
                 // it takes 1s for the source to start producing people, after that it should be 9 second until they arrive at target
                 // but after these initial 10 seconds, people should start coming in each second 
                 new Peop {
-                    Count = (int) ((ExecutionTimeInMs - PeopSlide.TimeToExecutePerLengthInMs * peopSlideLength)
+                    Count = (int) ((ExecutionTimeInMs - GeneralSlide.TimeToExecutePerLengthInMs * peopSlideLength)
                                    / PeopleSource.TimeToExecuteInMs),
                 },
             ]
+        );
+
+        peopSlideOrigin = new PeopleSource();
+        peopSlideTarget = new TestConstruction();
+        yield return new ConstructionsTestCase(
+            gameObjects: [
+                peopSlideOrigin,
+                new GeneralSlide(peopSlideOrigin, peopSlideTarget, peopSlideLength, GeneralSlide.SlideType.Resource),
+                peopSlideTarget,
+            ],
+            // nothing should be sliding
+            expectedPeople: [],
+            expectedInventory: []
+        );
+
+        // ResourceSlide
+        var resourceSlideOrigin = new ResourceSource(ResourceIds.IdHatchet);
+        var resourceSlideTarget = new TestConstruction();
+        const int resourceSlideLength = 7;
+        yield return new ConstructionsTestCase(
+            gameObjects: [
+                resourceSlideOrigin,
+                new GeneralSlide(resourceSlideOrigin, resourceSlideTarget, resourceSlideLength, GeneralSlide.SlideType.Resource),
+                resourceSlideTarget,
+            ],
+            expectedInventory: [
+                // it takes 1s for the source to start producing resources, after that it should be 7 second until they arrive at target
+                // but after these initial 8 seconds, resources should start coming in each second 
+                new Resource(
+                    ResourceIds.IdHatchet,
+                    (int) ((ExecutionTimeInMs - GeneralSlide.TimeToExecutePerLengthInMs * resourceSlideLength)
+                           / GeneralSlide.TimeToExecutePerLengthInMs)
+                ),
+            ]
+        );
+
+        resourceSlideOrigin = new ResourceSource(ResourceIds.IdHatchet);
+        resourceSlideTarget = new TestConstruction();
+        yield return new ConstructionsTestCase(
+            gameObjects: [
+                resourceSlideOrigin,
+                new GeneralSlide(resourceSlideOrigin, resourceSlideTarget, resourceSlideLength, GeneralSlide.SlideType.People),
+                resourceSlideTarget,
+            ],
+            // nothing should be sliding
+            expectedPeople: [],
+            expectedInventory: []
         );
     }
 }

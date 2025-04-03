@@ -9,10 +9,9 @@ public class ConstructionsExtension : IGameExtension {
     public ICollection<string> DependsOnExtensions { get; } = Array.Empty<string>();
 
     public void RegisterConstructions(IConstructionCollection constructionCollection) {
+        constructionCollection.RegisterDefault<GeneralSlide>();
         constructionCollection.RegisterDefault<PeopleSource>();
-        // TODO: implement structures with non-default constructor
-        constructionCollection.RegisterDefault<PeopSlide>();
-        // constructionCollection.RegisterDefault<ResourceSlide>();
+        constructionCollection.RegisterDefault<ResourceSource>();
         constructionCollection.RegisterDefault<RockySource>();
         constructionCollection.RegisterDefault<WoodenSource>();
     }

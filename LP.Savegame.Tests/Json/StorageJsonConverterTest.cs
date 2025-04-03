@@ -24,12 +24,12 @@ public class StorageJsonConverterTest {
 
     internal static IEnumerable<TestCaseData> CreateJsonData() {
         yield return new TestCaseData("[]", new Storage<IResource>());
-        yield return new TestCaseData("[\"123456789:3\"]",
+        yield return new TestCaseData("[\"123456789:3:::\"]",
             new Storage<IResource> {
                 new Resource("123456789", 3),
             });
 
-        yield return new TestCaseData("[\"abcdef:7\",\"ghijkl:1\"]",
+        yield return new TestCaseData("[\"abcdef:7:::\",\"ghijkl:1:::\"]",
             new Storage<IResource> {
                 new Resource("abcdef", 7),
                 new Resource("ghijkl"),
@@ -41,7 +41,7 @@ public class StorageJsonConverterTest {
                 new Peop("QWERTY"),
             });
 
-        yield return new TestCaseData("[\"ASDFG:1:::(abcdef:1)\",\"YXCVB:1:::()\"]",
+        yield return new TestCaseData("[\"ASDFG:1:::(abcdef:1:::)\",\"YXCVB:1:::()\"]",
             new Storage<IPeop> {
                 new Peop("ASDFG") {
                     Inventory = new Storage<IResource>([new Resource("abcdef")]),
@@ -52,7 +52,7 @@ public class StorageJsonConverterTest {
 
     [Test]
     [TestCaseSource(nameof(CreateJsonData))]
-    public void DeserializeWrapper<TItem>(string input, IStorage<TItem> expected)
+    public void Deserialize<TItem>(string input, IStorage<TItem> expected)
         where TItem : class, IHasId, IHasCount {
         var settings = new JsonSerializerSettings {
             TypeNameHandling = TypeNameHandling.Auto,
@@ -94,7 +94,7 @@ public class StorageJsonConverterTest {
 
     [Test]
     [TestCaseSource(nameof(CreateWrapperJsonData))]
-    public void Deserialize<TItem>(string input, Wrapper<TItem> expected)
+    public void DeserializeWrapper<TItem>(string input, Wrapper<TItem> expected)
         where TItem : class, IHasId, IHasCount {
         var settings = new JsonSerializerSettings {
             TypeNameHandling = TypeNameHandling.Auto,
@@ -111,13 +111,13 @@ public class StorageJsonConverterTest {
     }
 
     internal static IEnumerable<TestCaseData> CreateWrapperJsonData() {
-        yield return new TestCaseData("{\"Storage\":[\"abcdef:7\",\"ghijkl:1\"]}",
+        yield return new TestCaseData("{\"Storage\":[\"abcdef:7:::\",\"ghijkl:1:::\"]}",
             new Wrapper<IResource>(new Storage<IResource> {
                 new Resource("abcdef", 7),
                 new Resource("ghijkl"),
             }));
 
-        yield return new TestCaseData("{\"Storage\":[\"ASDFG:1:::(abcdef:1)\",\"YXCVB:1:::()\"]}",
+        yield return new TestCaseData("{\"Storage\":[\"ASDFG:1:::(abcdef:1:::)\",\"YXCVB:1:::()\"]}",
             new Wrapper<IPeop>(new Storage<IPeop> {
                 new Peop("ASDFG") {
                     Inventory = new Storage<IResource>([new Resource("abcdef")]),

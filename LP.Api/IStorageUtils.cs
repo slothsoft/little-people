@@ -56,13 +56,7 @@ public static class StorageUtils {
         }
 
         var elements = list.ToArray();
-        var elementIds = elements.Select(e => e.Id).Distinct().ToHashSet();
         list.Clear();
-
-        foreach (var elementId in elementIds) {
-            var element = elements.First(e => e.Id == elementId);
-            element.Count = elements.Where(e => e.Id == elementId).Sum(e => e.Count);
-            list.Add(element);
-        }
+        list.AddRange(elements);
     }
 }
