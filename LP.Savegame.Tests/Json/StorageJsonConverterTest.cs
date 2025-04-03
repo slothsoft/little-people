@@ -52,7 +52,7 @@ public class StorageJsonConverterTest {
 
     [Test]
     [TestCaseSource(nameof(CreateJsonData))]
-    public void Deserialize<TItem>(string input, IStorage<TItem> expected)
+    public void DeserializeWrapper<TItem>(string input, IStorage<TItem> expected)
         where TItem : class, IHasId, IHasCount {
         var settings = new JsonSerializerSettings {
             TypeNameHandling = TypeNameHandling.Auto,
@@ -66,5 +66,63 @@ public class StorageJsonConverterTest {
         var actual = JsonConvert.DeserializeObject<IStorage<TItem>>(input, settings);
 
         Assert.That(actual!.Stringify(), Is.EqualTo(expected.Stringify()));
+    }
+
+    public record Wrapper<TValue>(IStorage<TValue> Storage) : IHasStringify {
+        public string Stringify() {
+            return "W<" + Storage.Stringify() + ">";
+        }
+    }
+
+    [Test]
+    [TestCaseSource(nameof(CreateWrapperJsonData))]
+    public void SerializeWrapper<TItem>(string expected, Wrapper<TItem> input)
+        where TItem : class, IHasId, IHasCount {
+        var settings = new JsonSerializerSettings {
+            TypeNameHandling = TypeNameHandling.Auto,
+        };
+
+        settings.Converters.Add(new PeopJsonConverter());
+        settings.Converters.Add(new ResourceJsonConverter());
+        settings.Converters.Add(new StorageJsonConverter<IPeop>());
+        settings.Converters.Add(new StorageJsonConverter<IResource>());
+
+        var actual = JsonConvert.SerializeObject(input, settings);
+
+        Assert.That(actual, Is.EqualTo(expected));
+    }
+
+    [Test]
+    [TestCaseSource(nameof(CreateWrapperJsonData))]
+    public void Deserialize<TItem>(string input, Wrapper<TItem> expected)
+        where TItem : class, IHasId, IHasCount {
+        var settings = new JsonSerializerSettings {
+            TypeNameHandling = TypeNameHandling.Auto,
+        };
+
+        settings.Converters.Add(new PeopJsonConverter());
+        settings.Converters.Add(new ResourceJsonConverter());
+        settings.Converters.Add(new StorageJsonConverter<IPeop>());
+        settings.Converters.Add(new StorageJsonConverter<IResource>());
+
+        var actual = JsonConvert.DeserializeObject<Wrapper<TItem>>(input, settings);
+
+        Assert.That(actual!.Stringify(), Is.EqualTo(expected.Stringify()));
+    }
+
+    internal static IEnumerable<TestCaseData> CreateWrapperJsonData() {
+        yield return new TestCaseData("{\"Storage\":[\"abcdef:7\",\"ghijkl:1\"]}",
+            new Wrapper<IResource>(new Storage<IResource> {
+                new Resource("abcdef", 7),
+                new Resource("ghijkl"),
+            }));
+
+        yield return new TestCaseData("{\"Storage\":[\"ASDFG:1:::(abcdef:1)\",\"YXCVB:1:::()\"]}",
+            new Wrapper<IPeop>(new Storage<IPeop> {
+                new Peop("ASDFG") {
+                    Inventory = new Storage<IResource>([new Resource("abcdef")]),
+                },
+                new Peop("YXCVB"),
+            }));
     }
 }

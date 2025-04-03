@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5585673824582643611}
   - component: {fileID: 84578610141758521}
   - component: {fileID: 5951179876191446447}
+  - component: {fileID: 8093276400404367774}
   m_Layer: 0
   m_Name: RockySource
   m_TagString: Untagged
@@ -105,3 +106,20 @@ MonoBehaviour:
     type: 3}
   createdResource: {fileID: 6818918659577078639, guid: 1863e45dcae1f0245af4154754552ea6,
     type: 3}
+--- !u!114 &8093276400404367774
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 633609766231461671}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d005d7123728dd84faaf0027f3d9f838, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  unslicedSprite: {fileID: -8371130300471741316, guid: fae54131d3ef2e140a4cc0d2eb1c1440,
+    type: 3}
+  unslicedColliderSprite: {fileID: -3259378374341993470, guid: fae54131d3ef2e140a4cc0d2eb1c1440,
+    type: 3}
+  tileWidth: 16

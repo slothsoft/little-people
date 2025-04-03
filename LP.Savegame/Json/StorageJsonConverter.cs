@@ -10,12 +10,22 @@ internal class StorageJsonConverter<TItem> : JsonConverter<IStorage<TItem>>
         JsonSerializer serializer) {
         var jArray = JArray.Load(reader);
         var array = jArray.ToObject<TItem[]>(serializer);
-        return array == null ? new Storage<TItem>() : new Storage<TItem>(array);
+        var result = existingValue ?? new Storage<TItem>();
+        if (array != null) {
+            result.AddRange(array);
+        }
+
+        return result;
     }
 
-    public override bool CanWrite => false;
-
     public override void WriteJson(JsonWriter writer, IStorage<TItem>? value, JsonSerializer serializer) {
-        throw new NotSupportedException("Cannot write with this instance of converter (=> default collection coverter)!");
+        writer.WriteStartArray();
+        if (value != null) {
+            foreach (var item in value) {
+                serializer.Serialize(writer, item, typeof(TItem));
+            }
+        }
+
+        writer.WriteEndArray();
     }
 }

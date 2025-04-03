@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2548219387962418136}
   - component: {fileID: 1485453228065787394}
   - component: {fileID: 9117341698727656531}
+  - component: {fileID: -7090443986059793782}
   m_Layer: 0
   m_Name: WoodenSource
   m_TagString: Untagged
@@ -105,3 +106,20 @@ MonoBehaviour:
     type: 3}
   createdResource: {fileID: 6818918659577078639, guid: 1863e45dcae1f0245af4154754552ea6,
     type: 3}
+--- !u!114 &-7090443986059793782
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4697825747106738900}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d005d7123728dd84faaf0027f3d9f838, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  unslicedSprite: {fileID: 6681608383755471874, guid: 8f223aa2217a5f94a9bc73aa1dd11a91,
+    type: 3}
+  unslicedColliderSprite: {fileID: 5141768064782418611, guid: 8f223aa2217a5f94a9bc73aa1dd11a91,
+    type: 3}
+  tileWidth: 16

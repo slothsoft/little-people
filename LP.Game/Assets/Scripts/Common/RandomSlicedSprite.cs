@@ -1,7 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using Assets.Scripts;
+using LP;
+using LP.Services;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -22,6 +25,15 @@ public class RandomSlicedSprite : MonoBehaviour {
 
         if (unslicedColliderSprite != null) {
             CreateColliderComponent(indexToTake);
+        }
+
+        var asd = AppDomain.CurrentDomain
+            .GetReferencedAssemblies(GetType().Assembly, namePredicate: (Func<AssemblyName, bool>) (name => name.FullName.StartsWith("LP")))
+            .SelectMany<Assembly, Type>((Func<Assembly, IEnumerable<Type>>) (a => (IEnumerable<Type>) a.GetTypes()))
+            .Where<Type>((Func<Type, bool>) (t => typeof(IGameExtension).IsAssignableFrom(t) && (object) t != null && !t.IsInterface && !t.IsAbstract))
+            .Select<Type, IGameExtension>((Func<Type, IGameExtension>) (t => (IGameExtension) Activator.CreateInstance(t))).ToArray<IGameExtension>();
+        foreach (var construction in new GameContext(GetType().Assembly).Constructions.FindAll()) {
+         print("construction " + construction?.Id + $" ({construction})");   
         }
     }
 
