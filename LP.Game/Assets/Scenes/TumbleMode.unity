@@ -271,12 +271,12 @@ PrefabInstance:
     - target: {fileID: 283083437788056945, guid: b8fb856e7a1b3f54d8ce9aadfc7f791f,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.1367245
+      value: 4.14
       objectReference: {fileID: 0}
     - target: {fileID: 283083437788056945, guid: b8fb856e7a1b3f54d8ce9aadfc7f791f,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 5.5385523
+      value: 4.37
       objectReference: {fileID: 0}
     - target: {fileID: 283083437788056945, guid: b8fb856e7a1b3f54d8ce9aadfc7f791f,
         type: 3}
@@ -339,12 +339,12 @@ PrefabInstance:
     - target: {fileID: 5585673824582643611, guid: 13ba24e28e58aef4c8314d69cc1541b6,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3.5122728
+      value: 3.31
       objectReference: {fileID: 0}
     - target: {fileID: 5585673824582643611, guid: 13ba24e28e58aef4c8314d69cc1541b6,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 6.30177
+      value: 6.31
       objectReference: {fileID: 0}
     - target: {fileID: 5585673824582643611, guid: 13ba24e28e58aef4c8314d69cc1541b6,
         type: 3}
@@ -3604,47 +3604,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 4617500179725929823, guid: f668c9598b32b714897db07ead538527,
-        type: 3}
-      propertyPath: m_SpriteTilingProperty.newSize.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 4617500179725929823, guid: f668c9598b32b714897db07ead538527,
-        type: 3}
-      propertyPath: m_SpriteTilingProperty.newSize.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 4617500179725929823, guid: f668c9598b32b714897db07ead538527,
-        type: 3}
-      propertyPath: m_SpriteTilingProperty.oldSize.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 4617500179725929823, guid: f668c9598b32b714897db07ead538527,
-        type: 3}
-      propertyPath: m_SpriteTilingProperty.oldSize.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 6818918659577078609, guid: f668c9598b32b714897db07ead538527,
-        type: 3}
-      propertyPath: m_Size.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 6818918659577078609, guid: f668c9598b32b714897db07ead538527,
-        type: 3}
-      propertyPath: m_Size.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 6818918659577078609, guid: f668c9598b32b714897db07ead538527,
-        type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 21300000, guid: b1de61cb591de65438a484b4db887f16,
-        type: 3}
-    - target: {fileID: 6818918659577078609, guid: f668c9598b32b714897db07ead538527,
-        type: 3}
-      propertyPath: m_WasSpriteAssigned
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 6818918659577078610, guid: f668c9598b32b714897db07ead538527,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -3716,12 +3675,12 @@ PrefabInstance:
     - target: {fileID: 2548219387962418136, guid: b1f5d415b6df1d241ba0fc711e7984e0,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.8305593
+      value: 4.66
       objectReference: {fileID: 0}
     - target: {fileID: 2548219387962418136, guid: b1f5d415b6df1d241ba0fc711e7984e0,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 6.9956055
+      value: 5.39
       objectReference: {fileID: 0}
     - target: {fileID: 2548219387962418136, guid: b1f5d415b6df1d241ba0fc711e7984e0,
         type: 3}

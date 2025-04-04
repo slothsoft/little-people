@@ -102,10 +102,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90b5acafcc9a643498b520a6b0e97711, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  createdPeop: {fileID: 6818918659577078639, guid: f668c9598b32b714897db07ead538527,
-    type: 3}
-  createdResource: {fileID: 6818918659577078639, guid: 1863e45dcae1f0245af4154754552ea6,
-    type: 3}
+  Id: slothsoft.rocky-source
 --- !u!114 &8093276400404367774
 MonoBehaviour:
   m_ObjectHideFlags: 0

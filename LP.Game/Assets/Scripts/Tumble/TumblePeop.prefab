@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 4617500179725929823}
   - component: {fileID: -4805859096978840840}
   m_Layer: 0
-  m_Name: TumblerPeop
+  m_Name: TumblePeop
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

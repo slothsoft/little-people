@@ -10,7 +10,11 @@ public class ConstructionsExtension : IGameExtension {
 
     public void RegisterConstructions(IConstructionCollection constructionCollection) {
         constructionCollection.RegisterDefault<GeneralSlide>();
-        constructionCollection.RegisterDefault<PeopleSource>();
+        constructionCollection.RegisterDefault<PeopleSource>(new ConstructionConfig {
+            ConsumesPeople = false,
+            ProducesPeople = true,
+        });
+
         constructionCollection.RegisterDefault<ResourceSource>();
         constructionCollection.RegisterDefault<RockySource>();
         constructionCollection.RegisterDefault<WoodenSource>();
