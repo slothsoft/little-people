@@ -130,7 +130,7 @@ namespace LP.Game.Common {
         }
         
         private SpriteRenderer GetOrCreateGameObject(int x, int y, int biomIndex) {
-            var position = new Vector3Int(x, y, biomIndex);
+            var position = new Vector3Int(x, y, biomIndex - 100);
             if (spriteRenderers.TryGetValue(position, out var existing)) {
                 return existing;
             }
@@ -142,7 +142,9 @@ namespace LP.Game.Common {
                     position = position,
                 },
             };
-            return objToSpawn.AddComponent<SpriteRenderer>();
+            var result = objToSpawn.AddComponent<SpriteRenderer>();
+            spriteRenderers.Add(position, result);
+            return result;
         }
 
         private bool HasTileFor(ITileVisualizer visualizer, Vector3Int position) {
