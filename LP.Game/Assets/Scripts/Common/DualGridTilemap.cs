@@ -130,7 +130,7 @@ namespace LP.Game.Common {
         }
         
         private SpriteRenderer GetOrCreateGameObject(int x, int y, int biomIndex) {
-            var position = new Vector3Int(x, y, biomIndex - 100);
+            var position = new Vector3Int(x, y, biomIndex);
             if (spriteRenderers.TryGetValue(position, out var existing)) {
                 return existing;
             }
