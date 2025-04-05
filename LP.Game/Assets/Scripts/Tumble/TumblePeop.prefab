@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 6818918659577078610}
   - component: {fileID: 6818918659577078609}
   - component: {fileID: -6427725141565030777}
-  - component: {fileID: 4617500179725929823}
   - component: {fileID: -4805859096978840840}
+  - component: {fileID: 8377892793610004984}
   m_Layer: 0
   m_Name: TumblePeop
   m_TagString: Untagged
@@ -117,7 +117,19 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!60 &4617500179725929823
+--- !u!114 &-4805859096978840840
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6818918659577078639}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06acdda6a171f63458abbaf05e0a2664, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!60 &8377892793610004984
 PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -163,22 +175,12 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -0.0017029196, y: 0.041433666}
-      - {x: -0.039065924, y: -0.025663378}
-      - {x: -0.020247849, y: -0.040477883}
-      - {x: 0.022530215, y: -0.03967956}
-      - {x: 0.037197776, y: -0.02447916}
-      - {x: -0.00035743788, y: 0.04095578}
+    - - {x: -0.12538287, y: 0.06212043}
+      - {x: -0.18784443, y: -0.19519666}
+      - {x: -0.19060688, y: -0.19629373}
+      - {x: -0.0056929435, y: -0.2539938}
+      - {x: 0.18922566, y: -0.19629374}
+      - {x: 0.12588377, y: 0.063493334}
+      - {x: -0.00050196005, y: 0.20160279}
+      - {x: 0.0019161105, y: 0.19987659}
   m_UseDelaunayMesh: 0
---- !u!114 &-4805859096978840840
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6818918659577078639}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 06acdda6a171f63458abbaf05e0a2664, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 

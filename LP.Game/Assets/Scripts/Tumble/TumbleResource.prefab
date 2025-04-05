@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 6818918659577078610}
   - component: {fileID: 6818918659577078609}
   - component: {fileID: -6427725141565030777}
-  - component: {fileID: 7818973727737399535}
   - component: {fileID: 6549965335182973845}
+  - component: {fileID: 5849232295120189860}
   m_Layer: 0
   m_Name: TumbleResource
   m_TagString: Untagged
@@ -117,8 +117,20 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!68 &7818973727737399535
-EdgeCollider2D:
+--- !u!114 &6549965335182973845
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6818918659577078639}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 251bb0a0456ea8045bbfd5842c44c337, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!60 &5849232295120189860
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -152,30 +164,23 @@ EdgeCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_EdgeRadius: 0
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.4375, y: 0.4375}
+    newSize: {x: 0.4375, y: 0.4375}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   m_Points:
-  - {x: -0.03235087, y: -0.021268398}
-  - {x: -0.032705553, y: 0.020033063}
-  - {x: -0.02194479, y: 0.03211111}
-  - {x: 0.02146051, y: 0.032764696}
-  - {x: 0.03286814, y: 0.020996124}
-  - {x: 0.03288994, y: -0.022852656}
-  - {x: 0.021840675, y: -0.03144008}
-  - {x: -0.020526338, y: -0.032347694}
-  - {x: -0.0320435, y: -0.021685425}
-  m_AdjacentStartPoint: {x: 0, y: 0}
-  m_AdjacentEndPoint: {x: 0, y: 0}
-  m_UseAdjacentStartPoint: 0
-  m_UseAdjacentEndPoint: 0
---- !u!114 &6549965335182973845
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6818918659577078639}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 251bb0a0456ea8045bbfd5842c44c337, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+    m_Paths:
+    - - {x: -0.0028779844, y: 0.21706317}
+      - {x: -0.15749085, y: 0.15964954}
+      - {x: -0.2186893, y: -0.0007612938}
+      - {x: -0.16099136, y: -0.15785863}
+      - {x: -0.004729856, y: -0.21875}
+      - {x: 0.15924107, y: -0.15785864}
+      - {x: 0.20999867, y: 0.004586342}
+      - {x: 0.15924107, y: 0.16323142}
+  m_UseDelaunayMesh: 0
