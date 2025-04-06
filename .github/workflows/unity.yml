@@ -52,7 +52,6 @@ jobs:
         with:
           githubToken: ${{ secrets.GITHUB_TOKEN }}
           projectPath: ./LP.Game/
-          customImage: ubuntu-6000.0.45f1-windows-mono-3.1.0
 
       # for additional parameters, see https://game.ci/docs/github/builder/
       - name: 🏗️ Build
@@ -63,7 +62,6 @@ jobs:
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         with:
           projectPath: ./LP.Game/
-          customImage: ubuntu-6000.0.45f1-windows-mono-3.1.0
           targetPlatform: StandaloneWindows64
           allowDirtyBuild: true
 
