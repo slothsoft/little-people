@@ -36,6 +36,7 @@ namespace LP.Game.Common.Tests {
         [Test]
         public void TestNeighborsToTileIndex15() => TestNeighborsToTileIndex("\u2580\u2591", 15);
 
+        // Overview index => four parts of tile
         // ┌───────┬───────┬───────┬───────┐
         // │  0 ▄░ │  1 ░█ │  2 █▄ │  3 ▄▄ │
         // ├───────┼───────┼───────┼───────┤

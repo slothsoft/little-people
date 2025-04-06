@@ -1,3 +1,4 @@
+using LP.Game.Tests.Tests;
 using NUnit.Framework;
 using UnityEngine;
 
@@ -43,6 +44,7 @@ namespace LP.Game.Bioms.Tests {
        [Test]
        public void TestTileRect15() => TestTileRect(15, new Rect(3 * TileWidth, 2 * TileHeight, TileWidth, TileHeight));
         
+        // Overview of index => coordinates 
         // ┌────────┬────────┬────────┬────────┐
         // │  0 0|3 │  1 1|3 │  2 2|3 │  3 3|3 │
         // ├────────┼────────┼────────┼────────┤
@@ -53,10 +55,10 @@ namespace LP.Game.Bioms.Tests {
         // │ 12 0|0 │ 13 1|0 │ 14 2|0 │ 15 3|0 │
         // └────────┴────────┴────────┴────────┘
         private static void TestTileRect(int tileIndex, Rect expectedRect) {
-            var visualizer = new BiomTileVisualizer {
-                tileWidth = TileWidth,
-                tileHeight = TileHeight,
-            };
+            var visualizer = MonoBehaviorFactory.Create<BiomTileVisualizer>();
+            visualizer.tileWidth = TileWidth;
+            visualizer.tileHeight = TileHeight;
+
             var actualRect = visualizer.CreateTileRect(tileIndex, TileWidth * TilesPerWidth, TileHeight * TilesPerHeight);
             Assert.AreEqual(expectedRect, actualRect);
         }
