@@ -5,8 +5,8 @@ public class WoodenSource : AbstractResourceSource {
     public const long TimeForLogInMs = 1500;
 
     public WoodenSource() : base(
-        new ResourceSourceRecipe(ResourceIds.IdLog, TimeForLogInMs, ResourceIds.IdHatchet),
-        new ResourceSourceRecipe(ResourceIds.IdBranch, TimeForBranchInMs)
+        CreateRecipe(ResourceIds.IdLog, TimeForLogInMs, ResourceIds.IdHatchet),
+        CreateRecipe(ResourceIds.IdBranch, TimeForBranchInMs)
     ) {
     }
 }

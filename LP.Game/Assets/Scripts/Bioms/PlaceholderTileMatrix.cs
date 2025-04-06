@@ -31,7 +31,11 @@ public class PlaceholderTileMatrix : MonoBehaviour, DualGridTilemap.ITileMatrix 
         if (placeholder == null) return null;
 
         var placeholderIndex = Array.IndexOf(placeholders, placeholder);
-        var biom = Biom.All.Single(b => b.Ordinal == placeholderIndex);
+        var biom = Biom.All.SingleOrDefault(b => b.Ordinal == placeholderIndex);
+        if (biom.Id == null) {
+            print($"[{nameof(PlaceholderTileMatrix)}] Could not find biom of placeholder {placeholderIndex}: {string.Join(", ",Biom.All.Select(b => b.Id + ':' + b.Ordinal))} ");
+            biom = Biom.All.First();
+        }
         var kind = TileKind.Nothing;
         return (biom, kind);
     }

@@ -48,10 +48,10 @@ public static class ConstructionUtils {
         return gameObjectsWithOriginsAndTargets.UpdateAsync(new UpdateContext(gameObjectsWithOriginsAndTargets), timePassedInMs);
     }
 
-    internal static async Task UpdateAsync(this ICollection<IConstruction> gameObjects, IUpdateContext context, long timePassedInMs) {
-        // update the time of all the people 
-        foreach (var peop in gameObjects.FetchPeople()) {
-            peop.TimeLeftToSimulate = timePassedInMs;
+    private static async Task UpdateAsync(this ICollection<IConstruction> gameObjects, IUpdateContext context, long timePassedInMs) {
+        // update the time of all the slidables 
+        foreach (var slidable in gameObjects.FetchPeople().OfType<ISlidable>().Concat(gameObjects.FetchInventory())) {
+            slidable.TimeLeftToSimulate = timePassedInMs;
         }
 
         // now update all game objects themselves
@@ -60,8 +60,8 @@ public static class ConstructionUtils {
         }
 
         // reset time of all people
-        foreach (var peop in gameObjects.FetchPeople()) {
-            peop.TimeLeftToSimulate = null;
+        foreach (var slidable in gameObjects.FetchPeople().OfType<ISlidable>().Concat(gameObjects.FetchInventory())) {
+            slidable.TimeLeftToSimulate = null;
         }
 
         // merge inventories and people to remove unused objects
@@ -73,6 +73,10 @@ public static class ConstructionUtils {
 
     public static IEnumerable<IPeop> FetchPeople(this IEnumerable<IConstruction> gameObjects) {
         return gameObjects.SelectMany(p => p.People);
+    }
+
+    public static IEnumerable<IResource> FetchInventory(this IEnumerable<IConstruction> gameObjects) {
+        return gameObjects.SelectMany(p => p.Inventory);
     }
 
     public static IEnumerable<IConstruction> FetchOrigins(this IEnumerable<IConstruction> gameObjects) {
@@ -90,11 +94,16 @@ public static class ConstructionUtils {
     }
 
     public static void MovePeopleTo(this IConstruction origin, IConstruction target) {
-        foreach (var peop in origin.People) {
-            peop.CurrentProgress = 0;
-            target.People.Add(peop);
+        target.People.MoveTo(origin.People);
+    }
+
+    public static void MoveTo<TValue>(this IStorage<TValue> origin, IStorage<TValue> target)
+        where TValue : class, ISlidable {
+        foreach (var value in origin) {
+            value.CurrentProgress = 0;
+            target.Add(value);
         }
 
-        origin.People.Clear();
+        origin.Clear();
     }
 }

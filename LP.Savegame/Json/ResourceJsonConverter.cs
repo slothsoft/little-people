@@ -4,14 +4,11 @@ namespace LP.Savegame;
 
 internal class ResourceJsonConverter : JsonConverter<IResource> {
 
-    private const char Separator = ':';
-
     public override IResource? ReadJson(JsonReader reader, Type objectType, IResource? existingValue, bool hasExistingValue, JsonSerializer serializer) {
-        var split = reader.Value!.ToString()!.Split(Separator);
-        return new Resource(split[0], int.Parse(split[1]));
+        return reader.Value?.ToString().ResourceFromJson();
     }
 
-    public override void WriteJson(JsonWriter writer, IResource? value, JsonSerializer serializer) {
-        writer.WriteValue(value!.ToJson());
+    public override void WriteJson(JsonWriter writer, IResource? resource, JsonSerializer serializer) {
+        writer.WriteValue(resource?.ToJson());
     }
 }

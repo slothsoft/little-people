@@ -142,7 +142,9 @@ namespace LP.Game.Common {
                     position = position,
                 },
             };
-            return objToSpawn.AddComponent<SpriteRenderer>();
+            var result = objToSpawn.AddComponent<SpriteRenderer>();
+            spriteRenderers.Add(position, result);
+            return result;
         }
 
         private bool HasTileFor(ITileVisualizer visualizer, Vector3Int position) {

@@ -14,7 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_GroupName: Default Local Group
   m_GUID: b835a7af687f80a459a26b14bd67fba6
-  m_SerializeEntries: []
+  m_SerializeEntries:
+  - m_GUID: 1863e45dcae1f0245af4154754552ea6
+    m_Address: Assets/Scripts/Tumble/TumbleResource.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f668c9598b32b714897db07ead538527
+    m_Address: Assets/Scripts/Tumble/TumblePeop.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: b249478045b7c49499b1c6c9f87b1ed7, type: 2}
   m_SchemaSet:

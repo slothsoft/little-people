@@ -1,4 +1,4 @@
 namespace LP;
 
-public partial interface IResource : IHasIdAndCount {
+public interface IResource : IHasIdAndCount, ISlidable {
 }

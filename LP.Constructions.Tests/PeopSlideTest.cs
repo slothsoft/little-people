@@ -7,18 +7,18 @@ public class PeopSlideTest {
 
     private TestConstruction _origin;
     private TestConstruction _target;
-    private PeopSlide _classUnderTest;
+    private GeneralSlide _classUnderTest;
 
     [SetUp]
     public void SetUp() {
         _origin = new TestConstruction();
         _target = new TestConstruction();
-        _classUnderTest = new PeopSlide(_origin, _target, Length);
+        _classUnderTest = new GeneralSlide(_origin, _target, Length);
     }
 
     [Test]
     public void UpdateNoOriginNoTarget() {
-        _classUnderTest.Update(Length * PeopSlide.TimeToExecutePerLengthInMs);
+        _classUnderTest.Update(Length * GeneralSlide.TimeToExecutePerLengthInMs);
 
         Assert.Multiple(() => {
             Assert.That(_classUnderTest.People, Is.Empty);
@@ -48,7 +48,7 @@ public class PeopSlideTest {
     public void UpdateHalfWithOriginNoTarget() {
         var peop = new Peop();
         _origin.People.Add(peop);
-        _classUnderTest.Update(Length * PeopSlide.TimeToExecutePerLengthInMs / 2);
+        _classUnderTest.Update(Length * GeneralSlide.TimeToExecutePerLengthInMs / 2);
 
         Assert.Multiple(() => {
             Assert.That(_classUnderTest.People.CountElements(), Is.EqualTo(1));
@@ -66,8 +66,8 @@ public class PeopSlideTest {
     public void UpdateTwoHalfsWithOriginNoTarget() {
         var peop = new Peop();
         _origin.People.Add(peop);
-        _classUnderTest.Update(Length * PeopSlide.TimeToExecutePerLengthInMs / 2);
-        _classUnderTest.Update(Length * PeopSlide.TimeToExecutePerLengthInMs / 2);
+        _classUnderTest.Update(Length * GeneralSlide.TimeToExecutePerLengthInMs / 2);
+        _classUnderTest.Update(Length * GeneralSlide.TimeToExecutePerLengthInMs / 2);
 
         Assert.Multiple(() => {
             Assert.That(_target.People.CountElements(), Is.EqualTo(1));
@@ -96,7 +96,7 @@ public class PeopSlideTest {
             Assert.That(_target.People.CountElements(), Is.EqualTo(1));
         });
 
-        _classUnderTest.Update(Length * PeopSlide.TimeToExecutePerLengthInMs / 2);
+        _classUnderTest.Update(Length * GeneralSlide.TimeToExecutePerLengthInMs / 2);
 
         Assert.Multiple(() => {
             Assert.That(_origin.People, Is.Empty);
@@ -116,7 +116,7 @@ public class PeopSlideTest {
         var oPeop2 = new Peop {Inventory = new Resource(Guid.NewGuid().ToString()).InStorage<IResource>()};
         _origin.People.Add(oPeop2);
 
-        _classUnderTest.Update(Length * PeopSlide.TimeToExecutePerLengthInMs / 2);
+        _classUnderTest.Update(Length * GeneralSlide.TimeToExecutePerLengthInMs / 2);
 
         Assert.Multiple(() => {
             Assert.That(_origin.People, Is.Empty);

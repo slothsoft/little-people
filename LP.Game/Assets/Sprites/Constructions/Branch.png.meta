@@ -36,7 +36,7 @@ TextureImporter:
     heightScale: 0.25
     normalMapFilter: 0
     flipGreenChannel: 0
-  isReadable: 0
+  isReadable: 1
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
   vTOnly: 0
@@ -58,7 +58,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -116,9 +116,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 15
-        width: 33
-        height: 17
+        y: 16
+        width: 48
+        height: 16
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +137,10 @@ TextureImporter:
       name: Branch_1
       rect:
         serializedVersion: 2
-        x: 34
-        y: 19
-        width: 13
-        height: 13
+        x: 0
+        y: 0
+        width: 48
+        height: 16
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -151,72 +151,6 @@ TextureImporter:
       bones: []
       spriteID: d7c344a78cdd69fa0800000000000000
       internalID: -5794200017451074435
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Branch_2
-      rect:
-        serializedVersion: 2
-        x: 27
-        y: 7
-        width: 6
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6884d5c0abe9c60f0800000000000000
-      internalID: -1122347685213550458
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Branch_3
-      rect:
-        serializedVersion: 2
-        x: 40
-        y: 10
-        width: 7
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7d2def4617ef5c040800000000000000
-      internalID: 4667416351818568407
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Branch_4
-      rect:
-        serializedVersion: 2
-        x: 1
-        y: 0
-        width: 7
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f58ce215c0c6a1770800000000000000
-      internalID: 8582290840065329247
       vertices: []
       indices: 
       edges: []
@@ -237,9 +171,6 @@ TextureImporter:
     nameFileIdTable:
       Branch_0: 9188993890971629821
       Branch_1: -5794200017451074435
-      Branch_2: -1122347685213550458
-      Branch_3: 4667416351818568407
-      Branch_4: 8582290840065329247
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

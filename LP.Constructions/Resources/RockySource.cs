@@ -5,8 +5,8 @@ public class RockySource : AbstractResourceSource {
     public const long TimeForBlockInMs = 2000;
 
     public RockySource() : base(
-        new ResourceSourceRecipe(ResourceIds.IdBlock, TimeForBlockInMs, ResourceIds.IdPickaxe),
-        new ResourceSourceRecipe(ResourceIds.IdStone, TimeForStoneInMs)
+        CreateRecipe(ResourceIds.IdBlock, TimeForBlockInMs, ResourceIds.IdPickaxe),
+        CreateRecipe(ResourceIds.IdStone, TimeForStoneInMs)
     ) {
     }
 }

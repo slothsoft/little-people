@@ -1,6 +1,4 @@
 namespace LP;
 
-public interface IPeop : IHasIdAndCount, IHasInventory, IHasStringify {
-    public long? TimeLeftToSimulate { get; set; }
-    public long? CurrentProgress { get; set; }
+public interface IPeop : IHasIdAndCount, IHasInventory, IHasStringify, ISlidable {
 }
