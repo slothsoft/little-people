@@ -63,6 +63,7 @@ jobs:
         with:
           projectPath: ./LP.Game/
           targetPlatform: StandaloneWindows64
+          allowDirtyBuild: true
 
       - name: 🎁 Upload
         uses: actions/upload-artifact@v4
