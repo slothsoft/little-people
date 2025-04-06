@@ -17,7 +17,8 @@ permissions:
   pull-requests: write
 
 jobs:
-  build:
+  test:
+    name: Test 🧪
     runs-on: ubuntu-latest
     steps:
       - name: ✈️ Checkout
@@ -50,8 +51,34 @@ jobs:
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         with:
+          testMode: 'playmode'
           githubToken: ${{ secrets.GITHUB_TOKEN }}
-          projectPath: ./LP.Game/
+  
+  build:
+    name: ✨ Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: ✈️ Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: 💾 Cache
+        uses: actions/cache@v3
+        with:
+          path: LP.Game/Library
+          key: Library-${{ hashFiles('LP.Game/Assets/**', 'LP.Game/Packages/**', 'LP.Game/ProjectSettings/**') }}
+          restore-keys: |
+            Library-
+      
+      # we need to download the core DLLs to make this build work
+      - name: 🎁 Download DLLs
+        uses: actions/download-artifact@v4
+        with:
+          name: core-dlls
+          path: LP.Game/Assets/CoreDLLs/
+          run-id: ${{ github.event.inputs.run-id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
 
       # for additional parameters, see https://game.ci/docs/github/builder/
       - name: 🏗️ Build
