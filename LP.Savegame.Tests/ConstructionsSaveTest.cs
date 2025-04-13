@@ -13,7 +13,7 @@ public class ConstructionsSaveTest {
     [TestCaseSource(nameof(CreatePipelineData))]
     [TestCaseSource(nameof(CreateConstructionsData))]
     public void SaveAndLoadFromMemory(string displayName, ICollection<IConstruction> gameObjects, ICollection<IPeop>? expectedPeople,
-        ICollection<IResource>? expectedInventory) {
+        ICollection<IResource>? expectedInventory, ICollection<IResource>? expectedPlayerInventory) {
         // prepare
         var saveAtTime = Random.Next(0, ExecutionTimeInMs);
         Console.WriteLine($"{displayName}: seed={Seed}, saveAtTime={saveAtTime}/{ExecutionTimeInMs} ({(int) (saveAtTime * 100.0 / ExecutionTimeInMs)}%)");

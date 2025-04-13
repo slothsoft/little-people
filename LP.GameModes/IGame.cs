@@ -7,5 +7,7 @@ public interface IGame<TBoard> where TBoard : IBoard {
 
     TBoard Board { get; }
 
+    IPlayer Player { get; }
+
     Task UpdateAsync(float timePassedInSecs);
 }

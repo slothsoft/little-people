@@ -15,7 +15,7 @@ public class ConstructionsUpdateTest {
     [TestCaseSource(nameof(CreatePipelineData))]
     [TestCaseSource(nameof(CreateConstructionsData))]
     public void OneGiantStep(string displayName, ICollection<IConstruction> gameObjects, ICollection<IPeop>? expectedPeople,
-        ICollection<IResource>? expectedInventory) {
+        ICollection<IResource>? expectedInventory, ICollection<IResource>? expectedPlayerInventory) {
         // prepare
         Console.WriteLine(displayName);
         var origin = gameObjects.First();
@@ -57,7 +57,7 @@ public class ConstructionsUpdateTest {
     [TestCaseSource(nameof(CreatePipelineData))]
     [TestCaseSource(nameof(CreateConstructionsData))]
     public void TwoLargeStep(string displayName, ICollection<IConstruction> gameObjects, ICollection<IPeop>? expectedPeople,
-        ICollection<IResource>? expectedInventory) {
+        ICollection<IResource>? expectedInventory, ICollection<IResource>? expectedPlayerInventory) {
         // prepare
         Console.WriteLine(displayName);
         var origin = gameObjects.First();
@@ -77,7 +77,7 @@ public class ConstructionsUpdateTest {
     [TestCaseSource(nameof(CreatePipelineData))]
     [TestCaseSource(nameof(CreateConstructionsData))]
     public void HundredBigSteps(string displayName, ICollection<IConstruction> gameObjects, ICollection<IPeop>? expectedPeople,
-        ICollection<IResource>? expectedInventory) {
+        ICollection<IResource>? expectedInventory, ICollection<IResource>? expectedPlayerInventory) {
         // prepare
         Console.WriteLine(displayName);
         var origin = gameObjects.First();
@@ -97,7 +97,7 @@ public class ConstructionsUpdateTest {
     [TestCaseSource(nameof(CreatePipelineData))]
     [TestCaseSource(nameof(CreateConstructionsData))]
     public void ManySmallSteps(string displayName, ICollection<IConstruction> gameObjects, ICollection<IPeop>? expectedPeople,
-        ICollection<IResource>? expectedInventory) {
+        ICollection<IResource>? expectedInventory, ICollection<IResource>? expectedPlayerInventory) {
         // prepare
         Console.WriteLine(displayName);
         var origin = gameObjects.First();

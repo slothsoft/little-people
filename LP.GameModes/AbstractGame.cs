@@ -5,11 +5,13 @@ namespace LP.GameModes;
 /// board or which mode to play.
 /// </summary>
 /// <typeparam name="TBoard"></typeparam>
-public class AbstractGame<TBoard> : IGame<TBoard> where TBoard : IBoard, new() {
+public class AbstractGame<TBoard> : IGame<TBoard>, IUpdateContext where TBoard : IBoard, new() {
 
     public TBoard Board { get; } = new();
+    public IPlayer Player { get; } = new Player();
+    public IEnumerable<IConstruction> GameObjects => Board.FindAllConstructions();
 
     public async Task UpdateAsync(float timePassedInSecs) {
-        await Board.FindAllConstructions().UpdateAsync((long) (timePassedInSecs * 1000));
+        await GameObjects.ToArray().UpdateAsync(this, (long) (timePassedInSecs * 1000));
     }
 }

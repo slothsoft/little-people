@@ -175,7 +175,7 @@ public class ConstructionsUpdateTestData {
             expectedInventory: []
         );
 
-        // ResourceSlide
+        // ResourceSlide - resources only
         var resourceSlideOrigin = new ResourceSource(ResourceIds.IdHatchet);
         var resourceSlideTarget = new TestConstruction();
         const int resourceSlideLength = 7;
@@ -196,6 +196,7 @@ public class ConstructionsUpdateTestData {
             ]
         );
 
+        // ResourceSlide - people only
         resourceSlideOrigin = new ResourceSource(ResourceIds.IdHatchet);
         resourceSlideTarget = new TestConstruction();
         yield return new ConstructionsTestCase(
@@ -208,6 +209,24 @@ public class ConstructionsUpdateTestData {
             expectedPeople: [],
             expectedInventory: []
         );
+
+        // Warehouse
+        resourceSlideOrigin = new ResourceSource(ResourceIds.IdBlock);
+        var warehouse = new Warehouse();
+        yield return new ConstructionsTestCase(
+            gameObjects: [
+                resourceSlideOrigin,
+                new GeneralSlide(resourceSlideOrigin, warehouse, 0, GeneralSlide.SlideType.Resource),
+                warehouse,
+            ],
+            expectedPlayerInventory: [
+                // the ResourceSource produces resources, the slide's length is 0 so it takes no time to move
+                new Resource(
+                    ResourceIds.IdBlock,
+                    (int) (ExecutionTimeInMs / GeneralSlide.TimeToExecutePerLengthInMs)
+                ),
+            ]
+        );
     }
 }
 
@@ -215,13 +234,19 @@ public class ConstructionsTestCase(
     ICollection<IConstruction> gameObjects,
     ICollection<IPeop>? expectedPeople = null,
     ICollection<IResource>? expectedInventory = null,
+    ICollection<IResource>? expectedPlayerInventory = null,
     string? displayName = null)
-    : TestCaseData(displayName ?? gameObjects.Stringify(o => o.GetType().Name, " -> "), gameObjects, expectedPeople, expectedInventory) {
+    : TestCaseData(displayName ?? gameObjects.Stringify(o => o.GetType().Name, " -> "),
+        gameObjects,
+        expectedPeople,
+        expectedInventory,
+        expectedPlayerInventory) {
     public ConstructionsTestCase(IConstruction construction, ICollection<IPeop>? expectedPeople = null, ICollection<IResource>? expectedInventory = null,
-        string? displayName = null)
+        ICollection<IResource>? expectedPlayerInventory = null, string? displayName = null)
         : this([construction],
             expectedPeople,
             expectedInventory,
+            expectedPlayerInventory,
             displayName ?? construction.GetType().Name) {
     }
 }

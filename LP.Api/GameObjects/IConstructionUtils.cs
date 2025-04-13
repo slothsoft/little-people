@@ -2,11 +2,11 @@ namespace LP;
 
 public static class ConstructionUtils {
     public static Task UpdateSelfAsync(this IConstruction construction, long timePassedInMs) {
-        return construction.UpdateSelfAsync(new UpdateContext([construction]), timePassedInMs);
+        return construction.UpdateSelfAsync(new UpdateContext([construction], new Player()), timePassedInMs);
     }
 
     public static void UpdateSelf(this IConstruction construction, long timePassedInMs) {
-        construction.UpdateSelf(new UpdateContext([construction]), timePassedInMs);
+        construction.UpdateSelf(new UpdateContext([construction], new Player()), timePassedInMs);
     }
 
     public static void UpdateSelf(this IConstruction construction, IUpdateContext context, long timePassedInMs) {
@@ -45,10 +45,14 @@ public static class ConstructionUtils {
                 .Concat(gameObjectsArray.FetchTargets())
                 .Distinct().ToArray();
 
-        return gameObjectsWithOriginsAndTargets.UpdateAsync(new UpdateContext(gameObjectsWithOriginsAndTargets), timePassedInMs);
+        return gameObjectsWithOriginsAndTargets.UpdateAsync(new UpdateContext(gameObjectsWithOriginsAndTargets, new Player()), timePassedInMs);
     }
 
-    private static async Task UpdateAsync(this ICollection<IConstruction> gameObjects, IUpdateContext context, long timePassedInMs) {
+    public static Task UpdateAsync(this IConstruction gameObject, IUpdateContext context, long timePassedInMs) {
+        return new List<IConstruction> {gameObject}.UpdateAsync(context, timePassedInMs);
+    }
+
+    public static async Task UpdateAsync(this ICollection<IConstruction> gameObjects, IUpdateContext context, long timePassedInMs) {
         // update the time of all the slidables 
         foreach (var slidable in gameObjects.FetchPeople().OfType<ISlidable>().Concat(gameObjects.FetchInventory())) {
             slidable.TimeLeftToSimulate = timePassedInMs;
@@ -69,6 +73,13 @@ public static class ConstructionUtils {
             gameObject.Inventory.Merge();
             gameObject.People.Merge();
         }
+    }
+
+    public static IEnumerable<IConstruction> FetchGameObjectsFollowing(this IEnumerable<IConstruction> gameObjects, IConstruction origin) {
+        return gameObjects
+            .OfType<IHasOrigins>()
+            .Where(p => p.Origins.Contains(origin))
+            .Concat(origin is IHasTargets ht ? ht.Targets : Array.Empty<IHasOrigins>());
     }
 
     public static IEnumerable<IPeop> FetchPeople(this IEnumerable<IConstruction> gameObjects) {
