@@ -46,9 +46,9 @@ public class TumbleConstruction : MonoBehaviour {
         
         Delegate.UpdateAsync((long) (Time.deltaTime * 1000));
 
-        // if (_descriptor.ConstructionConfig.ProducesPeople) {
+        if (_descriptor.ConstructionConfig.ProducesPeople) {
             DropPeople();
-        // }
+        }
         DropInventory(_descriptor.ConstructionConfig.ProducesInventory);
     }
 
@@ -58,9 +58,7 @@ public class TumbleConstruction : MonoBehaviour {
             // there can only really be one peop with the count of one in the source
             // but let's be defensive about it
             foreach (var peop in Delegate.People.ToArray()) {
-                print("DropPeople()");
                 var newPeopObject = Instantiate(createdPeop, new Vector3(transform.position.x, transform.position.y, -5), transform.rotation, new InstantiateParameters());
-                print(newPeopObject);
                 var script = newPeopObject.GetComponent<TumblerPeop>();
                 script.Peop = peop;
                 Delegate.People.Remove(peop);
@@ -74,7 +72,7 @@ public class TumbleConstruction : MonoBehaviour {
             // there can only really be one resource with the count of one here
             // but let's be defensive about it
             foreach (var resource in Delegate.Inventory.ToArray()) {
-                var newResourceObject = Instantiate(createdResource, new Vector3(transform.position.x, transform.position.y, -5), transform.rotation);
+                var newResourceObject = Instantiate(createdResource, new Vector3(transform.position.x, transform.position.y - 0.5f, -5), transform.rotation);
                 var script = newResourceObject.GetComponent<TumbleResource>();
                 script.Resource = resource;
                 Delegate.Inventory.Remove(resource);
@@ -83,20 +81,22 @@ public class TumbleConstruction : MonoBehaviour {
     }
 
     private void OnCollisionEnter2D(Collision2D other) {
-        if (Delegate.People.CountElements() > 0) {
-            return;
+        if (Delegate.People.CountElements() < 5) {
+            if (_descriptor.ConstructionConfig.ConsumesPeople) {
+                var peop = other.gameObject.GetComponent<TumblerPeop>();
+                if (peop != null) {
+                    Delegate.People.Add(peop.Peop);
+                    Destroy(other.gameObject);
+                }
+            }
         }
 
-        if (AllowPeopDropin()) {
-            var peop = other.gameObject.GetComponent<TumblerPeop>();
-            if (peop != null) {
-                Delegate.People.Add(peop.Peop);
+        if (_descriptor.ConstructionConfig.ConsumesInventory.Length > 0) {
+            var resource = other.gameObject.GetComponent<TumbleResource>();
+            if (resource != null) {
+                Delegate.Inventory.Add(resource.Resource);
                 Destroy(other.gameObject);
             }
         }
-    }
-
-    protected virtual bool AllowPeopDropin() {
-        return true;
     }
 }
