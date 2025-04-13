@@ -7,8 +7,9 @@ using LP.Game.Constructions;
 using LP.Game.Tumble;
 using LP.Services;
 using UnityEngine.AddressableAssets;
+using UnityEngine.EventSystems;
 
-public class TumbleConstruction : MonoBehaviour {
+public class TumbleConstruction : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDragHandler {
 
     [CanBeNull] private static GameObject createdPeop;
     [CanBeNull] private static GameObject createdResource;
@@ -98,5 +99,14 @@ public class TumbleConstruction : MonoBehaviour {
                 Destroy(other.gameObject);
             }
         }
+    }
+    public void OnDrag(PointerEventData eventData) {
+        print("OnDrag()");
+    }
+    public void OnBeginDrag(PointerEventData eventData) {
+        print("OnBeginDrag()");
+    }
+    public void OnEndDrag(PointerEventData eventData) {
+        print("OnEndDrag()");
     }
 }
