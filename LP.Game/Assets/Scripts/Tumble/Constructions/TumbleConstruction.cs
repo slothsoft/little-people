@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using Assets.Scripts;
 using JetBrains.Annotations;
@@ -82,6 +83,11 @@ public class TumbleConstruction : MonoBehaviour, IDragHandler, IBeginDragHandler
     }
 
     private void OnCollisionEnter2D(Collision2D other) {
+        if (Delegate?.People == null) {
+            Console.WriteLine($"Delegate [{Delegate}] with People [{Delegate?.People}] for ID <{Id}> is missing!");
+            return;
+        }
+        
         if (Delegate.People.CountElements() < 5) {
             if (_descriptor.ConstructionConfig.ConsumesPeople) {
                 var peop = other.gameObject.GetComponent<TumblerPeop>();
