@@ -12,17 +12,17 @@ using UnityEngine.EventSystems;
 
 public class TumbleConstruction : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDragHandler {
 
-    [CanBeNull] private static GameObject createdPeop;
-    [CanBeNull] private static GameObject createdResource;
+    [CanBeNull] private static GameObject _createdPeop;
+    [CanBeNull] private static GameObject _createdResource;
     
     public string Id;
     public IConstruction Delegate;
     private ConstructionDescriptor _descriptor;
 
     private void Start() {
-        createdPeop ??= Addressables.LoadAssetAsync<GameObject>(AssetConstants.Tumble_Peop).WaitForCompletion();
-        createdResource ??= Addressables.LoadAssetAsync<GameObject>(AssetConstants.Tumble_Resource).WaitForCompletion();
-        if (createdPeop== null || createdResource == null) {
+        _createdPeop ??= Addressables.LoadAssetAsync<GameObject>(AssetConstants.Tumble_Peop).WaitForCompletion();
+        _createdResource ??= Addressables.LoadAssetAsync<GameObject>(AssetConstants.Tumble_Resource).WaitForCompletion();
+        if (_createdPeop== null || _createdResource == null) {
             print($"[{nameof(TumbleConstruction)}] Could not find dynamic assets: <{AssetConstants.Tumble_Peop}> or <{AssetConstants.Tumble_Resource}>");
             return;
         }
@@ -60,7 +60,7 @@ public class TumbleConstruction : MonoBehaviour, IDragHandler, IBeginDragHandler
             // there can only really be one peop with the count of one in the source
             // but let's be defensive about it
             foreach (var peop in Delegate.People.ToArray()) {
-                var newPeopObject = Instantiate(createdPeop, new Vector3(transform.position.x, transform.position.y, -5), transform.rotation, new InstantiateParameters());
+                var newPeopObject = Instantiate(_createdPeop, new Vector3(transform.position.x, transform.position.y, -5), transform.rotation, new InstantiateParameters());
                 var script = newPeopObject.GetComponent<TumblerPeop>();
                 script.Peop = peop;
                 Delegate.People.Remove(peop);
@@ -74,7 +74,7 @@ public class TumbleConstruction : MonoBehaviour, IDragHandler, IBeginDragHandler
             // there can only really be one resource with the count of one here
             // but let's be defensive about it
             foreach (var resource in Delegate.Inventory.ToArray()) {
-                var newResourceObject = Instantiate(createdResource, new Vector3(transform.position.x, transform.position.y - 0.5f, -5), transform.rotation);
+                var newResourceObject = Instantiate(_createdResource, new Vector3(transform.position.x, transform.position.y - 0.5f, -5), transform.rotation);
                 var script = newResourceObject.GetComponent<TumbleResource>();
                 script.Resource = resource;
                 Delegate.Inventory.Remove(resource);

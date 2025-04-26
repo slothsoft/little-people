@@ -102,8 +102,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d005d7123728dd84faaf0027f3d9f838, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  unslicedSprite: {fileID: -1692118613, guid: 995319fc295e8634a9b87edb66a0990a, type: 3}
-  unslicedColliderSprite: {fileID: 0}
+  _unslicedSprite: {fileID: -1692118613, guid: 995319fc295e8634a9b87edb66a0990a, type: 3}
+  _unslicedColliderSprite: {fileID: 0}
   tileWidth: 16
 --- !u!50 &9140394551332038116
 Rigidbody2D:

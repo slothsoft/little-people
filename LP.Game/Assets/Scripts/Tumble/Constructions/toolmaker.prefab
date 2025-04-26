@@ -101,9 +101,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d005d7123728dd84faaf0027f3d9f838, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  unslicedSprite: {fileID: -950764372923189365, guid: be0eb60344db7234b95e7ffbc0a5b7e3,
+  _unslicedSprite: {fileID: -950764372923189365, guid: be0eb60344db7234b95e7ffbc0a5b7e3,
     type: 3}
-  unslicedColliderSprite: {fileID: 1633865670973517103, guid: be0eb60344db7234b95e7ffbc0a5b7e3,
+  _unslicedColliderSprite: {fileID: 1633865670973517103, guid: be0eb60344db7234b95e7ffbc0a5b7e3,
     type: 3}
   tileWidth: 16
 --- !u!114 &526523190818376662

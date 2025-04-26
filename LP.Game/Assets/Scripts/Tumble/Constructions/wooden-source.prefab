@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: -7090443986059793782}
   - component: {fileID: 526523190818376662}
   m_Layer: 0
-  m_Name: WoodenSource
+  m_Name: wooden-source
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -102,9 +102,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d005d7123728dd84faaf0027f3d9f838, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  unslicedSprite: {fileID: 6681608383755471874, guid: 8f223aa2217a5f94a9bc73aa1dd11a91,
+  _unslicedSprite: {fileID: 6681608383755471874, guid: 8f223aa2217a5f94a9bc73aa1dd11a91,
     type: 3}
-  unslicedColliderSprite: {fileID: 5141768064782418611, guid: 8f223aa2217a5f94a9bc73aa1dd11a91,
+  _unslicedColliderSprite: {fileID: 5141768064782418611, guid: 8f223aa2217a5f94a9bc73aa1dd11a91,
     type: 3}
   tileWidth: 16
 --- !u!114 &526523190818376662
