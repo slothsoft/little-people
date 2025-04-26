@@ -4,18 +4,25 @@ using Assets.Scripts;
 using JetBrains.Annotations;
 using LP.Game.Common;
 using UnityEngine;
+using UnityEngine.UI;
 using Random = UnityEngine.Random;
 
 public class RandomSlicedSprite : MonoBehaviour {
 
+    public enum Target {
+        Image, SpriteRenderer
+    }
+    
     private static readonly IDictionary<string, Sprite> Sprites = new Dictionary<string, Sprite>();
     private const char SuffixSprite = 's';
     private const char SuffixCollider = 'c';
 
     public int tileWidth = SpriteConstants.TileWidth;
+    public Target target = Target.SpriteRenderer;
     
     private bool _started;
     private int _indexToTake;
+    private Action<Sprite> _spriteSetter;
     
     // setting this sprite will directly reset the component's sprite
     [SerializeField] private Sprite _unslicedSprite;
@@ -26,18 +33,6 @@ public class RandomSlicedSprite : MonoBehaviour {
             if (_started) {
                 UpdateSlicedSprite();
             }
-        }
-    }
-    
-    // the place where the sliced sprite is stored
-    private SpriteRenderer _spriteRenderer;
-    private SpriteRenderer SpriteRenderer {
-        get {
-            _spriteRenderer ??= GetComponent<SpriteRenderer>();
-            if (_spriteRenderer == null) {
-                throw new Exception("SpriteRenderer is null");
-            }
-            return _spriteRenderer;
         }
     }
 
@@ -70,18 +65,47 @@ public class RandomSlicedSprite : MonoBehaviour {
     
     private void Start() {
         _started = true;
+        _spriteSetter = InitSpriteSetter(target);
         UpdateSlicedSprite();
         UpdateSlicedCollider();
     }
     
+    private Action<Sprite> InitSpriteSetter(Target target) {
+        switch (target) {
+            case Target.Image:
+                var image = new Image[1];
+                return sprite => {
+                    image[0] ??= GetComponent<Image>();
+                    if (image[0] == null) {
+                        throw new Exception("Image is null");
+                    }
+
+                    image[0].sprite = sprite;
+                };
+
+            case Target.SpriteRenderer: {
+                var spriteRenderer = new SpriteRenderer[1];
+                return sprite => {
+                    spriteRenderer[0] ??= GetComponent<SpriteRenderer>();
+                    if (spriteRenderer[0] == null) {
+                        throw new Exception("SpriteRenderer is null");
+                    }
+
+                    spriteRenderer[0].sprite = sprite;
+                };
+            }
+        }
+        throw new Exception($"Target {target} is not implemented");
+    }
+
     private void UpdateSlicedSprite() {
         if (unslicedSprite == null) {
-            SpriteRenderer.sprite = null;
+            _spriteSetter(null);
             return;
         }
         var singleSpriteCount = unslicedSprite.texture.width / tileWidth;
         _indexToTake = Random.Range(0, singleSpriteCount);
-        SpriteRenderer.sprite = GetSprite(_indexToTake, SuffixSprite, CreateRendererSprite);
+        _spriteSetter(GetSprite(_indexToTake, SuffixSprite, CreateRendererSprite));
     }
 
     private Sprite GetSprite(int indexToTake, char suffix, Func<int, Sprite> createSprite) {
