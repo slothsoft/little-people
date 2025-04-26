@@ -760,12 +760,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 150975552}
     m_Modifications:
-    - target: {fileID: 387110574682971557, guid: 8b01c1436cc01ec4bb7c658d8b8e809c,
-        type: 3}
-      propertyPath: _unslicedSprite
-      value: 
-      objectReference: {fileID: 1808543352, guid: 1a5646b7565eab04aaac412f801c0059,
-        type: 3}
     - target: {fileID: 5325769124275960115, guid: 8b01c1436cc01ec4bb7c658d8b8e809c,
         type: 3}
       propertyPath: m_Name
