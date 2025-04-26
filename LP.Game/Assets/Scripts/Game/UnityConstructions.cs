@@ -15,12 +15,13 @@ namespace Assets.Scripts {
         public static IEnumerable<UnityConstruction> CreateGeneral(IGameContext gameContext) {
             yield return new UnityConstruction(new IdOnlyConstructionDescriptor("slothsoft.branch"), AssetConstants.Tumble_Branch);
             yield return new UnityConstruction(new IdOnlyConstructionDescriptor("slothsoft.flummi"), AssetConstants.Tumble_Flummi);
-            yield return new UnityConstruction(gameContext.Constructions.Get("slothsoft.wooden-source"),  AssetConstants.Tumble_WoodenSource);
+            yield return new UnityConstruction(new IdOnlyConstructionDescriptor("slothsoft.general-slide"), AssetConstants.Tumble_Branch);
             yield return new UnityConstruction(gameContext.Constructions.Get("slothsoft.people-source"),  AssetConstants.Tumble_PeopleSource);
             yield return new UnityConstruction(gameContext.Constructions.Get("slothsoft.rocky-source"), AssetConstants.Tumble_RockySource);
             yield return new UnityConstruction(new IdOnlyConstructionDescriptor("slothsoft.trampoline"), AssetConstants.Tumble_Trampoline);
             yield return new UnityConstruction(new IdOnlyConstructionDescriptor("slothsoft.toolmaker"), AssetConstants.Tumble_ToolMaker);
             yield return new UnityConstruction(gameContext.Constructions.Get("slothsoft.warehouse"), AssetConstants.Tumble_Warehouse);
+            yield return new UnityConstruction(gameContext.Constructions.Get("slothsoft.wooden-source"),  AssetConstants.Tumble_WoodenSource);
         }
     }
 
