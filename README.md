@@ -11,4 +11,13 @@
 
 ## Developer Guide
 
-[Learnings](../Manual/Learnings.md)
+- [Learnings](../Manual/Learnings.md)
+- **[Biome Overview Miro Board](https://miro.com/app/board/uXjVIGFIdIE=/)** <br/>
+  ![Image](https://github.com/user-attachments/assets/922835ce-8126-49f7-b1e4-a313e303fa45)
+
+
+- how to make scene drag-and-dropable
+    - camera should have "Physics 2D Raycaster"
+    - the scene should have an "EventSystem"
+    - the game object script should have `IBeginDragHandler`, `IDragHandler`,
+      `IEndDragHandler` => https://docs.unity3d.com/2018.3/Documentation/ScriptReference/EventSystems.IDragHandler.html

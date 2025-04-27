@@ -1,6 +1,9 @@
 namespace LP.Constructions.Resources;
 
 public abstract class AbstractResourceSource : AbstractConstruction {
+
+    // AbstractSelectRecipeConstruction is basically just a AbstractSelectRecipeConstruction with a dynamically selected recipe and no input
+
     private readonly ConstructionRecipe[] _recipes;
 
     public AbstractResourceSource(params ConstructionRecipe[] recipes) {

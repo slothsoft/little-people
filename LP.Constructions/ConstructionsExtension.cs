@@ -17,6 +17,12 @@ public class ConstructionsExtension : IGameExtension {
 
         constructionCollection.RegisterDefault<ResourceSource>();
         constructionCollection.RegisterDefault<RockySource>();
+        constructionCollection.RegisterDefault<Warehouse>(new ConstructionConfig {
+            ConsumesPeople = false,
+            ProducesPeople = false,
+            ConsumesInventory = ConstructionConfig.EntireInventory,
+        });
+
         constructionCollection.RegisterDefault<WoodenSource>();
     }
 

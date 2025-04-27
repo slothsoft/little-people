@@ -1,8 +1,6 @@
 namespace LP;
 
 public interface IUpdateContext {
-
-    ICollection<IConstruction> GameObjects { get; }
-
-    IEnumerable<IConstruction> FetchGameObjectsFollowing(IConstruction origin);
+    IPlayer Player { get; }
+    IEnumerable<IConstruction> GameObjects { get; }
 }

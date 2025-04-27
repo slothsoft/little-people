@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8873404107037298126}
   - component: {fileID: 5649243308642285187}
   m_Layer: 0
-  m_Name: Branch
+  m_Name: branch
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -101,8 +101,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d005d7123728dd84faaf0027f3d9f838, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  unslicedSprite: {fileID: 9188993890971629821, guid: ca04f9e4f7c8c4a4a8bbfa290103e1c5,
+  _unslicedSprite: {fileID: 9188993890971629821, guid: ca04f9e4f7c8c4a4a8bbfa290103e1c5,
     type: 3}
-  unslicedColliderSprite: {fileID: -5794200017451074435, guid: ca04f9e4f7c8c4a4a8bbfa290103e1c5,
+  _unslicedColliderSprite: {fileID: -5794200017451074435, guid: ca04f9e4f7c8c4a4a8bbfa290103e1c5,
     type: 3}
   tileWidth: 16

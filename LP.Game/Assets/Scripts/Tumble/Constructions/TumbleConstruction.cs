@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using Assets.Scripts;
 using JetBrains.Annotations;
@@ -7,20 +8,21 @@ using LP.Game.Constructions;
 using LP.Game.Tumble;
 using LP.Services;
 using UnityEngine.AddressableAssets;
+using UnityEngine.EventSystems;
 
-public class TumbleConstruction : MonoBehaviour {
+public class TumbleConstruction : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDragHandler {
 
-    [CanBeNull] private static GameObject createdPeop;
-    [CanBeNull] private static GameObject createdResource;
+    [CanBeNull] private static GameObject _createdPeop;
+    [CanBeNull] private static GameObject _createdResource;
     
     public string Id;
     public IConstruction Delegate;
     private ConstructionDescriptor _descriptor;
 
     private void Start() {
-        createdPeop ??= Addressables.LoadAssetAsync<GameObject>(AssetConstants.Tumble_Peop).WaitForCompletion();
-        createdResource ??= Addressables.LoadAssetAsync<GameObject>(AssetConstants.Tumble_Resource).WaitForCompletion();
-        if (createdPeop== null || createdResource == null) {
+        _createdPeop ??= Addressables.LoadAssetAsync<GameObject>(AssetConstants.Tumble_Peop).WaitForCompletion();
+        _createdResource ??= Addressables.LoadAssetAsync<GameObject>(AssetConstants.Tumble_Resource).WaitForCompletion();
+        if (_createdPeop== null || _createdResource == null) {
             print($"[{nameof(TumbleConstruction)}] Could not find dynamic assets: <{AssetConstants.Tumble_Peop}> or <{AssetConstants.Tumble_Resource}>");
             return;
         }
@@ -46,9 +48,9 @@ public class TumbleConstruction : MonoBehaviour {
         
         Delegate.UpdateAsync((long) (Time.deltaTime * 1000));
 
-        // if (_descriptor.ConstructionConfig.ProducesPeople) {
+        if (_descriptor.ConstructionConfig.ProducesPeople) {
             DropPeople();
-        // }
+        }
         DropInventory(_descriptor.ConstructionConfig.ProducesInventory);
     }
 
@@ -58,9 +60,7 @@ public class TumbleConstruction : MonoBehaviour {
             // there can only really be one peop with the count of one in the source
             // but let's be defensive about it
             foreach (var peop in Delegate.People.ToArray()) {
-                print("DropPeople()");
-                var newPeopObject = Instantiate(createdPeop, new Vector3(transform.position.x, transform.position.y, -5), transform.rotation, new InstantiateParameters());
-                print(newPeopObject);
+                var newPeopObject = Instantiate(_createdPeop, new Vector3(transform.position.x, transform.position.y, -5), transform.rotation, new InstantiateParameters());
                 var script = newPeopObject.GetComponent<TumblerPeop>();
                 script.Peop = peop;
                 Delegate.People.Remove(peop);
@@ -74,7 +74,7 @@ public class TumbleConstruction : MonoBehaviour {
             // there can only really be one resource with the count of one here
             // but let's be defensive about it
             foreach (var resource in Delegate.Inventory.ToArray()) {
-                var newResourceObject = Instantiate(createdResource, new Vector3(transform.position.x, transform.position.y, -5), transform.rotation);
+                var newResourceObject = Instantiate(_createdResource, new Vector3(transform.position.x, transform.position.y - 0.5f, -5), transform.rotation);
                 var script = newResourceObject.GetComponent<TumbleResource>();
                 script.Resource = resource;
                 Delegate.Inventory.Remove(resource);
@@ -83,20 +83,36 @@ public class TumbleConstruction : MonoBehaviour {
     }
 
     private void OnCollisionEnter2D(Collision2D other) {
-        if (Delegate.People.CountElements() > 0) {
+        if (Delegate?.People == null) {
+            Console.WriteLine($"Delegate [{Delegate}] with People [{Delegate?.People}] for ID <{Id}> is missing!");
             return;
         }
+        
+        if (Delegate.People.CountElements() < 5) {
+            if (_descriptor.ConstructionConfig.ConsumesPeople) {
+                var peop = other.gameObject.GetComponent<TumblerPeop>();
+                if (peop != null) {
+                    Delegate.People.Add(peop.Peop);
+                    Destroy(other.gameObject);
+                }
+            }
+        }
 
-        if (AllowPeopDropin()) {
-            var peop = other.gameObject.GetComponent<TumblerPeop>();
-            if (peop != null) {
-                Delegate.People.Add(peop.Peop);
+        if (_descriptor.ConstructionConfig.ConsumesInventory.Length > 0) {
+            var resource = other.gameObject.GetComponent<TumbleResource>();
+            if (resource != null) {
+                Delegate.Inventory.Add(resource.Resource);
                 Destroy(other.gameObject);
             }
         }
     }
-
-    protected virtual bool AllowPeopDropin() {
-        return true;
+    public void OnDrag(PointerEventData eventData) {
+        print("OnDrag()");
+    }
+    public void OnBeginDrag(PointerEventData eventData) {
+        print("OnBeginDrag()");
+    }
+    public void OnEndDrag(PointerEventData eventData) {
+        print("OnEndDrag()");
     }
 }

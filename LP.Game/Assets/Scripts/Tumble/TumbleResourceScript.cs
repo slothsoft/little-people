@@ -1,9 +1,11 @@
 using System;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 namespace LP.Game.Tumble {
-    public class TumbleResource : MonoBehaviour {
+    public class TumbleResource : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDragHandler {
         private IResource _resource;
+        private DragHandler _dragHandler;
 
         public IResource Resource {
             get => _resource;
@@ -14,7 +16,13 @@ namespace LP.Game.Tumble {
         }
 
         private void Start() {
+            _dragHandler = new DragHandler(this);
+            _dragHandler.AddMouseVelocity = true;
         }
+        
+        public void OnBeginDrag(PointerEventData eventData) => _dragHandler.OnBeginDrag(eventData);
+        public void OnDrag(PointerEventData eventData) => _dragHandler.OnDrag(eventData);
+        public void OnEndDrag(PointerEventData eventData) => _dragHandler.OnEndDrag(eventData);
 
         private void Update() {
             if (IsOutOfBounds()) {

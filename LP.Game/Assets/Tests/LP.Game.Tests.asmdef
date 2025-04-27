@@ -10,7 +10,12 @@
     "allowUnsafeCode": false,
     "overrideReferences": true,
     "precompiledReferences": [
-        "nunit.framework.dll"
+        "nunit.framework.dll",
+        "LP.Api.dll",
+        "LP.Constructions.dll",
+        "LP.GameModes.dll",
+        "LP.Savegame.dll",
+        "LP.Services.dll"
     ],
     "autoReferenced": false,
     "defineConstraints": [

@@ -1,7 +1,6 @@
 namespace LP;
 
 public record ConstructionRecipe {
-
     public ConstructionRecipe(string? inputResource = null,
         string? inputPeop = null,
         string? outputResource = null,

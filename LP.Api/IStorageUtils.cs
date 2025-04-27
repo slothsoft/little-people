@@ -37,6 +37,29 @@ public static class StorageUtils {
         }
     }
 
+    public static void RemoveById<TElement>(this IStorage<TElement> storage, string id, int count = 1) where TElement : class, IHasId, IHasCount {
+        var toRemove = count;
+        foreach (var element in storage) {
+            if (toRemove <= 0) {
+                break;
+            }
+
+            if (element.Id != id) {
+                continue;
+            }
+
+            var substract = Math.Min(toRemove, element.Count);
+            element.Count -= substract;
+            toRemove -= substract;
+        }
+
+        storage.Merge();
+
+        if (toRemove > 0) {
+            Console.WriteLine($"Could not find enough {id} to remove ({count} requested, {count - toRemove} found)");
+        }
+    }
+
     public static void RemoveRange<TElement>(this IStorage<TElement> storage, IEnumerable<TElement> elements) {
         foreach (var element in elements) {
             storage.Remove(element);
@@ -58,5 +81,9 @@ public static class StorageUtils {
         var elements = list.ToArray();
         list.Clear();
         list.AddRange(elements);
+    }
+
+    public static int ElementCount(this IStorage<IResource> storage, string resourceId) {
+        return storage.CountElements(r => r.Id == resourceId);
     }
 }
