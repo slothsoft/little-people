@@ -6,11 +6,19 @@
 public abstract class AbstractBoard<TConstructionInfo> : IBoard {
 
     protected readonly IDictionary<(int X, int Y), TConstructionInfo> Constructions = new Dictionary<(int X, int Y), TConstructionInfo>();
-    protected readonly IDictionary<(int X, int Y), Biom> Bioms = new Dictionary<(int X, int Y), Biom>();
-    protected readonly IDictionary<(int X, int Y), TileKind> TileKinds = new Dictionary<(int X, int Y), TileKind>();
+    internal IDictionary<(int X, int Y), Biome> Biomes = new Dictionary<(int X, int Y), Biome>();
+    internal IDictionary<(int X, int Y), TileKind> TileKinds = new Dictionary<(int X, int Y), TileKind>();
 
-    public Biom GetBiom(int tileX, int tileY) {
-        return Bioms.TryGetValue((tileX, tileY), out var biom) ? biom : Biom.Rocky;
+    public IEnumerable<(int X, int Y)> FindPresentBiomeData() {
+        return Biomes.Keys;
+    }
+
+    public Biome GetBiome(int tileX, int tileY) {
+        return Biomes.TryGetValue((tileX, tileY), out var biom) ? biom : Biome.Rocky;
+    }
+
+    public IEnumerable<(int X, int Y)> FindPresentTileKindData() {
+        return TileKinds.Keys;
     }
 
     public TileKind GetTileKind(int tileX, int tileY) {

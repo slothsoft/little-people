@@ -1,10 +1,10 @@
 ﻿namespace LP.GameModes.Tests;
 
-public class BiomTest {
+public class PartOfBoardTest {
 
     [Test]
     public void TestUniqueId() {
-        var allBioms = Biom.All.OrderBy(b => b.Id).ToArray();
+        var allBioms = Biome.All.OrderBy(b => b.Id).ToArray();
         var distinctIds = allBioms.Select(b => b.Id).Distinct().ToArray();
 
         Console.WriteLine($"All IDs: {string.Join(", ", allBioms.Select(b => b.Id))}");
@@ -15,7 +15,7 @@ public class BiomTest {
 
     [Test]
     public void TestUniqueOrdinal() {
-        var allBioms = Biom.All.OrderBy(b => b.Ordinal).ToArray();
+        var allBioms = Biome.All.OrderBy(b => b.Ordinal).ToArray();
         var distinctOrdinals = allBioms.Select(b => b.Ordinal).Distinct().ToArray();
 
         Console.WriteLine($"All Ordinals: {string.Join(", ", allBioms.Select(b => b.Ordinal))}");
