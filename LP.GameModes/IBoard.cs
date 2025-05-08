@@ -1,6 +1,6 @@
 namespace LP.GameModes;
 
-public interface IBoard {
+public interface IBoard : IHasStringify {
     IEnumerable<(int X, int Y)> FindPresentBiomeData();
     Biome GetBiome(int tileX, int tileY);
     IEnumerable<(int X, int Y)> FindPresentTileKindData();

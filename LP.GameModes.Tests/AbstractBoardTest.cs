@@ -13,7 +13,7 @@ public abstract class AbstractBoardTest<TBoard> where TBoard : IBoard, new() {
 
     [Test]
     public void TestBiom() {
-        Assert.That(Game.GetBiome(0, 1), Is.EqualTo(Biome.Rocky));
+        Assert.That(Game.GetBiome(0, 1), Is.EqualTo(Biome.Air));
     }
 
     [Test]

@@ -1,4 +1,7 @@
-﻿namespace LP.GameModes;
+﻿using System.Text;
+using LP.GameModes.Creation;
+
+namespace LP.GameModes;
 
 /// <summary>
 /// This is a basic board that makes no assumptions about where and how constructions are placed. 
@@ -14,7 +17,7 @@ public abstract class AbstractBoard<TConstructionInfo> : IBoard {
     }
 
     public Biome GetBiome(int tileX, int tileY) {
-        return Biomes.TryGetValue((tileX, tileY), out var biom) ? biom : Biome.Rocky;
+        return Biomes.TryGetValue((tileX, tileY), out var biom) ? biom : Biome.Air;
     }
 
     public IEnumerable<(int X, int Y)> FindPresentTileKindData() {
@@ -40,5 +43,20 @@ public abstract class AbstractBoard<TConstructionInfo> : IBoard {
     public void RemoveConstruction(string constructionId) {
         var construction = Constructions.SingleOrDefault(c => GetConstructionFrom(c.Value).Id == constructionId);
         Constructions.Remove(construction);
+    }
+
+    public string Stringify() {
+        var result = new StringBuilder();
+        var statistics = new BoardStatistics<TConstructionInfo>(this);
+        for (var y = statistics.MinY; y <= statistics.MaxY; y++) {
+            for (var x = statistics.MinX; x <= statistics.MaxX; x++) {
+                var biome = GetBiome(x, y);
+                result.Append(biome.Equals(Biome.Air) ? ' ' : biome.Ordinal.ToString());
+            }
+
+            result.Append(Environment.NewLine);
+        }
+
+        return result.ToString();
     }
 }
