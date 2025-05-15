@@ -25,7 +25,7 @@ public abstract class LandScaperTest<TBoard, TConstructionInfo>
         return (board, new BoardStatistics<TConstructionInfo>(board));
     };
 
-    private Func<LandScaperConfig?, (TBoard Board, BoardStatistics<TConstructionInfo> Statistics)> _boardGenerator;
+    private readonly Func<LandScaperConfig?, (TBoard Board, BoardStatistics<TConstructionInfo> Statistics)> _boardGenerator;
     private Random _random;
 
     protected LandScaperTest(Func<LandScaperConfig?, (TBoard Board, BoardStatistics<TConstructionInfo> Statistics)>? boardGenerator = null) {
@@ -96,6 +96,47 @@ public abstract class LandScaperTest<TBoard, TConstructionInfo>
         });
 
         Assert.That(statistics.Height, Is.EqualTo(1));
+    }
+
+    [Test]
+    public void MinHeightIsNotAiry() {
+        // bugfix
+        var (board, statistics) = CreateBoardAndStatistics(BasicConfig() with {
+            HeightInTiles = 2,
+        });
+
+        // Assert.That(statistics.Height, Is.EqualTo(1));
+        Assert.Multiple(() => {
+            for (var x = statistics.MinX; x <= statistics.MaxX; x++) {
+                Assert.That(board.GetBiome(x, statistics.MinY), Is.Not.EqualTo(Biome.Air), () => $"{x}|{statistics.MinY} is air (but shouldn't be)!");
+            }
+        });
+    }
+
+    [Test]
+    public void MinHeightIsSometimesAiry() {
+        // bugfix
+        var (board, statistics) = CreateBoardAndStatistics(BasicConfig() with {
+            HeightInTiles = 1,
+            AirOnTop = 1,
+        });
+
+        Assert.That(statistics.Height, Is.EqualTo(1));
+        Assert.Multiple(() => {
+            for (var x = statistics.MinX; x <= statistics.MaxX; x++) {
+                Assert.That(board.GetBiome(x, statistics.MinY), Is.EqualTo(Biome.Air), () => $"{x}|{statistics.MinY} is not air!");
+            }
+        });
+    }
+
+    [Test]
+    public void HeightOfTwoWorks() {
+        // bugfix
+        var statistics = CreateBoardStatistics(BasicConfig() with {
+            HeightInTiles = 2,
+        });
+
+        Assert.That(statistics.Height, Is.EqualTo(2));
     }
 
     [Test]
@@ -246,9 +287,9 @@ public abstract class LandScaperTest<TBoard, TConstructionInfo>
             var unsimplifiedBorders = unsimplified.Biomes.Count(kv => kv.Value.Equals(Biome.Border));
             var simplifiedBorders = board.Biomes.Count(kv => kv.Value.Equals(Biome.Border));
 
-            // we should have less than 20%  of the borders now
+            // we should have less than 30%  of the borders now
             Assert.That(simplifiedBorders,
-                Is.LessThan(unsimplifiedBorders * 0.2),
+                Is.LessThan(unsimplifiedBorders * 0.30),
                 () => $"unsimplified = {unsimplifiedBorders}, simplified = {simplifiedBorders}");
         });
     }

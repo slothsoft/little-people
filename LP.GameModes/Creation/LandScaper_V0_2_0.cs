@@ -91,7 +91,7 @@ public class LandScaper_V0_2_0<TBoard, TConstructionInfo> : ILandScaper<TBoard>
         var (currentX, currentY) = (start.X, start.Y);
         biomes[(currentX, currentY)] = boarderBiome;
 
-        while (currentX <= end.X && currentY < end.Y) {
+        while (currentX <= end.X && currentY <= end.Y) {
             var nextX = increment.X(currentX);
             var nextY = increment.Y(currentY);
 
@@ -170,7 +170,7 @@ public class LandScaper_V0_2_0<TBoard, TConstructionInfo> : ILandScaper<TBoard>
             for (var y = _topLeft.Y; y <= _bottomRight.Y; y++) {
                 if (!biomes.ContainsKey((x, y))) {
                     var allAiryFieldsAround = FindAiryFieldsAroundStart(biomes, (x, y));
-                    var middleY = (int) Math.Round(allAiryFieldsAround.Select(p => p.Y).Average());
+                    var middleY = (float) Math.Round(allAiryFieldsAround.Select(p => p.Y).Average());
 
                     if (allAiryFieldsAround.Any(p => p.Y == 0) && config.AirOnTop > 0) {
                         // this space ist at the top, so it will be airy
@@ -178,14 +178,23 @@ public class LandScaper_V0_2_0<TBoard, TConstructionInfo> : ILandScaper<TBoard>
                         continue;
                     }
 
+                    var wasFilled = false;
                     for (var p = 0; p < parts.Length; p++) {
                         var maxY = topYs[p];
                         if (middleY <= maxY) {
-                            FillFieldsWithPart(biomes, allAiryFieldsAround, parts[p], config);
-                            break;
+                            if (!parts[p].Equals(PartOfBoard.AirOnTop) || config.AirOnTop > 0) {
+                                // we only allow filling of air on top if it's activated
+                                FillFieldsWithPart(biomes, allAiryFieldsAround, parts[p], config);
+                                wasFilled = true;
+                                break;
+                            }
                         }
 
-                        middleY -= (int) maxY;
+                        middleY -= maxY;
+                    }
+
+                    if (!wasFilled) {
+                        throw new Exception($"({x}|{y}) could not be filled (middle Y = {middleY}, current max Y = {string.Join(", ", topYs)}).");
                     }
                 }
             }
@@ -287,7 +296,6 @@ public class LandScaper_V0_2_0<TBoard, TConstructionInfo> : ILandScaper<TBoard>
             })
             // remove what we don't need to replace
             .Where(kv => kv.Value != null)
-            .Where(kv => kv.Value != null)
             .ToArray();
 
         if (replacements.Length == 0) return false;
@@ -305,6 +313,6 @@ public class LandScaper_V0_2_0<TBoard, TConstructionInfo> : ILandScaper<TBoard>
         var after = (start.X + xPlus, start.Y + yPlus);
         if (!IsInBorder(before) || !IsInBorder(after)) return null;
         var afterBiome = biomes[after];
-        return biomes[before] == afterBiome && !afterBiome.Equals(biomes[start]) ? biomes[after] : null;
+        return biomes[before] == afterBiome && !afterBiome.Equals(biomes[start]) ? afterBiome : null;
     }
 }
