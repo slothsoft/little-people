@@ -1,7 +1,4 @@
-# Game Concept
-
 <!-- TOC -->
-* [Game Concept](#game-concept)
   * [Working title](#working-title)
   * [Concept statement](#concept-statement)
     * [Classic](#classic)
