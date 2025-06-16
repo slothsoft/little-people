@@ -1,5 +1,6 @@
 using LP.Constructions.Registry;
 using LP.GameModes.Creation;
+using NUnit.Framework.Constraints;
 using static LP.GameModes.Creation.PartOfBoard;
 
 namespace LP.GameModes.Tests.Creation;
@@ -292,5 +293,63 @@ public abstract class LandScaperTest<TBoard, TConstructionInfo>
                 Is.LessThan(unsimplifiedBorders * 0.30),
                 () => $"unsimplified = {unsimplifiedBorders}, simplified = {simplifiedBorders}");
         });
+    }
+
+    [Test]
+    public void BorderHorizontal() {
+        var width = _random.Next(1, 10);
+        var border = _random.Next(1, 5);
+
+        var (board, statistics) = CreateBoardAndStatistics(BasicConfig() with {
+            WidthInTiles = width,
+            HeightInTiles = width,
+            Border = border,
+        });
+
+        var y = width / 2;
+        var additionalInfo = $"width = {width}, border = {border}";
+
+        Assert.Multiple(() => {
+            Assert.That(statistics.Width, Is.EqualTo(width + 2 * border), () => additionalInfo);
+            // left
+            AssertHorizontalLine(board, statistics.MinX, border, y, Is.EqualTo(Biome.Border), additionalInfo);
+            // right
+            AssertHorizontalLine(board, statistics.MaxX - border + 1, border, y, Is.EqualTo(Biome.Border), additionalInfo);
+        });
+    }
+
+    private static void AssertHorizontalLine(IBoard board, int startX, int length, int y, IResolveConstraint constraint, string additionalInfo) {
+        for (var x = startX; x < startX + length; x++) {
+            Assert.That(board.GetBiome(x, y), constraint, () => $"x = {x}, y = {y}, {additionalInfo}");
+        }
+    }
+
+    [Test]
+    public void BorderVertical() {
+        var height = _random.Next(1, 10);
+        var border = _random.Next(1, 5);
+
+        var (board, statistics) = CreateBoardAndStatistics(BasicConfig() with {
+            HeightInTiles = height,
+            WidthInTiles = height,
+            Border = border,
+        });
+
+        const int x = 0;
+        var additionalInfo = $"height = {height}, border = {border}";
+
+        Assert.Multiple(() => {
+            Assert.That(statistics.Height, Is.EqualTo(height + 2 * border), () => additionalInfo);
+            // top
+            AssertVerticalLine(board, x, statistics.MinY, border, Is.EqualTo(Biome.Border), additionalInfo);
+            // bottom
+            AssertVerticalLine(board, x, statistics.MaxY - border + 1, border, Is.EqualTo(Biome.Border), additionalInfo);
+        });
+    }
+
+    private static void AssertVerticalLine(IBoard board, int x, int startY, int length, IResolveConstraint constraint, string additionalInfo) {
+        for (var y = startY; y < startY + length; y++) {
+            Assert.That(board.GetBiome(x, y), constraint, () => $"x = {x}, y = {y}, {additionalInfo}");
+        }
     }
 }

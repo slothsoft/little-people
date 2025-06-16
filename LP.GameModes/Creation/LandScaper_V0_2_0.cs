@@ -52,6 +52,9 @@ public class LandScaper_V0_2_0<TBoard, TConstructionInfo> : ILandScaper<TBoard>
         BlendWithNeighbors(biomes, _topLeft);
         BlendWithNeighbors(biomes, _bottomRight);
 
+        // create borders
+        SurroundWithBorderTiles(biomes, config.Border, config.BorderBiome);
+
         return biomes;
     }
 
@@ -314,5 +317,17 @@ public class LandScaper_V0_2_0<TBoard, TConstructionInfo> : ILandScaper<TBoard>
         if (!IsInBorder(before) || !IsInBorder(after)) return null;
         var afterBiome = biomes[after];
         return biomes[before] == afterBiome && !afterBiome.Equals(biomes[start]) ? afterBiome : null;
+    }
+
+    private void SurroundWithBorderTiles(IDictionary<(int X, int Y), Biome> biomes, int border, Biome borderBiome) {
+        if (border == 0) return;
+        // left
+        biomes.FillRectangle((_topLeft.X - border, _topLeft.Y - border), (_topLeft.X - 1, _bottomRight.Y + border), borderBiome);
+        // right
+        biomes.FillRectangle((_bottomRight.X + 1, _topLeft.Y - border), (_bottomRight.X + border, _bottomRight.Y + border), borderBiome);
+        // top
+        biomes.FillRectangle((_topLeft.X, _topLeft.Y - border), (_bottomRight.X, _topLeft.Y - 1), borderBiome);
+        // bottom
+        biomes.FillRectangle((_topLeft.X, _bottomRight.Y + 1), (_bottomRight.X, _bottomRight.Y + border), borderBiome);
     }
 }
