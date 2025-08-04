@@ -15,13 +15,22 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v2
 
-      - name: Set up Node.js
+      # How to set up NodeJS is from: https://www.voorhoede.nl/en/blog/super-fast-npm-install-on-github-actions/
+      
+      - name: Setup Node.js
         uses: actions/setup-node@v2
         with:
           node-version: 16
 
+      - name: Cache dependencies
+        uses: actions/cache@v2
+        with:
+          path: ~/.npm
+          key: npm-${{ hashFiles('package-lock.json') }}
+          restore-keys: npm-
+
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Finding security and privacy code vulnerabilities
         id: ai_security_check
