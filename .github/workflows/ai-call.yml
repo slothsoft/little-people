@@ -24,7 +24,7 @@ jobs:
       - name: Create file with all the differences (compared to target of PR)
         run: |
           diff=$(git --no-pager diff ${{ github.event.pull_request.base.ref }}) |
-          echo ("GIT_DIFF=" + diff) >> $GITHUB_ENV
+          echo "GIT_DIFF=${diff)" >> $GITHUB_ENV
 
       # Documentation for This Action https://github.com/actions/ai-inference
       - name: Ask the AI for Help with the Review
