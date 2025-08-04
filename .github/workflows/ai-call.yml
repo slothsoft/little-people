@@ -19,7 +19,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Run AI inference
+      # Git Documentation: https://git-scm.com/docs/git-diff
+      # GitHub Actions Set Environment Variable: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands#environment-files
+      - name: Create file with all the differences (compared to target of PR)
+        run: |
+          echo "BUILD_TIME=git --no-pager diff ${{ github.event.pull_request.base.ref }}" >> $DIFF
+
+      # Documentation for This Action https://github.com/actions/ai-inference
+      - name: Ask the AI for Help with the Review
         id: inference
         uses: actions/ai-inference@v1
         with:
