@@ -15,44 +15,43 @@ jobs:
       
     steps:
       # This will show all variables inside the context that we can use to create actions
-      - name: Dump GitHub Context
+      - name: 🪲 Dump GitHub Context
         env:
           GITHUB_CONTEXT: ${{ toJSON(github) }}
         run: echo "$GITHUB_CONTEXT"
         
-      - name: Checkout repository
+      - name: ✈️ Checkout repository
         uses: actions/checkout@v4
 
-      - name: Create prompt file
-        run: |
-          echo -e "You are a developer reviewing the pull request of a colleague. Be nice and find general problems, or praise the human creating the PR.\n\nGit Differences:\n\n" > $PROMPT_FILE
-
-      # Fixes "unknown revision" https://stackoverflow.com/a/77960878/3482793
-      - name: Fix main branch
+      # Fixes "unknown revision": https://stackoverflow.com/a/77960878/3482793
+      - name: 🛠️ Fix main branch
         run: |
           git rev-parse --verify ${{ github.event.pull_request.base.ref }} || git remote set-branches origin ${{ github.event.pull_request.base.ref }} && git fetch --depth 1 origin ${{ github.event.pull_request.base.ref }} && git branch ${{ github.event.pull_request.base.ref }} origin/${{ github.event.pull_request.base.ref }}
            
+      - name: 📄 Create prompt file
+        run: |
+          echo -e "You are a developer reviewing the pull request of a colleague. Be nice and find general problems, or praise the human creating the PR.\n\nGit Differences:\n\n" > $PROMPT_FILE
+
       # Git Documentation: https://git-scm.com/docs/git-diff
-      - name: Append all the differences to the prompt (compared to target of PR)
+      - name: 📝 Append all the differences to the prompt (compared to target of PR)
         run: |
           git --no-pager diff ${{ github.event.pull_request.base.ref }} >> $PROMPT_FILE
           
-      - name: Upload prompt file
+      - name: 🎁 Upload prompt file
         uses: actions/upload-artifact@v4
         with:
           name: ${{ env.PROMPT_FILE }}
           path: ${{ env.PROMPT_FILE }}
           
       # Action Documentation: https://github.com/actions/ai-inference
-      - name: Ask the AI for Help with the Review
+      - name: ❓ Ask the AI for Help with the Review
         id: inference
         uses: actions/ai-inference@v1
         with:
-          prompt: |
-            $GIT_DIFF
+          prompt-file: ${{ env.PROMPT_FILE }}
 
       # GitHub CLI: https://cli.github.com/manual/gh_issue_comment
-      - name: Comment with AI summary
+      - name: 👄 Comment with AI summary
         run: |
           gh issue comment ${{ github.event.number }} --body "${{ steps.inference.outputs.response }}"
         env:
