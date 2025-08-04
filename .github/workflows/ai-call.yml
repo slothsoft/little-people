@@ -26,7 +26,13 @@ jobs:
       - name: Create prompt file
         run: |
           echo -e "You are a developer reviewing the pull request of a colleague. Be nice and find general problems, or praise the human creating the PR.\n\nGit Differences:\n\n" > $PROMPT_FILE
-          
+
+      # https://stackoverflow.com/a/77960878/3482793
+      - name: Fix main branch
+        if: github.ref != 'refs/heads/main'
+        run: |
+          git rev-parse --verify main || git remote set-branches origin main && git fetch --depth 1 origin main && git branch main origin/main
+           
       # Git Documentation: https://git-scm.com/docs/git-diff
       - name: Append all the differences to the prompt (compared to target of PR)
         run: |
