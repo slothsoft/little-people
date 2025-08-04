@@ -40,8 +40,8 @@ jobs:
       - name: Upload prompt file
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ env.$PROMPT_FILE }}
-          path: ${{ env.$PROMPT_FILE }}
+          name: ${{ env.PROMPT_FILE }}
+          path: ${{ env.PROMPT_FILE }}
           
       # Action Documentation: https://github.com/actions/ai-inference
       - name: Ask the AI for Help with the Review
