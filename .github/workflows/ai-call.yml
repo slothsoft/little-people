@@ -4,6 +4,10 @@ on:
   pull_request:
     branches: [ "**" ]
 
+env:
+  # This file is created by this action and used by it exclusively
+  PROMPT_FILE: prompt.txt
+
 jobs:
   summary:
     runs-on: ubuntu-latest
@@ -21,13 +25,19 @@ jobs:
 
       - name: Create prompt file
         run: |
-          echo -e "You are a nice developer reviewing the pull request of a colleague. Be nice and find general problems, or praise the human creating the PR.\n\nGit Differences:\n\n" > "prompt.txt"
+          echo -e "You are a developer reviewing the pull request of a colleague. Be nice and find general problems, or praise the human creating the PR.\n\nGit Differences:\n\n" > $PROMPT_FILE
           
       # Git Documentation: https://git-scm.com/docs/git-diff
       - name: Append all the differences to the prompt (compared to target of PR)
         run: |
-          git --no-pager diff ${{ github.event.pull_request.base.ref }} >> "prompt.txt"
-
+          git --no-pager diff origin/${{ github.event.pull_request.base.ref }} >> $PROMPT_FILE
+          
+      - name: Upload prompt file
+        uses: actions/upload-artifact@v4
+        with:
+          name: $PROMPT_FILE
+          path: $PROMPT_FILE
+          
       # Documentation for This Action https://github.com/actions/ai-inference
       - name: Ask the AI for Help with the Review
         id: inference
