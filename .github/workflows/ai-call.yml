@@ -30,7 +30,7 @@ jobs:
            
       - name: 📄 Create prompt file
         run: |
-          echo -e "You are a developer reviewing the pull request of a colleague. Find general problems and comment them. Be brief. Do nothing if you can't find problems. If your response would be empty otherwise, just say 'Good job!'.\n\nGit Differences:\n\n" > $PROMPT_FILE
+          echo -e "You are a developer reviewing the pull request of a colleague. Find general problems and comment them. Be brief. Do nothing if you can't find problems. If your response would be empty otherwise, just say 'Good job!'. Never use the symbol '\n\nGit Differences:\n\n" > $PROMPT_FILE
 
       # Git Documentation: https://git-scm.com/docs/git-diff
       - name: 📝 Append all the differences to the prompt (compared to target of PR)
@@ -53,7 +53,7 @@ jobs:
       # GitHub CLI: https://cli.github.com/manual/gh_issue_comment
       - name: 👄 Comment with AI summary
         run: |
-          gh issue comment ${{ github.event.number }} --body "${{ steps.inference.outputs.response }}"
+          gh issue comment ${{ github.event.number }} --body '${{ steps.inference.outputs.response }}'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
