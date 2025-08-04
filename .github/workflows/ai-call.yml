@@ -19,11 +19,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # Git Documentation: https://git-scm.com/docs/git-diff
-      # GitHub Actions Set Environment Variable: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands#environment-files
-      - name: Create file with all the differences (compared to target of PR)
+      - name: Create prompt file
         run: |
-          echo -e "You are a nice developer reviewing the pull request of a colleague. Be nice and find general problems, or praise the human creating the PR.\n\nGit Difference:\n\n" >> "prompt.txt" |
+          echo -e "You are a nice developer reviewing the pull request of a colleague. Be nice and find general problems, or praise the human creating the PR.\n\nGit Differences:\n\n" > "prompt.txt"
+          
+      # Git Documentation: https://git-scm.com/docs/git-diff
+      - name: Append all the differences to the prompt (compared to target of PR)
+        run: |
           git --no-pager diff ${{ github.event.pull_request.base.ref }} >> "prompt.txt"
 
       # Documentation for This Action https://github.com/actions/ai-inference
