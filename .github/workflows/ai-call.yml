@@ -23,7 +23,7 @@ jobs:
       # GitHub Actions Set Environment Variable: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands#environment-files
       - name: Create file with all the differences (compared to target of PR)
         run: |
-          echo "GIT_DIFF=git --no-pager diff ${{ github.event.pull_request.base.ref }}" >> $GITHUB_ENV
+          echo "GIT_DIFF=" + (git --no-pager diff ${{ github.event.pull_request.base.ref }}) >> $GITHUB_ENV
 
       # Documentation for This Action https://github.com/actions/ai-inference
       - name: Ask the AI for Help with the Review
