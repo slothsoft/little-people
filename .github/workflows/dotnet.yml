@@ -5,7 +5,9 @@ name: .NET 🕸
 
 on:
   push:
-    branches: [ "**" ]
+    branches:
+      - '**'
+      - '!066_ai' 
     # pull_request: # we shouldn't need pull requests if we already have branch
     # branches: [ "main" ]
   workflow_dispatch:
