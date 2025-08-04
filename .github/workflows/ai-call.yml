@@ -30,7 +30,7 @@ jobs:
            
       - name: 📄 Create prompt file
         run: |
-          echo -e "You are a developer reviewing the pull request of a colleague. Be nice and find general problems, or praise the human creating the PR.\n\nGit Differences:\n\n" > $PROMPT_FILE
+          echo -e "You are a developer reviewing the pull request of a colleague. Find general problems, or praise the human creating the PR in 5 words or less.\n\nGit Differences:\n\n" > $PROMPT_FILE
 
       # Git Documentation: https://git-scm.com/docs/git-diff
       - name: 📝 Append all the differences to the prompt (compared to target of PR)
