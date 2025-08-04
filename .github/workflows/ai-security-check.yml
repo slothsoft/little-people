@@ -5,8 +5,7 @@ name: AI Security Check for Pull Requests
 
 on:
   pull_request:
-    branches:
-      - *
+    branches: [ "**" ]
 
 jobs:
   ai_security_check_for_pull_requests:
