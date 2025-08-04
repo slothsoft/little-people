@@ -18,7 +18,7 @@ jobs:
       # How to set up NodeJS is from: https://www.voorhoede.nl/en/blog/super-fast-npm-install-on-github-actions/
       
       - name: Setup Node.js
-        uses: actions/setup-node@v2
+        uses: actions/setup-node@v4
         with:
           node-version: 16
 
