@@ -24,7 +24,7 @@ jobs:
       - name: Create file with all the differences (compared to target of PR)
         run: |
           echo -e "You are a nice developer reviewing the pull request of a colleague. Be nice and find general problems, or praise the human creating the PR.\n\nGit Difference:\n\n" >> "prompt.txt" |
-          $(git --no-pager diff ${{ github.event.pull_request.base.ref }}) >> "prompt.txt"
+          git --no-pager diff ${{ github.event.pull_request.base.ref }} >> "prompt.txt"
 
       # Documentation for This Action https://github.com/actions/ai-inference
       - name: Ask the AI for Help with the Review
