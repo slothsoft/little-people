@@ -7,11 +7,7 @@ on:
 jobs:
   summary:
     runs-on: ubuntu-latest
-    permissions:
-      issues: write
-      discussions: write
-      models: read
-      contents: read
+    permissions: write-all
       
     steps:
       # This will show all variables inside the context that we can use to create actions
