@@ -55,7 +55,7 @@ jobs:
       # Put the response into an comment so we won't have as much problems with symbols
       - name: 📄 Create comment file
         run: |
-           echo ${{ steps.inference.outputs.response }} > $COMMENT_FILE
+           echo "${{ steps.inference.outputs.response }}" > $COMMENT_FILE
            
       - name: 🎁 Upload comment file
         uses: actions/upload-artifact@v4
