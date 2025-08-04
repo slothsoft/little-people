@@ -50,5 +50,16 @@ OR set the username in the remote URL directly:
 git clone https://slothsoft@github.com/slothsoft/little-people
 git remote set-url origin https://slothsoft@github.com/slothsoft/little-people
 ```
-
 More info can be found [here](https://github.com/git-ecosystem/git-credential-manager/blob/main/docs/multiple-users.md).
+
+
+### How to see all available event parameters in GitHub Actions 
+
+jobs:
+    steps:
+      # This will show all variables inside the context that we can use to create actions
+      - name: Dump GitHub Context
+        env:
+          GITHUB_CONTEXT: ${{ toJSON(github) }}
+        run: echo "$GITHUB_CONTEXT"
+
