@@ -56,20 +56,15 @@ jobs:
         with:
           prompt-file: ${{ env.PROMPT_FILE }}
 
-      # Put the response into a comment so we won't have as many problems with symbols
-      - name: 📄 Create comment file
-        run: |
-           echo '${{ steps.inference.outputs.response }}' > $COMMENT_FILE
-           
       - name: 🎁 Upload comment file
         uses: actions/upload-artifact@v4
         with:
           name: ${{ env.COMMENT_FILE }}
-          path: ${{ env.COMMENT_FILE }}
+          path: ${{ steps.inference.outputs.response-file }}
 
       # GitHub CLI: https://cli.github.com/manual/gh_issue_comment
       - name: 👄 Comment with AI summary
         run: |
           gh issue comment ${{ github.event.number }} --body-file  ${{ env.COMMENT_FILE }}
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ steps.inference.outputs.response-file }}
