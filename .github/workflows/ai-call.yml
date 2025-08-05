@@ -13,7 +13,11 @@ env:
 jobs:
   summary:
     runs-on: ubuntu-latest
-    permissions: write-all
+    permissions:
+      contents: read
+      issues: write
+      models: read
+      pull-requests: write
       
     steps:
       # This will show all variables inside the context that we can use to create actions
