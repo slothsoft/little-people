@@ -7,8 +7,6 @@ on:
 env:
   # This file is created by this action and used by it exclusively
   PROMPT_FILE: prompt.txt
-  # This file too
-  COMMENT_FILE: comment.txt
 
 jobs:
   summary:
@@ -59,12 +57,12 @@ jobs:
       - name: 🎁 Upload comment file
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ env.COMMENT_FILE }}
+          name: comment.txt
           path: ${{ steps.inference.outputs.response-file }}
 
       # GitHub CLI: https://cli.github.com/manual/gh_issue_comment
       - name: 👄 Comment with AI summary
         run: |
-          gh issue comment ${{ github.event.number }} --body-file  ${{ env.COMMENT_FILE }}
+          gh issue comment ${{ github.event.number }} --body-file  ${{ steps.inference.outputs.response-file }}
         env:
-          GH_TOKEN: ${{ steps.inference.outputs.response-file }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
