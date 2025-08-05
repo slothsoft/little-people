@@ -52,7 +52,7 @@ jobs:
         with:
           prompt-file: ${{ env.PROMPT_FILE }}
 
-      # Put the response into an comment so we won't have as much problems with symbols
+      # Put the response into a comment so we won't have as many problems with symbols
       - name: 📄 Create comment file
         run: |
            echo "${{ steps.inference.outputs.response }}" > $COMMENT_FILE
