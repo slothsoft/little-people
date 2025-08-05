@@ -67,3 +67,5 @@ jobs:
       - name: 👄 Comment with AI summary
         run: |
           gh issue comment ${{ github.event.number }} --body-file  ${{ env.COMMENT_FILE }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
