@@ -7,65 +7,44 @@ on:
 env:
   # This file is created by this action and used by it exclusively
   PROMPT_FILE: prompt.txt
-  # This file too
-  COMMENT_FILE: comment.txt
 
 jobs:
   summary:
     runs-on: ubuntu-latest
-    permissions: write-all
-      
+    permissions:
+      contents: read
+      issues: write
+      models: read
+      pull-requests: write
+    
     steps:
-      # This will show all variables inside the context that we can use to create actions
-      - name: 🪲 Dump GitHub Context
-        env:
-          GITHUB_CONTEXT: ${{ toJSON(github) }}
-        run: echo "$GITHUB_CONTEXT"
-        
       - name: ✈️ Checkout repository
         uses: actions/checkout@v4
 
-      # Fixes "unknown revision": https://stackoverflow.com/a/77960878/3482793
-      - name: 🛠️ Fix main branch
+      - name: 🛠️ Fix branch to compare to
+        # Fixes "unknown revision" for the target branch, see: https://stackoverflow.com/a/77960878/3482793
         run: |
           git rev-parse --verify ${{ github.event.pull_request.base.ref }} || git remote set-branches origin ${{ github.event.pull_request.base.ref }} && git fetch --depth 1 origin ${{ github.event.pull_request.base.ref }} && git branch ${{ github.event.pull_request.base.ref }} origin/${{ github.event.pull_request.base.ref }}
-           
+
       - name: 📄 Create prompt file
         run: |
           echo -e "You are a developer reviewing the pull request of a colleague. Find general problems and comment them. Be brief. Do nothing if you can't find problems. If your response would be empty otherwise, just say 'Good job!'. Never use the symbol '\n\nGit Differences:\n\n" > $PROMPT_FILE
 
-      # Git Documentation: https://git-scm.com/docs/git-diff
-      - name: 📝 Append all the differences to the prompt (compared to target of PR)
+      - name: 📝 Append all the differences to the prompt
+        # Git Documentation: https://git-scm.com/docs/git-diff
         run: |
           git --no-pager diff ${{ github.event.pull_request.base.ref }} >> $PROMPT_FILE
-          
-      - name: 🎁 Upload prompt file
-        uses: actions/upload-artifact@v4
-        with:
-          name: ${{ env.PROMPT_FILE }}
-          path: ${{ env.PROMPT_FILE }}
-          
-      # Action Documentation: https://github.com/actions/ai-inference
+
       - name: ❓ Ask the AI for Help with the Review
+        # Action Documentation: https://github.com/actions/ai-inference
         id: inference
         uses: actions/ai-inference@v1
         with:
           prompt-file: ${{ env.PROMPT_FILE }}
 
-      # Put the response into a comment so we won't have as many problems with symbols
-      - name: 📄 Create comment file
-        run: |
-           echo "${{ steps.inference.outputs.response }}" > $COMMENT_FILE
-           
-      - name: 🎁 Upload comment file
-        uses: actions/upload-artifact@v4
-        with:
-          name: ${{ env.COMMENT_FILE }}
-          path: ${{ env.COMMENT_FILE }}
-
-      # GitHub CLI: https://cli.github.com/manual/gh_issue_comment
       - name: 👄 Comment with AI summary
+        # GitHub CLI: https://cli.github.com/manual/gh_issue_comment
         run: |
-          gh issue comment ${{ github.event.number }} --body-file  ${{ env.COMMENT_FILE }}
+          gh issue comment ${{ github.event.number }} --body-file  ${{ steps.inference.outputs.response-file }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

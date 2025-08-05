@@ -1,4 +1,4 @@
-# How to Create Biom
+# How to Create Biome
 
 - [ ] create instance of `Biom` with new ordinal (currently all instances are constants in the very same class)
 - [ ] **rebuild** pure C# code so the DLLs in Unity are updated
