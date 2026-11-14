@@ -4,7 +4,7 @@ namespace LP.Constructions.Tests;
 
 /// <summary>
 ///     No matter how the time is split, if 100s are gone since the last update, the result should be the same.
-///     So we test all kind of structures and pipelines to test that this will work no matter if the time skip is 100s
+///     So we test all kinds of structures and pipelines to test that this will work no matter if the time skip is 100s
 ///     or a couple ms.
 /// </summary>
 public class ConstructionsUpdateTest {
