@@ -1,4 +1,5 @@
 using System.Text;
+using LP.Utils;
 
 namespace LP.Savegame;
 
@@ -9,7 +10,7 @@ public static class SavegameUtils {
         using var saveStream = manager.Save(gameContext, savegame);
         using var reader = new StreamReader(saveStream, Encoding.UTF8);
         var json = reader.ReadToEnd();
-        Console.WriteLine(json);
+        Loggers.Instance.Info(json);
 
         // load
         using var loadStream = new MemoryStream();

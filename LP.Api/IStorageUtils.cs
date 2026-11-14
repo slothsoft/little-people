@@ -1,3 +1,5 @@
+using LP.Utils;
+
 namespace LP;
 
 public static class StorageUtils {
@@ -56,7 +58,7 @@ public static class StorageUtils {
         storage.Merge();
 
         if (toRemove > 0) {
-            Console.WriteLine($"Could not find enough {id} to remove ({count} requested, {count - toRemove} found)");
+            Loggers.Instance.Error($"Could not find enough {id} to remove ({count} requested, {count - toRemove} found)");
         }
     }
 

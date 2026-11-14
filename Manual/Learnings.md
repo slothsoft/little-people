@@ -9,8 +9,9 @@
     * [How to handle tilemaps](#how-to-handle-tilemaps)
     * [How to make scene drag-and-dropable](#how-to-make-scene-drag-and-dropable)
   * [Git](#git)
-    * [How to set up Git for multiple users](#how-to-set-up-git-for-multiple-users-)
-    * [How to see all available event parameters in GitHub Actions](#how-to-see-all-available-event-parameters-in-github-actions-)
+      * [How to set up Git for multiple users](#how-to-set-up-git-for-multiple-users-)
+      * [How to see all available event parameters in GitHub Actions](#how-to-see-all-available-event-parameters-in-github-actions-)
+  * [Others](#others)
 <!-- TOC -->
 
 ## C#
@@ -47,7 +48,7 @@
 
 ## Git
 
-### How to set up Git for multiple users 
+### How to set up Git for multiple users
 _(e.g. for private and professional accounts)_
 
 Add the specific repository URL to the credentials using the pattern `git config --global credential.<URL>.username <USERNAME>`:
@@ -65,7 +66,7 @@ git remote set-url origin https://slothsoft@github.com/slothsoft/little-people
 More info can be found [here](https://github.com/git-ecosystem/git-credential-manager/blob/main/docs/multiple-users.md).
 
 
-### How to see all available event parameters in GitHub Actions 
+### How to see all available event parameters in GitHub Actions
 
 ```yml
   jobs:
@@ -76,3 +77,7 @@ More info can be found [here](https://github.com/git-ecosystem/git-credential-ma
             GITHUB_CONTEXT: ${{ toJSON(github) }}
           run: echo "$GITHUB_CONTEXT"
 ```
+
+## Others
+
+- the English word "biome" is written with E

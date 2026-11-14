@@ -6,6 +6,6 @@
       isolation and / or with other objects
 - [ ] create GameObject in Unity
     - [ ] add `RandomSlicedSprite` if the construction should be represented by more than one sprite
-    - [ ] add the collider sprite to above class to add a collider as well
+    - [ ] add the collider sprite to the new class to add a collider as well
     - [ ] add instance of `TumbleConstructionScript` for general functionality
 

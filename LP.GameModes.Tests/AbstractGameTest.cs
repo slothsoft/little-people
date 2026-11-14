@@ -2,7 +2,7 @@ using LP.TestHarness;
 
 namespace LP.GameModes.Tests;
 
-public class AbstractGameTest<TGame, TBoard>
+public abstract class AbstractGameTest<TGame, TBoard>
     where TGame : IGame<TBoard>, new()
     where TBoard : IBoard {
 

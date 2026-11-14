@@ -2,8 +2,10 @@ using LP.Constructions.Registry;
 
 namespace LP.GameModes;
 
-public struct TileKind {
+public record struct TileKind {
     public static readonly TileKind Nothing = new(nameof(Nothing).PascalCaseToKebabCase(), 0);
+    public static readonly TileKind WoodySpot = new(nameof(WoodySpot).PascalCaseToKebabCase(), 1);
+    public static readonly TileKind RockySpot = new(nameof(RockySpot).PascalCaseToKebabCase(), 2);
 
     private static List<TileKind>? _all;
     public static IEnumerable<TileKind> All => _all ?? [];

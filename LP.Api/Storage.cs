@@ -1,4 +1,5 @@
 using System.Collections;
+using LP.Utils;
 
 namespace LP;
 
@@ -53,7 +54,7 @@ public record Storage<TItem> : IStorage<TItem>
                 hasCount.Count -= item.Count;
                 if (hasCount.Count <= 0) {
                     if (hasCount.Count < 0) {
-                        Console.WriteLine($"Tried to remove too many {item.TryStringify()}");
+                        Loggers.Instance.Error($"Tried to remove too many {item.TryStringify()}");
                     }
 
                     _delegate.Remove(hasCount);
@@ -63,7 +64,7 @@ public record Storage<TItem> : IStorage<TItem>
             }
         }
 
-        Console.WriteLine($"Could not find {item.TryStringify()} to remove.");
+        Loggers.Instance.Warning($"Could not find {item.TryStringify()} to remove.");
     }
 
     public virtual bool Equals(Storage<TItem>? other) {
