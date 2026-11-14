@@ -3,21 +3,12 @@
 <hr/>
 
 <!-- TOC -->
-
 * [Little People (Working Title)](#little-people-working-title)
-    * [Game Concept](#game-concept)
-    * [Project Manual](#project-manual)
-    * [Developer Guide](#developer-guide)
-
+  * [Project Manual](#project-manual)
+  * [Developer Guide](#developer-guide)
+    * [How Tos](#how-tos)
 <!-- TOC -->
 <hr/>
-
-## Game Concept
-
-- [Concept](./Manual/GameConceptConcept.md)
-- [Product Design](./Manual/GameConceptProductDesign.md)
-- [Game System](./Manual/GameConceptGameSystem.md)
-
 
 ## Project Manual
 
