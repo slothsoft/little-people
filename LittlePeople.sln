@@ -24,6 +24,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Manual", "Manual", "{235B9D
 		Manual\CreateConstruction.md = Manual\CreateConstruction.md
 		Manual\Learnings.md = Manual\Learnings.md
 		Manual\CreateBiome.md = Manual\CreateBiome.md
+		Manual\GameConcept.md = Manual\GameConcept.md
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.Savegame", "LP.Savegame\LP.Savegame.csproj", "{1FC2DBE5-6A21-4DA5-8F31-C2DBAD698366}"
@@ -43,7 +44,6 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Build", "Build", "{8A017041-F522-4E96-B8AF-7EF238051D2C}"
 	ProjectSection(SolutionItems) = preProject
 		.github\workflows\dotnet.yml = .github\workflows\dotnet.yml
-		.github\workflows\unity.yml = .github\workflows\unity.yml
 		Build\Common.targets = Build\Common.targets
 		Build\Test.targets = Build\Test.targets
 	EndProjectSection
