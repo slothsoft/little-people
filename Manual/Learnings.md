@@ -9,8 +9,8 @@
     * [How to handle tilemaps](#how-to-handle-tilemaps)
     * [How to make scene drag-and-dropable](#how-to-make-scene-drag-and-dropable)
   * [Git](#git)
-      * [How to set up Git for multiple users](#how-to-set-up-git-for-multiple-users-)
-      * [How to see all available event parameters in GitHub Actions](#how-to-see-all-available-event-parameters-in-github-actions-)
+    * [How to set up Git for multiple users](#how-to-set-up-git-for-multiple-users)
+    * [How to see all available event parameters in GitHub Actions](#how-to-see-all-available-event-parameters-in-github-actions)
   * [Others](#others)
 <!-- TOC -->
 
