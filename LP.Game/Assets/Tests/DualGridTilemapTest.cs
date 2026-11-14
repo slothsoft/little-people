@@ -55,13 +55,13 @@ namespace LP.Game.Common.Tests {
 
         private static (bool, bool) TileToBools(char tile) {
             switch (tile) {
-                case '\u2588': // █
+                case '\u2588': // █ (complete block)
                     return (true, true);
-                case '\u2580': // ▀
+                case '\u2580': // ▀ (half block top)
                     return (true, false);
-                case '\u2584': // ▀
+                case '\u2584': // ▄ (half block bottom)
                     return (false, true);
-                case '\u2591': // ░
+                case '\u2591': // ░  (no block)
                     return (false, false);
                 default: {
                     Assert.Fail("Invalid tile!");

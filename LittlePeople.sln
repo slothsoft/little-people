@@ -48,6 +48,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Build", "Build", "{8A017041
 		Build\Test.targets = Build\Test.targets
 	EndProjectSection
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.Godot", "LP.Godot\LP.Godot.csproj", "{23BB88DA-C1A5-4D69-97C4-A644B45BA052}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -98,6 +100,10 @@ Global
 		{292A1998-4127-4D66-A583-0A3EEE2703BA}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{292A1998-4127-4D66-A583-0A3EEE2703BA}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{292A1998-4127-4D66-A583-0A3EEE2703BA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{23BB88DA-C1A5-4D69-97C4-A644B45BA052}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{23BB88DA-C1A5-4D69-97C4-A644B45BA052}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{23BB88DA-C1A5-4D69-97C4-A644B45BA052}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{23BB88DA-C1A5-4D69-97C4-A644B45BA052}.Release|Any CPU.Build.0 = Debug|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 	EndGlobalSection

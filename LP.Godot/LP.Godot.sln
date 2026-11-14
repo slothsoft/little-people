@@ -1,0 +1,19 @@
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2012
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.Godot", "LP.Godot.csproj", "{FE0619A0-5E3F-4B17-85B4-03674EF59773}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+	Debug|Any CPU = Debug|Any CPU
+	ExportDebug|Any CPU = ExportDebug|Any CPU
+	ExportRelease|Any CPU = ExportRelease|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{FE0619A0-5E3F-4B17-85B4-03674EF59773}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FE0619A0-5E3F-4B17-85B4-03674EF59773}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FE0619A0-5E3F-4B17-85B4-03674EF59773}.ExportDebug|Any CPU.ActiveCfg = ExportDebug|Any CPU
+		{FE0619A0-5E3F-4B17-85B4-03674EF59773}.ExportDebug|Any CPU.Build.0 = ExportDebug|Any CPU
+		{FE0619A0-5E3F-4B17-85B4-03674EF59773}.ExportRelease|Any CPU.ActiveCfg = ExportRelease|Any CPU
+		{FE0619A0-5E3F-4B17-85B4-03674EF59773}.ExportRelease|Any CPU.Build.0 = ExportRelease|Any CPU
+	EndGlobalSection
+EndGlobal

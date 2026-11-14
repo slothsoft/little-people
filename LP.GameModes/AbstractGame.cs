@@ -7,9 +7,18 @@ namespace LP.GameModes;
 /// <typeparam name="TBoard"></typeparam>
 public class AbstractGame<TBoard> : IGame<TBoard>, IUpdateContext where TBoard : IBoard, new() {
 
-    public TBoard Board { get; } = new();
+    public TBoard Board { get; }
     public IPlayer Player { get; } = new Player();
     public IEnumerable<IConstruction> GameObjects => Board.FindAllConstructions();
+
+    public AbstractGame() : this(new TBoard())
+    {
+    }
+
+    public AbstractGame(TBoard board)
+    {
+        Board = board;
+    }
 
     public async Task UpdateAsync(float timePassedInSecs) {
         await GameObjects.ToArray().UpdateAsync(this, (long) (timePassedInSecs * 1000));
