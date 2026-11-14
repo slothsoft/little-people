@@ -1,0 +1,7 @@
+namespace LP.Utils;
+
+public static class CollectionUtils {
+    public static float GetOrDefault<TKey>(this IDictionary<TKey, float> dict, TKey key, float defaultValue = 0f) {
+        return dict.TryGetValue(key, out var result) ? result : defaultValue;
+    }
+}

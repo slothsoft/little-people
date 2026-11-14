@@ -1,7 +1,9 @@
 namespace LP.GameModes;
 
-public interface IBoard {
-    Biom GetBiom(int tileX, int tileY);
+public interface IBoard : IHasStringify {
+    IEnumerable<(int X, int Y)> FindPresentBiomeData();
+    Biome GetBiome(int tileX, int tileY);
+    IEnumerable<(int X, int Y)> FindPresentTileKindData();
     TileKind GetTileKind(int tileX, int tileY);
     void AddConstruction(int x, int y, IConstruction construction);
     IConstruction? GetConstruction(int x, int y);

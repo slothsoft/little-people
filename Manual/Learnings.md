@@ -8,7 +8,9 @@
     * [How to change Unity project properties](#how-to-change-unity-project-properties)
     * [How to handle tilemaps](#how-to-handle-tilemaps)
   * [Git](#git)
-    * [How to set up Git for multiple users](#how-to-set-up-git-for-multiple-users-)
+    * [How to set up Git for multiple users](#how-to-set-up-git-for-multiple-users)
+    * [How to see all available event parameters in GitHub Actions](#how-to-see-all-available-event-parameters-in-github-actions)
+  * [Others](#others)
 <!-- TOC -->
 
 ## C#
@@ -35,7 +37,7 @@
 
 ## Git
 
-### How to set up Git for multiple users 
+### How to set up Git for multiple users
 _(e.g. for private and professional accounts)_
 
 Add the specific repository URL to the credentials using the pattern `git config --global credential.<URL>.username <USERNAME>`:
@@ -53,13 +55,17 @@ git remote set-url origin https://slothsoft@github.com/slothsoft/little-people
 More info can be found [here](https://github.com/git-ecosystem/git-credential-manager/blob/main/docs/multiple-users.md).
 
 
-### How to see all available event parameters in GitHub Actions 
+### How to see all available event parameters in GitHub Actions
 
 jobs:
-    steps:
-      # This will show all variables inside the context that we can use to create actions
-      - name: Dump GitHub Context
-        env:
-          GITHUB_CONTEXT: ${{ toJSON(github) }}
-        run: echo "$GITHUB_CONTEXT"
+steps:
+# This will show all variables inside the context that we can use to create actions
+- name: Dump GitHub Context
+env:
+GITHUB_CONTEXT: ${{ toJSON(github) }}
+run: echo "$GITHUB_CONTEXT"
 
+
+## Others
+
+- the English word "biome" is written with E
