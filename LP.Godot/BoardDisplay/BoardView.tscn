@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://ch7bag1o4qgqa"]
+
+[ext_resource type="Script" uid="uid://t4u5162oon3b" path="res://BoardDisplay/BoardView.cs" id="1_hxig7"]
+[ext_resource type="Texture2D" uid="uid://ce3qey17ttdi3" path="res://Assets/Tilesets/debug.png" id="2_w5aao"]
+
+[node name="BoardView" type="Node2D" unique_id=1472928586]
+script = ExtResource("1_hxig7")
+TileTexture = ExtResource("2_w5aao")

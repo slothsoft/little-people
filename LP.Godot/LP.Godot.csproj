@@ -11,6 +11,12 @@
     
     <ItemGroup>
         <ProjectReference Include="..\LP.GameModes\LP.GameModes.csproj" />
+        <ProjectReference Include="..\LP.GameModes\LP.Ui.csproj" />
+        <ProjectReference Include="..\LP.Ui\LP.Ui.csproj" />
+    </ItemGroup>
+    
+    <ItemGroup>
+      <Content Include="Assets\Tilesets\debug.png" />
     </ItemGroup>
     
 </Project>

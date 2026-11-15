@@ -1,3 +1,10 @@
 [gd_scene format=3 uid="uid://5td4ornbutf7"]
 
+[ext_resource type="Texture2D" uid="uid://ce3qey17ttdi3" path="res://Assets/Tilesets/debug.png" id="1_ig7tw"]
+
 [node name="Node2D" type="Node2D" unique_id=99240639]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=632745670]
+texture = ExtResource("1_ig7tw")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)

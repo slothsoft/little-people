@@ -1,6 +1,6 @@
 ﻿using LP.GameModes.Creation;
 
-namespace LP.GameModes.Tests;
+namespace LP.GameModes.Tests.Creation;
 
 public class PartOfBoardTest {
 

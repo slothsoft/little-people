@@ -1,4 +1,6 @@
+using LP.GameModes.Classic;
 using LP.GameModes.Creation;
+using LP.GameModes.Tumble;
 
 namespace LP.GameModes;
 

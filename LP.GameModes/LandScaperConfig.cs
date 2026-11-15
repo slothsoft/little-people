@@ -1,4 +1,6 @@
-namespace LP.GameModes.Creation;
+using LP.GameModes.Creation;
+
+namespace LP.GameModes;
 
 public record LandScaperConfig {
     public int WidthInTiles { get; set; } = 30;
