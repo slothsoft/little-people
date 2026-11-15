@@ -73,7 +73,7 @@ public class DualGridTilemapTest {
     {
         var (top, bottom) = TileToBools(tile);
         biomes.Add((x, 0), top ? Biome.Grassy : Biome.Air);
-        biomes.Add((x, -1), bottom ? Biome.Grassy : Biome.Air);
+        biomes.Add((x, 1), bottom ? Biome.Grassy : Biome.Air);
     }
 
     private static (bool, bool) TileToBools(char tile) {

@@ -17,8 +17,8 @@ public class DualGridTilemap(IBoard board, string biomeId)
     /// </summary>
     private static readonly TilePosition NeighborTopRight = new(1, 0);
     private static readonly TilePosition NeighborTopLeft = new(0, 0);
-    private static readonly TilePosition NeighborBottomLeft = new(0, -1);
-    private static readonly TilePosition NeighborBottomRight = new(1, -1);
+    private static readonly TilePosition NeighborBottomLeft = new(0, 1);
+    private static readonly TilePosition NeighborBottomRight = new(1, 1);
 
     /// <summary>
     /// Maps the neighbors to the index of the tile that shows the correct image. The tilemap looks like this:

@@ -54,7 +54,6 @@ public partial class BoardView : Node2D
 						x * rect.Width,
 						y * rect.Height
 					),
-					FlipV = true,
 				};
 
 				AddChild(sprite);
