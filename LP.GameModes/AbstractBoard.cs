@@ -9,8 +9,8 @@ namespace LP.GameModes;
 public abstract class AbstractBoard<TConstructionInfo> : IBoard {
 
     protected readonly IDictionary<(int X, int Y), TConstructionInfo> Constructions = new Dictionary<(int X, int Y), TConstructionInfo>();
-    internal IDictionary<(int X, int Y), Biome> Biomes = new Dictionary<(int X, int Y), Biome>();
-    internal IDictionary<(int X, int Y), TileKind> TileKinds = new Dictionary<(int X, int Y), TileKind>();
+    public IDictionary<(int X, int Y), Biome> Biomes { get; init; } = new Dictionary<(int X, int Y), Biome>();
+    internal IDictionary<(int X, int Y), TileKind> TileKinds { get; } = new Dictionary<(int X, int Y), TileKind>();
 
     public IEnumerable<(int X, int Y)> FindPresentBiomeData() {
         return Biomes.Keys;

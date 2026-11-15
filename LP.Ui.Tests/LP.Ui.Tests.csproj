@@ -1,0 +1,8 @@
+﻿<Project>
+    <Import Project="../Build/Test.targets"/>
+
+    <ItemGroup>
+        <ProjectReference Include="..\LP.Ui\LP.Ui.csproj"/>
+        <ProjectReference Include="..\LP.TestHarness\LP.TestHarness.csproj"/>
+    </ItemGroup>
+</Project>

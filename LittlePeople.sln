@@ -50,6 +50,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Build", "Build", "{8A017041
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.Godot", "LP.Godot\LP.Godot.csproj", "{23BB88DA-C1A5-4D69-97C4-A644B45BA052}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.Ui", "LP.Ui\LP.Ui.csproj", "{020C1169-8843-433B-91C1-42326FC57E95}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.Ui.Tests", "LP.Ui.Tests\LP.Ui.Tests.csproj", "{D550E215-2872-4CA4-8A17-D9FAD1853CA2}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -104,6 +108,14 @@ Global
 		{23BB88DA-C1A5-4D69-97C4-A644B45BA052}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{23BB88DA-C1A5-4D69-97C4-A644B45BA052}.Release|Any CPU.ActiveCfg = Debug|Any CPU
 		{23BB88DA-C1A5-4D69-97C4-A644B45BA052}.Release|Any CPU.Build.0 = Debug|Any CPU
+		{020C1169-8843-433B-91C1-42326FC57E95}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{020C1169-8843-433B-91C1-42326FC57E95}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{020C1169-8843-433B-91C1-42326FC57E95}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{020C1169-8843-433B-91C1-42326FC57E95}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D550E215-2872-4CA4-8A17-D9FAD1853CA2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D550E215-2872-4CA4-8A17-D9FAD1853CA2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D550E215-2872-4CA4-8A17-D9FAD1853CA2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D550E215-2872-4CA4-8A17-D9FAD1853CA2}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 	EndGlobalSection
