@@ -9,7 +9,9 @@ public partial class CameraController : Camera2D
 	public float BaseSpeed { get; set; } = 5700f;
 	[Export]
 	public float ZoomSpeedFactor { get; set; } = 1f;
-	
+	[Export]
+	public float Acceleration { get; set; } = 2000f;
+
 	// Mouse wheel zoom
 	[Export]
 	public float ZoomStep { get; set; } = 0.1f;
@@ -18,6 +20,8 @@ public partial class CameraController : Camera2D
 	[Export]
 	public float MaxZoom { get; set; } = 3.0f;
 
+	private Vector2 _velocity = Vector2.Zero;
+	
 	public override void _Process(double delta)
 	{
 		var direction = Vector2.Zero;
@@ -37,8 +41,15 @@ public partial class CameraController : Camera2D
 		direction = direction.Normalized();
 
 		var speed = BaseSpeed / Zoom.X * ZoomSpeedFactor;
+		
+		var targetVelocity = direction * speed;
 
-		Position += direction * speed * (float)delta;
+		_velocity = _velocity.MoveToward(
+			targetVelocity,
+			Acceleration * (float)delta
+		);
+
+		Position += _velocity * (float)delta;
 	}
 	private bool _isDragging;
 
@@ -69,12 +80,16 @@ public partial class CameraController : Camera2D
 	
 	private void ChangeZoom(float factor)
 	{
+		var oldMousePosition = GetGlobalMousePosition();
+		
 		var newZoom = Mathf.Clamp(
 			Zoom.X * factor,
 			MinZoom,
 			MaxZoom
 		);
-
 		Zoom = Vector2.One * newZoom;
+
+		var newMousePosition = GetGlobalMousePosition();
+		Position += oldMousePosition - newMousePosition;
 	}
 }

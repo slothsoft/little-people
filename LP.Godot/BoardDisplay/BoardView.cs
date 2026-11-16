@@ -9,11 +9,15 @@ public partial class BoardView : Node2D
 	internal const int WidthInTiles = 60;
 	internal const int HeightInTiles = 120;
 	
+	internal const int TileDisplayWidth = 32;
+	internal const int TileDisplayHeight = 32;
+	
 	[Export]
 	public Godot.Collections.Array<BiomeTileSet> BiomeTileSets { get; set; }
 	
 	private IBoard _board;
 	private DualGridTilemap _tilemap;
+	private CameraController _camera;
 
 	private IDictionary<string, BiomeTileSet[]> BiomeToTileSets
 	{
@@ -25,7 +29,7 @@ public partial class BoardView : Node2D
 			return field!;
 		}
 	}
-
+	
 	public void Initialize(IBoard board)
 	{
 		_board = board;
@@ -36,12 +40,9 @@ public partial class BoardView : Node2D
 	
 	private void DrawBoard()
 	{
-		const int displayWidth = 32;
-		const int displayHeight = 32;
-		
 		for (var y = 0; y < HeightInTiles; y++)
 		{
-			for (var x = -WidthInTiles; x < WidthInTiles; x++)
+			for (var x = -WidthInTiles / 2; x < WidthInTiles / 2; x++)
 			{
 				var position = new TilePosition(x, y);
 				
@@ -68,10 +69,10 @@ public partial class BoardView : Node2D
 						),
 						Centered = false,
 						Position = new Vector2(
-							x * displayWidth,
-							y * displayHeight
+							x * TileDisplayWidth,
+							y * TileDisplayHeight
 						),
-						Scale = new Vector2((float) displayWidth / rect.Width, (float) displayHeight/ rect.Height),
+						Scale = new Vector2((float) TileDisplayWidth / rect.Width, (float) TileDisplayHeight/ rect.Height),
 					};
 
 					AddChild(sprite);
@@ -89,6 +90,13 @@ public partial class BoardView : Node2D
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
+		_camera = GetNode<CameraController>("Camera2D");
+		
+		// TODO: these limits work, but are not good enough. revisit them when how to get min and max (x|y) is more clear
+		_camera.LimitLeft = -WidthInTiles * TileDisplayWidth;
+		_camera.LimitTop = -HeightInTiles * TileDisplayHeight;
+		_camera.LimitRight  = WidthInTiles / 2 * TileDisplayWidth;
+		_camera.LimitBottom = HeightInTiles * TileDisplayHeight;
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
