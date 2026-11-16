@@ -2,65 +2,85 @@ using Godot;
 using LP.GameModes;
 using LP.Ui.Tilemaps;
 
-namespace LP.Godot.BoardDisplay;
+namespace LP.GodotGame.BoardDisplay;
 
 public partial class BoardView : Node2D
 {
 	[Export]
-	public Texture2D TileTexture { get; set; }
+	public Godot.Collections.Array<BiomeTileSet> BiomeTileSets { get; set; }
 	
 	private IBoard _board;
 	private DualGridTilemap _tilemap;
 
+	private IDictionary<string, BiomeTileSet[]> BiomeToTileSets
+	{
+		get
+		{
+			field ??= BiomeTileSets
+				.GroupBy(t => t.BiomeId, t => t)
+				.ToDictionary(g => g.Key, g => g.ToArray());
+			return field!;
+		}
+	}
+
 	public void Initialize(IBoard board)
 	{
 		_board = board;
-		_tilemap = new DualGridTilemap(board, Biome.Rocky.Id);
+		_tilemap = new DualGridTilemap(board);
 		
 		DrawBoard();
 	}
 	
 	private void DrawBoard()
 	{
-		var tileWidth = TileTexture.GetWidth() / DualGridTilemap.TilesPerWidth;
-		var tileHeight = TileTexture.GetHeight() / DualGridTilemap.TilesPerHeight;
+		var tileWidth = 32;
+		var tileHeight = 32;
 		
-		for (var y = 0; y < 30; y++)
+		for (var y = 0; y < 60; y++)
 		{
 			for (var x = 0; x < 40; x++)
 			{
 				var position = new TilePosition(x, y);
 				
-				
-				
-				var rect = _tilemap.CalculateSpriteRectangle(
-					position,
-					TileTexture.GetWidth(),
-					TileTexture.GetHeight()
-				);
-
-				var sprite = new Sprite2D
+				foreach (var (biomeId, tileSets) in BiomeToTileSets)
 				{
-					Texture = TileTexture,
-					RegionEnabled = true,
-					RegionRect = new Rect2(
-						rect.X,
-						rect.Y,
-						rect.Width,
-						rect.Height
-					),
-					Centered = false,
-					Position = new Vector2(
-						x * rect.Width,
-						y * rect.Height
-					),
-				};
+					var selectedTileSet = tileSets[CalculateTileSetIndex(tileSets, position)];
+					var rect = _tilemap.CalculateSpriteRectangle(
+						position,
+						biomeId,
+						selectedTileSet.Texture.GetWidth(),
+						selectedTileSet.Texture.GetHeight()
+					);
 
-				AddChild(sprite);
+					var sprite = new Sprite2D
+					{
+						Texture = selectedTileSet.Texture,
+						RegionEnabled = true,
+						RegionRect = new Rect2(
+							rect.X,
+							rect.Y,
+							rect.Width,
+							rect.Height
+						),
+						Centered = false,
+						Position = new Vector2(
+							x * rect.Width,
+							y * rect.Height
+						),
+					};
+
+					AddChild(sprite);
+				}
 			}
 		}
 	}
-	
+
+	private static int CalculateTileSetIndex(BiomeTileSet[] tileSets, TilePosition position)
+	{
+		var tilesetCount = tileSets.Length;
+		return (int)((((position.X * 13L + position.Y) * 7L + 87) % tilesetCount + tilesetCount) % tilesetCount);
+	}
+
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{

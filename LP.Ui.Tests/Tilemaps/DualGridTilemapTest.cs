@@ -52,8 +52,8 @@ public class DualGridTilemapTest {
     private void TestCalculateTileIndex(string tile, int expectedIndex)
     {
         var board = CreateBoard(tile);
-        var tilemap = new DualGridTilemap(board, Biome.Grassy.Id);
-        var actualIndex = tilemap.CalculateTileIndex(new TilePosition(0, 0));
+        var tilemap = new DualGridTilemap(board);
+        var actualIndex = tilemap.CalculateTileIndex(new TilePosition(0, 0), Biome.Grassy.Id);
         Assert.That(actualIndex, Is.EqualTo(expectedIndex));
     }
     
@@ -145,8 +145,12 @@ public class DualGridTilemapTest {
     // └────────┴────────┴────────┴────────┘
     private static void TestCalculateSpriteRectangle(string tile, Rectangle expectedRect) {
         var board = CreateBoard(tile);
-        var tilemap = new DualGridTilemap(board, Biome.Grassy.Id);
-        var actualRect = tilemap.CalculateSpriteRectangle(new TilePosition(0, 0),DualGridTilemap.TilesPerWidth * TileWidth, DualGridTilemap.TilesPerHeight * TileHeight);
+        var tilemap = new DualGridTilemap(board);
+        var actualRect = tilemap.CalculateSpriteRectangle(
+            new TilePosition(0, 0), 
+            Biome.Grassy.Id,
+            DualGridTilemap.TilesPerWidth * TileWidth, 
+            DualGridTilemap.TilesPerHeight * TileHeight);
         Assert.That(actualRect, Is.EqualTo(expectedRect));
     }
 }

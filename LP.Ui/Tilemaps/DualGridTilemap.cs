@@ -7,8 +7,7 @@ namespace LP.Ui.Tilemaps;
 /// This class reads from a board and transforms the tile to the dual tile's rectangle, so the graphics interface can snip the correct tile from the tilemap.
 /// </summary>
 /// <param name="board"></param>
-/// <param name="biomeId"></param>
-public class DualGridTilemap(IBoard board, string biomeId)
+public class DualGridTilemap(IBoard board)
 {
     public const int TilesPerWidth = 4; 
     public const int TilesPerHeight = 6;
@@ -60,19 +59,19 @@ public class DualGridTilemap(IBoard board, string biomeId)
             { (false, true, false, true), 14 }, // diagonal top right to bottom left 
             { (true, false, false, false), 15 }, // top left
         };
-    
+
     /// <summary>
     /// Calculates the position of the specific tile sprite position on the tilemap. X and Y start top left and
     /// increment towards down right.
     /// </summary>
     /// <param name="tilePosition"></param>
+    /// <param name="biomeId"></param>
     /// <param name="textureWidth"></param>
     /// <param name="textureHeight"></param>
     /// <returns></returns>
-
-    public Rectangle CalculateSpriteRectangle(TilePosition tilePosition, int textureWidth, int textureHeight)
+    public Rectangle CalculateSpriteRectangle(TilePosition tilePosition, string biomeId, int textureWidth, int textureHeight)
     {
-        var tileIndex = CalculateTileIndex(tilePosition);
+        var tileIndex = CalculateTileIndex(tilePosition, biomeId);
         var spriteWidth = textureWidth / TilesPerWidth;
         var spriteHeight = textureHeight / TilesPerHeight;
 
@@ -86,19 +85,20 @@ public class DualGridTilemap(IBoard board, string biomeId)
     /// Calculates the index of the tile kind from our own dual grid implementation.
     /// </summary>
     /// <param name="position"></param>
+    /// <param name="biomeId"></param>
     /// <returns></returns>
-    public int CalculateTileIndex(TilePosition position)
+    public int CalculateTileIndex(TilePosition position, string biomeId)
     {
-        var topLeft = HasTileFor(position + NeighborTopLeft);
-        var topRight = HasTileFor(position + NeighborTopRight);
-        var botRight = HasTileFor(position + NeighborBottomRight);
-        var botLeft = HasTileFor(position + NeighborBottomLeft);
+        var topLeft = HasTileFor(position + NeighborTopLeft, biomeId);
+        var topRight = HasTileFor(position + NeighborTopRight, biomeId);
+        var botRight = HasTileFor(position + NeighborBottomRight, biomeId);
+        var botLeft = HasTileFor(position + NeighborBottomLeft, biomeId);
 
         var neighbors = (topLeft, topRight, botRight, botLeft);
         return NeighborsToTile[neighbors];
     }
 
-    private bool HasTileFor(TilePosition position)
+    private bool HasTileFor(TilePosition position, string biomeId)
     {
         var biome = board.GetBiome(position.X, position.Y);
         return biome.Id == biomeId;

@@ -1,8 +1,57 @@
 [gd_scene format=3 uid="uid://ch7bag1o4qgqa"]
 
 [ext_resource type="Script" uid="uid://t4u5162oon3b" path="res://BoardDisplay/BoardView.cs" id="1_hxig7"]
-[ext_resource type="Texture2D" uid="uid://ce3qey17ttdi3" path="res://Assets/Tilesets/debug.png" id="2_w5aao"]
+[ext_resource type="Texture2D" uid="uid://dd6b0whw8et5o" path="res://Assets/Tilesets/old/border-biom-DG1.png" id="2_sinaw"]
+[ext_resource type="Script" uid="uid://du5g883w3aumu" path="res://BoardDisplay/BiomeTileSet.cs" id="3_2g2wo"]
+[ext_resource type="Texture2D" uid="uid://cshrpiunk18s8" path="res://Assets/Tilesets/old/grassy-biom-DG.png" id="4_ufcck"]
+[ext_resource type="Texture2D" uid="uid://cwswqttym6q0f" path="res://Assets/Tilesets/old/rocky-biom-DG1.png" id="5_3brbw"]
+[ext_resource type="Texture2D" uid="uid://buw5pf8oxfvrv" path="res://Assets/Tilesets/old/second-biom-DG5.png" id="6_po4w7"]
+[ext_resource type="Texture2D" uid="uid://da5oqdugu88xx" path="res://Assets/Tilesets/old/rocky-biom-DG4.png" id="7_3brbw"]
+[ext_resource type="Texture2D" uid="uid://c346bogre41op" path="res://Assets/Tilesets/old/rocky-biom-DG3.png" id="8_po4w7"]
+[ext_resource type="Texture2D" uid="uid://c7w5rnibg6sus" path="res://Assets/Tilesets/old/rocky-biom-DG2.png" id="9_0m1y1"]
+
+[sub_resource type="Resource" id="Resource_8n7sp"]
+script = ExtResource("3_2g2wo")
+BiomeId = "border"
+Texture = ExtResource("2_sinaw")
+metadata/_custom_type_script = "uid://du5g883w3aumu"
+
+[sub_resource type="Resource" id="Resource_05ua2"]
+script = ExtResource("3_2g2wo")
+BiomeId = "grassy"
+Texture = ExtResource("4_ufcck")
+metadata/_custom_type_script = "uid://du5g883w3aumu"
+
+[sub_resource type="Resource" id="Resource_61nyl"]
+script = ExtResource("3_2g2wo")
+BiomeId = "rocky"
+Texture = ExtResource("5_3brbw")
+metadata/_custom_type_script = "uid://du5g883w3aumu"
+
+[sub_resource type="Resource" id="Resource_igu1h"]
+script = ExtResource("3_2g2wo")
+BiomeId = "violett"
+Texture = ExtResource("6_po4w7")
+metadata/_custom_type_script = "uid://du5g883w3aumu"
+
+[sub_resource type="Resource" id="Resource_0m1y1"]
+script = ExtResource("3_2g2wo")
+BiomeId = "rocky"
+Texture = ExtResource("7_3brbw")
+metadata/_custom_type_script = "uid://du5g883w3aumu"
+
+[sub_resource type="Resource" id="Resource_pgxci"]
+script = ExtResource("3_2g2wo")
+BiomeId = "rocky"
+Texture = ExtResource("8_po4w7")
+metadata/_custom_type_script = "uid://du5g883w3aumu"
+
+[sub_resource type="Resource" id="Resource_wkqtg"]
+script = ExtResource("3_2g2wo")
+BiomeId = "rocky"
+Texture = ExtResource("9_0m1y1")
+metadata/_custom_type_script = "uid://du5g883w3aumu"
 
 [node name="BoardView" type="Node2D" unique_id=1472928586]
 script = ExtResource("1_hxig7")
-TileTexture = ExtResource("2_w5aao")
+BiomeTileSets = Array[Object]([SubResource("Resource_8n7sp"), SubResource("Resource_05ua2"), SubResource("Resource_61nyl"), SubResource("Resource_igu1h"), SubResource("Resource_0m1y1"), SubResource("Resource_pgxci"), SubResource("Resource_wkqtg")])
