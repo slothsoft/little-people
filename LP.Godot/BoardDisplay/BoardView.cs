@@ -33,8 +33,8 @@ public partial class BoardView : Node2D
 	
 	private void DrawBoard()
 	{
-		var tileWidth = 32;
-		var tileHeight = 32;
+		const int displayWidth = 24;
+		const int displayHeight = 24;
 		
 		for (var y = 0; y < 60; y++)
 		{
@@ -64,9 +64,10 @@ public partial class BoardView : Node2D
 						),
 						Centered = false,
 						Position = new Vector2(
-							x * rect.Width,
-							y * rect.Height
+							x * displayWidth,
+							y * displayHeight
 						),
+						Scale = new Vector2((float) displayWidth / rect.Width, (float) displayHeight/ rect.Height),
 					};
 
 					AddChild(sprite);
