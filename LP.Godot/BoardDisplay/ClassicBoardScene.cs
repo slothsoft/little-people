@@ -10,7 +10,11 @@ public partial class ClassicBoardScene : Node2D
 	public override void _Ready()
 	{
 		var landscaper = LandScapers.CreateNewestClassic();
-		IBoard board = landscaper.Create(new LandScaperConfig());
+		IBoard board = landscaper.Create(new LandScaperConfig
+		{
+			WidthInTiles = BoardView.WidthInTiles,
+			HeightInTiles = BoardView.HeightInTiles,
+		});
 		var boardView = BoardViewScene.Instantiate<BoardView>();
 		AddChild(boardView);
 		boardView.Initialize(board);

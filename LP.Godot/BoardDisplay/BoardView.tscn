@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://d1cfdap1efefu" path="res://Assets/Tilesets/grassy.png" id="4_sinaw"]
 [ext_resource type="Texture2D" uid="uid://bt8h5iehqouf7" path="res://Assets/Tilesets/rocky.png" id="5_2g2wo"]
 [ext_resource type="Texture2D" uid="uid://buw5pf8oxfvrv" path="res://Assets/Tilesets/old/second-biom-DG5.png" id="6_po4w7"]
+[ext_resource type="Script" uid="uid://dv2aglfae5nll" path="res://BoardDisplay/CameraController.cs" id="7_2g2wo"]
 
 [sub_resource type="Resource" id="Resource_8n7sp"]
 script = ExtResource("3_2g2wo")
@@ -34,3 +35,7 @@ metadata/_custom_type_script = "uid://du5g883w3aumu"
 [node name="BoardView" type="Node2D" unique_id=1472928586]
 script = ExtResource("1_hxig7")
 BiomeTileSets = Array[Object]([SubResource("Resource_8n7sp"), SubResource("Resource_05ua2"), SubResource("Resource_61nyl"), SubResource("Resource_igu1h")])
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=85070129]
+offset = Vector2(320, 480)
+script = ExtResource("7_2g2wo")

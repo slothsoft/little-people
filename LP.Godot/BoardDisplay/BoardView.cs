@@ -6,6 +6,9 @@ namespace LP.GodotGame.BoardDisplay;
 
 public partial class BoardView : Node2D
 {
+	internal const int WidthInTiles = 60;
+	internal const int HeightInTiles = 120;
+	
 	[Export]
 	public Godot.Collections.Array<BiomeTileSet> BiomeTileSets { get; set; }
 	
@@ -33,12 +36,12 @@ public partial class BoardView : Node2D
 	
 	private void DrawBoard()
 	{
-		const int displayWidth = 24;
-		const int displayHeight = 24;
+		const int displayWidth = 32;
+		const int displayHeight = 32;
 		
-		for (var y = 0; y < 60; y++)
+		for (var y = 0; y < HeightInTiles; y++)
 		{
-			for (var x = 0; x < 40; x++)
+			for (var x = -WidthInTiles; x < WidthInTiles; x++)
 			{
 				var position = new TilePosition(x, y);
 				
@@ -55,6 +58,7 @@ public partial class BoardView : Node2D
 					var sprite = new Sprite2D
 					{
 						Texture = selectedTileSet.Texture,
+						TextureFilter = TextureFilterEnum.LinearWithMipmaps,
 						RegionEnabled = true,
 						RegionRect = new Rect2(
 							rect.X,
