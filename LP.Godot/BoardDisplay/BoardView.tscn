@@ -37,5 +37,4 @@ script = ExtResource("1_hxig7")
 BiomeTileSets = Array[Object]([SubResource("Resource_8n7sp"), SubResource("Resource_05ua2"), SubResource("Resource_61nyl"), SubResource("Resource_igu1h")])
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=85070129]
-offset = Vector2(320, 480)
 script = ExtResource("7_2g2wo")

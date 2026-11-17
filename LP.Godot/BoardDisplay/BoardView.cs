@@ -12,9 +12,7 @@ public partial class BoardView : Node2D
 
 	private static readonly TilePosition TileDisplaySize = new(32, 32);
 	private static readonly TilePosition CameraBorderInTiles = new(5, 5);
-	private static readonly TilePosition RenderDistanceInTiles = new(-3, -3);
-
-	private const int TileMargin = 1;
+	private static readonly TilePosition RenderDistanceInTiles = new(3, 3);
 
 	[Export] 
 	public Array<BiomeTileSet> BiomeTileSets { get; set; } = null!;
@@ -24,14 +22,9 @@ public partial class BoardView : Node2D
 	private CameraController? _camera;
 	private Node2D? _tileContainer;
 
-	private int _lastMinTileX = int.MinValue;
-	private int _lastMinTileY = int.MinValue;
-	private int _lastMaxTileX = int.MinValue;
-	private int _lastMaxTileY = int.MinValue;
-
-	private int MinTileX => -WidthInTiles;
-	private int MaxTileX => WidthInTiles;
-
+	private TilePosition _lastMinTilePosition = new(int.MinValue, int.MinValue);
+	private TilePosition _lastMaxTilePosition = new(int.MinValue, int.MinValue);
+	
 	private IDictionary<string, BiomeTileSet[]> BiomeToTileSets
 	{
 		get
@@ -66,13 +59,12 @@ public partial class BoardView : Node2D
 		var min = _board.CalculateMinPosition();
 		var max = _board.CalculateMaxPosition();
 		
-		
-		GD.Print($"Board limits: {min} > {max}");
-		
 		_camera!.LimitLeft = (min.X - CameraBorderInTiles.X) * TileDisplaySize.X;
 		_camera.LimitTop = (min.Y - CameraBorderInTiles.Y) * TileDisplaySize.Y;
 		_camera.LimitRight = (max.X + CameraBorderInTiles.X) * TileDisplaySize.X;
 		_camera.LimitBottom = (max.Y + CameraBorderInTiles.Y) * TileDisplaySize.Y;
+		
+		GD.Print($"[BoardView] Camera limits from  {(min.X - CameraBorderInTiles.X)} | {(min.Y - CameraBorderInTiles.Y)}  to  {(max.X + CameraBorderInTiles.X)} | {(max.Y + CameraBorderInTiles.Y)} !");
 	}
 
 	private void UpdateVisibleTiles()
@@ -83,6 +75,21 @@ public partial class BoardView : Node2D
 			return;
 		}
 
+		var (minTile, maxTile) = CalculateViewportTilePosition();
+		if (minTile == _lastMinTilePosition && maxTile == _lastMaxTilePosition)
+		{
+			return;
+		}
+
+		_lastMinTilePosition = minTile;
+		_lastMaxTilePosition = maxTile;
+		
+		ClearTiles();
+		CreateTilesForViewPort(minTile, maxTile);
+	}
+
+	private (TilePosition Min, TilePosition Max) CalculateViewportTilePosition()
+	{
 		var viewportRect = GetViewport().GetVisibleRect();
 		var screenToWorld = GetViewport().GetCanvasTransform().AffineInverse();
 
@@ -96,46 +103,38 @@ public partial class BoardView : Node2D
 		var maxWorldX = Mathf.Max(Mathf.Max(topLeft.X, topRight.X), Mathf.Max(bottomLeft.X, bottomRight.X));
 		var maxWorldY = Mathf.Max(Mathf.Max(topLeft.Y, topRight.Y), Mathf.Max(bottomLeft.Y, bottomRight.Y));
 
-		var minTileX = Mathf.Max(
-			MinTileX,
-			Mathf.FloorToInt(minWorldX / TileDisplaySize.X) - TileMargin
-		) - RenderDistanceInTiles.X;
-		var minTileY = Mathf.Max(
-			0,
-			Mathf.FloorToInt(minWorldY / TileDisplaySize.Y) - TileMargin
-		) - RenderDistanceInTiles.Y;
-		var maxTileX = Mathf.Min(
-			MaxTileX,
-			Mathf.CeilToInt(maxWorldX / TileDisplaySize.X) + TileMargin
-		) + RenderDistanceInTiles.X;
-		var maxTileY = Mathf.Min(
-			HeightInTiles,
-			Mathf.CeilToInt(maxWorldY / TileDisplaySize.Y) + TileMargin
-		) + RenderDistanceInTiles.Y;
+		var minTileX = Mathf.FloorToInt(minWorldX / TileDisplaySize.X);
+		var minTileY = Mathf.FloorToInt(minWorldY / TileDisplaySize.Y);
+		var maxTileX = Mathf.CeilToInt(maxWorldX / TileDisplaySize.X);
+		var maxTileY = Mathf.CeilToInt(maxWorldY / TileDisplaySize.Y);
 
-		if (minTileX == _lastMinTileX
-			&& minTileY == _lastMinTileY
-			&& maxTileX == _lastMaxTileX
-			&& maxTileY == _lastMaxTileY)
-			return;
+		var min = new TilePosition(minTileX, minTileY) - RenderDistanceInTiles;
+		var max = new TilePosition(maxTileX, maxTileY) + RenderDistanceInTiles;
+		return (min, max);
 
-		_lastMinTileX = minTileX;
-		_lastMinTileY = minTileY;
-		_lastMaxTileX = maxTileX;
-		_lastMaxTileY = maxTileY;
+	}
 
-		ClearTiles();
-
-		for (var y = minTileY; y < maxTileY; y++)
+	private void ClearTiles()
+	{
+		foreach (var child in _tileContainer!.GetChildren())
 		{
-			for (var x = minTileX; x < maxTileX; x++)
+			_tileContainer.RemoveChild(child);
+			child.QueueFree();
+		}
+	}
+	
+	private void CreateTilesForViewPort(TilePosition minTile, TilePosition maxTile)
+	{
+		for (var y = minTile.Y; y < maxTile.Y; y++)
+		{
+			for (var x = minTile.X; x < maxTile.X; x++)
 			{
 				var position = new TilePosition(x, y);
 
 				foreach (var (biomeId, tileSets) in BiomeToTileSets)
 				{
 					var selectedTileSet = tileSets[CalculateTileSetIndex(tileSets, position)];
-					var rect = _tilemap.CalculateSpriteRectangle(
+					var rect = _tilemap!.CalculateSpriteRectangle(
 						position,
 						biomeId,
 						selectedTileSet.Texture.GetWidth(),
@@ -166,18 +165,9 @@ public partial class BoardView : Node2D
 						),
 					};
 
-					_tileContainer.AddChild(sprite);
+					_tileContainer!.AddChild(sprite);
 				}
 			}
-		}
-	}
-
-	private void ClearTiles()
-	{
-		foreach (var child in _tileContainer.GetChildren())
-		{
-			_tileContainer.RemoveChild(child);
-			child.QueueFree();
 		}
 	}
 

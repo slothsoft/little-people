@@ -1,25 +1,35 @@
 namespace LP;
 
-public static class ConstructionUtils {
-    public static Task UpdateSelfAsync(this IConstruction construction, long timePassedInMs) {
-        return construction.UpdateSelfAsync(new UpdateContext([construction], new Player()), timePassedInMs);
-    }
+/// <summary>
+/// Defines some handy shortcut methods for using the <b><tt>IConstruction</tt></b>.
+/// </summary>
+public static class ConstructionExtension {
+    extension(IConstruction construction)
+    {
+        public Task UpdateSelfAsync(long timePassedInMs) {
+            return construction.UpdateSelfAsync(new UpdateContext([construction], new Player()), timePassedInMs);
+        }
 
-    public static void UpdateSelf(this IConstruction construction, long timePassedInMs) {
-        construction.UpdateSelf(new UpdateContext([construction], new Player()), timePassedInMs);
-    }
+        public void UpdateSelf(long timePassedInMs) {
+            construction.UpdateSelf(new UpdateContext([construction], new Player()), timePassedInMs);
+        }
 
-    public static void UpdateSelf(this IConstruction construction, IUpdateContext context, long timePassedInMs) {
-        construction.UpdateSelfAsync(context, timePassedInMs).Wait();
-    }
+        public void UpdateSelf(IUpdateContext context, long timePassedInMs) {
+            construction.UpdateSelfAsync(context, timePassedInMs).Wait();
+        }
 
-    public static void Update(this IConstruction construction, long timePassedInMs) {
-        construction.UpdateAsync(timePassedInMs).Wait();
-    }
+        public void Update(long timePassedInMs) {
+            construction.UpdateAsync(timePassedInMs).Wait();
+        }
 
-    public static Task UpdateAsync(this IConstruction construction, long timePassedInMs) {
-        var gameObjects = new List<IConstruction> {construction};
-        return gameObjects.UpdateAsync(timePassedInMs);
+        public Task UpdateAsync(long timePassedInMs) {
+            var gameObjects = new List<IConstruction> {construction};
+            return gameObjects.UpdateAsync(timePassedInMs);
+        }
+
+        public void MovePeopleTo(IConstruction target) {
+            target.People.MoveTo(construction.People);
+        }
     }
 
     /// <summary>
@@ -102,10 +112,6 @@ public static class ConstructionUtils {
             .OfType<IHasTargets>()
             .SelectMany(p => p.Targets)
             .SelectMany(o => o is IHasTargets has ? has.Targets : [o]);
-    }
-
-    public static void MovePeopleTo(this IConstruction origin, IConstruction target) {
-        target.People.MoveTo(origin.People);
     }
 
     public static void MoveTo<TValue>(this IStorage<TValue> origin, IStorage<TValue> target)
