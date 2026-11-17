@@ -17,6 +17,16 @@ public static class BoardExtensions {
         {
             return board.GetTileKind(new TilePosition(x, y));
         }
+        
+        public TilePosition CalculateMinPosition()
+        {
+            return new TilePosition(board.CalculateMinX(), board.CalculateMinY());
+        }
+        
+        public TilePosition CalculateMaxPosition()
+        {
+            return new TilePosition(board.CalculateMaxX(), board.CalculateMaxY());
+        }
     }
     
     public static void AddConstruction<TPosition>(this IBoard<TPosition> board, TPosition position, ConstructionDescriptor descriptor) {

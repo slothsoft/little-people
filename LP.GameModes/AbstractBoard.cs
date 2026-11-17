@@ -44,6 +44,11 @@ public abstract class AbstractBoard : IBoard {
 
         return result.ToString();
     }
+
+    public int CalculateMinX() => Biomes.Keys.Concat(TileKinds.Keys).Min(i => i.X);
+    public int CalculateMinY() => Biomes.Keys.Concat(TileKinds.Keys).Min(i => i.Y);
+    public int CalculateMaxX() => Biomes.Keys.Concat(TileKinds.Keys).Max(i => i.X);
+    public int CalculateMaxY() => Biomes.Keys.Concat(TileKinds.Keys).Max(i => i.Y);
 }
 
 public abstract class AbstractBoard<TPosition> : AbstractBoard, IBoard<TPosition> {

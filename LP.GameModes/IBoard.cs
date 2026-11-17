@@ -9,6 +9,11 @@ public interface IBoard : IHasStringify {
     
     IEnumerable<IConstruction> FindAllConstructions();
     void RemoveConstruction(string constructionId);
+
+    int CalculateMinX();
+    int CalculateMinY();
+    int CalculateMaxX();
+    int CalculateMaxY();
 }
 
 public interface IBoard<in TPosition> : IBoard
