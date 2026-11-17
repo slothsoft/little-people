@@ -2,64 +2,71 @@ using LP.TestHarness;
 
 namespace LP.GameModes.Tests;
 
-public abstract class AbstractBoardTest<TBoard> where TBoard : IBoard, new() {
+public abstract class AbstractBoardTest<TBoard, TPosition> where TBoard : IBoard<TPosition>, new() {
 
-    protected TBoard Game;
+    protected TBoard Board;
 
     [SetUp]
     public void Setup() {
-        Game = new TBoard();
+        Board = new TBoard();
     }
 
     [Test]
-    public void TestBiom() {
-        Assert.That(Game.GetBiome(0, 1), Is.EqualTo(Biome.Air));
+    public void TestBiome() {
+        Assert.That(Board.GetBiome(0, 1), Is.EqualTo(Biome.Air));
     }
 
     [Test]
     public void TestTileKind() {
-        Assert.That(Game.GetTileKind(2, 3), Is.EqualTo(TileKind.Nothing));
+        Assert.That(Board.GetTileKind(2, 3), Is.EqualTo(TileKind.Nothing));
     }
 
     [Test]
     public void TestAddAndGetConstruction() {
         var construction = new TestConstruction();
-        Game.AddConstruction(1, 2, construction);
+        var position = CreatePosition(1, 2);
+        Board.AddConstruction(position, construction);
 
-        Assert.That(Game.GetConstruction(1, 2), Is.SameAs(construction));
+        Assert.That(Board.GetConstruction(position), Is.SameAs(construction));
     }
+    
+    protected abstract TPosition CreatePosition(int x, int y);
 
     [Test]
     public void TestAddConstruction() {
         var construction = new TestConstruction();
-        Game.AddConstruction(9, 8, new ConstructionDescriptor("id", () => construction, typeof(TestConstruction)));
+        var position = CreatePosition(9, 8);
+        Board.AddConstruction(position, new ConstructionDescriptor("id", () => construction, typeof(TestConstruction)));
 
-        Assert.That(Game.GetConstruction(9, 8), Is.SameAs(construction));
+        Assert.That(Board.GetConstruction(position), Is.SameAs(construction));
     }
 
     [Test]
     public void TestFindAllConstructions() {
         var construction = new TestConstruction();
-        Game.AddConstruction(5, 6, construction);
+        var position = CreatePosition(5, 6);
+        Board.AddConstruction(position, construction);
 
-        Assert.That(Game.FindAllConstructions().Single(), Is.SameAs(construction));
+        Assert.That(Board.FindAllConstructions().Single(), Is.SameAs(construction));
     }
 
     [Test]
     public void TestRemoveConstruction() {
         var construction = new TestConstruction();
-        Game.AddConstruction(7, 8, construction);
-        Game.RemoveConstruction(construction.Id);
+        var position = CreatePosition(7, 8);
+        Board.AddConstruction(position, construction);
+        Board.RemoveConstruction(construction.Id);
 
-        Assert.That(Game.GetConstruction(7, 8), Is.Null);
+        Assert.That(Board.GetConstruction(position), Is.Null);
     }
 
     [Test]
     public void TestRemoveConstructionByObject() {
         var construction = new TestConstruction();
-        Game.AddConstruction(7, 8, construction);
-        Game.RemoveConstruction(construction);
+        var position = CreatePosition(7, 8);
+        Board.AddConstruction(position, construction);
+        Board.RemoveConstruction(construction);
 
-        Assert.That(Game.GetConstruction(7, 8), Is.Null);
+        Assert.That(Board.GetConstruction(position), Is.Null);
     }
 }

@@ -8,16 +8,17 @@ public class ClassicGame : AbstractGame<ClassicBoard> {
 
 }
 
-public class ClassicBoard : AbstractBoard<IConstruction> {
+public class ClassicBoard : AbstractBoard<TilePosition> {
+    public override IConstruction? GetConstruction(TilePosition position)
+    {
+        return Constructions.Where(c =>
+        {
+            var minX = c.Position.X;
+            var minY = c.Position.Y;
+            var maxX = c.Position.X + c.Size.X;
+            var maxY = c.Position.Y + c.Size.Y;
 
-    public override IConstruction? GetConstruction(int x, int y) {
-        return Constructions.TryGetValue((x, y), out var construction) ? GetConstructionFrom(construction) : null;
-    }
-
-    protected override IConstruction CreateConstructionInfo(IConstruction construction) {
-        return construction;
-    }
-    protected override IConstruction GetConstructionFrom(IConstruction constructionInfo) {
-        return constructionInfo;
+            return minX <= position.X && position.X <= maxX && minY <= position.Y && position.Y <= maxY;
+        }).Select(i => i.Construction).FirstOrDefault();
     }
 }

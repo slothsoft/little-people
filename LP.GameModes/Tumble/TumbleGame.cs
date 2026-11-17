@@ -8,24 +8,18 @@ public class TumbleGame : AbstractGame<TumbleBoard> {
 
 }
 
-public class TumbleBoard : AbstractBoard<TumbleInfo> {
+public class TumbleBoard : AbstractBoard<WorldPosition> {
 
-    public override IConstruction? GetConstruction(int x, int y) {
-        return Constructions.FirstOrDefault(c =>
-            c.Key.X <= x && x <= c.Key.X + c.Value.Width && c.Key.Y <= y && y <= c.Key.Y + c.Value.Height).Value?.Construction;
+    public override IConstruction? GetConstruction(WorldPosition position)
+    {
+        return Constructions.Where(c =>
+        {
+            var minX = c.Position.X;
+            var minY = c.Position.Y;
+            var maxX = c.Position.X + c.Size.X;
+            var maxY = c.Position.Y + c.Size.Y;
+
+            return minX <= position.X && position.X <= maxX && minY <= position.Y && position.Y <= maxY;
+        }).Select(i => i.Construction).FirstOrDefault();
     }
-
-    protected override TumbleInfo CreateConstructionInfo(IConstruction construction) {
-        return new TumbleInfo(construction, 16, 16);
-    }
-
-    protected override IConstruction GetConstructionFrom(TumbleInfo constructionInfo) {
-        return constructionInfo.Construction;
-    }
-}
-
-public record TumbleInfo(IConstruction Construction, int Width, int Height) {
-    public IConstruction Construction { get; } = Construction;
-    public int Width { get; } = Width;
-    public int Height { get; } = Height;
 }

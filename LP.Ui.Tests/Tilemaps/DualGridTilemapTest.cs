@@ -59,7 +59,7 @@ public class DualGridTilemapTest {
     
     private static IBoard CreateBoard(string tile)
     {
-        var biomes = new Dictionary<(int X, int Y), Biome>();
+        var biomes = new Dictionary<TilePosition, Biome>();
         AddTwoRows(biomes, tile[0], 0); 
         AddTwoRows(biomes, tile[1], 1);
         
@@ -69,11 +69,11 @@ public class DualGridTilemapTest {
         };
     }
 
-    private static void AddTwoRows(Dictionary<(int X, int Y), Biome> biomes, char tile, int x)
+    private static void AddTwoRows(Dictionary<TilePosition, Biome> biomes, char tile, int x)
     {
         var (top, bottom) = TileToBools(tile);
-        biomes.Add((x, 0), top ? Biome.Grassy : Biome.Air);
-        biomes.Add((x, 1), bottom ? Biome.Grassy : Biome.Air);
+        biomes.Add(new TilePosition(x, 0), top ? Biome.Grassy : Biome.Air);
+        biomes.Add(new TilePosition(x, 1), bottom ? Biome.Grassy : Biome.Air);
     }
 
     private static (bool, bool) TileToBools(char tile) {

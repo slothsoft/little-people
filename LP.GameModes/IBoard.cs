@@ -1,12 +1,18 @@
 namespace LP.GameModes;
 
 public interface IBoard : IHasStringify {
-    IEnumerable<(int X, int Y)> FindPresentBiomeData();
-    Biome GetBiome(int tileX, int tileY);
-    IEnumerable<(int X, int Y)> FindPresentTileKindData();
-    TileKind GetTileKind(int tileX, int tileY);
-    void AddConstruction(int x, int y, IConstruction construction);
-    IConstruction? GetConstruction(int x, int y);
+    IEnumerable<TilePosition> FindPresentBiomeData();
+    Biome GetBiome(TilePosition tile);
+    
+    IEnumerable<TilePosition> FindPresentTileKindData();
+    TileKind GetTileKind(TilePosition tile);
+    
     IEnumerable<IConstruction> FindAllConstructions();
     void RemoveConstruction(string constructionId);
+}
+
+public interface IBoard<in TPosition> : IBoard
+{
+    void AddConstruction(TPosition position, IConstruction construction);
+    IConstruction? GetConstruction(TPosition position);
 }
