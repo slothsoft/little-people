@@ -60,6 +60,8 @@ public class DualGridTilemap(IBoard board)
             { (true, false, false, false), 15 }, // top left
         };
 
+    public bool ReturnNullForEmpty { get; set; }
+    
     /// <summary>
     /// Calculates the position of the specific tile sprite position on the tilemap. X and Y start top left and
     /// increment towards down right.
@@ -69,14 +71,18 @@ public class DualGridTilemap(IBoard board)
     /// <param name="textureWidth"></param>
     /// <param name="textureHeight"></param>
     /// <returns></returns>
-    public Rectangle CalculateSpriteRectangle(TilePosition tilePosition, string biomeId, int textureWidth, int textureHeight)
+    public Rectangle? CalculateSpriteRectangle(TilePosition tilePosition, string biomeId, int textureWidth, int textureHeight)
     {
         var tileIndex = CalculateTileIndex(tilePosition, biomeId);
+
+        if (tileIndex is null) return null;
+        
         var spriteWidth = textureWidth / TilesPerWidth;
         var spriteHeight = textureHeight / TilesPerHeight;
 
-        return new Rectangle((tileIndex % TilesPerWidth) * spriteWidth,
-            tileIndex / TilesPerWidth * spriteHeight,
+        return new Rectangle(
+            (tileIndex.Value % TilesPerWidth) * spriteWidth,
+            tileIndex.Value / TilesPerWidth * spriteHeight,
             spriteWidth,
             spriteHeight);
     }
@@ -87,13 +93,17 @@ public class DualGridTilemap(IBoard board)
     /// <param name="position"></param>
     /// <param name="biomeId"></param>
     /// <returns></returns>
-    public int CalculateTileIndex(TilePosition position, string biomeId)
+    public int? CalculateTileIndex(TilePosition position, string biomeId)
     {
         var topLeft = HasTileFor(position + NeighborTopLeft, biomeId);
         var topRight = HasTileFor(position + NeighborTopRight, biomeId);
         var botRight = HasTileFor(position + NeighborBottomRight, biomeId);
         var botLeft = HasTileFor(position + NeighborBottomLeft, biomeId);
 
+        if (ReturnNullForEmpty && !topLeft && !topRight && !botRight && !botLeft)
+        {
+            return null;
+        }
         var neighbors = (topLeft, topRight, botRight, botLeft);
         return NeighborsToTile[neighbors];
     }

@@ -57,6 +57,17 @@ public class DualGridTilemapTest {
         Assert.That(actualIndex, Is.EqualTo(expectedIndex));
     }
     
+    [Test]
+    public void TestNeighborsToTileIndexNull() {
+        var board = CreateBoard("\u2591\u2591");
+        var tilemap = new DualGridTilemap(board)
+        {
+            ReturnNullForEmpty = true,
+        };
+        var actualIndex = tilemap.CalculateTileIndex(new TilePosition(0, 0), Biome.Grassy.Id);
+        Assert.That(actualIndex, Is.Null);
+    }
+    
     private static IBoard CreateBoard(string tile)
     {
         var biomes = new Dictionary<TilePosition, Biome>();
@@ -152,5 +163,20 @@ public class DualGridTilemapTest {
             DualGridTilemap.TilesPerWidth * TileWidth, 
             DualGridTilemap.TilesPerHeight * TileHeight);
         Assert.That(actualRect, Is.EqualTo(expectedRect));
+    }
+    
+    [Test]
+    public void TestTileRectNull() {
+        var board = CreateBoard("\u2591\u2591");
+        var tilemap = new DualGridTilemap(board)
+        {
+            ReturnNullForEmpty = true,
+        };
+        var actualRect = tilemap.CalculateSpriteRectangle(
+            new TilePosition(0, 0), 
+            Biome.Grassy.Id,
+            DualGridTilemap.TilesPerWidth * TileWidth, 
+            DualGridTilemap.TilesPerHeight * TileHeight);
+        Assert.That(actualRect, Is.Null);
     }
 }

@@ -33,7 +33,10 @@ public partial class BoardView : Node2D
 	public void Initialize(IBoard board)
 	{
 		_board = board;
-		_tilemap = new DualGridTilemap(board);
+		_tilemap = new DualGridTilemap(board)
+		{
+			ReturnNullForEmpty = true,
+		};
 		
 		DrawBoard();
 	}
@@ -55,6 +58,8 @@ public partial class BoardView : Node2D
 						selectedTileSet.Texture.GetWidth(),
 						selectedTileSet.Texture.GetHeight()
 					);
+					
+					if (rect is null) continue;
 
 					var sprite = new Sprite2D
 					{
@@ -62,17 +67,17 @@ public partial class BoardView : Node2D
 						TextureFilter = TextureFilterEnum.LinearWithMipmaps,
 						RegionEnabled = true,
 						RegionRect = new Rect2(
-							rect.X,
-							rect.Y,
-							rect.Width,
-							rect.Height
+							rect.Value.X,
+							rect.Value.Y,
+							rect.Value.Width,
+							rect.Value.Height
 						),
 						Centered = false,
 						Position = new Vector2(
 							x * TileDisplayWidth,
 							y * TileDisplayHeight
 						),
-						Scale = new Vector2((float) TileDisplayWidth / rect.Width, (float) TileDisplayHeight/ rect.Height),
+						Scale = new Vector2((float) TileDisplayWidth / rect.Value.Width, (float) TileDisplayHeight/ rect.Value.Height),
 					};
 
 					AddChild(sprite);
