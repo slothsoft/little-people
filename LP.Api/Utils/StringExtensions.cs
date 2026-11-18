@@ -1,8 +1,8 @@
 using System.Text.RegularExpressions;
 
-namespace LP.Constructions.Registry;
+namespace LP;
 
-public static partial class StringUtils {
+public static class StringExtensions {
     public static string PascalCaseToKebabCase(this string value) {
         if (string.IsNullOrEmpty(value)) {
             return value;

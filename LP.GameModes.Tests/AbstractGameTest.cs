@@ -2,15 +2,16 @@ using LP.TestHarness;
 
 namespace LP.GameModes.Tests;
 
-public abstract class AbstractGameTest<TGame, TBoard, TPosition>
-    where TGame : IGame<TBoard>, new()
-    where TBoard : IBoard<TPosition> {
-
+public abstract class AbstractGameTest<TGame, TBoard, TPosition>(Func<IGameContext, TGame> GameContextConstructor)
+    where TGame : IGame<TBoard>
+    where TBoard : IBoard<TPosition>
+{
     private TGame _game;
 
     [SetUp]
-    public void Setup() {
-        _game = new TGame();
+    public void Setup()
+    {
+        _game = GameContextConstructor(new TestGameContext());
     }
 
     [Test]

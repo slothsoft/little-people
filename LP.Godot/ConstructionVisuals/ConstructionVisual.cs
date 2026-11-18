@@ -1,6 +1,6 @@
 namespace LP.GodotGame.ConstructionVisuals;
 
-public record ConstructionVisual(string Id) : IHasId {
+public record ConstructionVisual(string Id) : IHasId<string> {
 
     public string Id { get; set; } = Id;
 

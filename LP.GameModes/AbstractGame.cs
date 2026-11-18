@@ -9,14 +9,16 @@ public class AbstractGame<TBoard> : IGame<TBoard>, IUpdateContext where TBoard :
 
     public TBoard Board { get; }
     public IPlayer Player { get; } = new Player();
+    public IGameContext GameContext { get; }
     public IEnumerable<IConstruction> GameObjects => Board.FindAllConstructions();
 
-    public AbstractGame() : this(new TBoard())
+    public AbstractGame(IGameContext gameContext) : this(gameContext, new TBoard())
     {
     }
 
-    public AbstractGame(TBoard board)
+    public AbstractGame(IGameContext gameContext, TBoard board)
     {
+        GameContext = gameContext;
         Board = board;
     }
 

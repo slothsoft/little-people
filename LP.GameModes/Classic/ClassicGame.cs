@@ -4,8 +4,11 @@ namespace LP.GameModes.Classic;
 ///  This game is the one I originally wanted, with the buildings
 ///  connected by chutes and ladders. This only needs the regular API.
 /// </summary>
-public class ClassicGame : AbstractGame<ClassicBoard> {
+public class ClassicGame(IGameContext gameContext, ClassicBoard board) : AbstractGame<ClassicBoard>(gameContext, board) {
 
+    public ClassicGame(IGameContext gameContext) : this(gameContext, new ClassicBoard())
+    {
+    }
 }
 
 public class ClassicBoard : AbstractBoard<TilePosition> {

@@ -1,8 +1,6 @@
-using LP.Constructions.Registry;
+namespace LP.Api.Tests.Utils;
 
-namespace LP.Constructions.Tests.Registry;
-
-public class StringUtilsTest {
+public class StringExtensionsTest {
     [Test]
     [TestCase("StringUtils", "string-utils")]
     [TestCase("otherString", "other-string")]

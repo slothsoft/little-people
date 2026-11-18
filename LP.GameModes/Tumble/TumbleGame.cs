@@ -4,8 +4,11 @@ namespace LP.GameModes.Tumble;
 /// This game is physics-engine based and would let people tumble
 /// through the cliff level.
 /// </summary>
-public class TumbleGame : AbstractGame<TumbleBoard> {
+public class TumbleGame(IGameContext gameContext, TumbleBoard board) : AbstractGame<TumbleBoard>(gameContext, board) {
 
+    public TumbleGame(IGameContext gameContext) : this(gameContext, new TumbleBoard())
+    {
+    }
 }
 
 public class TumbleBoard : AbstractBoard<WorldPosition> {

@@ -4,7 +4,7 @@ namespace LP.Services.Tests;
 
 public class GameContextTest {
 
-    private static readonly IGameExtension[] GameExtensions = [new ConstructionsExtension()];
+    private static readonly IGameComponent[] GameExtensions = [new ConstructionsComponent()];
 
     [Test]
     public void TestAllRegistrations() {

@@ -5,4 +5,8 @@
         <ProjectReference Include="..\LP.Constructions\LP.Constructions.csproj"/>
         <ProjectReference Include="..\LP.TestHarness\LP.TestHarness.csproj"/>
     </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="Registry\" />
+    </ItemGroup>
 </Project>

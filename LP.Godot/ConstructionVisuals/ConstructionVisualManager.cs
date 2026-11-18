@@ -2,7 +2,7 @@
 
 namespace LP.GodotGame.ConstructionVisuals;
 
-public class ConstructionVisualManager : AbstractManager<ConstructionVisual, string>
+public class ConstructionVisualManager : AbstractManager<string, ConstructionVisual>
 {
     
 }

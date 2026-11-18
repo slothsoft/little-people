@@ -8,6 +8,8 @@ public interface IGame<out TBoard> where TBoard : IBoard {
     TBoard Board { get; }
 
     IPlayer Player { get; }
+    
+    IGameContext GameContext { get; }
 
     Task UpdateAsync(float timePassedInSecs);
 }

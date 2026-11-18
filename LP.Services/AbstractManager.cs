@@ -1,8 +1,8 @@
 ﻿namespace LP.Services;
 
-public class AbstractManager<TDescriptor, TId>
-    where TDescriptor : IHasId<TId>
-    where TId : class {
+public class AbstractManager<TId, TDescriptor> 
+    where TId : class
+    where TDescriptor : IHasId<TId> {
 
     private readonly IDictionary<TId, TDescriptor> _delegate = new Dictionary<TId, TDescriptor>();
 
