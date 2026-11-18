@@ -2,6 +2,7 @@ using LP.Constructions;
 
 namespace LP.Services.Tests;
 
+[TestFixture]
 public class GameContextTest {
 
     private static readonly IGameComponent[] GameExtensions = [new ConstructionsComponent()];

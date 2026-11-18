@@ -1,20 +1,15 @@
 using System.Reflection;
+using LP.Services;
 using LP.Utils;
 
-namespace LP.Services;
+namespace LP;
 
 public class GameContext : IGameContext {
-    
+   
     private readonly ConstructionManager _constructions = new();
     private readonly ServiceManager _services = new();
 
-    public GameContext(Assembly? startAssembly = null) : this(
-        AppDomain.CurrentDomain
-            .GetReferencedAssemblies(startAssembly: startAssembly, namePredicate: name => name.FullName.StartsWith("LP"))
-            .SelectMany(a => a.GetTypes())
-            .Where(t => typeof(IGameComponent).IsAssignableFrom(t) && t is {IsInterface: false, IsAbstract: false})
-            .Select(t => (IGameComponent) Activator.CreateInstance(t)!)
-            .ToArray()) {
+    public GameContext(Assembly? startAssembly = null) : this(AppDomain.CurrentDomain.FetchGameComponents(startAssembly)) {
     }
 
     public GameContext(params IGameComponent[] gameExtensions) {

@@ -8,6 +8,7 @@ namespace LP.GameModes;
 public class AbstractGame<TBoard> : IGame<TBoard>, IUpdateContext where TBoard : IBoard, new() {
 
     public TBoard Board { get; }
+    public IBoard BaseBoard => Board;
     public IPlayer Player { get; } = new Player();
     public IGameContext GameContext { get; }
     public IEnumerable<IConstruction> GameObjects => Board.FindAllConstructions();

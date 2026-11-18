@@ -15,8 +15,9 @@ public partial class BoardView : Node2D
 	private static readonly TilePosition RenderDistanceInTiles = new(3, 3);
 
 	[Export] 
-	public Array<BoardVisuals.BiomeTileSet> BiomeTileSets { get; set; } = null!;
+	public Array<BiomeTileSet> BiomeTileSets { get; set; } = null!;
 
+	private IGameContext _gameContext;
 	private IBoard? _board;
 	private DualGridTilemap? _tilemap;
 	private CameraController? _camera;
@@ -25,7 +26,7 @@ public partial class BoardView : Node2D
 	private TilePosition _lastMinTilePosition = new(int.MinValue, int.MinValue);
 	private TilePosition _lastMaxTilePosition = new(int.MinValue, int.MinValue);
 	
-	private IDictionary<string, BoardVisuals.BiomeTileSet[]> BiomeToTileSets
+	private IDictionary<string, BiomeTileSet[]> BiomeToTileSets
 	{
 		get
 		{
@@ -36,8 +37,9 @@ public partial class BoardView : Node2D
 		}
 	}
 
-	public void Initialize(IBoard board)
+	public void Initialize(IGameContext gameContext, IBoard board)
 	{
+		_gameContext = gameContext;
 		_board = board;
 		_tilemap = new DualGridTilemap(board)
 		{

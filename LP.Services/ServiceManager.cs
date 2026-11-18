@@ -1,13 +1,22 @@
 namespace LP.Services;
 
-public class ServiceManager : AbstractManager<Type, ServiceDescriptor>, IServiceManager {
+public class ServiceManager : AbstractManager<string, ServiceDescriptor>, IServiceManager {
 
-    public TType Get<TType>() {
-        return (TType) (object) Get(typeof(TType));
-    }
-
+    private readonly IDictionary<string, object?> _singletons = new Dictionary<string, object?>();
+    
     public TType GetSingleton<TType>()
     {
-        throw new NotImplementedException();
+        return (TType)GetSingleton(typeof(TType).FullName!);
+    }
+
+    public object GetSingleton(string id)
+    {
+        if (_singletons.TryGetValue(id, out var singleton))
+        {
+            return singleton!;
+        }
+        singleton = Get(id).Creator();
+        _singletons[id] = singleton;
+        return singleton;
     }
 }

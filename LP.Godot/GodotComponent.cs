@@ -15,7 +15,7 @@ public class GodotComponent : IGameComponent {
 
     public void RegisterServices(IServiceManager serviceManager)
     {
-        serviceManager.Register(new ServiceDescriptor(typeof(ConstructionVisualManager)));
+        serviceManager.Register(ServiceDescriptor.ForType(typeof(ConstructionVisualManager)));
         GD.Print("Godot Extension initialisiert");
     }
 }

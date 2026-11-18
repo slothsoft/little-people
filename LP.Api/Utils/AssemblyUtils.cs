@@ -6,6 +6,18 @@ public static class AssemblyUtils {
 
     private static readonly IDictionary<Assembly, ICollection<Assembly>> ReferencedAssemblies = new Dictionary<Assembly, ICollection<Assembly>>();
 
+    public static IGameComponent[] FetchGameComponents(
+        this AppDomain appDomain,
+        Assembly? startAssembly = null)
+    {
+        return AppDomain.CurrentDomain
+            .GetReferencedAssemblies(startAssembly: startAssembly, namePredicate: name => name.FullName.StartsWith("LP"))
+            .SelectMany(a => a.GetTypes())
+            .Where(t => typeof(IGameComponent).IsAssignableFrom(t) && t is {IsInterface: false, IsAbstract: false})
+            .Select(t => (IGameComponent) Activator.CreateInstance(t)!)
+            .ToArray();
+    }
+    
     public static IEnumerable<Assembly> GetReferencedAssemblies(
         this AppDomain appDomain,
         Assembly? startAssembly = null,

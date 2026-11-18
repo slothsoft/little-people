@@ -11,7 +11,6 @@ config_version=5
 [application]
 
 config/name="Neues Spiel"
-run/main_scene="uid://c27dii4wtr8h4"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 

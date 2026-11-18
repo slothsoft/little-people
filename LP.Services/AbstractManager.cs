@@ -15,6 +15,9 @@ public class AbstractManager<TId, TDescriptor>
     }
 
     public void Register(TDescriptor descriptor) {
-        _delegate[descriptor.Id] = descriptor;
+        if (!_delegate.TryAdd(descriptor.Id, descriptor))
+        {
+            throw new ArgumentException($"Descriptor with ID {descriptor.Id} is already registered!");
+        }
     }
 }
