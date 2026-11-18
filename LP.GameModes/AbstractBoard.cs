@@ -51,7 +51,7 @@ public abstract class AbstractBoard : IBoard {
     public int CalculateMaxY() => Biomes.Keys.Concat(TileKinds.Keys).Max(i => i.Y);
 }
 
-public abstract class AbstractBoard<TPosition> : AbstractBoard, IBoard<TPosition> {
+public abstract class AbstractBoard<TPosition> : AbstractBoard, IBoard<TPosition> where TPosition : IPosition<TPosition> {
 
     protected readonly List<ConstructionInfo<TPosition>> Constructions = new();
 
@@ -59,7 +59,12 @@ public abstract class AbstractBoard<TPosition> : AbstractBoard, IBoard<TPosition
         Constructions.Add(new ConstructionInfo<TPosition>(construction, position, new TilePosition(1, 1)));
     }
 
-    public abstract IConstruction? GetConstruction(TPosition position);
+    public IConstruction? GetConstruction(TPosition position)
+    {
+        return GetConstructionInfo(position)?.Construction;
+    }
+    
+    protected abstract ConstructionInfo<TPosition>? GetConstructionInfo(TPosition position);
 
     public override IEnumerable<IConstruction> FindAllConstructions() {
         return Constructions.Select(i => i.Construction);
@@ -67,5 +72,17 @@ public abstract class AbstractBoard<TPosition> : AbstractBoard, IBoard<TPosition
 
     public override void RemoveConstruction(string constructionId) {
         Constructions.RemoveAll(i => i.Construction.Id == constructionId);
+    }
+
+    public IEnumerable<ConstructionInfo<TPosition>> FindConstructionInfos(TPosition position, TPosition size)
+    {
+        foreach (var tilePosition in position.GenerateTilePositions(size))
+        {
+            var constructionInfo = GetConstructionInfo(tilePosition);
+            if (constructionInfo is not null)
+            {
+                yield return constructionInfo;
+            }
+        }
     }
 }

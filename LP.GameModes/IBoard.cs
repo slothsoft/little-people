@@ -16,8 +16,9 @@ public interface IBoard : IHasStringify {
     int CalculateMaxY();
 }
 
-public interface IBoard<in TPosition> : IBoard
+public interface IBoard<TPosition> : IBoard
 {
     void AddConstruction(TPosition position, IConstruction construction);
     IConstruction? GetConstruction(TPosition position);
+    IEnumerable<ConstructionInfo<TPosition>> FindConstructionInfos(TPosition position, TPosition size);
 }

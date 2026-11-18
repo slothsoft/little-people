@@ -10,7 +10,7 @@ public class TumbleGame : AbstractGame<TumbleBoard> {
 
 public class TumbleBoard : AbstractBoard<WorldPosition> {
 
-    public override IConstruction? GetConstruction(WorldPosition position)
+    protected override ConstructionInfo<WorldPosition>? GetConstructionInfo(WorldPosition position)
     {
         return Constructions.Where(c =>
         {
@@ -20,6 +20,6 @@ public class TumbleBoard : AbstractBoard<WorldPosition> {
             var maxY = c.Position.Y + c.Size.Y;
 
             return minX <= position.X && position.X <= maxX && minY <= position.Y && position.Y <= maxY;
-        }).Select(i => i.Construction).FirstOrDefault();
+        }).FirstOrDefault();
     }
 }

@@ -7,4 +7,18 @@
 /// </summary>
 /// <param name="X"></param>
 /// <param name="Y"></param>
-public record struct WorldPosition(float X, float Y);
+public record struct WorldPosition(float X, float Y) : IPosition<WorldPosition>
+{
+    public IEnumerable<WorldPosition> GenerateTilePositions(WorldPosition size)
+    {
+        var maxX = X + size.X + 1;
+        var maxY = Y + size.Y + 1;
+        for (var x = X; x < maxX; x++)
+        {
+            for (var y = Y; y < maxY; y++)
+            {
+                yield return new WorldPosition(x, y);
+            }
+        }
+    }
+}

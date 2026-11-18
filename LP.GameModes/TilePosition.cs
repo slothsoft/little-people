@@ -7,7 +7,7 @@
 /// </summary>
 /// <param name="X"></param>
 /// <param name="Y"></param>
-public record struct TilePosition(int X, int Y){
+public record struct TilePosition(int X, int Y) : IPosition<TilePosition> {
     
     public static TilePosition operator +(TilePosition a, TilePosition b)
     {
@@ -17,5 +17,16 @@ public record struct TilePosition(int X, int Y){
     public static TilePosition operator -(TilePosition a, TilePosition b)
     {
         return new TilePosition(a.X - b.X, a.Y - b.Y);
+    }
+    
+    public IEnumerable<TilePosition> GenerateTilePositions(TilePosition size)
+    {
+        for (var x = X; x <= X + size.X; x++)
+        {
+            for (var y = Y; y <= Y + size.Y; y++)
+            {
+                yield return new TilePosition(x, y);
+            }
+        }
     }
 }

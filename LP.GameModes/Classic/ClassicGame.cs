@@ -9,7 +9,7 @@ public class ClassicGame : AbstractGame<ClassicBoard> {
 }
 
 public class ClassicBoard : AbstractBoard<TilePosition> {
-    public override IConstruction? GetConstruction(TilePosition position)
+    protected override ConstructionInfo<TilePosition>? GetConstructionInfo(TilePosition position)
     {
         return Constructions.Where(c =>
         {
@@ -19,6 +19,6 @@ public class ClassicBoard : AbstractBoard<TilePosition> {
             var maxY = c.Position.Y + c.Size.Y;
 
             return minX <= position.X && position.X <= maxX && minY <= position.Y && position.Y <= maxY;
-        }).Select(i => i.Construction).FirstOrDefault();
+        }).FirstOrDefault();
     }
 }

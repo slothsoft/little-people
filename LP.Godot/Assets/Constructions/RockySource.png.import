@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b4vpubx6u7sv4"
-path="res://.godot/imported/grassy_filz.png-726e55cdd955f6fe59b24d9c59a73336.ctex"
+uid="uid://b3x2b8fjqs78q"
+path="res://.godot/imported/RockySource.png-aa53f053a5d9b388cdc67d0f0a304c11.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Tilesets/grassy_filz.png"
-dest_files=["res://.godot/imported/grassy_filz.png-726e55cdd955f6fe59b24d9c59a73336.ctex"]
+source_file="res://Assets/Constructions/RockySource.png"
+dest_files=["res://.godot/imported/RockySource.png-aa53f053a5d9b388cdc67d0f0a304c11.ctex"]
 
 [params]
 

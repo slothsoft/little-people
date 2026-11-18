@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cwhm3hdyt4gkq"
-path="res://.godot/imported/grassy_small.png-5723d1083595d9c37c41339ea13982a0.ctex"
+uid="uid://dnpsaedr78qqj"
+path="res://.godot/imported/Warehouse.png-bfbd5556caa0a2ca8392b279499f4e1b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Tilesets/grassy_small.png"
-dest_files=["res://.godot/imported/grassy_small.png-5723d1083595d9c37c41339ea13982a0.ctex"]
+source_file="res://Assets/Constructions/Warehouse.png"
+dest_files=["res://.godot/imported/Warehouse.png-bfbd5556caa0a2ca8392b279499f4e1b.ctex"]
 
 [params]
 
@@ -23,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bmsx2a68k0eqp"
-path="res://.godot/imported/rocky_small.png-78fc86c3f33e621e69c04b015096ef30.ctex"
+uid="uid://c32vuef64b68d"
+path="res://.godot/imported/WoodenSource.png-3091147d6b4eeee2e823fff52185d232.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Tilesets/rocky_small.png"
-dest_files=["res://.godot/imported/rocky_small.png-78fc86c3f33e621e69c04b015096ef30.ctex"]
+source_file="res://Assets/Constructions/WoodenSource.png"
+dest_files=["res://.godot/imported/WoodenSource.png-3091147d6b4eeee2e823fff52185d232.ctex"]
 
 [params]
 
@@ -23,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
