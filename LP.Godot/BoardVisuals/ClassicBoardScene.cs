@@ -1,6 +1,7 @@
 using Godot;
 using LP.GameModes;
-using LP.GodotGame.BoardDisplay;
+
+namespace LP.GodotGame.BoardVisuals;
 
 public partial class ClassicBoardScene : Node2D
 {

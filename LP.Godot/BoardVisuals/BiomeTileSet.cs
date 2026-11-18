@@ -1,6 +1,6 @@
 using Godot;
 
-namespace LP.GodotGame.BoardDisplay;
+namespace LP.GodotGame.BoardVisuals;
 
 [GlobalClass]
 public partial class BiomeTileSet : Godot.Resource

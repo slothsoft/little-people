@@ -3,7 +3,7 @@ using LP.Utils;
 
 namespace LP.Savegame;
 
-public static class SavegameUtils {
+public static class SavegameExtensions {
     public static Savegame SaveAndLoadFromMemory<TManager>(this TManager manager, IGameContext gameContext, Savegame savegame)
         where TManager : IGameSaver, IGameLoader {
         // save

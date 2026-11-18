@@ -4,7 +4,7 @@ namespace LP.Services;
 
 public static class AssemblyUtils {
 
-    private static IDictionary<Assembly, ICollection<Assembly>> _referencedAssemblies = new Dictionary<Assembly, ICollection<Assembly>>();
+    private static readonly IDictionary<Assembly, ICollection<Assembly>> ReferencedAssemblies = new Dictionary<Assembly, ICollection<Assembly>>();
 
     public static IEnumerable<Assembly> GetReferencedAssemblies(
         this AppDomain appDomain,
@@ -13,7 +13,7 @@ public static class AssemblyUtils {
         Func<AssemblyName, bool>? namePredicate = null) {
         startAssembly ??= Assembly.GetEntryAssembly()!;
 
-        if (_referencedAssemblies.TryGetValue(startAssembly, out var value)) {
+        if (ReferencedAssemblies.TryGetValue(startAssembly, out var value)) {
             return value;
         }
 
@@ -41,7 +41,7 @@ public static class AssemblyUtils {
             }
         } while (stack.Count > 0);
 
-        _referencedAssemblies[startAssembly] = result.Values;
+        ReferencedAssemblies[startAssembly] = result.Values;
         return result.Values;
     }
 }

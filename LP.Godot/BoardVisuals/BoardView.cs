@@ -3,7 +3,7 @@ using Godot.Collections;
 using LP.GameModes;
 using LP.Ui.Tilemaps;
 
-namespace LP.GodotGame.BoardDisplay;
+namespace LP.GodotGame.BoardVisuals;
 
 public partial class BoardView : Node2D
 {
@@ -15,7 +15,7 @@ public partial class BoardView : Node2D
 	private static readonly TilePosition RenderDistanceInTiles = new(3, 3);
 
 	[Export] 
-	public Array<BiomeTileSet> BiomeTileSets { get; set; } = null!;
+	public Array<BoardVisuals.BiomeTileSet> BiomeTileSets { get; set; } = null!;
 
 	private IBoard? _board;
 	private DualGridTilemap? _tilemap;
@@ -25,7 +25,7 @@ public partial class BoardView : Node2D
 	private TilePosition _lastMinTilePosition = new(int.MinValue, int.MinValue);
 	private TilePosition _lastMaxTilePosition = new(int.MinValue, int.MinValue);
 	
-	private IDictionary<string, BiomeTileSet[]> BiomeToTileSets
+	private IDictionary<string, BoardVisuals.BiomeTileSet[]> BiomeToTileSets
 	{
 		get
 		{
@@ -171,7 +171,7 @@ public partial class BoardView : Node2D
 		}
 	}
 
-	private static int CalculateTileSetIndex(BiomeTileSet[] tileSets, TilePosition position)
+	private static int CalculateTileSetIndex(BoardVisuals.BiomeTileSet[] tileSets, TilePosition position)
 	{
 		var tilesetCount = tileSets.Length;
 		return (int)((((position.X * 13L + position.Y) * 7L + 87) % tilesetCount + tilesetCount) % tilesetCount);

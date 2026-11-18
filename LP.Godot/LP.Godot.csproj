@@ -13,6 +13,7 @@
     <ItemGroup>
         <ProjectReference Include="..\LP.GameModes\LP.GameModes.csproj" />
         <ProjectReference Include="..\LP.GameModes\LP.Ui.csproj" />
+        <ProjectReference Include="..\LP.Services\LP.Services.csproj" />
         <ProjectReference Include="..\LP.Ui\LP.Ui.csproj" />
     </ItemGroup>
     

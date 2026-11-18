@@ -1,6 +1,6 @@
 using Godot;
 
-namespace LP.GodotGame.BoardDisplay;
+namespace LP.GodotGame.BoardVisuals;
 
 public partial class CameraController : Camera2D
 {
