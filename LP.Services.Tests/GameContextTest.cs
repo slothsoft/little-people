@@ -5,7 +5,7 @@ namespace LP.Services.Tests;
 [TestFixture]
 public class GameContextTest {
 
-    private static readonly IGameComponent[] GameExtensions = [new ConstructionsComponent()];
+    private static readonly IGameComponent[] GameExtensions = [new BaseConstructionsComponent()];
 
     [Test]
     public void TestAllRegistrations() {

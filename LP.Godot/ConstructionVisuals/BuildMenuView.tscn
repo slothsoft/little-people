@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ble822ihcv7ry"]
+
+[ext_resource type="Script" uid="uid://qrln1attguwl" path="res://ConstructionVisuals/BuildMenuView.cs" id="1_cp6wj"]
+
+[node name="BuildMenuView" type="CanvasLayer" unique_id=822383155]
+script = ExtResource("1_cp6wj")

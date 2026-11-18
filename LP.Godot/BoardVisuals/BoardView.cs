@@ -37,6 +37,17 @@ public partial class BoardView : Node2D
 		}
 	}
 
+	public override void _Ready()
+	{
+		_camera = GetNode<CameraController>("Camera2D");
+		
+		_tileContainer = new Node2D
+		{
+			Name = "VisibleTiles"
+		};
+		AddChild(_tileContainer);
+	}
+	
 	public void Initialize(IGameContext gameContext, IBoard board)
 	{
 		_gameContext = gameContext;
@@ -178,18 +189,7 @@ public partial class BoardView : Node2D
 		var tilesetCount = tileSets.Length;
 		return (int)((((position.X * 13L + position.Y) * 7L + 87) % tilesetCount + tilesetCount) % tilesetCount);
 	}
-
-	public override void _Ready()
-	{
-		_camera = GetNode<CameraController>("Camera2D");
-		
-		_tileContainer = new Node2D
-		{
-			Name = "VisibleTiles"
-		};
-		AddChild(_tileContainer);
-	}
-
+	
 	public override void _Process(double delta)
 	{
 		UpdateVisibleTiles();

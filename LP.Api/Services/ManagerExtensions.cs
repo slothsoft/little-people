@@ -15,7 +15,7 @@ public static class ManagerExtensions {
         ConstructionConfig? constructionConfig = null)
         where TConstruction : class, IConstruction {
         var result = new ConstructionDescriptor(
-            Id: "slothsoft." + typeof(TConstruction).Name.PascalCaseToKebabCase(),
+            Id: typeof(TConstruction).GetGameObjectId(),
             Factory: factory,
             ConstructionType: typeof(TConstruction)) {
             ConstructionConfig = constructionConfig ?? new ConstructionConfig(),
@@ -24,4 +24,6 @@ public static class ManagerExtensions {
         registry.Register(result);
         return result;
     }
+
+    public static string GetGameObjectId(this Type constructionType) => "slothsoft." + constructionType.Name.PascalCaseToKebabCase();
 }

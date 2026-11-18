@@ -1,4 +1,6 @@
 using Godot;
+using LP.Constructions;
+using LP.Constructions.Resources;
 using LP.GodotGame.ConstructionVisuals;
 
 namespace LP.GodotGame;
@@ -10,12 +12,16 @@ public class GodotComponent : IGameComponent {
 
     public void RegisterConstructions(IConstructionRegistry constructionRegistry)
     {
-        GD.Print("Godot Extension initialisiert");
     }
 
     public void RegisterServices(IServiceManager serviceManager)
     {
         serviceManager.Register(ServiceDescriptor.ForType(typeof(ConstructionVisualManager)));
-        GD.Print("Godot Extension initialisiert");
+        
+        var visualManager = serviceManager.GetSingleton<ConstructionVisualManager>();
+        visualManager.Register(new ConstructionVisual(typeof(Warehouse).GetGameObjectId()));
+        visualManager.Register(new ConstructionVisual(typeof(PeopleSource).GetGameObjectId()));
+        visualManager.Register(new ConstructionVisual(typeof(WoodenSource).GetGameObjectId()));
+        visualManager.Register(new ConstructionVisual(typeof(RockySource).GetGameObjectId()));
     }
 }

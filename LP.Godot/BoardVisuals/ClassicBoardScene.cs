@@ -21,7 +21,10 @@ public partial class ClassicBoardScene : Node2D
 		var gameView = GameViewScene.Instantiate<GameView>();
 		AddChild(gameView);
 
-		var gameContext = new GameContext(new ConstructionsComponent(), new GodotComponent());
+		var gameContext = new GameContext(new BaseConstructionsComponent(), new GodotComponent())
+		{
+			Logger = new GodotLogger(),
+		};
 		gameView.Initialize(new ClassicGame(gameContext, board));
 	}
 

@@ -1,8 +1,8 @@
 namespace LP.TestHarness;
 
-public class TestConstructionsComponent : IGameComponent {
+public class TestBaseConstructionsComponent : IGameComponent {
 
-    public string Id { get; } = $"slothsoft.{nameof(TestConstructionsComponent)}";
+    public string Id { get; } = $"slothsoft.{nameof(TestBaseConstructionsComponent)}";
     public ICollection<string> DependsOnExtensions { get; } = Array.Empty<string>();
 
     public void RegisterConstructions(IConstructionRegistry constructionRegistry) {

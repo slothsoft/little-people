@@ -2,8 +2,11 @@
 
 [ext_resource type="Script" uid="uid://m3evj0twdrv7" path="res://BoardVisuals/GameView.cs" id="1_4nrik"]
 [ext_resource type="PackedScene" uid="uid://ch7bag1o4qgqa" path="res://BoardVisuals/BoardView.tscn" id="2_v63dg"]
+[ext_resource type="PackedScene" uid="uid://ble822ihcv7ry" path="res://ConstructionVisuals/BuildMenuView.tscn" id="3_v63dg"]
 
 [node name="GameView" type="Node2D" unique_id=1968224844]
 script = ExtResource("1_4nrik")
 
 [node name="BoardView" parent="." unique_id=1472928586 instance=ExtResource("2_v63dg")]
+
+[node name="BuildMenuView" parent="." unique_id=822383155 instance=ExtResource("3_v63dg")]
