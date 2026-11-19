@@ -1,19 +1,19 @@
 using Godot;
-using System;
 using LP.GameModes;
-using LP.GodotGame.BoardVisuals;
+
+namespace LP.GodotGame.BoardVisuals;
 
 public partial class GameView : Node2D
 {
 	private BoardView _boardView;
-	private BuildMenuView _buildMenuView;
+	private LP.GodotGame.ConstructionVisuals.BuildMenuView _buildMenuView;
 	private IGame _game;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 		_boardView = GetNode<BoardView>("BoardView");
-		_buildMenuView = GetNode<BuildMenuView>("BuildMenuView");
+		_buildMenuView = GetNode<LP.GodotGame.ConstructionVisuals.BuildMenuView>("BuildMenuView");
 	}
 	
 	public void Initialize(IGame game)

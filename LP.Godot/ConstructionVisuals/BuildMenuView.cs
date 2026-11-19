@@ -1,10 +1,12 @@
 using Godot;
-using LP;
-using LP.GodotGame.ConstructionVisuals;
 using LP.Utils;
+
+namespace LP.GodotGame.ConstructionVisuals;
 
 public partial class BuildMenuView : CanvasLayer
 {
+	private static readonly PackedScene ConstructionMenuItemView = GD.Load<PackedScene>("res://ConstructionVisuals/ConstructionMenuItemView.tscn");
+	
 	private GridContainer? _menuItems;
 	
 	// Called when the node enters the scene tree for the first time.
@@ -33,10 +35,9 @@ public partial class BuildMenuView : CanvasLayer
 				continue;
 			}
 			
-			var menuItem = new ConstructionMenuView
-			{
-			};
+			var menuItem =	ConstructionMenuItemView.Instantiate<ConstructionMenuItemView>();
 			_menuItems!.AddChild(menuItem);
+			menuItem.Initialize(gameContext, constructionDescriptor, visual);
 			menuItem.Position = new Vector2(
 				10,
 				menuItem.Size.Y * index

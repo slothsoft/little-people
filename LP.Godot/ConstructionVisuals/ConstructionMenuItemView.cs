@@ -1,37 +1,38 @@
 using Godot;
-using LP;
 using LP.GodotGame.BoardVisuals;
-using LP.GodotGame.ConstructionVisuals;
 using LP.Utils;
 
-public partial class ConstructionMenuView : Button
+namespace LP.GodotGame.ConstructionVisuals;
+
+public partial class ConstructionMenuItemView : Button
 {
-	internal static readonly Vector2 ItemSize = new(BoardView.TileDisplaySize.X * 3, BoardView.TileDisplaySize.Y * 3);
-	internal static readonly Vector2 SpriteSize = new(BoardView.TileDisplaySize.X * 2.8f, BoardView.TileDisplaySize.Y * 2.8f);
-	
 	private ILogger _logger;
-	private ConstructionView _constructionView;
+	private TextureRect _texture;
 	private Label _name;
 	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		_constructionView = GetNode<ConstructionView>("ConstructionView");
-		_constructionView.DisplaySize = SpriteSize;
+		_texture = GetNode<TextureRect>("Container/Texture");
 		
-		_name = GetNode<Label>("Name");
-
-		Size = ItemSize;
+		_name = GetNode<Label>("Container/Name");
 	}
 
 	public void Initialize(IGameContext gameContext, ConstructionDescriptor descriptor, ConstructionVisual visual)
 	{
-		_logger = gameContext.Logger.OfType<ConstructionMenuView>();
-		if (_constructionView is null || _name is null)
+		_logger = gameContext.Logger.OfType<ConstructionMenuItemView>();
+		if (_texture is null || _name is null)
 		{
 			_logger.Error("One of the components on this view is null!");
 			return;
 		}
+		var atlas = new AtlasTexture
+		{
+			Atlas = visual.Texture,
+			Region = new Rect2(0, 0, 256, 256)
+		};
+		_texture.Texture = atlas;
+		_name.Text = descriptor.ConstructionType.Name;
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
