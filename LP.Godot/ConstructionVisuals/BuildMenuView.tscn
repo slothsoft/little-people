@@ -1,7 +1,6 @@
-[gd_scene format=3 uid="uid://ble822ihcv7ry"]
+[gd_scene format=3 uid="uid://ca4bkjfff5ldb"]
 
 [ext_resource type="Script" uid="uid://qrln1attguwl" path="res://ConstructionVisuals/BuildMenuView.cs" id="1_cp6wj"]
-[ext_resource type="PackedScene" uid="uid://171lti68nlvr" path="res://ConstructionVisuals/ConstructionMenuItemView.tscn" id="2_vwfvs"]
 
 [node name="BuildMenuView" type="CanvasLayer" unique_id=822383155]
 script = ExtResource("1_cp6wj")
@@ -9,9 +8,3 @@ script = ExtResource("1_cp6wj")
 [node name="MenuItems" type="GridContainer" parent="." unique_id=1495783741]
 offset_right = 40.0
 offset_bottom = 40.0
-
-[node name="MenuItem1" parent="MenuItems" unique_id=308631049 instance=ExtResource("2_vwfvs")]
-layout_mode = 2
-
-[node name="MenuItem2" parent="MenuItems" unique_id=1671504881 instance=ExtResource("2_vwfvs")]
-layout_mode = 2

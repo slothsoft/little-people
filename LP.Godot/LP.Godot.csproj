@@ -17,8 +17,4 @@
         <ProjectReference Include="..\LP.Ui\LP.Ui.csproj" />
     </ItemGroup>
     
-    <ItemGroup>
-      <Content Include="Assets\Tilesets\debug.png" />
-    </ItemGroup>
-    
 </Project>
