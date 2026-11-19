@@ -1,6 +1,7 @@
 using Godot;
 using Godot.Collections;
 using LP.GameModes;
+using LP.GodotGame.ConstructionVisuals;
 using LP.GodotGame.Utils;
 using LP.Ui.Tilemaps;
 using LP.Utils;
@@ -43,7 +44,7 @@ public partial class BoardView : Node2D
 	public override void _Ready()
 	{
 		_camera = GetNode<CameraController>("Camera2D");
-		
+			
 		_tileContainer = new Node2D
 		{
 			Name = "VisibleTiles"

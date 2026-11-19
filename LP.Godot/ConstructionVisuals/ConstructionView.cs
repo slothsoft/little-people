@@ -1,6 +1,7 @@
 using System.Drawing;
 using Godot;
 using LP.GodotGame.BoardVisuals;
+using LP.GodotGame.GameVisuals;
 using LP.GodotGame.Utils;
 using LP.Utils;
 

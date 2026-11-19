@@ -6,8 +6,8 @@ namespace LP;
 
 public class GameContext : IGameContext {
    
-    private readonly ConstructionManager _constructions = new();
-    private readonly ServiceManager _services = new();
+    protected readonly ConstructionManager _constructions = new();
+    protected readonly ServiceManager _services = new();
 
     public GameContext(Assembly? startAssembly = null) : this(AppDomain.CurrentDomain.FetchGameComponents(startAssembly)) {
     }

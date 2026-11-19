@@ -26,6 +26,7 @@ public partial class CameraController : Camera2D
 	{
 		var direction = Vector2.Zero;
 
+		// TODO: we should not probably allow to change these
 		if (Input.IsKeyPressed(Key.W))
 			direction.Y -= 1;
 

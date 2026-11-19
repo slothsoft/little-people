@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bk45yxl4v6cov"]
+
+[ext_resource type="Script" uid="uid://8kshrypoempn" path="res://Audio/AudioController.cs" id="1_sjdr7"]
+
+[node name="AudioController" type="Node" unique_id=42219698]
+script = ExtResource("1_sjdr7")
+
+[node name="SfxPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1590732607]

@@ -1,4 +1,5 @@
 using Godot;
+using LP.GodotGame.GameVisuals;
 using LP.Utils;
 
 namespace LP.GodotGame.ConstructionVisuals;
@@ -8,11 +9,13 @@ public partial class BuildMenuView : CanvasLayer
 	private static readonly PackedScene ConstructionMenuItemView = GD.Load<PackedScene>("res://ConstructionVisuals/ConstructionMenuItemView.tscn");
 	
 	private GridContainer? _menuItems;
+	private ConstructionView _constructionPreview;
 	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 		_menuItems = GetNode<GridContainer>("MenuItems");
+		_constructionPreview = GetNode<ConstructionView>("ConstructionPreview");
 	}
 
 	public void Initialize(IGameContext gameContext)
@@ -20,7 +23,6 @@ public partial class BuildMenuView : CanvasLayer
 		var logger = gameContext.Logger.OfType<BuildMenuView>();
 		var visualManager = gameContext.Services.GetSingleton<ConstructionVisualManager>();
 			
-		var index = 0;
 		foreach (var constructionDescriptor in gameContext.Constructions.FindAll())
 		{
 			if (!constructionDescriptor.Config.ShowInMenu)
@@ -38,16 +40,12 @@ public partial class BuildMenuView : CanvasLayer
 			var menuItem =	ConstructionMenuItemView.Instantiate<ConstructionMenuItemView>();
 			_menuItems!.AddChild(menuItem);
 			menuItem.Initialize(gameContext, constructionDescriptor, visual);
-			menuItem.Position = new Vector2(
-				10,
-				menuItem.Size.Y * index
-			);
 			menuItem.Pressed += () =>
 			{
-				logger.Info("Pressed "  + menuItem.Text);
-				logger.Info("Visual present: "  + visual);
+				gameContext.Services.GetSingleton<AudioController>().PlaySfx(AudioController.SfxClick);
+				var buildMode = new BuildMouseMode(_constructionPreview, constructionDescriptor, visual);
+				gameContext.Services.GetSingleton<MouseModeController>().SwitchMode(buildMode);
 			};
-			index++;
 		}
 	}
 	

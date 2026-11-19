@@ -8,14 +8,9 @@ atlas = ExtResource("2_7vbfv")
 region = Rect2(512, 0, 256, 256)
 
 [node name="ConstructionMenuItemView" type="Button" unique_id=308631049]
-custom_minimum_size = Vector2(32, 32)
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = -1056.0
-offset_bottom = -552.0
-grow_horizontal = 2
-grow_vertical = 2
+custom_minimum_size = Vector2(96, 96)
+offset_right = 32.0
+offset_bottom = 32.0
 script = ExtResource("1_7vbfv")
 
 [node name="Container" type="VBoxContainer" parent="." unique_id=2026669163]
