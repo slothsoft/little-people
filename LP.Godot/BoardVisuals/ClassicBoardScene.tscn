@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://qa2qbvvskxjf"]
-
-[ext_resource type="Script" uid="uid://fe6o51hgvepy" path="res://BoardDisplay/ClassicBoardScene.cs" id="1_p25uj"]
-
-[node name="ClassicBoardScene" type="Node2D" unique_id=554442962]
-script = ExtResource("1_p25uj")

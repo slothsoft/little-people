@@ -14,6 +14,10 @@ public class BaseConstructionsComponent : IGameComponent {
         });
         constructionRegistry.RegisterDefault<WoodenSource>();
         constructionRegistry.RegisterDefault<RockySource>();
+        constructionRegistry.RegisterDefault<ResourceSource>(new ConstructionConfig
+        {
+            ShowInMenu = false,
+        });
         constructionRegistry.RegisterDefault<Warehouse>(new ConstructionConfig {
             ConsumesPeople = false,
             ProducesPeople = false,

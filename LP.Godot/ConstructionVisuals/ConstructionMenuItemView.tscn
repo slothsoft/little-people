@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://171lti68nlvr"]
+
+[ext_resource type="Script" uid="uid://cqb11mw2t5e08" path="res://ConstructionVisuals/ConstructionMenuItemView.cs" id="1_7vbfv"]
+[ext_resource type="PackedScene" uid="uid://852t3ggq5uev" path="res://ConstructionVisuals/ConstructionView.tscn" id="2_bgycl"]
+
+[node name="ConstructionMenuView" type="Button" unique_id=308631049]
+script = ExtResource("1_7vbfv")
+
+[node name="ConstructionView" parent="." unique_id=1085287712 instance=ExtResource("2_bgycl")]
+
+[node name="Name" type="Label" parent="." unique_id=560499944]
+layout_mode = 0
+offset_top = 2.9999998
+offset_right = 100.0
+offset_bottom = 26.0
+scale = Vector2(0.2, 0.2)
+text = "Construction"

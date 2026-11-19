@@ -1,7 +1,9 @@
 using Godot;
 using Godot.Collections;
 using LP.GameModes;
+using LP.GodotGame.Utils;
 using LP.Ui.Tilemaps;
+using LP.Utils;
 
 namespace LP.GodotGame.BoardVisuals;
 
@@ -10,13 +12,14 @@ public partial class BoardView : Node2D
 	internal const int WidthInTiles = 60;
 	internal const int HeightInTiles = 120;
 
-	private static readonly TilePosition TileDisplaySize = new(32, 32);
+	internal static readonly TilePosition TileDisplaySize = new(32, 32);
 	private static readonly TilePosition CameraBorderInTiles = new(5, 5);
 	private static readonly TilePosition RenderDistanceInTiles = new(3, 3);
 
 	[Export] 
 	public Array<BiomeTileSet> BiomeTileSets { get; set; } = null!;
 
+	private ILogger _logger;
 	private IGameContext _gameContext;
 	private IBoard? _board;
 	private DualGridTilemap? _tilemap;
@@ -50,6 +53,7 @@ public partial class BoardView : Node2D
 	
 	public void Initialize(IGameContext gameContext, IBoard board)
 	{
+		_logger = gameContext.Logger.OfType<BoardView>();
 		_gameContext = gameContext;
 		_board = board;
 		_tilemap = new DualGridTilemap(board)
@@ -65,7 +69,7 @@ public partial class BoardView : Node2D
 	{
 		if (_board is null || _camera is null)
 		{
-			GD.Print($"[BoardView] UpdateCameraLimits() was called even though camera was null!");
+			_logger.Error("UpdateCameraLimits() was called even though camera was null!");
 			return;
 		}
 		
@@ -76,15 +80,13 @@ public partial class BoardView : Node2D
 		_camera.LimitTop = (min.Y - CameraBorderInTiles.Y) * TileDisplaySize.Y;
 		_camera.LimitRight = (max.X + CameraBorderInTiles.X) * TileDisplaySize.X;
 		_camera.LimitBottom = (max.Y + CameraBorderInTiles.Y) * TileDisplaySize.Y;
-		
-		GD.Print($"[BoardView] Camera limits from  {(min.X - CameraBorderInTiles.X)} | {(min.Y - CameraBorderInTiles.Y)}  to  {(max.X + CameraBorderInTiles.X)} | {(max.Y + CameraBorderInTiles.Y)} !");
 	}
 
 	private void UpdateVisibleTiles()
 	{
 		if (_board is null || _tilemap is null || _camera is null || _tileContainer is null)
 		{
-			GD.Print($"[BoardView] UpdateVisibleTiles() was called even though board was null!");
+			_logger.Error("UpdateCameraLimits() was called even though camera was null!");
 			return;
 		}
 
@@ -158,25 +160,14 @@ public partial class BoardView : Node2D
 
 					var sprite = new Sprite2D
 					{
-						Texture = selectedTileSet.Texture,
 						TextureFilter = TextureFilterEnum.LinearWithMipmaps,
-						RegionEnabled = true,
-						RegionRect = new Rect2(
-							rect.Value.X,
-							rect.Value.Y,
-							rect.Value.Width,
-							rect.Value.Height
-						),
 						Centered = false,
 						Position = new Vector2(
 							x * TileDisplaySize.X,
 							y * TileDisplaySize.Y
 						),
-						Scale = new Vector2(
-							(float)TileDisplaySize.X / rect.Value.Width,
-							(float)TileDisplaySize.Y / rect.Value.Height
-						),
 					};
+					sprite.SetScaledTextureRegion(selectedTileSet.Texture, rect.Value, TileDisplaySize.ToVector2());
 
 					_tileContainer!.AddChild(sprite);
 				}
@@ -184,7 +175,7 @@ public partial class BoardView : Node2D
 		}
 	}
 
-	private static int CalculateTileSetIndex(BoardVisuals.BiomeTileSet[] tileSets, TilePosition position)
+	private static int CalculateTileSetIndex(BiomeTileSet[] tileSets, TilePosition position)
 	{
 		var tilesetCount = tileSets.Length;
 		return (int)((((position.X * 13L + position.Y) * 7L + 87) % tilesetCount + tilesetCount) % tilesetCount);

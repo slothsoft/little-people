@@ -19,9 +19,9 @@ public class GodotComponent : IGameComponent {
         serviceManager.Register(ServiceDescriptor.ForType(typeof(ConstructionVisualManager)));
         
         var visualManager = serviceManager.GetSingleton<ConstructionVisualManager>();
-        visualManager.Register(new ConstructionVisual(typeof(Warehouse).GetGameObjectId()));
-        visualManager.Register(new ConstructionVisual(typeof(PeopleSource).GetGameObjectId()));
-        visualManager.Register(new ConstructionVisual(typeof(WoodenSource).GetGameObjectId()));
-        visualManager.Register(new ConstructionVisual(typeof(RockySource).GetGameObjectId()));
+        visualManager.Register(ConstructionVisual.OfType<Warehouse>());
+        visualManager.Register(ConstructionVisual.OfType<PeopleSource>());
+        visualManager.Register(ConstructionVisual.OfType<WoodenSource>());
+        visualManager.Register(ConstructionVisual.OfType<RockySource>());
     }
 }

@@ -1,43 +1,51 @@
 using Godot;
 using LP;
 using LP.GodotGame.ConstructionVisuals;
+using LP.Utils;
 
 public partial class BuildMenuView : CanvasLayer
 {
-	private Node2D? _menuContainer;
+	private GridContainer? _menuItems;
 	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		_menuContainer = new Node2D
-		{
-			Name = "Menu Items"
-		};
-		AddChild(_menuContainer);
+		_menuItems = GetNode<GridContainer>("MenuItems");
 	}
 
 	public void Initialize(IGameContext gameContext)
 	{
+		var logger = gameContext.Logger.OfType<BuildMenuView>();
 		var visualManager = gameContext.Services.GetSingleton<ConstructionVisualManager>();
 			
 		var index = 0;
 		foreach (var constructionDescriptor in gameContext.Constructions.FindAll())
 		{
+			if (!constructionDescriptor.Config.ShowInMenu)
+			{
+				continue;
+			}
+			
 			var visual = visualManager.FindAll().SingleOrDefault(d => d.Id == constructionDescriptor.Id);
-			var button = new Button
+			if (visual is null)
 			{
-				Text = constructionDescriptor.ConstructionType.Name,
-				Position = new Vector2(
-					10,
-					30 * index
-				), 
-			};
-			button.Pressed += () =>
+				logger.Error($"Visual not found: {constructionDescriptor.Id}");
+				continue;
+			}
+			
+			var menuItem = new ConstructionMenuView
 			{
-				gameContext.Logger.Info("Pressed "  + button.Text);
-				gameContext.Logger.Info("Visual present: "  + visual);
 			};
-			_menuContainer!.AddChild(button);
+			_menuItems!.AddChild(menuItem);
+			menuItem.Position = new Vector2(
+				10,
+				menuItem.Size.Y * index
+			);
+			menuItem.Pressed += () =>
+			{
+				logger.Info("Pressed "  + menuItem.Text);
+				logger.Info("Visual present: "  + visual);
+			};
 			index++;
 		}
 	}

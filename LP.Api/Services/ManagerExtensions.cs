@@ -18,7 +18,7 @@ public static class ManagerExtensions {
             Id: typeof(TConstruction).GetGameObjectId(),
             Factory: factory,
             ConstructionType: typeof(TConstruction)) {
-            ConstructionConfig = constructionConfig ?? new ConstructionConfig(),
+            Config = constructionConfig ?? new ConstructionConfig(),
         };
 
         registry.Register(result);

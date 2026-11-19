@@ -5,7 +5,7 @@ using LP.GameModes.Classic;
 
 namespace LP.GodotGame.BoardVisuals;
 
-public partial class ClassicBoardScene : Node2D
+public partial class ClassicGameScene : Node2D
 {
 	private static readonly PackedScene GameViewScene = GD.Load<PackedScene>("res://BoardVisuals/GameView.tscn");
 		

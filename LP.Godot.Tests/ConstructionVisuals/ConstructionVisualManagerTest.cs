@@ -8,11 +8,11 @@ public class ConstructionVisualManagerTest() : AbstractManagerTest<string, Const
 {
     protected override ConstructionVisual CreateDescriptor1()
     {
-        return new ConstructionVisual("id1");
+        return new ConstructionVisual("id1", null!);
     }
 
     protected override ConstructionVisual CreateDescriptor2()
     {
-        return new ConstructionVisual("id2");
+        return new ConstructionVisual("id2", null!);
     }
 }
