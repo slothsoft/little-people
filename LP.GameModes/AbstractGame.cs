@@ -32,14 +32,14 @@ public abstract class AbstractGame<TBoard> : IGame<TBoard>, IUpdateContext
 
     public ConstructionPlacement CanPlaceAt(IPosition position, ConstructionDescriptor descriptor)
     {
+        var localPosition = ToLocalPosition(position);
         var tilePosition = position.ToTilePosition();
         var biome = Board.GetBiome(tilePosition);
         if (!biome.AllowsPlacement)
         {
-            return new ConstructionPlacement(tilePosition, false, ConstructionPlacement.InvalidReason.WrongBiome);
+            return new ConstructionPlacement(localPosition, false, ConstructionPlacement.InvalidReason.WrongBiome);
         }
 
-        var localPosition = ToLocalPosition(position);
         var existingConstruction = Board.GetConstruction(localPosition);
         if (existingConstruction is not null)
         {

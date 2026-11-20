@@ -10,8 +10,6 @@ namespace LP.GodotGame.BoardVisuals;
 
 public partial class BoardView : Node2D
 {
-	private static readonly PackedScene ConstructionViewScene = GD.Load<PackedScene>("res://ConstructionVisuals/ConstructionView.tscn");
-	
 	internal const int WidthInTiles = 60;
 	internal const int HeightInTiles = 120;
 
@@ -70,7 +68,7 @@ public partial class BoardView : Node2D
 		_logger = gameContext.Logger.OfType<BoardView>();
 		_gameContext = gameContext;
 		_board = board;
-		_board.Changed += _ => UpdateVisibleTiles();
+		_board.Changed += _ => UpdateVisibleTiles(true);
 		_tilemap = new DualGridTilemap(board)
 		{
 			ReturnNullForEmpty = true,
@@ -97,16 +95,16 @@ public partial class BoardView : Node2D
 		_camera.LimitBottom = (max.Y + CameraBorderInTiles.Y) * TileDisplaySize.Y;
 	}
 
-	private void UpdateVisibleTiles()
+	private void UpdateVisibleTiles(bool force = false)
 	{
 		if (_board is null || _tilemap is null || _camera is null || _tileContainer is null)
 		{
 			_logger.Error("UpdateCameraLimits() was called even though camera was null!");
 			return;
 		}
-
+		
 		var (minTile, maxTile) = CalculateViewportTilePosition();
-		if (minTile == _lastMinTilePosition && maxTile == _lastMaxTilePosition)
+		if (!force && minTile == _lastMinTilePosition && maxTile == _lastMaxTilePosition)
 		{
 			return;
 		}
@@ -215,7 +213,7 @@ public partial class BoardView : Node2D
 		foreach (var constructionInfo in _board!.FindConstructionInfos(minConstruction, maxConstruction - minConstruction))
 		{
 			var position = constructionInfo.Position.ToWorldPosition();
-			var constructionView = ConstructionViewScene.Instantiate<ConstructionView>();
+			var constructionView = GD.Load<PackedScene>("res://ConstructionVisuals/ConstructionView.tscn").Instantiate<ConstructionView>();
 			AddChild(constructionView);
 			
 			constructionView.Position = new Vector2(
@@ -223,11 +221,11 @@ public partial class BoardView : Node2D
 				position.Y * TileDisplaySize.Y
 			);
 
-			var id = constructionInfo.Construction.GetType().FullName;
+			var id = constructionInfo.Construction.GetType().GetGameObjectId();
 			var visual = visualManager.FindAll().SingleOrDefault(d => d.Id == id);
 			if (visual is null)
 			{
-				_gameContext.Logger.Error($"Visual not found: {id}");
+				_logger.Error($"Visual not found: {id}");
 				continue;
 			}
 			constructionView.Initialize(_gameContext, visual);
