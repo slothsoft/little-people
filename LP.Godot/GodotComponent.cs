@@ -1,4 +1,3 @@
-using Godot;
 using LP.Constructions;
 using LP.Constructions.Resources;
 using LP.GodotGame.ConstructionVisuals;
@@ -7,7 +6,7 @@ namespace LP.GodotGame;
 
 public class GodotComponent : IGameComponent {
 
-    public string Id { get; } = $"slothsoft.{nameof(GodotComponent)}";
+    public string Id => $"slothsoft.{nameof(GodotComponent)}";
     public ICollection<string> DependsOnExtensions { get; } = Array.Empty<string>();
 
     public void RegisterConstructions(IConstructionRegistry constructionRegistry)

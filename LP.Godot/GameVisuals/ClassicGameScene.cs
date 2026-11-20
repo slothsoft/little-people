@@ -22,10 +22,7 @@ public partial class ClassicGameScene : Node2D
 		var gameView = GameViewScene.Instantiate<GameView>();
 		AddChild(gameView);
 
-		// TODO: I do not like that the context is created here and not in the GameView
-		var gameContext = new GodotGameContext(gameView.MouseModeController, gameView.AudioController,
-			new BaseConstructionsComponent(), new GodotComponent());
-		gameView.Initialize(new ClassicGame(gameContext, board));
+		gameView.Initialize(new ClassicGame(gameView.CreateGameContext(), board));
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.

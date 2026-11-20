@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Neues Spiel"
+config/name="Peeplets"
 run/main_scene="uid://qa2qbvvskxjf"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 config/icon="res://icon.svg"

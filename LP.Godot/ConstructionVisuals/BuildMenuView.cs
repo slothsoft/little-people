@@ -8,8 +8,8 @@ public partial class BuildMenuView : CanvasLayer
 {
 	private static readonly PackedScene ConstructionMenuItemView = GD.Load<PackedScene>("res://ConstructionVisuals/ConstructionMenuItemView.tscn");
 	
-	private GridContainer? _menuItems;
-	private ConstructionView _constructionPreview;
+	private GridContainer _menuItems = null!;
+	private ConstructionView _constructionPreview = null!;
 	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -43,7 +43,7 @@ public partial class BuildMenuView : CanvasLayer
 			menuItem.Pressed += () =>
 			{
 				gameContext.Services.GetSingleton<AudioController>().PlaySfx(AudioController.SfxClick);
-				var buildMode = new BuildMouseMode(_constructionPreview, constructionDescriptor, visual);
+				var buildMode = new BuildMouseMode(gameContext, _constructionPreview, constructionDescriptor, visual);
 				gameContext.Services.GetSingleton<MouseModeController>().SwitchMode(buildMode);
 			};
 		}

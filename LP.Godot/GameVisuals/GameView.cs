@@ -1,4 +1,5 @@
 using Godot;
+using LP.Constructions;
 using LP.GameModes;
 using LP.GodotGame.BoardVisuals;
 
@@ -10,16 +11,22 @@ public partial class GameView : Node2D
 	private ConstructionVisuals.BuildMenuView _buildMenuView;
 	private IGame _game;
 
-	public MouseModeController MouseModeController { get; private set; }
-	public AudioController AudioController { get; private set; }
+	private MouseModeController _mouseModeController;
 	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 		_boardView = GetNode<BoardView>("BoardView");
 		_buildMenuView = GetNode<ConstructionVisuals.BuildMenuView>("BuildMenuView");
-		MouseModeController = GetNode<MouseModeController>("MouseModeController");
-		AudioController = GetNode<AudioController>("AudioController");
+		_mouseModeController = GetNode<MouseModeController>("MouseModeController");
+	}
+
+	public IGameContext CreateGameContext(params IGameComponent[] gameExtensions)
+	{
+		var result = new GodotGameContext(gameExtensions.Concat([new BaseConstructionsComponent(), new GodotComponent()]).ToArray());
+		result.RegisterSingleton(_mouseModeController);
+		result.RegisterSingleton(GetNode<AudioController>("AudioController"));
+		return result;
 	}
 	
 	public void Initialize(IGame game)
@@ -27,9 +34,7 @@ public partial class GameView : Node2D
 		_game = game;
 		_boardView.Initialize(game.GameContext, game.BaseBoard);
 		_buildMenuView.Initialize(game.GameContext);
-		
-		// TODO: the MouseModeController is already part of the GameContext, so... circlular dependencies ☠️ 
-		MouseModeController.Initialize(game.GameContext); 
+		_mouseModeController.Initialize(game.GameContext); 
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.

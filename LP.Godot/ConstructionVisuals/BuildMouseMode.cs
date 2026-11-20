@@ -1,20 +1,20 @@
 using Godot;
 using LP.GodotGame.GameVisuals;
-using LP.Utils;
 
 namespace LP.GodotGame.ConstructionVisuals;
 
 public class BuildMouseMode(
+	IGameContext gameContext,
 	ConstructionView constructionPreview,
 	ConstructionDescriptor descriptor,
 	ConstructionVisual visual) : IMouseMode
 {
-	private ILogger _logger = new GodotLogger().OfType<BuildMouseMode>();
 	
 	public void Activate()
 	{
-		constructionPreview.Visible = true;
+		constructionPreview.Initialize(gameContext, descriptor, visual);
 		constructionPreview.Position = constructionPreview.GetGlobalMousePosition();
+		constructionPreview.Visible = true;
 	}
 
 	public void Deactivate()

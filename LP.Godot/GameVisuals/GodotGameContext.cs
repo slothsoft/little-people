@@ -2,14 +2,13 @@
 
 public class GodotGameContext : GameContext
 {
-    public GodotGameContext(
-        MouseModeController mouseModeController, 
-        AudioController audioController,
-        params IGameComponent[] gameExtensions) : base(gameExtensions)
+    public GodotGameContext(params IGameComponent[] gameExtensions) : base(gameExtensions)
     {
         Logger = new GodotLogger();
-        
-        _services.Register(new ServiceDescriptor(typeof(MouseModeController).FullName!, () => mouseModeController));
-        _services.Register(new ServiceDescriptor(typeof(AudioController).FullName!, () => audioController));
+    }
+
+    public void RegisterSingleton<TType>(TType singleton)
+    {
+        _services.Register(new ServiceDescriptor(singleton!.GetType().FullName!, () => singleton));
     }
 }
