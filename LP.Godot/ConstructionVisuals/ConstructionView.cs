@@ -1,7 +1,6 @@
 using System.Drawing;
 using Godot;
 using LP.GodotGame.BoardVisuals;
-using LP.GodotGame.GameVisuals;
 using LP.GodotGame.Utils;
 using LP.Utils;
 
@@ -12,8 +11,9 @@ namespace LP.GodotGame.ConstructionVisuals;
 /// </summary>
 public partial class ConstructionView : Node2D
 {
-	private ILogger? _logger;
-	private Sprite2D? _sprite;
+	private ILogger _logger = null!;
+	private Sprite2D _sprite = null!;
+	private IConstruction? _construction;
 
 	[Export] public Vector2 DisplaySize
 	{
@@ -33,7 +33,16 @@ public partial class ConstructionView : Node2D
 		UpdateSize();
 	}
 
-	public void Initialize(IGameContext gameContext, ConstructionDescriptor descriptor, ConstructionVisual visual)
+	public void Initialize(IGameContext gameContext, IConstruction construction)
+	{
+		_construction = construction;
+
+		var descriptor = gameContext.Constructions.GetByType(construction.GetType());
+		var visual = gameContext.GetService<ConstructionVisualManager>().Get(descriptor.Id);
+		Initialize(gameContext, visual);
+	}
+
+	public void Initialize(IGameContext gameContext, ConstructionVisual visual)
 	{
 		_logger = gameContext.Logger.OfType<ConstructionView>();
 		if (_sprite is null)

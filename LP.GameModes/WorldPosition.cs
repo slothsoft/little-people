@@ -7,15 +7,19 @@
 /// </summary>
 /// <param name="X"></param>
 /// <param name="Y"></param>
-public record struct WorldPosition(float X, float Y) : IPosition<WorldPosition>
+public record struct WorldPosition(float X, float Y) : IPosition
 {
-    public IEnumerable<WorldPosition> GenerateTilePositions(WorldPosition size)
+    public static WorldPosition operator +(WorldPosition a, WorldPosition b)
     {
-        var maxX = X + size.X + 1;
-        var maxY = Y + size.Y + 1;
-        for (var x = X; x < maxX; x++)
+        return new WorldPosition(a.X + b.X, a.Y + b.Y);
+    }
+    
+    public IEnumerable<IPosition> GenerateTilePositions(IPosition size)
+    {
+        var max = this + size.ToWorldPosition();
+        for (var x = X; x <= max.X; x++)
         {
-            for (var y = Y; y < maxY; y++)
+            for (var y = Y; y <= max.Y; y++)
             {
                 yield return new WorldPosition(x, y);
             }

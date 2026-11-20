@@ -4,26 +4,25 @@ namespace LP.GameModes.Classic;
 ///  This game is the one I originally wanted, with the buildings
 ///  connected by chutes and ladders. This only needs the regular API.
 /// </summary>
-public class ClassicGame(IGameContext gameContext, ClassicBoard board) : AbstractGame<ClassicBoard, TilePosition>(gameContext, board) {
+public class ClassicGame(IGameContext gameContext, ClassicBoard board) : AbstractGame<ClassicBoard>(gameContext, board) {
 
     public ClassicGame(IGameContext gameContext) : this(gameContext, new ClassicBoard())
     {
     }
 
-    protected override TilePosition ToLocalPosition(WorldPosition position) => position.ToTilePosition();
+    protected override IPosition ToLocalPosition(IPosition position) => position.ToTilePosition();
 }
 
-public class ClassicBoard : AbstractBoard<TilePosition> {
-    protected override ConstructionInfo<TilePosition>? GetConstructionInfo(TilePosition position)
+public class ClassicBoard : AbstractBoard {
+    protected override ConstructionInfo? GetConstructionInfo(IPosition position)
     {
+        var tilePosition = position.ToTilePosition();
         return Constructions.Where(c =>
         {
-            var minX = c.Position.X;
-            var minY = c.Position.Y;
-            var maxX = c.Position.X + c.Size.X;
-            var maxY = c.Position.Y + c.Size.Y;
-
-            return minX <= position.X && position.X <= maxX && minY <= position.Y && position.Y <= maxY;
+            var cPos = c.Position.ToTilePosition();
+            var maxX = cPos.X + c.Size.X;
+            var maxY = cPos.Y + c.Size.Y;
+            return cPos.X <= tilePosition.X && tilePosition.X <= maxX && cPos.Y <= tilePosition.Y && tilePosition.Y <= maxY;
         }).FirstOrDefault();
     }
 }

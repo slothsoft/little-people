@@ -1,10 +1,13 @@
 namespace LP;
 
 public static class ManagerExtensions {
-    public static ConstructionDescriptor GetByType(this IConstructionProvider service, Type constructionType) {
-        return service.FindAll().Single(p => p.ConstructionType == constructionType);
+    extension(IConstructionProvider service)
+    {
+        public ConstructionDescriptor GetByType(Type constructionType) {
+            return service.FindAll().Single(p => p.ConstructionType == constructionType);
+        }
     }
-    
+
     extension(IConstructionRegistry registry)
     {
         public ConstructionDescriptor RegisterDefault<TConstruction>(ConstructionConfig? constructionConfig = null)

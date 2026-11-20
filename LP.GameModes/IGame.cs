@@ -9,12 +9,12 @@ public interface IGame {
     IPlayer Player { get; }
     IGameContext GameContext { get; }
     
-    ConstructionPlacement CanPlaceAt(WorldPosition position, ConstructionDescriptor descriptor);
+    ConstructionPlacement CanPlaceAt(IPosition position, ConstructionDescriptor descriptor);
     void PlaceAt(IPosition position, ConstructionDescriptor descriptor);
     
     Task UpdateAsync(float timePassedInSecs);
 }
 
-public interface IGame<out TBoard, in TPosition> : IGame where TBoard : IBoard<TPosition> {
+public interface IGame<out TBoard> : IGame where TBoard : IBoard {
     TBoard Board { get; }
 }

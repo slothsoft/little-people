@@ -5,8 +5,7 @@ namespace LP.GodotGame.GameVisuals;
 public partial class MouseModeController : Node
 {
 	private IMouseMode _activeMode = IMouseMode.Empty;
-
-	private IGameContext _gameContext = null;
+	private IGameContext _gameContext = null!;
 	
 	public void Initialize(IGameContext gameContext)
 	{

@@ -1,20 +1,18 @@
 using Godot;
-using LP.GodotGame.BoardVisuals;
 using LP.Utils;
 
 namespace LP.GodotGame.ConstructionVisuals;
 
 public partial class ConstructionMenuItemView : Button
 {
-	private ILogger _logger;
-	private TextureRect _texture;
-	private Label _name;
+	private ILogger _logger = null!;
+	private TextureRect _texture = null!;
+	private Label _name = null!;
 	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 		_texture = GetNode<TextureRect>("Container/Texture");
-		
 		_name = GetNode<Label>("Container/Name");
 	}
 

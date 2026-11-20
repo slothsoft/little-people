@@ -10,6 +10,8 @@ namespace LP.GodotGame.BoardVisuals;
 
 public partial class BoardView : Node2D
 {
+	private static readonly PackedScene ConstructionViewScene = GD.Load<PackedScene>("res://ConstructionVisuals/ConstructionView.tscn");
+	
 	internal const int WidthInTiles = 60;
 	internal const int HeightInTiles = 120;
 
@@ -25,7 +27,8 @@ public partial class BoardView : Node2D
 	private IBoard? _board;
 	private DualGridTilemap? _tilemap;
 	private CameraController? _camera;
-	private Node2D? _tileContainer;
+	private Node2D _tileContainer = null!;
+	private Node2D _constructionContainer = null!;
 
 	private TilePosition _lastMinTilePosition = new(int.MinValue, int.MinValue);
 	private TilePosition _lastMaxTilePosition = new(int.MinValue, int.MinValue);
@@ -50,9 +53,16 @@ public partial class BoardView : Node2D
 			
 		_tileContainer = new Node2D
 		{
-			Name = "VisibleTiles"
+			Name = "VisibleTiles",
 		};
 		AddChild(_tileContainer);
+		
+		_constructionContainer = new Node2D
+		{
+			Name = "VisibleConstructions",
+			ZIndex = 10,
+		};
+		AddChild(_constructionContainer);
 	}
 	
 	public void Initialize(IGameContext gameContext, IBoard board)
@@ -60,6 +70,7 @@ public partial class BoardView : Node2D
 		_logger = gameContext.Logger.OfType<BoardView>();
 		_gameContext = gameContext;
 		_board = board;
+		_board.Changed += _ => UpdateVisibleTiles();
 		_tilemap = new DualGridTilemap(board)
 		{
 			ReturnNullForEmpty = true,
@@ -105,6 +116,9 @@ public partial class BoardView : Node2D
 		
 		ClearTiles();
 		CreateTilesForViewPort(minTile, maxTile);
+		
+		ClearConstructions();
+		CreateConstructionsForViewPort(minTile, maxTile);
 	}
 
 	private (TilePosition Min, TilePosition Max) CalculateViewportTilePosition()
@@ -135,7 +149,7 @@ public partial class BoardView : Node2D
 
 	private void ClearTiles()
 	{
-		foreach (var child in _tileContainer!.GetChildren())
+		foreach (var child in _constructionContainer.GetChildren())
 		{
 			_tileContainer.RemoveChild(child);
 			child.QueueFree();
@@ -173,7 +187,7 @@ public partial class BoardView : Node2D
 					};
 					sprite.SetScaledTextureRegion(selectedTileSet.Texture, rect.Value, TileDisplaySize.ToVector2());
 
-					_tileContainer!.AddChild(sprite);
+					_tileContainer.AddChild(sprite);
 				}
 			}
 		}
@@ -183,6 +197,41 @@ public partial class BoardView : Node2D
 	{
 		var tilesetCount = tileSets.Length;
 		return (int)((((position.X * 13L + position.Y) * 7L + 87) % tilesetCount + tilesetCount) % tilesetCount);
+	}
+	
+	private void ClearConstructions()
+	{
+		foreach (var child in _constructionContainer.GetChildren())
+		{
+			_constructionContainer.RemoveChild(child);
+			child.QueueFree();
+		}
+	}
+	
+	private void CreateConstructionsForViewPort(TilePosition minConstruction, TilePosition maxConstruction)
+	{
+		var visualManager = _gameContext.Services.GetSingleton<ConstructionVisualManager>();
+		
+		foreach (var constructionInfo in _board!.FindConstructionInfos(minConstruction, maxConstruction - minConstruction))
+		{
+			var position = constructionInfo.Position.ToWorldPosition();
+			var constructionView = ConstructionViewScene.Instantiate<ConstructionView>();
+			AddChild(constructionView);
+			
+			constructionView.Position = new Vector2(
+				position.X * TileDisplaySize.X,
+				position.Y * TileDisplaySize.Y
+			);
+
+			var id = constructionInfo.Construction.GetType().FullName;
+			var visual = visualManager.FindAll().SingleOrDefault(d => d.Id == id);
+			if (visual is null)
+			{
+				_gameContext.Logger.Error($"Visual not found: {id}");
+				continue;
+			}
+			constructionView.Initialize(_gameContext, visual);
+		} 
 	}
 	
 	public override void _Process(double delta)

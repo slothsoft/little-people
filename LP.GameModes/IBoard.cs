@@ -7,18 +7,15 @@ public interface IBoard : IHasStringify {
     IEnumerable<TilePosition> FindPresentTileKindData();
     TileKind GetTileKind(TilePosition tile);
     
-    IEnumerable<IConstruction> FindAllConstructions();
+    void AddConstruction(IPosition position, IConstruction construction);
     void RemoveConstruction(string constructionId);
+    IConstruction? GetConstruction(IPosition position);
+    IEnumerable<IConstruction> FindAllConstructions();
+    IEnumerable<ConstructionInfo> FindConstructionInfos(IPosition position, IPosition size);
+    event Action<BoardChangeEvent>? Changed;
 
     int CalculateMinX();
     int CalculateMinY();
     int CalculateMaxX();
     int CalculateMaxY();
-}
-
-public interface IBoard<TPosition> : IBoard
-{
-    void AddConstruction(TPosition position, IConstruction construction);
-    IConstruction? GetConstruction(TPosition position);
-    IEnumerable<ConstructionInfo<TPosition>> FindConstructionInfos(TPosition position, TPosition size);
 }

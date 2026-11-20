@@ -29,7 +29,7 @@ public static class BoardExtensions {
         }
     }
     
-    public static void AddConstruction<TPosition>(this IBoard<TPosition> board, TPosition position, ConstructionDescriptor descriptor) {
+    public static void AddConstruction(this IBoard board, IPosition position, ConstructionDescriptor descriptor) {
         board.AddConstruction(position, descriptor.Factory());
     }
 

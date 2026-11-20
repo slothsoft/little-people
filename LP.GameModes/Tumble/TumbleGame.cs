@@ -4,28 +4,26 @@ namespace LP.GameModes.Tumble;
 /// This game is physics-engine based and would let people tumble
 /// through the cliff level.
 /// </summary>
-public class TumbleGame(IGameContext gameContext, TumbleBoard board) : AbstractGame<TumbleBoard, WorldPosition>(gameContext, board) {
+public class TumbleGame(IGameContext gameContext, TumbleBoard board) : AbstractGame<TumbleBoard>(gameContext, board) {
 
     public TumbleGame(IGameContext gameContext) : this(gameContext, new TumbleBoard())
     {
     }
 
-    // not necessary
-    protected override WorldPosition ToLocalPosition(WorldPosition position) => position;
+    protected override IPosition ToLocalPosition(IPosition position) => position.ToWorldPosition();
 }
 
-public class TumbleBoard : AbstractBoard<WorldPosition> {
+public class TumbleBoard : AbstractBoard {
 
-    protected override ConstructionInfo<WorldPosition>? GetConstructionInfo(WorldPosition position)
+    protected override ConstructionInfo? GetConstructionInfo(IPosition position)
     {
+        var worldPosition = position.ToWorldPosition();
         return Constructions.Where(c =>
         {
-            var minX = c.Position.X;
-            var minY = c.Position.Y;
-            var maxX = c.Position.X + c.Size.X;
-            var maxY = c.Position.Y + c.Size.Y;
-
-            return minX <= position.X && position.X <= maxX && minY <= position.Y && position.Y <= maxY;
+            var cPos = c.Position.ToWorldPosition();
+            var maxX = cPos.X + c.Size.X;
+            var maxY = cPos.Y + c.Size.Y;
+            return cPos.X <= worldPosition.X && worldPosition.X <= maxX && cPos.Y <= worldPosition.Y && worldPosition.Y <= maxY;
         }).FirstOrDefault();
     }
 }
