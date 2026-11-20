@@ -1,4 +1,5 @@
 using LP.GameModes.Tumble;
+using LP.TestHarness;
 
 namespace LP.GameModes.Tests;
 
@@ -6,5 +7,18 @@ public class TumbleGameTest() : AbstractGameTest<TumbleGame, TumbleBoard, WorldP
     protected override WorldPosition CreatePosition(int x, int y)
     {
         return new WorldPosition(x, y);
+    }
+    
+    [Test]
+    public void TestCanPlaceAt_DoNotSnap() {
+        Game.Board.Biomes[new TilePosition(2, 3)] = Biome.Grassy;
+        var placement = Game.CanPlaceAt(new WorldPosition(2.3f, 3.3f), ConstructionDescriptor.OfType<TestConstruction>());
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(placement.Valid, Is.EqualTo(true));
+            Assert.That(placement.InvalidBecause, Is.EqualTo(ConstructionPlacement.InvalidReason.Unknown));
+            Assert.That(placement.Position, Is.EqualTo(new WorldPosition(2.3f, 3.3f)));
+        });
     }
 }

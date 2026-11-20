@@ -1,5 +1,4 @@
 using Godot;
-using LP.Constructions;
 using LP.GameModes;
 using LP.GameModes.Classic;
 using LP.GodotGame.BoardVisuals;
@@ -13,7 +12,7 @@ public partial class ClassicGameScene : Node2D
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		var landscaper = LandScapers.CreateNewestClassic();
+		var landscaper = LandScapers.CreateNewest<ClassicBoard>();
 		var board = landscaper.Create(new LandScaperConfig
 		{
 			WidthInTiles = BoardView.WidthInTiles,

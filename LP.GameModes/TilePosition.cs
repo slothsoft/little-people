@@ -19,6 +19,11 @@ public record struct TilePosition(int X, int Y) : IPosition<TilePosition> {
         return new TilePosition(a.X - b.X, a.Y - b.Y);
     }
     
+    public static TilePosition operator *(TilePosition a, TilePosition b)
+    {
+        return new TilePosition(a.X * b.X, a.Y * b.Y);
+    }
+    
     public IEnumerable<TilePosition> GenerateTilePositions(TilePosition size)
     {
         for (var x = X; x <= X + size.X; x++)
@@ -29,4 +34,7 @@ public record struct TilePosition(int X, int Y) : IPosition<TilePosition> {
             }
         }
     }
+
+    public TilePosition ToTilePosition() => this;
+    public WorldPosition ToWorldPosition() => new(X, Y);
 }

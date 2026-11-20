@@ -7,11 +7,11 @@ namespace LP.GodotGame.GameVisuals;
 
 public partial class GameView : Node2D
 {
-	private BoardView _boardView;
-	private ConstructionVisuals.BuildMenuView _buildMenuView;
-	private IGame _game;
+	private BoardView _boardView = null!;
+	private ConstructionVisuals.BuildMenuView _buildMenuView = null!;
+	private IGame _game = null!;
 
-	private MouseModeController _mouseModeController;
+	private MouseModeController _mouseModeController = null!;
 	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -25,7 +25,7 @@ public partial class GameView : Node2D
 	{
 		var result = new GodotGameContext(gameExtensions.Concat([new BaseConstructionsComponent(), new GodotComponent()]).ToArray());
 		result.RegisterSingleton(_mouseModeController);
-		result.RegisterSingleton(GetNode<AudioController>("AudioController"));
+		result.RegisterSingleton(GetNode<Audio.AudioController>("AudioController"));
 		return result;
 	}
 	
@@ -33,7 +33,7 @@ public partial class GameView : Node2D
 	{
 		_game = game;
 		_boardView.Initialize(game.GameContext, game.BaseBoard);
-		_buildMenuView.Initialize(game.GameContext);
+		_buildMenuView.Initialize(game, _boardView.ConstructionPreview);
 		_mouseModeController.Initialize(game.GameContext); 
 	}
 

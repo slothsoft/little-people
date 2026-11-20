@@ -5,24 +5,20 @@ public static class ManagerExtensions {
         return service.FindAll().Single(p => p.ConstructionType == constructionType);
     }
     
-    public static ConstructionDescriptor RegisterDefault<TConstruction>(this IConstructionRegistry registry,
-        ConstructionConfig? constructionConfig = null)
-        where TConstruction : class, IConstruction, new() {
-        return registry.RegisterDefault<TConstruction>(() => new TConstruction(), constructionConfig);
-    }
+    extension(IConstructionRegistry registry)
+    {
+        public ConstructionDescriptor RegisterDefault<TConstruction>(ConstructionConfig? constructionConfig = null)
+            where TConstruction : class, IConstruction, new() {
+            return registry.RegisterDefault<TConstruction>(() => new TConstruction(), constructionConfig);
+        }
 
-    public static ConstructionDescriptor RegisterDefault<TConstruction>(this IConstructionRegistry registry, Func<IConstruction> factory,
-        ConstructionConfig? constructionConfig = null)
-        where TConstruction : class, IConstruction {
-        var result = new ConstructionDescriptor(
-            Id: typeof(TConstruction).GetGameObjectId(),
-            Factory: factory,
-            ConstructionType: typeof(TConstruction)) {
-            Config = constructionConfig ?? new ConstructionConfig(),
-        };
-
-        registry.Register(result);
-        return result;
+        public ConstructionDescriptor RegisterDefault<TConstruction>(Func<IConstruction> factory, ConstructionConfig? constructionConfig = null) 
+            where TConstruction : class, IConstruction
+        {
+            var result = ConstructionDescriptor.OfType<TConstruction>(factory, constructionConfig);
+            registry.Register(result);
+            return result;
+        }
     }
 
     public static string GetGameObjectId(this Type constructionType) => "slothsoft." + constructionType.Name.PascalCaseToKebabCase();

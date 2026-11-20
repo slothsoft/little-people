@@ -38,7 +38,7 @@ public partial class MouseModeController : Node
 	{
 		if (_activeMode != IMouseMode.Empty)
 		{
-			_gameContext.Services.GetSingleton<AudioController>().PlaySfx(AudioController.SfxClick);
+			_gameContext.Services.GetSingleton<Audio.AudioController>().PlaySfx(Audio.AudioController.SfxBack);
 			SwitchMode(IMouseMode.Empty);
 		}
 	}

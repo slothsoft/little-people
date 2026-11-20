@@ -30,36 +30,38 @@ public static class ConstructionExtension {
         public void MovePeopleTo(IConstruction target) {
             target.People.MoveTo(construction.People);
         }
+
+        public Task UpdateAsync(IUpdateContext context, long timePassedInMs) {
+            return new List<IConstruction> {construction}.UpdateAsync(context, timePassedInMs);
+        }
     }
 
-    /// <summary>
-    /// Updates the game objects and the people they contain. 
-    /// </summary>
     /// <param name="gameObjects"></param>
-    /// <param name="timePassedInMs"></param>
-    public static void Update(this IEnumerable<IConstruction> gameObjects, long timePassedInMs) {
-        gameObjects.UpdateAsync(timePassedInMs).Wait();
-    }
+    extension(IEnumerable<IConstruction> gameObjects)
+    {
+        /// <summary>
+        /// Updates the game objects and the people they contain. 
+        /// </summary>
+        /// <param name="timePassedInMs"></param>
+        public void Update(long timePassedInMs) {
+            gameObjects.UpdateAsync(timePassedInMs).Wait();
+        }
 
-    /// <summary>
-    /// Updates the game objects and the people they contain. 
-    /// </summary>
-    /// <param name="gameObjects"></param>
-    /// <param name="timePassedInMs"></param>
-    public static Task UpdateAsync(this IEnumerable<IConstruction> gameObjects, long timePassedInMs) {
-        // try to fetch the entire network of game objects
-        var gameObjectsArray = gameObjects.ToArray();
-        var gameObjectsWithOriginsAndTargets =
-            gameObjectsArray.FetchOrigins()
-                .Concat(gameObjectsArray)
-                .Concat(gameObjectsArray.FetchTargets())
-                .Distinct().ToArray();
+        /// <summary>
+        /// Updates the game objects and the people they contain. 
+        /// </summary>
+        /// <param name="timePassedInMs"></param>
+        public Task UpdateAsync(long timePassedInMs) {
+            // try to fetch the entire network of game objects
+            var gameObjectsArray = gameObjects.ToArray();
+            var gameObjectsWithOriginsAndTargets =
+                gameObjectsArray.FetchOrigins()
+                    .Concat(gameObjectsArray)
+                    .Concat(gameObjectsArray.FetchTargets())
+                    .Distinct().ToArray();
 
-        return gameObjectsWithOriginsAndTargets.UpdateAsync(new UpdateContext(gameObjectsWithOriginsAndTargets, new Player()), timePassedInMs);
-    }
-
-    public static Task UpdateAsync(this IConstruction gameObject, IUpdateContext context, long timePassedInMs) {
-        return new List<IConstruction> {gameObject}.UpdateAsync(context, timePassedInMs);
+            return gameObjectsWithOriginsAndTargets.UpdateAsync(new UpdateContext(gameObjectsWithOriginsAndTargets, new Player()), timePassedInMs);
+        }
     }
 
     public static async Task UpdateAsync(this ICollection<IConstruction> gameObjects, IUpdateContext context, long timePassedInMs) {
@@ -85,33 +87,36 @@ public static class ConstructionExtension {
         }
     }
 
-    public static IEnumerable<IConstruction> FetchGameObjectsFollowing(this IEnumerable<IConstruction> gameObjects, IConstruction origin) {
-        return gameObjects
-            .OfType<IHasOrigins>()
-            .Where(p => p.Origins.Contains(origin))
-            .Concat(origin is IHasTargets ht ? ht.Targets : Array.Empty<IHasOrigins>());
-    }
+    extension(IEnumerable<IConstruction> gameObjects)
+    {
+        public IEnumerable<IConstruction> FetchGameObjectsFollowing(IConstruction origin) {
+            return gameObjects
+                .OfType<IHasOrigins>()
+                .Where(p => p.Origins.Contains(origin))
+                .Concat(origin is IHasTargets ht ? ht.Targets : Array.Empty<IHasOrigins>());
+        }
 
-    public static IEnumerable<IPeop> FetchPeople(this IEnumerable<IConstruction> gameObjects) {
-        return gameObjects.SelectMany(p => p.People);
-    }
+        public IEnumerable<IPeop> FetchPeople() {
+            return gameObjects.SelectMany(p => p.People);
+        }
 
-    public static IEnumerable<IResource> FetchInventory(this IEnumerable<IConstruction> gameObjects) {
-        return gameObjects.SelectMany(p => p.Inventory);
-    }
+        public IEnumerable<IResource> FetchInventory() {
+            return gameObjects.SelectMany(p => p.Inventory);
+        }
 
-    public static IEnumerable<IConstruction> FetchOrigins(this IEnumerable<IConstruction> gameObjects) {
-        return gameObjects
-            .OfType<IHasOrigins>()
-            .SelectMany(p => p.Origins)
-            .SelectMany(o => o is IHasOrigins has ? has.Origins : [o]);
-    }
+        public IEnumerable<IConstruction> FetchOrigins() {
+            return gameObjects
+                .OfType<IHasOrigins>()
+                .SelectMany(p => p.Origins)
+                .SelectMany(o => o is IHasOrigins has ? has.Origins : [o]);
+        }
 
-    public static IEnumerable<IConstruction> FetchTargets(this IEnumerable<IConstruction> gameObjects) {
-        return gameObjects
-            .OfType<IHasTargets>()
-            .SelectMany(p => p.Targets)
-            .SelectMany(o => o is IHasTargets has ? has.Targets : [o]);
+        public IEnumerable<IConstruction> FetchTargets() {
+            return gameObjects
+                .OfType<IHasTargets>()
+                .SelectMany(p => p.Targets)
+                .SelectMany(o => o is IHasTargets has ? has.Targets : [o]);
+        }
     }
 
     public static void MoveTo<TValue>(this IStorage<TValue> origin, IStorage<TValue> target)

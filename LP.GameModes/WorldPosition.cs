@@ -21,4 +21,13 @@ public record struct WorldPosition(float X, float Y) : IPosition<WorldPosition>
             }
         }
     }
+    
+    public TilePosition ToTilePosition()
+    {
+        var x = (int) Math.Round(X);
+        var y = (int) Math.Round(Y);
+        return new TilePosition(x, y);
+    }
+    
+    public WorldPosition ToWorldPosition() => this;
 }

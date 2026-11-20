@@ -20,4 +20,9 @@ public static class RectangleExtensions
     {
         return new Vector2(position.X, position.Y);
     }
+    
+    public static Vector2 ToVector2(this WorldPosition position)
+    {
+        return new Vector2(position.X, position.Y);
+    }
 }

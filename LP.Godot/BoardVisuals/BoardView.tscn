@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://ba6shr8tc3agr" path="res://Assets/Tilesets/rocky.png" id="5_ufcck"]
 [ext_resource type="Texture2D" uid="uid://buw5pf8oxfvrv" path="res://Assets/Tilesets/old/second-biom-DG5.png" id="6_po4w7"]
 [ext_resource type="Script" uid="uid://dv2aglfae5nll" path="res://BoardVisuals/CameraController.cs" id="7_2g2wo"]
+[ext_resource type="PackedScene" uid="uid://852t3ggq5uev" path="res://ConstructionVisuals/ConstructionView.tscn" id="8_0j3u2"]
 
 [sub_resource type="Resource" id="Resource_8n7sp"]
 script = ExtResource("3_2g2wo")
@@ -38,3 +39,7 @@ BiomeTileSets = Array[Object]([SubResource("Resource_8n7sp"), SubResource("Resou
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=85070129]
 script = ExtResource("7_2g2wo")
+
+[node name="ConstructionPreview" parent="." unique_id=1085287712 instance=ExtResource("8_0j3u2")]
+visible = false
+z_index = 100

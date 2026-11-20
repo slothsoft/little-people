@@ -4,7 +4,7 @@ namespace LP.GodotGame.GameVisuals;
 
 public interface IMouseMode
 {
-    public static IMouseMode Empty = new EmptyMouseMode();
+    public static readonly IMouseMode Empty = new EmptyMouseMode();
     
     void Activate();
     void Deactivate();

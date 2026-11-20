@@ -20,8 +20,8 @@ public partial class BoardView : Node2D
 	[Export] 
 	public Array<BiomeTileSet> BiomeTileSets { get; set; } = null!;
 
-	private ILogger _logger;
-	private IGameContext _gameContext;
+	private ILogger _logger = null!;
+	private IGameContext _gameContext = null!;
 	private IBoard? _board;
 	private DualGridTilemap? _tilemap;
 	private CameraController? _camera;
@@ -41,9 +41,12 @@ public partial class BoardView : Node2D
 		}
 	}
 
+	public ConstructionView ConstructionPreview { get; private set; } = null!;
+
 	public override void _Ready()
 	{
 		_camera = GetNode<CameraController>("Camera2D");
+		ConstructionPreview = GetNode<ConstructionView>("ConstructionPreview");
 			
 		_tileContainer = new Node2D
 		{

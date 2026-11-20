@@ -14,7 +14,7 @@ public abstract class LandScaperTest<TBoard>
 
     private static readonly PartOfBoard PartCliff = new(nameof(PartCliff).PascalCaseToKebabCase(), 150, Biome.Rocky, BiomeCliffDummy);
     private static readonly PartOfBoard PartSeaSide = new(nameof(PartSeaSide).PascalCaseToKebabCase(), 250, Biome.Grassy, BiomeSeaSideDummy);
-    private static readonly PartOfBoard PartWater = new(nameof(PartWater).PascalCaseToKebabCase(), 350, Biome.Violett, BiomeWaterDummy);
+    private static readonly PartOfBoard PartWater = new(nameof(PartWater).PascalCaseToKebabCase(), 350, Biome.Violet, BiomeWaterDummy);
 
     protected static readonly Func<LandScaperConfig?, (TBoard Board, BoardStatistics Statistics)> V0_2_0 = config => {
         var landScaper = new LandScaper_V0_2_0<TBoard>();
@@ -235,7 +235,7 @@ public abstract class LandScaperTest<TBoard>
 
     [Test]
     public void SingleBiomeBoard() {
-        var biome = Biome.Violett;
+        var biome = Biome.Violet;
         var config = SingleBiomeConfig(biome) with {
             WidthInTiles = 100,
             HeightInTiles = 50,
@@ -268,7 +268,7 @@ public abstract class LandScaperTest<TBoard>
 
     [Test]
     public void SimplifyBoard() {
-        var biome = Biome.Violett;
+        var biome = Biome.Violet;
         var config = SingleBiomeConfig(biome) with {
             WidthInTiles = 100,
             HeightInTiles = 50,

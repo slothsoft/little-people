@@ -1,4 +1,5 @@
 using LP.GameModes.Classic;
+using LP.TestHarness;
 
 namespace LP.GameModes.Tests;
 
@@ -6,5 +7,18 @@ public class ClassicGameTest() : AbstractGameTest<ClassicGame, ClassicBoard, Til
     protected override TilePosition CreatePosition(int x, int y)
     {
         return new TilePosition(x, y);
+    }
+    
+    [Test]
+    public void TestCanPlaceAt_Snap() {
+        Game.Board.Biomes[new TilePosition(2, 3)] = Biome.Grassy;
+        var placement = Game.CanPlaceAt(new WorldPosition(2.3f, 3.3f), ConstructionDescriptor.OfType<TestConstruction>());
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(placement.Valid, Is.EqualTo(true));
+            Assert.That(placement.InvalidBecause, Is.EqualTo(ConstructionPlacement.InvalidReason.Unknown));
+            Assert.That(placement.Position, Is.EqualTo(new TilePosition(2, 3)));
+        });
     }
 }
