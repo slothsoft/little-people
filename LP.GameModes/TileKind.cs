@@ -1,5 +1,3 @@
-using LP.Constructions.Registry;
-
 namespace LP.GameModes;
 
 public record struct TileKind {

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dt5ekniqprf1e"]
+
+[ext_resource type="Script" uid="uid://drnetooujtx6f" path="res://GameVisuals/TumbleGameScene.cs" id="1_oun0e"]
+
+[node name="TumbleGameScene" type="Node2D" unique_id=1921933220]
+script = ExtResource("1_oun0e")

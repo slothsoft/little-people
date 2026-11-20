@@ -1,13 +1,20 @@
 namespace LP.GameModes;
 
+
 /// <summary>
 /// Everything a game needs, no matter the actual game mode.
 /// </summary>
-public interface IGame<TBoard> where TBoard : IBoard {
-
-    TBoard Board { get; }
-
+public interface IGame {
+    IBoard BaseBoard { get; }
     IPlayer Player { get; }
-
+    IGameContext GameContext { get; }
+    
+    ConstructionPlacement CanPlaceAt(IPosition position, ConstructionDescriptor descriptor);
+    void PlaceAt(IPosition position, ConstructionDescriptor descriptor);
+    
     Task UpdateAsync(float timePassedInSecs);
+}
+
+public interface IGame<out TBoard> : IGame where TBoard : IBoard {
+    TBoard Board { get; }
 }

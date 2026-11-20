@@ -1,11 +1,11 @@
 namespace LP.Constructions;
 
 public abstract class AbstractConstruction : IConstruction {
-    private string? _id;
-
-    public string Id {
-        get => _id ??= Guid.NewGuid().ToString();
-        set => _id = value;
+    
+    public string Id
+    {
+        get => field ??= Guid.NewGuid().ToString();
+        set;
     }
 
     public bool IsSameAs(IHasId<string> other) {

@@ -4,28 +4,26 @@ namespace LP.GameModes.Tumble;
 /// This game is physics-engine based and would let people tumble
 /// through the cliff level.
 /// </summary>
-public class TumbleGame : AbstractGame<TumbleBoard> {
+public class TumbleGame(IGameContext gameContext, TumbleBoard board) : AbstractGame<TumbleBoard>(gameContext, board) {
 
+    public TumbleGame(IGameContext gameContext) : this(gameContext, new TumbleBoard())
+    {
+    }
+
+    protected override IPosition ToLocalPosition(IPosition position) => position.ToWorldPosition();
 }
 
-public class TumbleBoard : AbstractBoard<TumbleInfo> {
+public class TumbleBoard : AbstractBoard {
 
-    public override IConstruction? GetConstruction(int x, int y) {
-        return Constructions.FirstOrDefault(c =>
-            c.Key.X <= x && x <= c.Key.X + c.Value.Width && c.Key.Y <= y && y <= c.Key.Y + c.Value.Height).Value?.Construction;
+    protected override ConstructionInfo? GetConstructionInfo(IPosition position)
+    {
+        var worldPosition = position.ToWorldPosition();
+        return Constructions.Where(c =>
+        {
+            var cPos = c.Position.ToWorldPosition();
+            var maxX = cPos.X + c.Size.X;
+            var maxY = cPos.Y + c.Size.Y;
+            return cPos.X <= worldPosition.X && worldPosition.X <= maxX && cPos.Y <= worldPosition.Y && worldPosition.Y <= maxY;
+        }).FirstOrDefault();
     }
-
-    protected override TumbleInfo CreateConstructionInfo(IConstruction construction) {
-        return new TumbleInfo(construction, 16, 16);
-    }
-
-    protected override IConstruction GetConstructionFrom(TumbleInfo constructionInfo) {
-        return constructionInfo.Construction;
-    }
-}
-
-public record TumbleInfo(IConstruction Construction, int Width, int Height) {
-    public IConstruction Construction { get; } = Construction;
-    public int Width { get; } = Width;
-    public int Height { get; } = Height;
 }

@@ -1,10 +1,10 @@
 namespace LP.GameModes.Creation;
 
-public class BoardStatistics<TConstructionInfo> {
+public class BoardStatistics {
     private readonly IBoard _board;
     private readonly IDictionary<string, object> _statistics = new Dictionary<string, object>();
 
-    public BoardStatistics(AbstractBoard<TConstructionInfo> board) {
+    public BoardStatistics(IBoard board) {
         _board = board;
     }
 

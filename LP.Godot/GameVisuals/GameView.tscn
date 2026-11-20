@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bm2latbx3q2ti"]
+
+[ext_resource type="Script" uid="uid://m3evj0twdrv7" path="res://GameVisuals/GameView.cs" id="1_heqtg"]
+[ext_resource type="PackedScene" uid="uid://ch7bag1o4qgqa" path="res://BoardVisuals/BoardView.tscn" id="2_owema"]
+[ext_resource type="PackedScene" uid="uid://ca4bkjfff5ldb" path="res://ConstructionVisuals/BuildMenuView.tscn" id="3_pkp7a"]
+[ext_resource type="PackedScene" uid="uid://nxf1h0sa3t8m" path="res://GameVisuals/MouseModeController.tscn" id="4_pkp7a"]
+[ext_resource type="PackedScene" uid="uid://bk45yxl4v6cov" path="res://Audio/AudioController.tscn" id="5_pkp7a"]
+
+[node name="GameView" type="Node2D" unique_id=1968224844]
+script = ExtResource("1_heqtg")
+
+[node name="BoardView" parent="." unique_id=1472928586 instance=ExtResource("2_owema")]
+
+[node name="BuildMenuView" parent="." unique_id=822383155 instance=ExtResource("3_pkp7a")]
+
+[node name="MouseModeController" parent="." unique_id=2038020194 instance=ExtResource("4_pkp7a")]
+
+[node name="AudioController" parent="." unique_id=42219698 instance=ExtResource("5_pkp7a")]

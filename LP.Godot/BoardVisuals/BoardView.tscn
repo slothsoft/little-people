@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://ch7bag1o4qgqa"]
+
+[ext_resource type="Script" uid="uid://t4u5162oon3b" path="res://BoardVisuals/BoardView.cs" id="1_hxig7"]
+[ext_resource type="Texture2D" uid="uid://dd6b0whw8et5o" path="res://Assets/Tilesets/old/border-biom-DG1.png" id="2_sinaw"]
+[ext_resource type="Script" uid="uid://du5g883w3aumu" path="res://BoardVisuals/BiomeTileSet.cs" id="3_2g2wo"]
+[ext_resource type="Texture2D" uid="uid://028sye18bxuj" path="res://Assets/Tilesets/grassy.png" id="4_2g2wo"]
+[ext_resource type="Texture2D" uid="uid://ba6shr8tc3agr" path="res://Assets/Tilesets/rocky.png" id="5_ufcck"]
+[ext_resource type="Texture2D" uid="uid://buw5pf8oxfvrv" path="res://Assets/Tilesets/old/second-biom-DG5.png" id="6_po4w7"]
+[ext_resource type="Script" uid="uid://dv2aglfae5nll" path="res://BoardVisuals/CameraController.cs" id="7_2g2wo"]
+[ext_resource type="PackedScene" uid="uid://852t3ggq5uev" path="res://ConstructionVisuals/ConstructionView.tscn" id="8_0j3u2"]
+
+[sub_resource type="Resource" id="Resource_8n7sp"]
+script = ExtResource("3_2g2wo")
+BiomeId = "border"
+Texture = ExtResource("2_sinaw")
+metadata/_custom_type_script = "uid://du5g883w3aumu"
+
+[sub_resource type="Resource" id="Resource_05ua2"]
+script = ExtResource("3_2g2wo")
+BiomeId = "grassy"
+Texture = ExtResource("4_2g2wo")
+metadata/_custom_type_script = "uid://du5g883w3aumu"
+
+[sub_resource type="Resource" id="Resource_61nyl"]
+script = ExtResource("3_2g2wo")
+BiomeId = "rocky"
+Texture = ExtResource("5_ufcck")
+metadata/_custom_type_script = "uid://du5g883w3aumu"
+
+[sub_resource type="Resource" id="Resource_igu1h"]
+script = ExtResource("3_2g2wo")
+BiomeId = "violett"
+Texture = ExtResource("6_po4w7")
+metadata/_custom_type_script = "uid://du5g883w3aumu"
+
+[node name="BoardView" type="Node2D" unique_id=1472928586]
+script = ExtResource("1_hxig7")
+BiomeTileSets = Array[Object]([SubResource("Resource_8n7sp"), SubResource("Resource_05ua2"), SubResource("Resource_61nyl"), SubResource("Resource_igu1h")])
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=85070129]
+script = ExtResource("7_2g2wo")
+
+[node name="ConstructionPreview" parent="." unique_id=1085287712 instance=ExtResource("8_0j3u2")]
+visible = false
+z_index = 100

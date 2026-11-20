@@ -1,12 +1,10 @@
-using LP.Constructions.Registry;
-
 namespace LP.GameModes.Creation;
 
 public record struct PartOfBoard {
     public static readonly PartOfBoard AirOnTop = new(nameof(AirOnTop).PascalCaseToKebabCase(), 0, Biome.Air);
     public static readonly PartOfBoard Cliff = new(nameof(Cliff).PascalCaseToKebabCase(), 100, true, Biome.Rocky);
     public static readonly PartOfBoard SeaSide = new(nameof(SeaSide).PascalCaseToKebabCase(), 200, true, Biome.Grassy);
-    public static readonly PartOfBoard Water = new(nameof(Water).PascalCaseToKebabCase(), 300, true, Biome.Violett);
+    public static readonly PartOfBoard Water = new(nameof(Water).PascalCaseToKebabCase(), 300, true, Biome.Violet);
 
     private static List<PartOfBoard>? _all;
     public static IEnumerable<PartOfBoard> All => _all ?? [];

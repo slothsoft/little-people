@@ -9,4 +9,6 @@ public record ConstructionConfig {
 
     public string[] ConsumesInventory { get; set; } = [];
     public string[] ProducesInventory { get; set; } = [];
+    
+    public bool ShowInMenu { get; set; } = true;
 }

@@ -6,51 +6,36 @@ namespace LP.GameModes;
 /// <summary>
 /// This is a basic board that makes no assumptions about where and how constructions are placed. 
 /// </summary>
-public abstract class AbstractBoard<TConstructionInfo> : IBoard {
+public abstract class AbstractBoard : IBoard {
+    
+    public IDictionary<TilePosition, Biome> Biomes { get; init; } = new Dictionary<TilePosition, Biome>();
+    private IDictionary<TilePosition, TileKind> TileKinds { get; } = new Dictionary<TilePosition, TileKind>();
+    protected readonly List<ConstructionInfo> Constructions = new();
+    public event Action<BoardChangeEvent>? Changed;
 
-    protected readonly IDictionary<(int X, int Y), TConstructionInfo> Constructions = new Dictionary<(int X, int Y), TConstructionInfo>();
-    internal IDictionary<(int X, int Y), Biome> Biomes = new Dictionary<(int X, int Y), Biome>();
-    internal IDictionary<(int X, int Y), TileKind> TileKinds = new Dictionary<(int X, int Y), TileKind>();
-
-    public IEnumerable<(int X, int Y)> FindPresentBiomeData() {
+    
+    public IEnumerable<TilePosition> FindPresentBiomeData() {
         return Biomes.Keys;
     }
 
-    public Biome GetBiome(int tileX, int tileY) {
-        return Biomes.TryGetValue((tileX, tileY), out var biom) ? biom : Biome.Air;
+    public Biome GetBiome(TilePosition tile) {
+        return Biomes.TryGetValue(tile, out var biom) ? biom : Biome.Air;
     }
 
-    public IEnumerable<(int X, int Y)> FindPresentTileKindData() {
+    public IEnumerable<TilePosition> FindPresentTileKindData() {
         return TileKinds.Keys;
     }
 
-    public TileKind GetTileKind(int tileX, int tileY) {
-        return TileKinds.TryGetValue((tileX, tileY), out var kind) ? kind : TileKind.Nothing;
-    }
-
-    public void AddConstruction(int x, int y, IConstruction construction) {
-        Constructions.Add((x, y), CreateConstructionInfo(construction));
-    }
-
-    protected abstract TConstructionInfo CreateConstructionInfo(IConstruction construction);
-    public abstract IConstruction? GetConstruction(int x, int y);
-    protected abstract IConstruction GetConstructionFrom(TConstructionInfo constructionInfo);
-
-    public IEnumerable<IConstruction> FindAllConstructions() {
-        return Constructions.Values.Select(GetConstructionFrom);
-    }
-
-    public void RemoveConstruction(string constructionId) {
-        var construction = Constructions.SingleOrDefault(c => GetConstructionFrom(c.Value).Id == constructionId);
-        Constructions.Remove(construction);
+    public TileKind GetTileKind(TilePosition tile) {
+        return TileKinds.TryGetValue(tile, out var kind) ? kind : TileKind.Nothing;
     }
 
     public string Stringify() {
         var result = new StringBuilder();
-        var statistics = new BoardStatistics<TConstructionInfo>(this);
+        var statistics = new BoardStatistics(this);
         for (var y = statistics.MinY; y <= statistics.MaxY; y++) {
             for (var x = statistics.MinX; x <= statistics.MaxX; x++) {
-                var biome = GetBiome(x, y);
+                var biome = GetBiome(new TilePosition(x, y));
                 result.Append(biome.Equals(Biome.Air) ? ' ' : biome.Ordinal.ToString());
             }
 
@@ -58,5 +43,47 @@ public abstract class AbstractBoard<TConstructionInfo> : IBoard {
         }
 
         return result.ToString();
+    }
+
+    public int CalculateMinX() => Biomes.Keys.Concat(TileKinds.Keys).Min(i => i.X);
+    public int CalculateMinY() => Biomes.Keys.Concat(TileKinds.Keys).Min(i => i.Y);
+    public int CalculateMaxX() => Biomes.Keys.Concat(TileKinds.Keys).Max(i => i.X);
+    public int CalculateMaxY() => Biomes.Keys.Concat(TileKinds.Keys).Max(i => i.Y);
+    
+    
+    public void AddConstruction(IPosition position, IConstruction construction) {
+        Constructions.Add(new ConstructionInfo(construction, position, new TilePosition(1, 1)));
+        Changed?.Invoke(new BoardChangeEvent(BoardChangeType.ConstructionAdded, this, position));
+    }
+
+    public IConstruction? GetConstruction(IPosition position)
+    {
+        return GetConstructionInfo(position)?.Construction;
+    }
+    
+    protected abstract ConstructionInfo? GetConstructionInfo(IPosition position);
+
+    public IEnumerable<IConstruction> FindAllConstructions() {
+        return Constructions.Select(i => i.Construction);
+    }
+
+    public void RemoveConstruction(string constructionId)
+    {
+        var foundConstruction = Constructions.SingleOrDefault(i => i.Construction.Id == constructionId);
+        if (foundConstruction is null) return;
+        Constructions.Remove(foundConstruction);
+        Changed?.Invoke(new BoardChangeEvent(BoardChangeType.ConstructionRemoved, this, foundConstruction.Position));
+    }
+
+    public IEnumerable<ConstructionInfo> FindConstructionInfos(IPosition position, IPosition size)
+    {
+        foreach (var tilePosition in position.GenerateTilePositions(size))
+        {
+            var constructionInfo = GetConstructionInfo(tilePosition);
+            if (constructionInfo is not null)
+            {
+                yield return constructionInfo;
+            }
+        }
     }
 }

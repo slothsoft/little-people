@@ -1,0 +1,12 @@
+﻿<Project>
+    <Import Project="../Build/Common.targets"/>
+
+    <PropertyGroup>
+        <RootNamespace>LP.Ui</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\LP.Api\LP.Api.csproj"/>
+        <ProjectReference Include="..\LP.GameModes\LP.GameModes.csproj"/>
+    </ItemGroup>
+</Project>

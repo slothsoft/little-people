@@ -1,0 +1,18 @@
+using System.Text.RegularExpressions;
+
+namespace LP;
+
+public static class StringExtensions {
+    public static string PascalCaseToKebabCase(this string value) {
+        if (string.IsNullOrEmpty(value)) {
+            return value;
+        }
+
+        return PascalCase
+            .Replace(value, "-$1")
+            .Trim()
+            .ToLower();
+    }
+
+    private static Regex PascalCase = new("(?<!^)([A-Z][a-z]|(?<=[a-z])[A-Z0-9])", RegexOptions.Compiled);
+}

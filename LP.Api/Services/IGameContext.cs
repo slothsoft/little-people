@@ -1,3 +1,5 @@
+using LP.Utils;
+
 namespace LP;
 
 /// <summary>
@@ -8,6 +10,8 @@ namespace LP;
 /// </ul>
 /// </summary>
 public interface IGameContext {
+    
+    public ILogger Logger { get; }
 
     public IConstructionProvider Constructions { get; }
 

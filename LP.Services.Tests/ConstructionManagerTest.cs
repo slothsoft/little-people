@@ -1,0 +1,23 @@
+﻿using LP.Constructions;
+
+namespace LP.Services.Tests;
+
+[TestFixture]
+public class ConstructionManagerTest() : AbstractManagerTest<string, ConstructionDescriptor>(() => new ConstructionManager())
+{
+    protected override ConstructionDescriptor CreateDescriptor1()
+    {
+        return new ConstructionDescriptor(
+            Id: nameof(Warehouse).PascalCaseToKebabCase(),
+            Factory: () => new Warehouse(),
+            ConstructionType: typeof(Warehouse));
+    }
+
+    protected override ConstructionDescriptor CreateDescriptor2()
+    {
+        return new ConstructionDescriptor(
+            Id: nameof(PeopleSource).PascalCaseToKebabCase(),
+            Factory: () => new PeopleSource(),
+            ConstructionType: typeof(PeopleSource));
+    }
+}

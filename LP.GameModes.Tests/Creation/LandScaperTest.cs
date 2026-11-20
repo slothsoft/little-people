@@ -1,12 +1,11 @@
-using LP.Constructions.Registry;
 using LP.GameModes.Creation;
 using NUnit.Framework.Constraints;
 using static LP.GameModes.Creation.PartOfBoard;
 
 namespace LP.GameModes.Tests.Creation;
 
-public abstract class LandScaperTest<TBoard, TConstructionInfo>
-    where TBoard : AbstractBoard<TConstructionInfo>, new() {
+public abstract class LandScaperTest<TBoard>
+    where TBoard : AbstractBoard, new() {
     private static readonly string Seed = Guid.NewGuid().ToString();
 
     private static readonly Biome BiomeCliffDummy = new(nameof(BiomeCliffDummy).PascalCaseToKebabCase(), 7);
@@ -15,21 +14,21 @@ public abstract class LandScaperTest<TBoard, TConstructionInfo>
 
     private static readonly PartOfBoard PartCliff = new(nameof(PartCliff).PascalCaseToKebabCase(), 150, Biome.Rocky, BiomeCliffDummy);
     private static readonly PartOfBoard PartSeaSide = new(nameof(PartSeaSide).PascalCaseToKebabCase(), 250, Biome.Grassy, BiomeSeaSideDummy);
-    private static readonly PartOfBoard PartWater = new(nameof(PartWater).PascalCaseToKebabCase(), 350, Biome.Violett, BiomeWaterDummy);
+    private static readonly PartOfBoard PartWater = new(nameof(PartWater).PascalCaseToKebabCase(), 350, Biome.Violet, BiomeWaterDummy);
 
-    protected static readonly Func<LandScaperConfig?, (TBoard Board, BoardStatistics<TConstructionInfo> Statistics)> V0_2_0 = config => {
-        var landScaper = new LandScaper_V0_2_0<TBoard, TConstructionInfo>();
+    protected static readonly Func<LandScaperConfig?, (TBoard Board, BoardStatistics Statistics)> V0_2_0 = config => {
+        var landScaper = new LandScaper_V0_2_0<TBoard>();
         var board = landScaper.Create(config ?? BasicConfig());
 
         Console.WriteLine("BOARD:\n======\n" + board.Stringify());
 
-        return (board, new BoardStatistics<TConstructionInfo>(board));
+        return (board, new BoardStatistics(board));
     };
 
-    private readonly Func<LandScaperConfig?, (TBoard Board, BoardStatistics<TConstructionInfo> Statistics)> _boardGenerator;
+    private readonly Func<LandScaperConfig?, (TBoard Board, BoardStatistics Statistics)> _boardGenerator;
     private Random _random;
 
-    protected LandScaperTest(Func<LandScaperConfig?, (TBoard Board, BoardStatistics<TConstructionInfo> Statistics)>? boardGenerator = null) {
+    protected LandScaperTest(Func<LandScaperConfig?, (TBoard Board, BoardStatistics Statistics)>? boardGenerator = null) {
         _boardGenerator = boardGenerator ?? V0_2_0;
     }
 
@@ -58,11 +57,11 @@ public abstract class LandScaperTest<TBoard, TConstructionInfo>
         Assert.That(statistics.Width, Is.EqualTo(1));
     }
 
-    private BoardStatistics<TConstructionInfo> CreateBoardStatistics(LandScaperConfig config) {
+    private BoardStatistics CreateBoardStatistics(LandScaperConfig config) {
         return CreateBoardAndStatistics(config).Statistics;
     }
 
-    private (TBoard Board, BoardStatistics<TConstructionInfo> Statistics) CreateBoardAndStatistics(LandScaperConfig? config) {
+    private (TBoard Board, BoardStatistics Statistics) CreateBoardAndStatistics(LandScaperConfig? config) {
         return _boardGenerator(config);
     }
 
@@ -174,7 +173,7 @@ public abstract class LandScaperTest<TBoard, TConstructionInfo>
         });
     }
 
-    private static void AssertHorizontalLineOfPart(TBoard board, BoardStatistics<TConstructionInfo> statistics, PartOfBoard partOfBoard, Biome borderBiome,
+    private static void AssertHorizontalLineOfPart(TBoard board, BoardStatistics statistics, PartOfBoard partOfBoard, Biome borderBiome,
         int y) {
         var partBiomes = partOfBoard.Biomes.Concat([borderBiome]).ToArray();
         for (var x = statistics.MinX; x <= statistics.MaxX; x++) {
@@ -214,7 +213,7 @@ public abstract class LandScaperTest<TBoard, TConstructionInfo>
     [Test]
     [TestCaseSource(nameof(CreateActualCoordinatesData))]
     public void CalculateActualCoordinates(int current, int next, int[] expected) {
-        var actual = LandScaper_V0_2_0<TBoard, TConstructionInfo>.CalculateActualCoordinates(current, next);
+        var actual = LandScaper_V0_2_0<TBoard>.CalculateActualCoordinates(current, next);
         Assert.That(actual.ToArray(), Is.EqualTo(expected));
     }
 
@@ -236,7 +235,7 @@ public abstract class LandScaperTest<TBoard, TConstructionInfo>
 
     [Test]
     public void SingleBiomeBoard() {
-        var biome = Biome.Violett;
+        var biome = Biome.Violet;
         var config = SingleBiomeConfig(biome) with {
             WidthInTiles = 100,
             HeightInTiles = 50,
@@ -269,7 +268,7 @@ public abstract class LandScaperTest<TBoard, TConstructionInfo>
 
     [Test]
     public void SimplifyBoard() {
-        var biome = Biome.Violett;
+        var biome = Biome.Violet;
         var config = SingleBiomeConfig(biome) with {
             WidthInTiles = 100,
             HeightInTiles = 50,

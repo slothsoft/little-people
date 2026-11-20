@@ -1,0 +1,10 @@
+﻿<Project>
+    <Import Project="../Build/Test.targets"/>
+
+    <ItemGroup>
+        <ProjectReference Include="..\LP.Api\LP.Api.csproj"/>
+        <ProjectReference Include="..\LP.Godot\LP.Godot.csproj" />
+        <ProjectReference Include="..\LP.Services.Tests\LP.Services.Tests.csproj" />
+    </ItemGroup>
+
+</Project>
