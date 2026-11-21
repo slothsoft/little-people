@@ -147,7 +147,7 @@ public partial class BoardView : Node2D
 
 	private void ClearTiles()
 	{
-		foreach (var child in _constructionContainer.GetChildren())
+		foreach (var child in _tileContainer.GetChildren())
 		{
 			_tileContainer.RemoveChild(child);
 			child.QueueFree();
