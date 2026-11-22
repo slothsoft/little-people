@@ -1,4 +1,5 @@
 using Godot;
+using LP.Constructions;
 using LP.GameModes;
 using LP.GameModes.Classic;
 using LP.GodotGame.BoardVisuals;
@@ -21,7 +22,7 @@ public partial class ClassicGameScene : Node2D
 		var gameView = GameViewScene.Instantiate<GameView>();
 		AddChild(gameView);
 
-		gameView.Initialize(new ClassicGame(gameView.CreateGameContext(), board));
+		gameView.Initialize(new ClassicGame(gameView.CreateGameContext(new ClassicConstructionsComponent()), board));
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.

@@ -1,6 +1,6 @@
 namespace LP.Constructions.Resources;
 
-public class WoodenSource : AbstractResourceSource {
+public class WoodenSource : AbstractAdjustingRecipeSource {
     public const long TimeForBranchInMs = 1000;
     public const long TimeForLogInMs = 1500;
 

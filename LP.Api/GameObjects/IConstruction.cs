@@ -7,4 +7,10 @@ namespace LP;
 
 public interface IConstruction : IGameObject, IHasId, IHasInventory, IHasPeople {
     new string Id { get; set; }
+    
+    public bool ProducesPeople { get; }
+    public int NeedsPeople { get; }
+
+    public string[] ConsumesInventory { get; }
+    public string[] ProducesInventory { get; }
 }

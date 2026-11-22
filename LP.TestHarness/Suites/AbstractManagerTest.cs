@@ -1,10 +1,10 @@
-﻿namespace LP.Services.Tests;
+﻿namespace LP.TestHarness;
 
-public abstract class AbstractManagerTest<TId, TDescriptor>(Func<AbstractManager<TId, TDescriptor>> factory)
+public abstract class AbstractManagerTest<TId, TDescriptor>(Func<IManager<TId, TDescriptor>> factory)
     where TId : class
     where TDescriptor : IHasId<TId> 
 {
-    protected AbstractManager<TId, TDescriptor> Manager;
+    protected IManager<TId, TDescriptor> Manager;
     
     [SetUp]
     public void SetUp()

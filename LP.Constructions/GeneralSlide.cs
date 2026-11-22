@@ -1,6 +1,6 @@
 namespace LP.Constructions;
 
-public class GeneralSlide(IConstruction Origin, IConstruction Target, int Length, GeneralSlide.SlideType? Type = null)
+public class GeneralSlide(IConstruction origin, IConstruction target, int length, GeneralSlide.SlideType? type = null)
     : AbstractConstruction, IHasOrigins, IHasTargets {
     public const long TimeToExecutePerLengthInMs = 1000;
 
@@ -10,14 +10,13 @@ public class GeneralSlide(IConstruction Origin, IConstruction Target, int Length
         People = 2,
     }
 
-    private readonly IDictionary<IResource, long> _progress = new Dictionary<IResource, long>();
     public GeneralSlide() : this(null!, null!, -1) {
     }
 
-    public SlideType ThingsToSlide { get; set; } = Type ?? SlideType.Resource | SlideType.People;
-    public IConstruction Origin { get; set; } = Origin;
-    public IConstruction Target { get; set; } = Target;
-    public int Length { get; set; } = Length;
+    public SlideType ThingsToSlide { get; set; } = type ?? SlideType.Resource | SlideType.People;
+    public IConstruction Origin { get; set; } = origin;
+    public IConstruction Target { get; set; } = target;
+    public int Length { get; set; } = length;
 
     public override async Task UpdateSelfAsync(IUpdateContext context, long timePassedInMs) {
         var peopleLeftSlide = false;

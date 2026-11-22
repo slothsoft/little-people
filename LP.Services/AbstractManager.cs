@@ -1,6 +1,6 @@
 ﻿namespace LP.Services;
 
-public class AbstractManager<TId, TDescriptor> 
+public class AbstractManager<TId, TDescriptor> : IManager<TId, TDescriptor>
     where TId : class
     where TDescriptor : IHasId<TId> {
 

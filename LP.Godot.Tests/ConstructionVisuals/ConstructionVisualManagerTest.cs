@@ -1,5 +1,5 @@
 ﻿using LP.GodotGame.ConstructionVisuals;
-using LP.Services.Tests;
+using LP.TestHarness;
 
 namespace LP.Godot.Tests.ConstructionVisuals;
 
