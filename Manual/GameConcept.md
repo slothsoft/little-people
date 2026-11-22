@@ -20,34 +20,30 @@
 
 ## Overview
 
-**LP** is a cute colony-building and resource-management game about small, unusual creatures living in different biomes.
+LP is a cute, physics-based colony-building game about small, unusual creatures called Peeplets.
 
-The central experience combines:
-- Growing and developing a colony.
-- Managing resources and production chains.
-- Watching little creatures move around and work.
-- Optimizing the economy and the flow of resources.
-- Gradually expanding into new biomes with new species, resources, animals, and mechanics.
+The player does not primarily manage buildings or production chains. Instead, they create an environment 
+in which Peeplets can work, move, transport resources and overcome obstacles.
 
-The visual style should be charming and lively. The game should have a strong **_Wuselfactor_**: even when the player is not actively doing anything, there should be interesting activity to watch.
+Peeplets are the center of the game. They can be equipped with tools and items that change how they 
+interact with the world. A simple task may become easier, faster or even possible only when a Peep 
+has the right equipment.
+
+The visual style should be charming and lively. The game should have a strong **_Wuselfactor_**: even 
+when the player is not actively doing anything, there should be interesting activity to watch.
 
 However, it should not be merely an idle game or a screensaver. The main sense of progress should come from **growing and optimizing the colony**.
-
-The general inspiration is closer to the early _Settlers_ games than to a traditional real-time strategy game.
 
 
 ## Core Gameplay Philosophy
 
-The player does not directly control individual creatures.
+The player interacts with the world primarily by building structures, providing resources and equipping Peeplets.
 
-Instead, the player:
-- Builds structures
-- Assigns inhabitants to workplaces
-- Establishes production chains
-- Organizes the flow of resources
-- Expands the colony and unlocks new possibilities
+Peeplets act autonomously. They attempt to perform their tasks using their available abilities and equipment.
 
-Once assigned, inhabitants work autonomously. The player should not have to micromanage every individual action.
+Equipment can fundamentally change how a Peep interacts with the environment. Tools improve tasks, while special items may enable entirely new actions.
+
+The player should focus on identifying obstacles and providing solutions rather than controlling individual movements.
 
 Unassigned inhabitants can move around freely, adding life and activity to the colony.
 
@@ -63,15 +59,15 @@ Progression has two complementary dimensions:
 **Vertical progression – growing the colony**
 - More inhabitants
 - More buildings
-- Greater production capacity
-- More complex production chains
-- Better organization and optimization
+- Better equipment
+- More capable Peeplets
+- More complex physical challenges
 
 **Horizontal progression – expanding the world**
-- Discovering and settling new biomes.
-- Encountering new species.
-- Unlocking new resources and production possibilities.
-- Introducing new mechanics and specializations.
+- Discovering and settling new biomes
+- Encountering new species
+- Unlocking new resources and production possibilities
+- Exploring new ways to transport and manipulate resources
 
 The colony remains the central focus. New biomes should feel like meaningful milestones in the development of the colony, rather than disconnected levels.
 
@@ -91,6 +87,10 @@ Examples:
 
 The shapes and silhouettes should make the different species visually recognizable.
 
+Peeplets should be visually distinguishable as individuals. Their appearance may vary through color variations, names and eventually other characteristics.
+
+Individual Peeplets should be recognizable without requiring the player to inspect them through a UI.
+
 Species are not necessarily restricted to their natural habitat. They can work in other biomes if the player provides an appropriate building or environment.
 
 For example:
@@ -102,24 +102,15 @@ Some structures, however, are inherently biome-dependent. Trees, for example, ca
 New biomes should introduce new resources, animals, and mechanics. They should also create dependencies on resources from earlier biomes, encouraging the player to develop a connected economy.
 
 
-## Population and Needs
+## Population and Nests
 
-Inhabitants are assigned to workplaces and perform their jobs autonomously.
+Nests are the primary means of growing the population.
 
-The player should initially assign inhabitants manually. Later in the game, it may become possible to delegate this task to a manager or another automation system.
+Each nest can produce exactly five Peeplets. The cost of placing additional nests increases progressively, making population growth an important decision.
 
-This creates a gradual progression from hands-on colony management to more advanced organization.
+The first nest is free. Subsequent nests require increasingly more resources. The exact cost progression is subject to balancing.
 
-Population needs may become more demanding as the colony develops.
-
-Possible progression:
-- Basic food
-- Processed food, such as bread
-- Additional needs such as clothing, toys or jewelry
-
-The goal is to create interesting economic progression without turning the game into an endless sequence of additional farms and production chains.
-
-The exact needs system is still open for design.
+Peeplets are not disposable workers. Their equipment and individual identity make them valuable parts of the colony.
 
 
 ## Resources, Buildings and Production
@@ -146,56 +137,27 @@ A production process defines how long one execution takes. When a building is up
 
 Buildings should not need to be updated every frame to produce the correct amount of resources.
 
+Equipment can improve production, reduce the time required to complete a task or enable actions that would otherwise be impossible.
 
-## Transport and the Two Game Modes
+Buildings and their inventories remain important, but their primary purpose is to support the Peeplets and their interaction with the world.
 
-Little People currently has two game modes under consideration:
+- A Peep can break stone without a tool, but it takes considerably longer
+- A Peep equipped with a pickaxe can mine stone much more efficiently
+- A Peep without a suitable transport item cannot move resources upwards in certain situations
+- A Peep equipped with a sling can launch resources upwards, allowing them to reach other constructions
 
-1. **Classic Mode**
-2. **Tumble Mode**
 
-Both modes share the same economic system. They differ in how resources are physically transported between buildings.
+## Physical Gameplay and Transport
 
-The distinction between a resource and its physical representation already exists in the code architecture. The shared game logic handles resources and transport concepts, while the game mode determines how transport is simulated.
+**Physical gameplay is a fundamental part of LP.**
 
-### Classic Mode
+Resources and Peeplets interact with the environment through physics. Buildings, equipment and environmental objects influence how objects move through the world.
 
-Classic Mode is a side-view colony-building game set on a cliff.
+Peeplets may use equipment to transport resources, overcome obstacles or interact with otherwise inaccessible areas.
 
-Buildings are connected by slides or chutes. Gravity moves resources from one building to another.
+The player shapes the environment and provides tools, but does not directly control the physical movement of every resource or Peep.
 
-The transport system simulates the resource's position along the slide. Once the resource reaches its destination, it is transferred into the target Construction's inventory.
-
-The intended experience is a clear, readable flow of resources through the colony.
-
-### Tumble Mode
-
-Tumble Mode experiments with a physics-based approach.
-
-Resources are represented by physical objects that are launched from buildings and interact with the environment.
-
-The player can influence their paths using objects such as:
-- Trampolines
-- Funnels
-- Bouncing balls
-- Other physical routing elements
-
-When a resource reaches a target building, a collision can deposit it into that building's inventory.
-
-This mode is more experimental and playful. The physical movement of resources is an important part of the experience.
-
-### Shared Economic Rules
-
-The two modes should use the same underlying production, resource, and inventory rules.
-
-Only the transport simulation differs.
-
-An example of the intended capacity behavior:
-
-- In Classic Mode, a producer should stop producing when the relevant storage is full
-- In Tumble Mode, a resource may still be launched. If the target storage cannot accept it, the physical object should bounce off and continue falling
-
-This is an intended design direction; the exact implementation and edge cases can be refined later.
+Physical interactions should create opportunities for creative solutions, unexpected situations and entertaining outcomes.
 
 
 ## Difficulty and Failure
@@ -206,6 +168,12 @@ If the colony does not have enough resources:
 - Production should stop or slow down
 - The player should have an opportunity to recover
 - Shortages should not immediately cause inhabitants to die or the colony to become irrecoverable
+  
+Peeplets may struggle with tasks when they lack suitable equipment. These limitations should create opportunities for the player to improve the situation rather than immediately punish them.
+
+Resource shortages and inefficient equipment should slow progress and encourage problem-solving.
+
+The player should generally be able to recover from mistakes without losing the entire colony.
 
 More demanding failure conditions could be introduced later as an optional or higher-difficulty experience.
 
@@ -219,64 +187,68 @@ The project should start small. The goal is to find out whether the central game
 The proposed first prototype consists of:
 
 **Environment**
-- A small cliff colony
-- One creature species
+- One small cliff biome
+- One Peep species
+- A small, physics-based environment
 
 **Resources**
 - Wood
 - Stone
-- Food
 
 **Buildings**
-- Woodcutter
-- Quarry
+- Nest
+- Wood-producing construction
+- Stone-producing construction
 - Storage
+ 
+**Equipment**
+- Basic tool for mining
+- Sling for upward resource transport
 
 **Gameplay**
-- Manually assign inhabitants to workplaces
-- Let assigned inhabitants work autonomously
-- Show inhabitants moving around and performing their jobs
-- Produce and transport resources
-- Give the player a concrete initial goal: build a second nest
+- Spawn Peeplets from a nest
+- Observe their autonomous behavior
+- Allow Peeplets to perform tasks without equipment
+- Equip Peeplets with tools
+- Compare task efficiency with and without equipment
+- Enable new physical interactions through equipment
+- Produce, transport and store resources
+- Build an additional nest
 
-This prototype should test the basic loop:
-
-1. Assign inhabitants
-2. Produce resources
-3. Transport and store resources
-4. Use resources to expand the colony
-5. Grow the population and production capacity
-
-Only add more systems when they make this loop more interesting.
+**Prototype questions**
+1. Is it fun to watch Peeplets work autonomously?
+2. Does equipment make Peeplets feel meaningfully different?
+3. Does physical resource transport create interesting situations?
+4. Does the player naturally discover problems that equipment can solve?
+5. Is population growth meaningful when each Peep matters?
 
 
 ## Design Priorities
 
 The following principles should guide future decisions:
 
-- **Keep the scope manageable.** Prefer a small, playable prototype over a large collection of unfinished systems.
-- **Colony growth is the main progression driver.** New buildings and inhabitants should feel meaningful.
-- **Optimization should be rewarding.** The player should have interesting decisions about production, resource flow, and capacity.
-- **The world should feel alive.** Creature movement and visible resource transport are important parts of the experience.
-- **Avoid unnecessary micromanagement.** Assign inhabitants and let them work autonomously.
-- **Keep mistakes recoverable.** Shortages should initially slow progress rather than destroy the colony.
-- **Preserve the shared economy.** Classic and Tumble should remain different transport simulations built on the same economic foundations.
-- **Challenge complexity.** New mechanics should contribute to the core experience, not exist merely because they are possible to implement.
+- **Peeplets are the focus** - buildings, resources and systems exist primarily to support the Peeplets
+- **Equipment changes capabilities** - items should ideally enable new interactions, not merely increase numerical efficiency
+- **Physics is gameplay** - physical interactions should be meaningful, readable and entertaining
+- **Autonomy is important** - peeplets should act independently without requiring constant micromanagement
+- **Every Peep matters** - population growth should be deliberate, and individual Peeplets should be recognizable
+- **Create interesting problems** - the player should discover obstacles and solve them by providing resources, equipment or infrastructure.
+- **Keep the game forgiving** - inefficient Peeplets and resource shortages should create challenges, not irreversible failures.
+- **Keep the scope manageable** - introduce systems only when they improve the core gameplay loop.
+- **The world should feel alive** - movement, interactions and unexpected physical situations should create the Wuselfactor.
 
 
 ## Open Design Questions
 
 These are ideas that have not yet been fully decided:
 
-- How exactly should population needs evolve?
-- Which needs beyond food are worth introducing?
-- How should management and worker-assignment automation be unlocked?
-- How should new biomes be unlocked and connected economically?
-- How should storage capacity be configured and balanced?
-- How much complexity should Tumble Mode add beyond the shared economic simulation?
-- Which additional production chains genuinely improve the gameplay?
-
-These questions should be answered through prototyping where possible, rather than designing every system in advance.
+- How should the cost of additional nests progress?
+- How should Peeplets acquire, use and exchange equipment?
+- How much autonomy should Peeplets have when selecting or performing tasks?
+- Which equipment should enable fundamentally new abilities?
+- How should individual Peeplets be distinguished beyond color and names?
+- How should biome progression introduce new challenges and equipment?
+- How slow should production be to make Peeplets and equipment meaningful without making the game tedious?
 
 
 ## Development Approach
