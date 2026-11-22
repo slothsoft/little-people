@@ -18,7 +18,7 @@ public partial class BuildMenuView : CanvasLayer
 		_menuItems = GetNode<GridContainer>("MenuItems");
 	}
 
-	public void Initialize(IGame game, ConstructionView constructionPreview)
+	public void Initialize(IGame game, ConstructionVisualView constructionPreview)
 	{
 		var gameContext = game.GameContext;
 		var logger = gameContext.Logger.OfType<BuildMenuView>();

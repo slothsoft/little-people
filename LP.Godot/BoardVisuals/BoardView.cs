@@ -42,12 +42,12 @@ public partial class BoardView : Node2D
 		}
 	}
 
-	public ConstructionView ConstructionPreview { get; private set; } = null!;
+	public ConstructionVisualView ConstructionPreview { get; private set; } = null!;
 
 	public override void _Ready()
 	{
 		_camera = GetNode<CameraController>("Camera2D");
-		ConstructionPreview = GetNode<ConstructionView>("ConstructionPreview");
+		ConstructionPreview = GetNode<ConstructionVisualView>("ConstructionPreview");
 			
 		_tileContainer = new Node2D
 		{
@@ -215,20 +215,11 @@ public partial class BoardView : Node2D
 			var position = constructionInfo.Position.ToWorldPosition();
 			var constructionView = GD.Load<PackedScene>("res://ConstructionVisuals/ConstructionView.tscn").Instantiate<ConstructionView>();
 			AddChild(constructionView);
-			
+			constructionView.Initialize(_gameContext, constructionInfo.Construction);
 			constructionView.Position = new Vector2(
 				position.X * TileDisplaySize.X,
 				position.Y * TileDisplaySize.Y
 			);
-
-			var id = constructionInfo.Construction.GetType().GetGameObjectId();
-			var visual = visualManager.FindAll().SingleOrDefault(d => d.Id == id);
-			if (visual is null)
-			{
-				_logger.Error($"Visual not found: {id}");
-				continue;
-			}
-			constructionView.Initialize(_gameContext, visual);
 		} 
 	}
 	

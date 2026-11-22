@@ -8,7 +8,7 @@ namespace LP.GodotGame.ConstructionVisuals;
 
 public class BuildMouseMode(
 	IGame game,
-	ConstructionView constructionPreview,
+	ConstructionVisualView constructionPreview,
 	ConstructionDescriptor descriptor,
 	ConstructionVisual visual) : IMouseMode
 {
@@ -53,14 +53,17 @@ public class BuildMouseMode(
 		}
 		if (@event is InputEventMouseButton mouseButton)
 		{
-			if (_lastConstructionPlacement is null || !_lastConstructionPlacement.Valid)
+			if (mouseButton is { ButtonIndex: MouseButton.Left, Pressed: true })
 			{
-				game.GameContext.GetService<AudioController>().PlaySfx(AudioController.SfxError);
-			}
-			else
-			{
-				game.GameContext.GetService<AudioController>().PlaySfx(AudioController.SfxClick);
-				game.PlaceAt(_lastConstructionPlacement.Position, descriptor);
+				if (_lastConstructionPlacement is null || !_lastConstructionPlacement.Valid)
+				{
+					game.GameContext.GetService<AudioController>().PlaySfx(AudioController.SfxError);
+				}
+				else
+				{
+					game.GameContext.GetService<AudioController>().PlaySfx(AudioController.SfxClick);
+					game.PlaceAt(_lastConstructionPlacement.Position, descriptor);
+				}
 			}
 		}
 	}

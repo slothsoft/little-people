@@ -1,12 +1,11 @@
-[gd_scene format=3 uid="uid://852t3ggq5uev"]
+[gd_scene format=3 uid="uid://bxu4ons0l2a34"]
 
-[ext_resource type="Script" uid="uid://bx2f67iuajpk6" path="res://ConstructionVisuals/ConstructionView.cs" id="1_w17jy"]
-[ext_resource type="Texture2D" uid="uid://dnpsaedr78qqj" path="res://Assets/Constructions/Warehouse.png" id="2_efdtx"]
+[ext_resource type="Script" uid="uid://bhd2mqyj5pebk" path="res://ConstructionVisuals/ConstructionView.cs" id="1_w17jy"]
+[ext_resource type="PackedScene" uid="uid://852t3ggq5uev" path="res://ConstructionVisuals/ConstructionVisualView.tscn" id="2_efdtx"]
 
-[node name="ConstructionView" type="Node2D" unique_id=1085287712]
+[node name="ConstructionView" type="Node2D" unique_id=1173543048]
+z_index = 20
 script = ExtResource("1_w17jy")
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=1930846961]
-texture = ExtResource("2_efdtx")
-region_enabled = true
-region_rect = Rect2(0, 0, 256, 256)
+[node name="ConstructionVisualView" parent="." unique_id=1085287712 instance=ExtResource("2_efdtx")]
+z_index = 20
