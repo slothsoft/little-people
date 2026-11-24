@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bhd2mqyj5pebk" path="res://ConstructionVisuals/ConstructionView.cs" id="1_w17jy"]
 [ext_resource type="PackedScene" uid="uid://852t3ggq5uev" path="res://ConstructionVisuals/ConstructionVisualView.tscn" id="2_efdtx"]
 
-[node name="ConstructionView" type="Node2D" unique_id=1173543048]
+[node name="ConstructionView" type="StaticBody2D" unique_id=2041579617]
 z_index = 20
 script = ExtResource("1_w17jy")
 

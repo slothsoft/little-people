@@ -23,10 +23,10 @@ public class GodotComponent : IGameComponent {
     
     private static void RegisterConstructions(ConstructionVisualManager visualManager)
     {
-        visualManager.Register(ConstructionVisual.OfType<WoodenSource>(
+        visualManager.Register(ConstructionVisual.OfType<Warehouse>(
             new PhysicsDefinition(new CapsuleShapeDefinition(new Vector2(0.05f, 0.12f), 0.11f, 0.90f, Mathf.Pi / 2))));
         visualManager.Register(ConstructionVisual.OfType<PeopleSource>(
-            new PhysicsDefinition(new RectangleShapeDefinition(0.3f, 0.74f, 0.94f, 0.14f))));
+            new PhysicsDefinition(new RectangleShapeDefinition(0.04f, 0.80f, 0.93f, 0.16f))));
         visualManager.Register(ConstructionVisual.OfType<WoodenSource>(
             new PhysicsDefinition(new CapsuleShapeDefinition(new Vector2(0.02f, 0.76f), 0.1f, 0.96f, Mathf.Pi / 2))));
         visualManager.Register(ConstructionVisual.OfType<RockySource>(

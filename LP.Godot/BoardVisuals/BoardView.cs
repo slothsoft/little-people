@@ -212,7 +212,7 @@ public partial class BoardView : Node2D
 		{
 			var position = constructionInfo.Position.ToWorldPosition();
 			var constructionView = GD.Load<PackedScene>("res://ConstructionVisuals/ConstructionView.tscn").Instantiate<ConstructionView>();
-			AddChild(constructionView);
+			_constructionContainer.AddChild(constructionView);
 			constructionView.Initialize(_gameContext, constructionInfo.Construction);
 			constructionView.Position = new Vector2(
 				position.X * TileDisplaySize.X,

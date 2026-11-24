@@ -18,3 +18,4 @@ region_rect = Rect2(0, 0, 128, 128)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1787546376]
 position = Vector2(-1, 1)
 shape = SubResource("RectangleShape2D_pb5ox")
+debug_color = Color(0.9092286, 0.2205916, 0.5152602, 0.41960785)

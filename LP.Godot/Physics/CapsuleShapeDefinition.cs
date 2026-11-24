@@ -6,9 +6,10 @@ public class CapsuleShapeDefinition(Vector2 position, float radius, float height
 {
     public CollisionShape2D CreateCollisionShape()
     {
+        var center = position + new Vector2(height / 2, radius); // TODO: wie swaped x and y here => remove rotation as parameter and always use 90° 
         return new CollisionShape2D
         {
-            Position = position,
+            Position = new Vector2(center.X - 0.5f, center.Y - 0.5f),
             Rotation = rotation,
             Shape = new CapsuleShape2D
             {

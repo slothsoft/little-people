@@ -1,4 +1,6 @@
 using Godot;
+using LP.GodotGame.BoardVisuals;
+using LP.GodotGame.Utils;
 using LP.Utils;
 
 namespace LP.GodotGame.ConstructionVisuals;
@@ -26,6 +28,15 @@ public partial class ConstructionView : Node2D
 		var descriptor = gameContext.Constructions.GetByType(construction.GetType());
 		var visual = gameContext.GetService<ConstructionVisualManager>().Get(descriptor.Id);
 		_constructionVisualView.Initialize(gameContext, visual);
+
+		var collisionShape = visual.Physics.Shape.CreateCollisionShape();
+		GD.Print($"Position before scale: {collisionShape.Position}");
+		collisionShape.Position *= BoardView.TileDisplaySize.ToVector2();
+		collisionShape.Scale = BoardView.TileDisplaySize.ToVector2();
+		GD.Print($"Position after scale: {collisionShape.Position}");
+		collisionShape.DebugColor = new Color(255, 0, 0);
+		AddChild(collisionShape);
+		GD.Print($"Position after add: {collisionShape.Position}");
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
