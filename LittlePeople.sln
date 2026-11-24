@@ -25,6 +25,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Manual", "Manual", "{235B9D
 		Manual\Learnings.md = Manual\Learnings.md
 		Manual\CreateBiome.md = Manual\CreateBiome.md
 		Manual\GameConcept.md = Manual\GameConcept.md
+		Manual\Tools.md = Manual\Tools.md
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.Savegame", "LP.Savegame\LP.Savegame.csproj", "{1FC2DBE5-6A21-4DA5-8F31-C2DBAD698366}"
@@ -55,6 +56,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.Ui.Tests", "LP.Ui.Tests\LP.Ui.Tests.csproj", "{D550E215-2872-4CA4-8A17-D9FAD1853CA2}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.Godot.Tests", "LP.Godot.Tests\LP.Godot.Tests.csproj", "{2E35FA11-7378-4408-8DB7-9A2DEB42BFBE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.Tools", "LP.Tools\LP.Tools.csproj", "{7D3A1CA4-3D26-4FA5-9B28-2CB69498991B}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -122,6 +125,10 @@ Global
 		{2E35FA11-7378-4408-8DB7-9A2DEB42BFBE}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2E35FA11-7378-4408-8DB7-9A2DEB42BFBE}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2E35FA11-7378-4408-8DB7-9A2DEB42BFBE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7D3A1CA4-3D26-4FA5-9B28-2CB69498991B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7D3A1CA4-3D26-4FA5-9B28-2CB69498991B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7D3A1CA4-3D26-4FA5-9B28-2CB69498991B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7D3A1CA4-3D26-4FA5-9B28-2CB69498991B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 	EndGlobalSection

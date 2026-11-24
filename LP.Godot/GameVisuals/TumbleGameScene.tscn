@@ -1,6 +1,16 @@
 [gd_scene format=3 uid="uid://dt5ekniqprf1e"]
 
 [ext_resource type="Script" uid="uid://drnetooujtx6f" path="res://GameVisuals/TumbleGameScene.cs" id="1_oun0e"]
+[ext_resource type="PackedScene" uid="uid://cnc0qimf22vqn" path="res://ResourceVisuals/ResourceView.tscn" id="2_o4llx"]
 
 [node name="TumbleGameScene" type="Node2D" unique_id=1921933220]
 script = ExtResource("1_oun0e")
+
+[node name="ResourceView2" parent="." unique_id=529223577 instance=ExtResource("2_o4llx")]
+
+[node name="ResourceView" parent="." unique_id=1176436957 instance=ExtResource("2_o4llx")]
+position = Vector2(3, 106)
+freeze = true
+
+[node name="ResourceView3" parent="." unique_id=2080915612 instance=ExtResource("2_o4llx")]
+position = Vector2(8, -12)

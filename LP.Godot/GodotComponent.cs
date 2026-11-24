@@ -1,6 +1,8 @@
+using Godot;
 using LP.Constructions;
 using LP.Constructions.Resources;
 using LP.GodotGame.ConstructionVisuals;
+using LP.GodotGame.Physics;
 
 namespace LP.GodotGame;
 
@@ -16,11 +18,18 @@ public class GodotComponent : IGameComponent {
     public void RegisterServices(IServiceManager serviceManager)
     {
         serviceManager.Register(ServiceDescriptor.ForType(typeof(ConstructionVisualManager)));
-        
-        var visualManager = serviceManager.GetSingleton<ConstructionVisualManager>();
-        visualManager.Register(ConstructionVisual.OfType<Warehouse>());
-        visualManager.Register(ConstructionVisual.OfType<PeopleSource>());
-        visualManager.Register(ConstructionVisual.OfType<WoodenSource>());
-        visualManager.Register(ConstructionVisual.OfType<RockySource>());
+        RegisterConstructions(serviceManager.GetSingleton<ConstructionVisualManager>());
+    }
+    
+    private static void RegisterConstructions(ConstructionVisualManager visualManager)
+    {
+        visualManager.Register(ConstructionVisual.OfType<WoodenSource>(
+            new PhysicsDefinition(new CapsuleShapeDefinition(new Vector2(0.05f, 0.12f), 0.11f, 0.90f, Mathf.Pi / 2))));
+        visualManager.Register(ConstructionVisual.OfType<PeopleSource>(
+            new PhysicsDefinition(new RectangleShapeDefinition(0.3f, 0.74f, 0.94f, 0.14f))));
+        visualManager.Register(ConstructionVisual.OfType<WoodenSource>(
+            new PhysicsDefinition(new CapsuleShapeDefinition(new Vector2(0.02f, 0.76f), 0.1f, 0.96f, Mathf.Pi / 2))));
+        visualManager.Register(ConstructionVisual.OfType<RockySource>(
+            new PhysicsDefinition(new CapsuleShapeDefinition(new Vector2(0.03f, 0.75f), 0.07f, 0.94f, Mathf.Pi / 2))));
     }
 }
