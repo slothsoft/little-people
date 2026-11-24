@@ -1,22 +1,12 @@
 # How to Create Biome
 
-- [ ] create instance of `Biome` with new ordinal (currently all instances are constants in the very same class)
-- [ ] **rebuild** pure C# code so the DLLs in Unity are updated
-- [ ] create at least one tileset (see [pink-path.png](../LP.Game/Assets/Sprites/Bioms/pink-path.png)) and move it to
-  _Sprites/Biom_
-- [ ] the tileset sprite needs to be readable and a single image
-- [ ] create another empty game object in `BiomeVisualizerGrid` to hook the `BiomeTileVisualizer` into, then add it to the
-  `DualGridTilemap` of the variants
+- [ ] create instance of `Biome` with new ordinal (currently all instances are constants in the very same `Biome` class)
+- [ ] create at least one tileset and move it to _Assets/Tilesets_
+- [ ] in the `BiomeView`, register the new tileset with the string ID<br/>![register](images/biome-register.png); there can be more than one tileset for each ID
 
-## Troubleshoot
+## Biome Map
+![pink path](images/biome-colors.png) ![pink path](images/biome-pink-path.png)
 
-### Tiles are not displayed, but no error message
-
-This could be due to:
-
-- the tileset sprite needs to have the checkbox "Read/Write" selected
-- the `BiomTileVisualizer` has the wrong ID
-
-### Tiles are displayed, but tiny
-
-The sprite's "pixels per unit" should be 16 (or whatever their size is).
+- biomes are 4 x 6 tiles right now
+- the top 4 x 4 are all variations necessary for the dual grid (bottom left **[C]** of that is "no biome" and not in use)
+- the bottom two rows are coming soon (probably resource nodes)

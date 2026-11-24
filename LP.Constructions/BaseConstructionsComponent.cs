@@ -8,14 +8,14 @@ public class BaseConstructionsComponent : IGameComponent {
     public ICollection<string> DependsOnExtensions { get; } = Array.Empty<string>();
 
     public void RegisterConstructions(IConstructionRegistry constructionRegistry) {
-        constructionRegistry.RegisterDefault<PeopleSource>(new ConstructionConfig());
+        constructionRegistry.RegisterDefault<PeopleSource>();
         constructionRegistry.RegisterDefault<WoodenSource>();
         constructionRegistry.RegisterDefault<RockySource>();
         constructionRegistry.RegisterDefault<ResourceSource>(new ConstructionConfig
         {
             ShowInMenu = false,
         });
-        constructionRegistry.RegisterDefault<Warehouse>(new ConstructionConfig());
+        constructionRegistry.RegisterDefault<Warehouse>();
     }
 
     public void RegisterServices(IServiceManager serviceManager) {

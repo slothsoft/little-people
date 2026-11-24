@@ -208,8 +208,6 @@ public partial class BoardView : Node2D
 	
 	private void CreateConstructionsForViewPort(TilePosition minConstruction, TilePosition maxConstruction)
 	{
-		var visualManager = _gameContext.Services.GetSingleton<ConstructionVisualManager>();
-		
 		foreach (var constructionInfo in _board!.FindConstructionInfos(minConstruction, maxConstruction - minConstruction))
 		{
 			var position = constructionInfo.Position.ToWorldPosition();
