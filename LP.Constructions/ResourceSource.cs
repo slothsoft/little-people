@@ -6,6 +6,11 @@ public class ResourceSource(string resourceId) : AbstractConstruction {
     public long LeftOverTimeInMs { get; set; }
     public string ResourceId { get; set; } = resourceId;
 
+    public ResourceSource() : this(null!)
+    {
+        // only for serialization
+    }
+    
     public override Task UpdateSelfAsync(IUpdateContext context, long timePassedInMs) {
         var entireWorkingTime = LeftOverTimeInMs + timePassedInMs;
         var timeForOneExecution = TimeToExecuteInMs;
