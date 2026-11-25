@@ -6,6 +6,11 @@ public class AbstractManager<TId, TDescriptor> : IManager<TId, TDescriptor>
 
     private readonly IDictionary<TId, TDescriptor> _delegate = new Dictionary<TId, TDescriptor>();
 
+    public TDescriptor? Find(TId id)
+    {
+        return _delegate.ContainsKey(id) ? Get(id) : default;
+    }
+
     public TDescriptor Get(TId id) {
         return _delegate[id];
     }

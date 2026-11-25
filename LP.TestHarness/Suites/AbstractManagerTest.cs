@@ -24,6 +24,30 @@ public abstract class AbstractManagerTest<TId, TDescriptor>(Func<IManager<TId, T
     protected abstract TDescriptor CreateDescriptor1();
     
     [Test]
+    public void TestUnknownGet()
+    {
+        // we actually don't need a specific exception here, but ¯\_( ͡° ͜ʖ ͡°)_/¯
+        var exception = Assert.Throws<KeyNotFoundException>(() => Manager.Get(CreateDescriptor1().Id));
+        
+        Assert.That(exception, Is.Not.Null);
+    }
+    
+    [Test]
+    public void TestRegisterAndFind()
+    {
+        var descriptor = CreateDescriptor1();
+        
+        Manager.Register(descriptor);
+        Assert.That(Manager.Find(descriptor.Id), Is.EqualTo(descriptor));
+    }
+    
+    [Test]
+    public void TestUnknownFind()
+    {
+        Assert.That(Manager.Find(CreateDescriptor1().Id), Is.Null);
+    }
+    
+    [Test]
     public void TestFindAll()
     {
         var descriptor = CreateDescriptor1();

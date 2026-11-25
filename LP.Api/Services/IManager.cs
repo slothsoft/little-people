@@ -8,6 +8,7 @@
 public interface IProvider<TId, TDescriptor> 
 {
     TDescriptor Get(TId id);
+    TDescriptor? Find(TId id);
     IEnumerable<TDescriptor> FindAll();
 }
 

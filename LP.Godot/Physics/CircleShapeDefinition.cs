@@ -8,7 +8,7 @@ public class CircleShapeDefinition(Vector2 position, float radius) : IShapeDefin
     {
         return new CollisionShape2D
         {
-            Position = new Vector2(position.X + radius, position.Y + radius),
+            Position = new Vector2(position.X, position.Y),
             Shape = new CircleShape2D
             {
                 Radius = radius

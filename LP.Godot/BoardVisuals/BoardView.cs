@@ -27,6 +27,7 @@ public partial class BoardView : Node2D
 	private CameraController? _camera;
 	private Node2D _tileContainer = null!;
 	private Node2D _constructionContainer = null!;
+	private Node2D _resourceContainer = null!;
 
 	private TilePosition _lastMinTilePosition = new(int.MinValue, int.MinValue);
 	private TilePosition _lastMaxTilePosition = new(int.MinValue, int.MinValue);
@@ -61,6 +62,13 @@ public partial class BoardView : Node2D
 			ZIndex = 10,
 		};
 		AddChild(_constructionContainer);
+		
+		_resourceContainer = new Node2D
+		{
+			Name = "VisibleResources",
+			ZIndex = 20,
+		};
+		AddChild(_resourceContainer);
 	}
 	
 	public void Initialize(IGameContext gameContext, IBoard board)
@@ -213,8 +221,9 @@ public partial class BoardView : Node2D
 			var position = constructionInfo.Position.ToWorldPosition();
 			var constructionView = GD.Load<PackedScene>("res://ConstructionVisuals/ConstructionView.tscn").Instantiate<ConstructionView>();
 			_constructionContainer.AddChild(constructionView);
-			constructionView.Initialize(_gameContext, constructionInfo.Construction);
-			constructionView.Position = new Vector2(
+			constructionView.Initialize(_gameContext, constructionInfo.Construction, _resourceContainer);
+			// TODO: I think this positions for the construction is wrong (needs - tileSize/2), see physics shapes because there the -0.5 seems wrong
+			constructionView.Position = new Vector2( 
 				position.X * TileDisplaySize.X,
 				position.Y * TileDisplaySize.Y
 			);

@@ -3,6 +3,7 @@ using LP.Constructions;
 using LP.Constructions.Resources;
 using LP.GodotGame.ConstructionVisuals;
 using LP.GodotGame.Physics;
+using LP.GodotGame.ResourceVisuals;
 
 namespace LP.GodotGame;
 
@@ -19,6 +20,9 @@ public class GodotComponent : IGameComponent {
     {
         serviceManager.Register(ServiceDescriptor.ForType(typeof(ConstructionVisualManager)));
         RegisterConstructions(serviceManager.GetSingleton<ConstructionVisualManager>());
+        
+        serviceManager.Register(ServiceDescriptor.ForType(typeof(ResourceVisualManager)));
+        RegisterResources(serviceManager.GetSingleton<ResourceVisualManager>());
     }
     
     private static void RegisterConstructions(ConstructionVisualManager visualManager)
@@ -31,5 +35,13 @@ public class GodotComponent : IGameComponent {
             new PhysicsDefinition(new StadiumShapeDefinition(0.02f, 0.76f, 0.96f,0.2f))));
         visualManager.Register(ConstructionVisual.OfType<RockySource>(
             new PhysicsDefinition(new StadiumShapeDefinition(0.03f, 0.75f, 0.94f, 0.14f))));
+    }
+    
+    private static void RegisterResources(ResourceVisualManager visualManager)
+    {
+        visualManager.Register(ResourceVisual.OfId(ResourceIds.IdLog,
+            new PhysicsDefinition(new CircleShapeDefinition(new Vector2(0.06f, 0.06f), 0.45f))));
+        visualManager.Register(ResourceVisual.OfId("peop",
+            new PhysicsDefinition(new CapsuleShapeDefinition(0.46f, 0.04f, 0.34f, 0.94f))));
     }
 }
