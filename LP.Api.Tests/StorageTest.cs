@@ -1,6 +1,6 @@
 using System.Collections;
 
-namespace LP.Constructions.Tests;
+namespace LP.Api.Tests;
 
 public abstract class AbstractStorageTest<TItem>
     where TItem : class, IHasCount, IHasId {

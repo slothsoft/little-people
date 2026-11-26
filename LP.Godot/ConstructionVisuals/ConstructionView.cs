@@ -37,19 +37,23 @@ public partial class ConstructionView : StaticBody2D
 	{
 		if (_construction is not null)
 		{
-			var packedScene = GD.Load<PackedScene>("res://ResourceVisuals/ResourceView.tscn");
 			
-			if (_construction.People.CountElements() > 0)
+			if (_construction.ProducesPeople && _construction.People.CountElements() > 0)
 			{
-				var resourceView = packedScene.Instantiate<ResourceView>();
-				_resourceContainer.AddChild(resourceView);
-				resourceView.Initialize(_gameContext, new Resource("peop", 1));
-				resourceView.Position = Position;
+				var packedScene = GD.Load<PackedScene>("res://PeopVisuals/PeopView.tscn");
+				foreach (var peop in _construction.People)
+				{
+					var peopView = packedScene.Instantiate<PeopView>();
+					_resourceContainer.AddChild(peopView);
+					peopView.Initialize(_gameContext, peop);
+					peopView.Position = Position;
+				}
 				_construction.People.Clear();
 			}
 			
 			if (_construction.Inventory.CountElements() > 0)
 			{
+				var packedScene = GD.Load<PackedScene>("res://ResourceVisuals/ResourceView.tscn");
 				foreach (var resource in _construction.Inventory)
 				{
 					var resourceView = packedScene.Instantiate<ResourceView>();

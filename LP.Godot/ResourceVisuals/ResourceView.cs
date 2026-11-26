@@ -27,8 +27,9 @@ public partial class ResourceView : RigidBody2D
 		var visual = gameContext.GetService<ResourceVisualManager>().Find(resource.Id);
 		visual ??= ResourceVisual.Default;
 		
-		_sprite.SetScaledTextureRegion(visual.Texture, new Rectangle(0, 0, 128, 128), BoardView.TileDisplaySize.ToVector2() / 2);
-		visual.Physics.ApplyTo(this, new Vector2(16, 16));
+		var displaySize = BoardView.ResourceDisplaySize.ToVector2();
+		_sprite.SetScaledTextureRegion(visual.Texture, new Rectangle(0, 0, 128, 128), displaySize);
+		visual.Physics.ApplyTo(this, displaySize);
 	}
 	
 	// Called every frame. 'delta' is the elapsed time since the previous frame.

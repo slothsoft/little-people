@@ -5,6 +5,12 @@ public class PeopleSource : AbstractConstruction {
 
     public long LeftOverTimeInMs { get; set; }
 
+    public PeopleSource()
+    {
+        ProducesPeople = true;
+        NeedsPeople = 0;
+    }
+
     public override Task UpdateSelfAsync(IUpdateContext context, long timePassedInMs) {
         var entireWorkingTime = LeftOverTimeInMs + timePassedInMs;
         (var timesItHappened, LeftOverTimeInMs) = entireWorkingTime.CalculateTimesToExecute(TimeToExecuteInMs);

@@ -1,4 +1,4 @@
-namespace LP.Constructions.Tests;
+namespace LP.Api.Tests;
 
 public class ResourcesStorageTest : AbstractStorageTest<IResource> {
 

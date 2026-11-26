@@ -1,7 +1,8 @@
 namespace LP;
 
-public record Peop(string? Id = null) : IPeop {
-    public string Id { get; set; } = Id ?? Guid.NewGuid().ToString();
+public record Peop(string? Id = null, string TypeId = PeopIds.IdBirb) : IPeop {
+    public string Id { get; } = Id ?? Guid.NewGuid().ToString();
+    public string TypeId { get; } = TypeId;
     public int Count { get; set; } = 1;
     public IStorage<IResource> Inventory { get; set; } = new Storage<IResource>();
     public long? TimeLeftToSimulate { get; set; }
@@ -9,7 +10,7 @@ public record Peop(string? Id = null) : IPeop {
 
     string IHasStringify.Stringify() {
         var inventoryString = Inventory.Any() ? Inventory.Stringify() : "[]";
-        return $"Peop(id={Id}, timeLeft={TimeLeftToSimulate}, inventory={inventoryString})";
+        return $"Peop(id={Id} (type={TypeId}), timeLeft={TimeLeftToSimulate}, inventory={inventoryString})";
     }
 
     bool IHasId<string>.IsSameAs(IHasId<string> other) {

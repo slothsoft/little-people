@@ -23,7 +23,12 @@ public record struct TilePosition(int X, int Y) : IPosition {
     {
         return new TilePosition(a.X * multiplyBy, a.Y * multiplyBy);
     }
-    
+
+    public static TilePosition operator /(TilePosition a, int divideBy)
+    {
+        return new TilePosition(a.X / divideBy, a.Y / divideBy);
+    }
+
     public IEnumerable<IPosition> GenerateTilePositions(IPosition size)
     {
         var max = this + size.ToTilePosition();

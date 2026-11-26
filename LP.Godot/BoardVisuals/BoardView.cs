@@ -14,6 +14,9 @@ public partial class BoardView : Node2D
 	internal const int HeightInTiles = 120;
 
 	internal static readonly TilePosition TileDisplaySize = new(32, 32);
+	internal static readonly TilePosition ResourceDisplaySize = TileDisplaySize / 2;
+	internal static readonly TilePosition PeopDisplaySize = TileDisplaySize / 2;
+	
 	private static readonly TilePosition CameraBorderInTiles = new(5, 5);
 	private static readonly TilePosition RenderDistanceInTiles = new(3, 3);
 

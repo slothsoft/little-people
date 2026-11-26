@@ -2,6 +2,7 @@ using Godot;
 using LP.Constructions;
 using LP.Constructions.Resources;
 using LP.GodotGame.ConstructionVisuals;
+using LP.GodotGame.PeopVisuals;
 using LP.GodotGame.Physics;
 using LP.GodotGame.ResourceVisuals;
 
@@ -23,6 +24,9 @@ public class GodotComponent : IGameComponent {
         
         serviceManager.Register(ServiceDescriptor.ForType(typeof(ResourceVisualManager)));
         RegisterResources(serviceManager.GetSingleton<ResourceVisualManager>());
+        
+        serviceManager.Register(ServiceDescriptor.ForType(typeof(PeopVisualManager)));
+        RegisterPeops(serviceManager.GetSingleton<PeopVisualManager>());
     }
     
     private static void RegisterConstructions(ConstructionVisualManager visualManager)
@@ -41,7 +45,10 @@ public class GodotComponent : IGameComponent {
     {
         visualManager.Register(ResourceVisual.OfId(ResourceIds.IdLog,
             new PhysicsDefinition(new CircleShapeDefinition(new Vector2(0.06f, 0.06f), 0.45f))));
-        visualManager.Register(ResourceVisual.OfId("peop",
-            new PhysicsDefinition(new CapsuleShapeDefinition(0.46f, 0.04f, 0.34f, 0.94f))));
+    }
+    
+    private static void RegisterPeops(PeopVisualManager visualManager)
+    {
+       visualManager.Register(PeopVisual.OfId(PeopIds.IdBirb, new PhysicsDefinition(new CapsuleShapeDefinition(0.46f, 0.04f, 0.34f, 0.94f))));
     }
 }

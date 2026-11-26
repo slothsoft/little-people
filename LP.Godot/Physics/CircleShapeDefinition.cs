@@ -2,13 +2,13 @@
 
 namespace LP.GodotGame.Physics;
 
-public class CircleShapeDefinition(Vector2 position, float radius) : IShapeDefinition
+public class CircleShapeDefinition(Vector2 topLeft, float radius) : IShapeDefinition
 {
     public CollisionShape2D CreateCollisionShape()
     {
         return new CollisionShape2D
         {
-            Position = new Vector2(position.X, position.Y),
+            Position = new Vector2(topLeft.X, topLeft.Y),
             Shape = new CircleShape2D
             {
                 Radius = radius
