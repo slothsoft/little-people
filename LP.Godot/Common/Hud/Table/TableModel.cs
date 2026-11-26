@@ -36,7 +36,8 @@ public class TableModel<TElement> : ITableModel
 	{
 		var columnConfig = _columns[column];
 
-		var result = columnConfig.HeaderRenderer.Create(columnConfig.Title);
+		var headerInfo = new CellInfo(column);
+		var result = columnConfig.HeaderRenderer.Create(headerInfo, columnConfig.Title);
 		ApplyWidth(result, columnConfig.Width);
 		return result;
 	}
@@ -50,8 +51,8 @@ public class TableModel<TElement> : ITableModel
 	public Control CreateCellNode(int row, int column)
 	{
 		var columnConfig = _columns[column];
-		
-		var result = columnConfig.CellRenderer.Create(columnConfig.Title);
+		var cellInfo = new CellInfo(column, row);
+		var result = columnConfig.CellRenderer.Create(cellInfo, columnConfig.Getter(_elements[row]));
 		ApplyWidth(result, columnConfig.Width);
 		return result;
 	}

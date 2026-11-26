@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://m3evj0twdrv7" path="res://GameVisuals/GameView.cs" id="1_heqtg"]
 [ext_resource type="PackedScene" uid="uid://ch7bag1o4qgqa" path="res://BoardVisuals/BoardView.tscn" id="2_owema"]
 [ext_resource type="PackedScene" uid="uid://ca4bkjfff5ldb" path="res://ConstructionVisuals/BuildMenuView.tscn" id="3_pkp7a"]
+[ext_resource type="PackedScene" uid="uid://6fh7650aerb5" path="res://ResourceVisuals/InventoryView.tscn" id="4_ik15l"]
 [ext_resource type="PackedScene" uid="uid://nxf1h0sa3t8m" path="res://GameVisuals/MouseModeController.tscn" id="4_pkp7a"]
 [ext_resource type="PackedScene" uid="uid://bk45yxl4v6cov" path="res://Audio/AudioController.tscn" id="5_pkp7a"]
 
@@ -12,6 +13,12 @@ script = ExtResource("1_heqtg")
 [node name="BoardView" parent="." unique_id=1472928586 instance=ExtResource("2_owema")]
 
 [node name="BuildMenuView" parent="." unique_id=822383155 instance=ExtResource("3_pkp7a")]
+
+[node name="TableView" parent="BuildMenuView" unique_id=1335047709 instance=ExtResource("4_ik15l")]
+offset_left = 971.0
+offset_top = 442.0
+offset_right = 1121.0
+offset_bottom = 642.0
 
 [node name="MouseModeController" parent="." unique_id=2038020194 instance=ExtResource("4_pkp7a")]
 

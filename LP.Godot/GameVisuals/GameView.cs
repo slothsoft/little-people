@@ -10,6 +10,7 @@ public partial class GameView : Node2D
 	private BoardView _boardView = null!;
 	private ConstructionVisuals.BuildMenuView _buildMenuView = null!;
 	private IGame _game = null!;
+	private InventoryView _inventory = null!;
 
 	private MouseModeController _mouseModeController = null!;
 	
@@ -19,6 +20,7 @@ public partial class GameView : Node2D
 		_boardView = GetNode<BoardView>("BoardView");
 		_buildMenuView = GetNode<ConstructionVisuals.BuildMenuView>("BuildMenuView");
 		_mouseModeController = GetNode<MouseModeController>("MouseModeController");
+		_inventory = GetNode<InventoryView>("BuildMenuView/TableView");
 	}
 
 	public IGameContext CreateGameContext(params IGameComponent[] gameExtensions)
@@ -35,6 +37,7 @@ public partial class GameView : Node2D
 		_boardView.Initialize(game.GameContext, game.BaseBoard);
 		_buildMenuView.Initialize(game, _boardView.ConstructionPreview);
 		_mouseModeController.Initialize(game.GameContext); 
+		_inventory.Initialize(game.GameContext, game.Player.Inventory);
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.

@@ -3,6 +3,6 @@
 public record ColumnConfig<TElement>(string Title, Func<TElement, object> Getter)
 {
     public float Width { get; set; } = 50f;
-    public ICellRenderer HeaderRenderer = new HeaderRenderer();
-    public ICellRenderer CellRenderer = new CellRenderer();
+    public ICellRenderer HeaderRenderer { get; set; } = new StyledCellRenderer();
+    public ICellRenderer CellRenderer { get; set; } = new StyledCellRenderer();
 }

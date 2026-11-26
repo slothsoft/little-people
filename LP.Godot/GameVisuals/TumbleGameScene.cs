@@ -25,24 +25,6 @@ public partial class TumbleGameScene : Node2D
 		AddChild(gameView);
 
 		gameView.Initialize(new TumbleGame(gameView.CreateGameContext(), board));
-		
-		var tableModel = new TableModel<string>();
-		tableModel.AddElement("A");
-		tableModel.AddElement("B");
-		tableModel.AddElement("C");
-		
-		tableModel.AddColumn(new ColumnConfig<string>("1. Spalte", s => s)
-		{
-			Width = 70,
-		});
-		tableModel.AddColumn(new ColumnConfig<string>("2. Spalte", s => s.ToLower())
-		{
-			Width = 100,
-		});
-		tableModel.AddColumn(new ColumnConfig<string>("3. Spalte", s => s + s + s));
-		
-		_table = GetNode<TableView>("TableView");
-		_table.Initialize(tableModel);
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
