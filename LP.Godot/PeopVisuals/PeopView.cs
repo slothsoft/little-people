@@ -13,7 +13,7 @@ public partial class PeopView : RigidBody2D
 	private Sprite2D _sprite = null!;
 	private ILogger _logger = null!;
 	private IPeop? _peop;
-	
+
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
