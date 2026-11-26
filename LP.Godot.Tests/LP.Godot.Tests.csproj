@@ -4,7 +4,7 @@
     <ItemGroup>
         <ProjectReference Include="..\LP.Api\LP.Api.csproj"/>
         <ProjectReference Include="..\LP.Godot\LP.Godot.csproj" />
-        <ProjectReference Include="..\LP.Services.Tests\LP.Services.Tests.csproj" />
+        <ProjectReference Include="..\LP.TestHarness\LP.TestHarness.csproj" />
     </ItemGroup>
 
 </Project>

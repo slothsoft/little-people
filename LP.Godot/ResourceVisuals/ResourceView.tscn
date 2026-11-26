@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cnc0qimf22vqn"]
+
+[ext_resource type="Script" uid="uid://bag1uud6tuypr" path="res://ResourceVisuals/ResourceView.cs" id="1_f0i3o"]
+[ext_resource type="Texture2D" uid="uid://co1gxx1khxe5u" path="res://Assets/Resources/box.png" id="1_pb5ox"]
+
+[node name="ResourceView" type="RigidBody2D" unique_id=529223577]
+z_index = 200
+script = ExtResource("1_f0i3o")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1425963418]
+texture = ExtResource("1_pb5ox")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 128)

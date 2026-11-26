@@ -8,6 +8,12 @@ public abstract class AbstractConstruction : IConstruction {
         set;
     }
 
+    public int NeedsPeople { get; protected set; } = 1;
+    public bool ProducesPeople { get; protected set; } = false;
+
+    public string[] ConsumesInventory { get; protected set; } = [];
+    public string[] ProducesInventory { get; protected set; } = [];
+    
     public bool IsSameAs(IHasId<string> other) {
         return GetType() == other.GetType() && Id == other.Id;
     }

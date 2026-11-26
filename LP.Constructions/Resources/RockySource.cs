@@ -1,6 +1,6 @@
 namespace LP.Constructions.Resources;
 
-public class RockySource : AbstractResourceSource {
+public class RockySource : AbstractAdjustingRecipeSource {
     public const long TimeForStoneInMs = 1000;
     public const long TimeForBlockInMs = 2000;
 

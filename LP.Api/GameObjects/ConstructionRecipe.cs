@@ -1,20 +1,29 @@
 namespace LP;
 
-public record ConstructionRecipe {
-    public ConstructionRecipe(string? inputResource = null,
+public record ConstructionRecipe
+{
+    /// <summary>
+    /// This creates a recipe for a peop
+    /// </summary>
+    /// <param name="inputResource"></param>
+    /// <param name="inputPeop"></param>
+    /// <param name="outputResource"></param>
+    /// <param name="outputPeop"></param>
+    /// <param name="timeForOneExecution"></param>
+    /// <returns></returns>
+    public static ConstructionRecipe Simple(string? inputResource = null,
         string? inputPeop = null,
         string? outputResource = null,
         string? outputPeop = null,
         long? timeForOneExecution = null)
-        : this(
-            inputResources: inputResource == null ? null : new Dictionary<string, int> {{inputResource, 1}},
+        => new ConstructionRecipe(
+            inputResources: inputResource == null ? null : new Dictionary<string, int> { { inputResource, 1 } },
             inputPeople: inputPeop == null ? null : [inputPeop],
-            outputResources: outputResource == null ? null : new Dictionary<string, int> {{outputResource, 1}},
+            outputResources: outputResource == null ? null : new Dictionary<string, int> { { outputResource, 1 } },
             outputPeople: outputPeop == null ? null : [outputPeop],
             timeForOneExecution: timeForOneExecution
-        ) {
-    }
-
+        );
+    
     public ConstructionRecipe(IDictionary<string, int>? inputResources = null,
         string[]? inputPeople = null,
         IDictionary<string, int>? outputResources = null,

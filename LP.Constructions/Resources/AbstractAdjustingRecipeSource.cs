@@ -1,12 +1,12 @@
 namespace LP.Constructions.Resources;
 
-public abstract class AbstractResourceSource : AbstractConstruction {
+public abstract class AbstractAdjustingRecipeSource : AbstractConstruction {
 
-    // AbstractSelectRecipeConstruction is basically just a AbstractSelectRecipeConstruction with a dynamically selected recipe and no input
+    // AbstractAdjustingRecipeSource is basically just a AbstractSelectRecipeConstruction with a dynamically selected recipe
 
     private readonly ConstructionRecipe[] _recipes;
 
-    public AbstractResourceSource(params ConstructionRecipe[] recipes) {
+    public AbstractAdjustingRecipeSource(params ConstructionRecipe[] recipes) {
         _recipes = recipes;
     }
 
@@ -41,7 +41,7 @@ public abstract class AbstractResourceSource : AbstractConstruction {
     }
 
     public static ConstructionRecipe CreateRecipe(string outputId, long timeForOneExecution, string? toolId = null) {
-        return new ConstructionRecipe(
+        return ConstructionRecipe.Simple(
             inputPeop: toolId,
             outputResource: outputId,
             timeForOneExecution: timeForOneExecution

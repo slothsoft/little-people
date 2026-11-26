@@ -7,8 +7,7 @@ public class PeopleSource : AbstractConstruction {
 
     public override Task UpdateSelfAsync(IUpdateContext context, long timePassedInMs) {
         var entireWorkingTime = LeftOverTimeInMs + timePassedInMs;
-        var timeForOneExecution = TimeToExecuteInMs;
-        (var timesItHappened, LeftOverTimeInMs) = entireWorkingTime.CalculateTimesToExecute(timeForOneExecution);
+        (var timesItHappened, LeftOverTimeInMs) = entireWorkingTime.CalculateTimesToExecute(TimeToExecuteInMs);
         foreach (var timeItHappened in timesItHappened) {
             People.Add(new Peop {TimeLeftToSimulate = entireWorkingTime - timeItHappened});
         }

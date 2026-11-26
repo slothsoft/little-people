@@ -27,6 +27,7 @@ public partial class BoardView : Node2D
 	private CameraController? _camera;
 	private Node2D _tileContainer = null!;
 	private Node2D _constructionContainer = null!;
+	private Node2D _resourceContainer = null!;
 
 	private TilePosition _lastMinTilePosition = new(int.MinValue, int.MinValue);
 	private TilePosition _lastMaxTilePosition = new(int.MinValue, int.MinValue);
@@ -42,12 +43,12 @@ public partial class BoardView : Node2D
 		}
 	}
 
-	public ConstructionView ConstructionPreview { get; private set; } = null!;
+	public ConstructionVisualView ConstructionPreview { get; private set; } = null!;
 
 	public override void _Ready()
 	{
 		_camera = GetNode<CameraController>("Camera2D");
-		ConstructionPreview = GetNode<ConstructionView>("ConstructionPreview");
+		ConstructionPreview = GetNode<ConstructionVisualView>("ConstructionPreview");
 			
 		_tileContainer = new Node2D
 		{
@@ -61,6 +62,13 @@ public partial class BoardView : Node2D
 			ZIndex = 10,
 		};
 		AddChild(_constructionContainer);
+		
+		_resourceContainer = new Node2D
+		{
+			Name = "VisibleResources",
+			ZIndex = 20,
+		};
+		AddChild(_resourceContainer);
 	}
 	
 	public void Initialize(IGameContext gameContext, IBoard board)
@@ -147,7 +155,7 @@ public partial class BoardView : Node2D
 
 	private void ClearTiles()
 	{
-		foreach (var child in _constructionContainer.GetChildren())
+		foreach (var child in _tileContainer.GetChildren())
 		{
 			_tileContainer.RemoveChild(child);
 			child.QueueFree();
@@ -208,27 +216,17 @@ public partial class BoardView : Node2D
 	
 	private void CreateConstructionsForViewPort(TilePosition minConstruction, TilePosition maxConstruction)
 	{
-		var visualManager = _gameContext.Services.GetSingleton<ConstructionVisualManager>();
-		
 		foreach (var constructionInfo in _board!.FindConstructionInfos(minConstruction, maxConstruction - minConstruction))
 		{
 			var position = constructionInfo.Position.ToWorldPosition();
 			var constructionView = GD.Load<PackedScene>("res://ConstructionVisuals/ConstructionView.tscn").Instantiate<ConstructionView>();
-			AddChild(constructionView);
-			
-			constructionView.Position = new Vector2(
+			_constructionContainer.AddChild(constructionView);
+			constructionView.Initialize(_gameContext, constructionInfo.Construction, _resourceContainer);
+			// TODO: I think this positions for the construction is wrong (needs - tileSize/2), see physics shapes because there the -0.5 seems wrong
+			constructionView.Position = new Vector2( 
 				position.X * TileDisplaySize.X,
 				position.Y * TileDisplaySize.Y
 			);
-
-			var id = constructionInfo.Construction.GetType().GetGameObjectId();
-			var visual = visualManager.FindAll().SingleOrDefault(d => d.Id == id);
-			if (visual is null)
-			{
-				_logger.Error($"Visual not found: {id}");
-				continue;
-			}
-			constructionView.Initialize(_gameContext, visual);
 		} 
 	}
 	

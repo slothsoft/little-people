@@ -55,7 +55,7 @@ public abstract class AbstractSelectRecipeConstruction : AbstractConstruction {
     }
 
     public static ConstructionRecipe CreateRecipe(string outputId, long timeForOneExecution, string? toolId = null) {
-        return new ConstructionRecipe(
+        return ConstructionRecipe.Simple(
             inputPeop: toolId,
             outputResource: outputId,
             timeForOneExecution: timeForOneExecution

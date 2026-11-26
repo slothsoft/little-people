@@ -1,18 +1,9 @@
 # Learnings
 
-<!-- TOC -->
-* [Learnings](#learnings)
   * [C#](#c)
-    * [Post Build Action to Copy DLL into folder](#post-build-action-to-copy-dll-into-folder)
   * [Unity](#unity)
-    * [How to change Unity project properties](#how-to-change-unity-project-properties)
-    * [How to handle tilemaps](#how-to-handle-tilemaps)
-    * [How to make scene drag-and-dropable](#how-to-make-scene-drag-and-dropable)
   * [Git](#git)
-    * [How to set up Git for multiple users](#how-to-set-up-git-for-multiple-users)
-    * [How to see all available event parameters in GitHub Actions](#how-to-see-all-available-event-parameters-in-github-actions)
   * [Others](#others)
-<!-- TOC -->
 
 ## C#
 

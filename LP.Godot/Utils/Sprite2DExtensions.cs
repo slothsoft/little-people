@@ -23,9 +23,13 @@ public static class Sprite2DExtensions
         private void DoSetScaledTexture(Texture2D texture, Vector2 targetSize)
         {
             sprite.Texture = texture;
-
-            var actualWidth = sprite.RegionEnabled ? sprite.RegionRect.Size.X : texture.GetSize().X;
-            var actualHeight = sprite.RegionEnabled ? sprite.RegionRect.Size.Y : texture.GetSize().Y;
+            sprite.SetScaleToTargetSize(targetSize);
+        }
+        
+        public void SetScaleToTargetSize(Vector2 targetSize)
+        {
+            var actualWidth = sprite.RegionEnabled ? sprite.RegionRect.Size.X : sprite.Texture.GetSize().X;
+            var actualHeight = sprite.RegionEnabled ? sprite.RegionRect.Size.Y :  sprite.Texture.GetSize().Y;
 
             sprite.Scale = new Vector2(
                 targetSize.X / actualWidth,

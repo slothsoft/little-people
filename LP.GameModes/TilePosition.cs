@@ -19,9 +19,9 @@ public record struct TilePosition(int X, int Y) : IPosition {
         return new TilePosition(a.X - b.X, a.Y - b.Y);
     }
     
-    public static TilePosition operator *(TilePosition a, TilePosition b)
+    public static TilePosition operator *(TilePosition a, int multiplyBy)
     {
-        return new TilePosition(a.X * b.X, a.Y * b.Y);
+        return new TilePosition(a.X * multiplyBy, a.Y * multiplyBy);
     }
     
     public IEnumerable<IPosition> GenerateTilePositions(IPosition size)
