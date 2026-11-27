@@ -44,8 +44,11 @@ public class TableModel<TElement> : ITableModel
 
 	private void ApplyWidth(Control node, float width)
 	{
-		node.CustomMinimumSize = new Vector2(width, node.CustomMinimumSize.Y);
-		node.CustomMaximumSize = new Vector2(width, node.CustomMaximumSize.Y);
+		if (node is not null)
+		{
+			node.CustomMinimumSize = new Vector2(width, node.CustomMinimumSize.Y);
+			node.CustomMaximumSize = new Vector2(width, node.CustomMaximumSize.Y);
+		}
 	}
 	
 	public Control CreateCellNode(int row, int column)

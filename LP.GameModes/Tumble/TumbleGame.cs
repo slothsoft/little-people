@@ -10,6 +10,8 @@ public class TumbleGame(IGameContext gameContext, TumbleBoard board) : AbstractG
     {
     }
 
+    public override bool AllowPeopsMerge => false;
+
     protected override IPosition ToLocalPosition(IPosition position) => position.ToWorldPosition();
 }
 

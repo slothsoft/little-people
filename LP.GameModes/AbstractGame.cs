@@ -14,7 +14,9 @@ public abstract class AbstractGame<TBoard> : IGame<TBoard>, IUpdateContext
     public IPlayer Player { get; } = new Player();
     public IGameContext GameContext { get; }
     public IEnumerable<IConstruction> GameObjects => Board.FindAllConstructions();
-
+    
+    public abstract bool AllowPeopsMerge { get; }
+    
     public AbstractGame(IGameContext gameContext) : this(gameContext, new TBoard())
     {
     }
@@ -25,6 +27,7 @@ public abstract class AbstractGame<TBoard> : IGame<TBoard>, IUpdateContext
         Board = board;
     }
 
+    
     public async Task UpdateAsync(float timePassedInSecs)
     {
         await GameObjects.ToArray().UpdateAsync(this, (long)(timePassedInSecs * 1000));

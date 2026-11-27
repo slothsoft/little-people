@@ -13,6 +13,7 @@ public partial class ConstructionView : StaticBody2D
 	private ConstructionVisualView _constructionVisualView = null!;
 	private IConstruction? _construction;
 	private Node _resourceContainer = null!;
+	private IDictionary<string, PeopView>? _peopleViews;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -20,11 +21,12 @@ public partial class ConstructionView : StaticBody2D
 		_constructionVisualView = GetNode<ConstructionVisualView>("ConstructionVisualView");
 	}
 
-	public void Initialize(IGameContext gameContext, IConstruction construction, Node resourceContainer)
+	public void Initialize(IGameContext gameContext, IConstruction construction, Node resourceContainer, IDictionary<string, PeopView> peopleViews)
 	{
 		_gameContext = gameContext;
 		_construction = construction;
 		_resourceContainer = resourceContainer;
+		_peopleViews = peopleViews;
 		
 		var descriptor = gameContext.Constructions.GetByType(construction.GetType());
 		var visual = gameContext.GetService<ConstructionVisualManager>().Get(descriptor.Id);
@@ -41,14 +43,20 @@ public partial class ConstructionView : StaticBody2D
 			if (_construction.ProducesPeople && _construction.People.CountElements() > 0)
 			{
 				var packedScene = GD.Load<PackedScene>("res://PeopVisuals/PeopView.tscn");
-				foreach (var peop in _construction.People)
+				if (_peopleViews is not null)
 				{
-					var peopView = packedScene.Instantiate<PeopView>();
-					_resourceContainer.AddChild(peopView);
-					peopView.Initialize(_gameContext, peop);
-					peopView.Position = Position;
+					GD.Print(string.Join(", ", _construction.People.Select(p => p.Id + " -> " + p.Count)));
+					foreach (var peop in _construction.People.Where(p => !_peopleViews.ContainsKey(p.Id)))
+					{
+						var peopView = packedScene.Instantiate<PeopView>();
+						_resourceContainer.AddChild(peopView);
+						peopView.Initialize(_gameContext, peop);
+						peopView.Position = Position;
+						_peopleViews.Add(peop.Id, peopView);
+						GD.Print($"added {peop.Id}");
+						GD.Print(_peopleViews.Count + " PeopViews present");
+					}
 				}
-				_construction.People.Clear();
 			}
 			
 			if (_construction.Inventory.CountElements() > 0)

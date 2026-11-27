@@ -4,7 +4,7 @@
 content_margin_left = 4.0
 content_margin_top = 4.0
 content_margin_right = 4.0
-content_margin_bottom = 4.0
+content_margin_bottom = 8.0
 bg_color = Color(0.9098039, 0.88235295, 0.7882353, 1)
 border_width_left = 4
 border_width_top = 4

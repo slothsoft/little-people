@@ -16,7 +16,6 @@ theme_override_constants/separation = 0
 [node name="Data" type="ScrollContainer" parent="TwoRows" unique_id=1754444919]
 layout_mode = 2
 size_flags_vertical = 3
-vertical_scroll_mode = 2
 
 [node name="Cells" type="GridContainer" parent="TwoRows/Data" unique_id=68189176]
 layout_mode = 2
