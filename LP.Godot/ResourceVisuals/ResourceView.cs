@@ -1,5 +1,6 @@
 using System.Drawing;
 using Godot;
+using LP.GameModes;
 using LP.GodotGame.BoardVisuals;
 using LP.GodotGame.Physics;
 using LP.GodotGame.Utils;
@@ -10,6 +11,8 @@ namespace LP.GodotGame.ResourceVisuals;
 public partial class ResourceView : RigidBody2D
 {
 	private Sprite2D _sprite = null!;
+	private IGameContext _gameContext = null!;
+	private int? _maxBoardY = null!;
 	private ILogger _logger = null!;
 	private IResource? _resource;
 	
@@ -19,9 +22,12 @@ public partial class ResourceView : RigidBody2D
 		_sprite = GetNode<Sprite2D>("Sprite2D");
 	}
 	
-	public void Initialize(IGameContext gameContext, IResource resource)
+	public void Initialize(IGameContext gameContext, int maxBoardY, IResource resource)
 	{
+		_gameContext = gameContext;
+		_maxBoardY = maxBoardY;
 		_resource = resource;
+		
 		_logger = gameContext.Logger.OfType<ResourceView>();
 		
 		var visual = gameContext.GetService<ResourceVisualManager>().Find(resource.Id);
@@ -35,5 +41,10 @@ public partial class ResourceView : RigidBody2D
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
+		if (_maxBoardY is not null && Position.Y > _maxBoardY * 2)
+		{
+			// just to be on the safe side we only remove the view after it is more than double the y down
+			QueueFree();
+		}
 	}
 }
