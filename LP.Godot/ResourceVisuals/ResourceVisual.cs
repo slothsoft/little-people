@@ -1,5 +1,5 @@
 using Godot;
-using LP.GodotGame.Physics;
+using LP.GodotGame.Common.Physics;
 
 namespace LP.GodotGame.ResourceVisuals;
 

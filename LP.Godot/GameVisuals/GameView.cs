@@ -2,6 +2,7 @@ using Godot;
 using LP.Constructions;
 using LP.GameModes;
 using LP.GodotGame.BoardVisuals;
+using LP.GodotGame.Common.Hud;
 
 namespace LP.GodotGame.GameVisuals;
 
@@ -19,8 +20,10 @@ public partial class GameView : Node2D
 	{
 		_boardView = GetNode<BoardView>("BoardView");
 		_buildMenuView = GetNode<ConstructionVisuals.BuildMenuView>("BuildMenuView");
-		_mouseModeController = GetNode<MouseModeController>("MouseModeController");
 		_inventory = GetNode<InventoryView>("BuildMenuView/TableView");
+		
+		_mouseModeController = GetNode<MouseModeController>("MouseModeController");
+		_mouseModeController.OnSwitchToEmpty += _ => _game.GameContext.Services.GetSingleton<Audio.AudioController>().PlaySfx(Audio.AudioController.SfxBack);
 	}
 
 	public IGameContext CreateGameContext(params IGameComponent[] gameExtensions)

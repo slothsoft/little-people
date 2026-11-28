@@ -1,6 +1,6 @@
-[gd_scene format=3 uid="uid://nxf1h0sa3t8m"]
+[gd_scene format=3 uid="uid://c1ufjj56kg7o"]
 
-[ext_resource type="Script" uid="uid://os6t0nys1cjx" path="res://GameVisuals/MouseModeController.cs" id="1_2nq4d"]
+[ext_resource type="Script" path="res://GameVisuals/MouseModeController.cs" id="1_2nq4d"]
 
 [node name="MouseModeController" type="Node" unique_id=2038020194]
 script = ExtResource("1_2nq4d")

@@ -2,6 +2,7 @@ using Godot;
 using LP.GameModes;
 using LP.GodotGame.Audio;
 using LP.GodotGame.BoardVisuals;
+using LP.GodotGame.Common.Hud;
 using LP.GodotGame.GameVisuals;
 
 namespace LP.GodotGame.ConstructionVisuals;

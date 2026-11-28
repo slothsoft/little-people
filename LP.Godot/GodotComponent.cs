@@ -1,9 +1,9 @@
 using Godot;
 using LP.Constructions;
 using LP.Constructions.Resources;
+using LP.GodotGame.Common.Physics;
 using LP.GodotGame.ConstructionVisuals;
 using LP.GodotGame.PeopVisuals;
-using LP.GodotGame.Physics;
 using LP.GodotGame.ResourceVisuals;
 
 namespace LP.GodotGame;

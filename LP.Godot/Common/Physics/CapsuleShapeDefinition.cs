@@ -1,6 +1,6 @@
 ﻿using Godot;
 
-namespace LP.GodotGame.Physics;
+namespace LP.GodotGame.Common.Physics;
 
 /// <summary>
 /// A capsule is a vertical rectangle with a half circle on the top and bottom. 💊

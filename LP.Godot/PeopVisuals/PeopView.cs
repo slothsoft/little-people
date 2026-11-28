@@ -2,18 +2,18 @@ using Godot;
 using System.Drawing;
 using LP;
 using LP.GodotGame.BoardVisuals;
-using LP.GodotGame.Physics;
+using LP.GodotGame.Common.Physics;
 using LP.GodotGame.PeopVisuals;
 using LP.GodotGame.Utils;
 using LP.Utils;
 
-public partial class FallableView : RigidBody2D
+public partial class PeopView : RigidBody2D
 {
 	private int? _maxBoardY = null!;
 	private Sprite2D _sprite = null!;
 	private ILogger _logger = null!;
 	private IPeop? _peop;
-	private IDictionary<string, FallableView> _peopleViews = null!;
+	private IDictionary<string, PeopView> _peopleViews = null!;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -21,13 +21,13 @@ public partial class FallableView : RigidBody2D
 		_sprite = GetNode<Sprite2D>("Sprite2D");
 	}
 	
-	public void Initialize(IGameContext gameContext, int maxBoardY, IPeop peop, IDictionary<string, FallableView> peopleViews)
+	public void Initialize(IGameContext gameContext, int maxBoardY, IPeop peop, IDictionary<string, PeopView> peopleViews)
 	{
 		_maxBoardY = maxBoardY;
 		_peop = peop;
 		_peopleViews = peopleViews;
 		
-		_logger = gameContext.Logger.OfType<FallableView>();
+		_logger = gameContext.Logger.OfType<PeopView>();
 		
 		var visual = gameContext.GetService<PeopVisualManager>().Find(peop.TypeId);
 		visual ??= PeopVisual.Default;

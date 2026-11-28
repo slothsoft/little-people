@@ -1,11 +1,13 @@
 using Godot;
 
-namespace LP.GodotGame.GameVisuals;
+namespace LP.GodotGame.Common.Hud;
 
 public partial class MouseModeController : Node
 {
 	private IMouseMode _activeMode = IMouseMode.Empty;
 	private IGameContext _gameContext = null!;
+	
+	public event Action<MouseModeController> OnSwitchToEmpty;
 	
 	public void Initialize(IGameContext gameContext)
 	{
@@ -37,7 +39,7 @@ public partial class MouseModeController : Node
 	{
 		if (_activeMode != IMouseMode.Empty)
 		{
-			_gameContext.Services.GetSingleton<Audio.AudioController>().PlaySfx(Audio.AudioController.SfxBack);
+			OnSwitchToEmpty?.Invoke(this);
 			SwitchMode(IMouseMode.Empty);
 		}
 	}

@@ -1,6 +1,6 @@
 ﻿using Godot;
 
-namespace LP.GodotGame.Physics;
+namespace LP.GodotGame.Common.Physics;
 
 /// <summary>
 /// A stadium is a horizontal rectangle with a half circle on the left and right. 🏟️

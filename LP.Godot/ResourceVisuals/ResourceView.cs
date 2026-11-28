@@ -2,7 +2,7 @@ using System.Drawing;
 using Godot;
 using LP.GameModes;
 using LP.GodotGame.BoardVisuals;
-using LP.GodotGame.Physics;
+using LP.GodotGame.Common.Physics;
 using LP.GodotGame.Utils;
 using LP.Utils;
 

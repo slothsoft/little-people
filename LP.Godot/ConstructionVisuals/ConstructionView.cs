@@ -1,6 +1,7 @@
 using Godot;
 using LP.GameModes;
-using LP.GodotGame.Physics;
+using LP.GodotGame.BoardVisuals;
+using LP.GodotGame.Common.Physics;
 using LP.GodotGame.ResourceVisuals;
 
 namespace LP.GodotGame.ConstructionVisuals;
@@ -15,7 +16,7 @@ public partial class ConstructionView : StaticBody2D
 	private ConstructionVisualView _constructionVisualView = null!;
 	private IConstruction? _construction;
 	private Node _resourceContainer = null!;
-	private IDictionary<string, FallableView>? _peopleViews;
+	private IDictionary<string, PeopView>? _peopleViews;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -23,7 +24,7 @@ public partial class ConstructionView : StaticBody2D
 		_constructionVisualView = GetNode<ConstructionVisualView>("ConstructionVisualView");
 	}
 
-	public void Initialize(IGameContext gameContext, IBoard board, IConstruction construction, Node resourceContainer, IDictionary<string, FallableView> peopleViews)
+	public void Initialize(IGameContext gameContext, IBoard board, IConstruction construction, Node resourceContainer, IDictionary<string, PeopView> peopleViews)
 	{
 		_gameContext = gameContext;
 		_board = board;
@@ -50,9 +51,9 @@ public partial class ConstructionView : StaticBody2D
 				{
 					foreach (var peop in _construction.People.Where(p => !_peopleViews.ContainsKey(p.Id)))
 					{
-						var peopView = packedScene.Instantiate<FallableView>();
+						var peopView = packedScene.Instantiate<PeopView>();
 						_resourceContainer.AddChild(peopView);
-						peopView.Initialize(_gameContext, _board.CalculateMaxY(), peop, _peopleViews);
+						peopView.Initialize(_gameContext, _board.CalculateMaxY() * BoardView.TileDisplaySize.Y, peop, _peopleViews);
 						peopView.Position = Position;
 						_peopleViews.Add(peop.Id, peopView);
 					}
@@ -66,7 +67,7 @@ public partial class ConstructionView : StaticBody2D
 				{
 					var resourceView = packedScene.Instantiate<ResourceView>();
 					_resourceContainer.AddChild(resourceView);
-					resourceView.Initialize(_gameContext, _board.CalculateMaxY(), resource);
+					resourceView.Initialize(_gameContext, _board.CalculateMaxY() * BoardView.TileDisplaySize.Y, resource);
 					resourceView.Position = Position;
 				}
 				_construction.Inventory.Clear();

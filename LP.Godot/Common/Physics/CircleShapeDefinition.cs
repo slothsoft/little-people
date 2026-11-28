@@ -1,7 +1,10 @@
 ﻿using Godot;
 
-namespace LP.GodotGame.Physics;
+namespace LP.GodotGame.Common.Physics;
 
+/// <summary>
+/// A circle has always the same width and height. 🟢 
+/// </summary>
 public class CircleShapeDefinition(Vector2 topLeft, float radius) : IShapeDefinition
 {
     public CollisionShape2D CreateCollisionShape()
