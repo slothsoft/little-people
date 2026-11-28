@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://6fh7650aerb5" path="res://ResourceVisuals/InventoryView.tscn" id="4_ik15l"]
 [ext_resource type="PackedScene" uid="uid://bk45yxl4v6cov" path="res://Audio/AudioController.tscn" id="5_pkp7a"]
 [ext_resource type="Script" uid="uid://os6t0nys1cjx" path="res://Common/Hud/MouseModeController.cs" id="6_ik15l"]
+[ext_resource type="PackedScene" uid="uid://b6oh054p2jsim" path="res://Common/Hud/DevConsole/DevConsoleView.tscn" id="7_nsgqq"]
+[ext_resource type="Theme" uid="uid://bmp52ko3a6kgd" path="res://Ui/Themes/GameTheme.tres" id="8_7nmdu"]
 
 [node name="GameView" type="Node2D" unique_id=1968224844]
 script = ExtResource("1_heqtg")
@@ -13,6 +15,18 @@ script = ExtResource("1_heqtg")
 [node name="BoardView" parent="." unique_id=1472928586 instance=ExtResource("2_owema")]
 
 [node name="BuildMenuView" parent="." unique_id=822383155 instance=ExtResource("3_pkp7a")]
+
+[node name="DevConsole" parent="BuildMenuView" unique_id=1571574340 instance=ExtResource("7_nsgqq")]
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 23.0
+offset_top = 441.0
+offset_right = 648.0
+offset_bottom = 627.0
+grow_horizontal = 1
+grow_vertical = 1
+theme = ExtResource("8_7nmdu")
 
 [node name="TableView" parent="BuildMenuView" unique_id=1335047709 instance=ExtResource("4_ik15l")]
 offset_left = 971.0
