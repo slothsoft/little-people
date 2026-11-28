@@ -24,6 +24,13 @@ public partial class CameraController : Camera2D
 	
 	public override void _Process(double delta)
 	{
+		var focusedControl = GetViewport().GuiGetFocusOwner();
+		if (focusedControl is LineEdit or TextEdit)
+		{
+			// these controls need all the keys they can get to write
+			return;
+		}
+		
 		var direction = Vector2.Zero;
 
 		// TODO: we should not probably allow to change these
@@ -54,8 +61,15 @@ public partial class CameraController : Camera2D
 	}
 	private bool _isDragging;
 
-	public override void _Input(InputEvent @event)
+	public override void _UnhandledInput(InputEvent @event)
 	{
+		var focusedControl = GetViewport().GuiGetFocusOwner();
+		if (focusedControl is LineEdit or TextEdit)
+		{
+			// these controls need all the keys they can get to write
+			return;
+		}
+		
 		if (@event is InputEventMouseButton mouseButton)
 		{
 			if (mouseButton.ButtonIndex == MouseButton.Right)

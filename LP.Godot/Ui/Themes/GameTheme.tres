@@ -42,6 +42,7 @@ LineEdit/styles/focus = ExtResource("1_5aidy")
 LineEdit/styles/normal = ExtResource("1_5aidy")
 LineEdit/styles/read_only = ExtResource("1_5aidy")
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_aelhm")
+RichTextLabel/colors/default_color = Color(0, 0, 0, 1)
 TableCellEven/base_type = &"PanelContainer"
 TableCellEven/styles/panel = SubResource("StyleBoxFlat_5sco2")
 TableCellOdd/base_type = &"PanelContainer"
