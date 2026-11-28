@@ -1,6 +1,7 @@
 using Godot;
 using LP.GameModes;
 using LP.GodotGame.BoardVisuals;
+using LP.GodotGame.Common;
 using LP.GodotGame.Common.Physics;
 using LP.GodotGame.ResourceVisuals;
 
@@ -53,7 +54,13 @@ public partial class ConstructionView : StaticBody2D
 					{
 						var peopView = packedScene.Instantiate<PeopView>();
 						_resourceContainer.AddChild(peopView);
-						peopView.Initialize(_gameContext, _board.CalculateMaxY() * BoardView.TileDisplaySize.Y, peop, _peopleViews);
+						peopView.Initialize(_gameContext, peop);
+						peopView.DestroyIfFallsBelow(() => _board.CalculateMaxY() * BoardView.TileDisplaySize.Y);
+						peopView.OnDestroy += _ =>
+						{
+							_peopleViews.Remove(peop.Id);
+							GD.Print($"Removed people view {peop.Id}");
+						};
 						peopView.Position = Position;
 						_peopleViews.Add(peop.Id, peopView);
 					}
@@ -67,7 +74,12 @@ public partial class ConstructionView : StaticBody2D
 				{
 					var resourceView = packedScene.Instantiate<ResourceView>();
 					_resourceContainer.AddChild(resourceView);
-					resourceView.Initialize(_gameContext, _board.CalculateMaxY() * BoardView.TileDisplaySize.Y, resource);
+					resourceView.Initialize(_gameContext, resource);
+					resourceView.DestroyIfFallsBelow(() => _board.CalculateMaxY() * BoardView.TileDisplaySize.Y);
+					resourceView.OnDestroy += _ =>
+					{
+						GD.Print($"Removed resource view {resource.Id}");
+					};
 					resourceView.Position = Position;
 				}
 				_construction.Inventory.Clear();

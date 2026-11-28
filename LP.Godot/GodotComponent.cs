@@ -49,6 +49,7 @@ public class GodotComponent : IGameComponent {
     
     private static void RegisterPeops(PeopVisualManager visualManager)
     {
-       visualManager.Register(PeopVisual.OfId(PeopIds.IdBirb, new PhysicsDefinition(new CapsuleShapeDefinition(0.46f, 0.04f, 0.34f, 0.94f))));
+       visualManager.Register(PeopVisual.OfId(PeopIds.IdBirb, 
+           new PhysicsDefinition(new PolygonShapeDefinition(0.66f, 0.04f, 0.87f, 0.89f, 0.08f, 0.67f))));
     }
 }
