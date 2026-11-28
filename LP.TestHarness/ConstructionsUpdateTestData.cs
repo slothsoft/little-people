@@ -11,10 +11,22 @@ public class ConstructionsUpdateTestData {
     public static IEnumerable<TestCaseData> CreateConstructionsData() {
         // PeopleSource
         yield return new ConstructionsTestCase(
-            construction: new PeopleSource(),
+            construction: new PeopleSource
+            {
+                ForceAllowPeopsMerge = true,
+                MaxCount = int.MaxValue,
+            },
             expectedPeople: [
                 new Peop {Count = (int) (ExecutionTimeInMs / PeopleSource.TimeToExecuteInMs)},
             ]
+        );
+        yield return new ConstructionsTestCase(
+            construction: new PeopleSource
+            {
+                ForceAllowPeopsMerge = false,
+                MaxCount = 7,
+            },
+            expectedPeople: Enumerable.Repeat(string.Empty, 7).Select(_ => new Peop()).ToArray()
         );
 
         // ResourceSource
@@ -143,7 +155,10 @@ public class ConstructionsUpdateTestData {
 
     public static IEnumerable<TestCaseData> CreatePipelineData() {
         // PeopleSlide
-        var peopSlideOrigin = new PeopleSource();
+        var peopSlideOrigin = new PeopleSource
+        {
+            MaxCount = int.MaxValue,
+        };
         var peopSlideTarget = new TestConstruction();
         const int peopSlideLength = 9;
         yield return new ConstructionsTestCase(

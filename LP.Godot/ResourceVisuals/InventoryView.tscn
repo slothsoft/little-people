@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://6fh7650aerb5"]
+
+[ext_resource type="PackedScene" uid="uid://bk3vuf1yyffse" path="res://Common/Hud/Table/TableView.tscn" id="1_1j5lq"]
+[ext_resource type="Script" uid="uid://jsshbho0v72v" path="res://ResourceVisuals/InventoryView.cs" id="2_1kvr1"]
+[ext_resource type="Theme" uid="uid://bmp52ko3a6kgd" path="res://Ui/Themes/GameTheme.tres" id="2_xoebf"]
+
+[node name="TableView" unique_id=1335047709 instance=ExtResource("1_1j5lq")]
+custom_minimum_size = Vector2(150, 200)
+theme = ExtResource("2_xoebf")
+script = ExtResource("2_1kvr1")

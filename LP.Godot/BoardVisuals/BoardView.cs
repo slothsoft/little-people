@@ -14,6 +14,9 @@ public partial class BoardView : Node2D
 	internal const int HeightInTiles = 120;
 
 	internal static readonly TilePosition TileDisplaySize = new(32, 32);
+	internal static readonly TilePosition ResourceDisplaySize = TileDisplaySize / 2;
+	internal static readonly TilePosition PeopDisplaySize = TileDisplaySize / 2;
+	
 	private static readonly TilePosition CameraBorderInTiles = new(5, 5);
 	private static readonly TilePosition RenderDistanceInTiles = new(3, 3);
 
@@ -44,6 +47,8 @@ public partial class BoardView : Node2D
 	}
 
 	public ConstructionVisualView ConstructionPreview { get; private set; } = null!;
+	
+	private IDictionary<string, PeopView> _peopleViews = new System.Collections.Generic.Dictionary<string, PeopView>();
 
 	public override void _Ready()
 	{
@@ -221,7 +226,7 @@ public partial class BoardView : Node2D
 			var position = constructionInfo.Position.ToWorldPosition();
 			var constructionView = GD.Load<PackedScene>("res://ConstructionVisuals/ConstructionView.tscn").Instantiate<ConstructionView>();
 			_constructionContainer.AddChild(constructionView);
-			constructionView.Initialize(_gameContext, constructionInfo.Construction, _resourceContainer);
+			constructionView.Initialize(_gameContext, _board, constructionInfo.Construction, _resourceContainer, _peopleViews);
 			// TODO: I think this positions for the construction is wrong (needs - tileSize/2), see physics shapes because there the -0.5 seems wrong
 			constructionView.Position = new Vector2( 
 				position.X * TileDisplaySize.X,

@@ -1,5 +1,8 @@
 using Godot;
-using LP.GodotGame.Physics;
+using LP.GameModes;
+using LP.GodotGame.BoardVisuals;
+using LP.GodotGame.Common;
+using LP.GodotGame.Common.Physics;
 using LP.GodotGame.ResourceVisuals;
 
 namespace LP.GodotGame.ConstructionVisuals;
@@ -10,9 +13,11 @@ namespace LP.GodotGame.ConstructionVisuals;
 public partial class ConstructionView : StaticBody2D
 {
 	private IGameContext _gameContext = null!;
+	private IBoard _board = null!;
 	private ConstructionVisualView _constructionVisualView = null!;
 	private IConstruction? _construction;
 	private Node _resourceContainer = null!;
+	private IDictionary<string, PeopView>? _peopleViews;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -20,11 +25,13 @@ public partial class ConstructionView : StaticBody2D
 		_constructionVisualView = GetNode<ConstructionVisualView>("ConstructionVisualView");
 	}
 
-	public void Initialize(IGameContext gameContext, IConstruction construction, Node resourceContainer)
+	public void Initialize(IGameContext gameContext, IBoard board, IConstruction construction, Node resourceContainer, IDictionary<string, PeopView> peopleViews)
 	{
 		_gameContext = gameContext;
+		_board = board;
 		_construction = construction;
 		_resourceContainer = resourceContainer;
+		_peopleViews = peopleViews;
 		
 		var descriptor = gameContext.Constructions.GetByType(construction.GetType());
 		var visual = gameContext.GetService<ConstructionVisualManager>().Get(descriptor.Id);
@@ -37,24 +44,42 @@ public partial class ConstructionView : StaticBody2D
 	{
 		if (_construction is not null)
 		{
-			var packedScene = GD.Load<PackedScene>("res://ResourceVisuals/ResourceView.tscn");
 			
-			if (_construction.People.CountElements() > 0)
+			if (_construction.ProducesPeople && _construction.People.CountElements() > 0)
 			{
-				var resourceView = packedScene.Instantiate<ResourceView>();
-				_resourceContainer.AddChild(resourceView);
-				resourceView.Initialize(_gameContext, new Resource("peop", 1));
-				resourceView.Position = Position;
-				_construction.People.Clear();
+				var packedScene = GD.Load<PackedScene>("res://PeopVisuals/PeopView.tscn");
+				if (_peopleViews is not null)
+				{
+					foreach (var peop in _construction.People.Where(p => !_peopleViews.ContainsKey(p.Id)))
+					{
+						var peopView = packedScene.Instantiate<PeopView>();
+						_resourceContainer.AddChild(peopView);
+						peopView.Initialize(_gameContext, peop);
+						peopView.DestroyIfFallsBelow(() => _board.CalculateMaxY() * BoardView.TileDisplaySize.Y);
+						peopView.OnDestroy += _ =>
+						{
+							_peopleViews.Remove(peop.Id);
+							GD.Print($"Removed people view {peop.Id}");
+						};
+						peopView.Position = Position;
+						_peopleViews.Add(peop.Id, peopView);
+					}
+				}
 			}
 			
 			if (_construction.Inventory.CountElements() > 0)
 			{
+				var packedScene = GD.Load<PackedScene>("res://ResourceVisuals/ResourceView.tscn");
 				foreach (var resource in _construction.Inventory)
 				{
 					var resourceView = packedScene.Instantiate<ResourceView>();
 					_resourceContainer.AddChild(resourceView);
 					resourceView.Initialize(_gameContext, resource);
+					resourceView.DestroyIfFallsBelow(() => _board.CalculateMaxY() * BoardView.TileDisplaySize.Y);
+					resourceView.OnDestroy += _ =>
+					{
+						GD.Print($"Removed resource view {resource.Id}");
+					};
 					resourceView.Position = Position;
 				}
 				_construction.Inventory.Clear();

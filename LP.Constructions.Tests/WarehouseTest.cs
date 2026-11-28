@@ -2,6 +2,7 @@ namespace LP.Constructions.Tests;
 
 public class WarehouseTest : IUpdateContext {
     public IEnumerable<IConstruction> GameObjects { get; }
+    public bool AllowPeopsMerge => true;
     public IPlayer Player { get; }
     private Warehouse _classUnderTest;
 

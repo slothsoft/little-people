@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://b7pa476hmrlot"]
+
+[ext_resource type="Script" uid="uid://bcpuq2bkms41b" path="res://PeopVisuals/PeopView.cs" id="1_dhqtd"]
+[ext_resource type="Texture2D" uid="uid://dik6huyb4y80j" path="res://Assets/Peops/unknown.png" id="1_nfhur"]
+
+[node name="PeopView" type="RigidBody2D" unique_id=1088255556]
+script = ExtResource("1_dhqtd")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=364256445]
+texture = ExtResource("1_nfhur")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 128)

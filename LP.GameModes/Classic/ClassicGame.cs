@@ -10,6 +10,8 @@ public class ClassicGame(IGameContext gameContext, ClassicBoard board) : Abstrac
     {
     }
 
+    public override bool AllowPeopsMerge => true;
+
     protected override IPosition ToLocalPosition(IPosition position) => position.ToTilePosition();
 }
 

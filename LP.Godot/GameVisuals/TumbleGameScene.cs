@@ -2,12 +2,15 @@ using Godot;
 using LP.GameModes;
 using LP.GameModes.Tumble;
 using LP.GodotGame.BoardVisuals;
+using LP.GodotGame.Common.Hud.Table;
 
 namespace LP.GodotGame.GameVisuals;
 
 public partial class TumbleGameScene : Node2D
 {
 	private static readonly PackedScene GameViewScene = GD.Load<PackedScene>("res://GameVisuals/GameView.tscn");
+	
+	private TableView _table;
 		
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()

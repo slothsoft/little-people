@@ -1,4 +1,4 @@
-namespace LP.Constructions.Tests;
+namespace LP.Api.Tests;
 
 public class PeopleStorageTest : AbstractStorageTest<IPeop> {
 
@@ -6,8 +6,7 @@ public class PeopleStorageTest : AbstractStorageTest<IPeop> {
     }
 
     protected override IPeop CreateWithId(string id, int count = 1) {
-        return new Peop {
-            Id = id,
+        return new Peop(id) {
             Inventory = new Resource(Guid.NewGuid().ToString()).InStorage<IResource>(),
             Count = count,
         };

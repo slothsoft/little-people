@@ -21,11 +21,11 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Manual", "Manual", "{235B9DF2-4507-4AF4-BA90-4373B5CCBE88}"
 	ProjectSection(SolutionItems) = preProject
 		README.md = README.md
-		Manual\CreateConstruction.md = Manual\CreateConstruction.md
 		Manual\Learnings.md = Manual\Learnings.md
 		Manual\CreateBiome.md = Manual\CreateBiome.md
 		Manual\GameConcept.md = Manual\GameConcept.md
 		Manual\Tools.md = Manual\Tools.md
+		Manual\CreateGameObjects.md = Manual\CreateGameObjects.md
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.Savegame", "LP.Savegame\LP.Savegame.csproj", "{1FC2DBE5-6A21-4DA5-8F31-C2DBAD698366}"

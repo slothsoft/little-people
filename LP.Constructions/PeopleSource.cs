@@ -4,12 +4,27 @@ public class PeopleSource : AbstractConstruction {
     public const long TimeToExecuteInMs = 1000;
 
     public long LeftOverTimeInMs { get; set; }
+    public int MaxCount { get; set; } = 5;
+
+    public bool? ForceAllowPeopsMerge { get; set; } // only for tests
+
+    public PeopleSource()
+    {
+        ProducesPeople = true;
+        NeedsPeople = 0;
+    }
 
     public override Task UpdateSelfAsync(IUpdateContext context, long timePassedInMs) {
         var entireWorkingTime = LeftOverTimeInMs + timePassedInMs;
         (var timesItHappened, LeftOverTimeInMs) = entireWorkingTime.CalculateTimesToExecute(TimeToExecuteInMs);
-        foreach (var timeItHappened in timesItHappened) {
-            People.Add(new Peop {TimeLeftToSimulate = entireWorkingTime - timeItHappened});
+        foreach (var timeItHappened in timesItHappened)
+        {
+            if (People.CountElements() >= MaxCount) break;
+            People.Add(new Peop
+            {
+                TimeLeftToSimulate = entireWorkingTime - timeItHappened,
+                AllowPeopsMerge = ForceAllowPeopsMerge ?? context.AllowPeopsMerge,
+            });
         }
 
         if (timesItHappened.Count != 0) {

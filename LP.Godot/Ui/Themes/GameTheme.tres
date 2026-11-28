@@ -1,0 +1,45 @@
+[gd_resource type="Theme" format=3 uid="uid://bmp52ko3a6kgd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aelhm"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 8.0
+bg_color = Color(0.9098039, 0.88235295, 0.7882353, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 8
+border_color = Color(0.20392157, 0.26666668, 0.22745098, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0.07662443, 0.10931181, 0.088910826, 1)
+shadow_size = 4
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5sco2"]
+bg_color = Color(0.9098039, 0.88235295, 0.7882353, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fgpp4"]
+bg_color = Color(0.78039217, 0.7254902, 0.60784316, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5aidy"]
+content_margin_bottom = 4.0
+bg_color = Color(0.27058825, 0.34117648, 0.2901961, 1)
+border_width_bottom = 4
+border_color = Color(0.20392157, 0.26666668, 0.22745098, 1)
+
+[resource]
+Label/colors/font_color = Color(0, 0, 0, 1)
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_aelhm")
+TableCellEven/base_type = &"PanelContainer"
+TableCellEven/styles/panel = SubResource("StyleBoxFlat_5sco2")
+TableCellOdd/base_type = &"PanelContainer"
+TableCellOdd/styles/panel = SubResource("StyleBoxFlat_fgpp4")
+TableHeader/base_type = &"PanelContainer"
+TableHeader/colors/font_color = Color(1, 1, 1, 1)
+TableHeader/styles/panel = SubResource("StyleBoxFlat_5aidy")
+TableHeaderLabel/base_type = &"Label"
+TableHeaderLabel/colors/font_color = Color(1, 1, 1, 1)
