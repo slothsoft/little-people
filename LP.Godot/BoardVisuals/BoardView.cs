@@ -64,14 +64,14 @@ public partial class BoardView : Node2D
 		_constructionContainer = new Node2D
 		{
 			Name = "VisibleConstructions",
-			ZIndex = 10,
+			ZIndex = 100,
 		};
 		AddChild(_constructionContainer);
 		
 		_resourceContainer = new Node2D
 		{
 			Name = "VisibleResources",
-			ZIndex = 20,
+			ZIndex = 200,
 		};
 		AddChild(_resourceContainer);
 	}

@@ -17,6 +17,7 @@ script = ExtResource("1_heqtg")
 [node name="BuildMenuView" parent="." unique_id=822383155 instance=ExtResource("3_pkp7a")]
 
 [node name="DevConsole" parent="BuildMenuView" unique_id=1571574340 instance=ExtResource("7_nsgqq")]
+z_index = 4096
 anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
@@ -29,6 +30,7 @@ grow_vertical = 1
 theme = ExtResource("8_7nmdu")
 
 [node name="TableView" parent="BuildMenuView" unique_id=1335047709 instance=ExtResource("4_ik15l")]
+z_index = 100
 offset_left = 971.0
 offset_top = 442.0
 offset_right = 1121.0

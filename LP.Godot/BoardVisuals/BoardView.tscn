@@ -42,4 +42,4 @@ script = ExtResource("7_2g2wo")
 
 [node name="ConstructionPreview" parent="." unique_id=1085287712 instance=ExtResource("8_0j3u2")]
 visible = false
-z_index = 100
+z_index = 4000
