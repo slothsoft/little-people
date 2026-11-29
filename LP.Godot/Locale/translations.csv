@@ -1,0 +1,9 @@
+﻿keys,en,_notes
+
+# Constructions
+# -------------
+CONSTRUCTION_PeopleSource,Nest,
+CONSTRUCTION_WoodenSource,Lumberjack,
+CONSTRUCTION_RockySource,Stonemason,
+CONSTRUCTION_ResourceSource,Resource Source,
+CONSTRUCTION_Warehouse,Warehouse,

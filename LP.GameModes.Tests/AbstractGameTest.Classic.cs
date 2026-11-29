@@ -12,7 +12,9 @@ public class ClassicGameTest() : AbstractGameTest<ClassicGame, ClassicBoard, Til
     [Test]
     public void TestCanPlaceAt_Snap() {
         Game.Board.Biomes[new TilePosition(2, 3)] = Biome.Grassy;
-        var placement = Game.CanPlaceAt(new WorldPosition(2.3f, 3.3f), ConstructionDescriptor.OfType<TestConstruction>());
+        Game.Player.Inventory.Add(new Resource(ResourceIds.IdLog, 10));
+        
+        var placement = Game.CanPlaceAt(new WorldPosition(2.3f, 3.3f), CreateTestConstruction());
 
         Assert.Multiple(() =>
         {

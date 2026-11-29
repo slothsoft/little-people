@@ -3,5 +3,6 @@
 
     <ItemGroup>
         <ProjectReference Include="..\LP.Api\LP.Api.csproj"/>
+        <ProjectReference Include="..\LP.TestHarness\LP.TestHarness.csproj" />
     </ItemGroup>
 </Project>

@@ -54,7 +54,7 @@ public abstract class AbstractSelectRecipeConstructionTest<TConstruction> : IUpd
         // check inventory
         Assert.Multiple(() => {
             foreach (var expectedResource in expectedResources) {
-                var actualResource = ClassUnderTest.Inventory.ElementCount(expectedResource.Id);
+                var actualResource = ClassUnderTest.Inventory.CountElements(expectedResource.Id);
 
                 Assert.That(actualResource,
                     Is.EqualTo(expectedResource.Count),

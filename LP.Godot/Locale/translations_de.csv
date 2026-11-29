@@ -1,0 +1,9 @@
+﻿keys,de
+
+# Constructions
+# -------------
+CONSTRUCTION_PeopleSource,Nest
+CONSTRUCTION_WoodenSource,Holzfäller
+CONSTRUCTION_RockySource,Steinmetz
+CONSTRUCTION_ResourceSource,Ressourcenquelle
+CONSTRUCTION_Warehouse,Lager

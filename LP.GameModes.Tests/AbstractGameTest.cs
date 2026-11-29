@@ -48,7 +48,9 @@ public abstract class AbstractGameTest<TGame, TBoard, TPosition>(Func<IGameConte
     [Test]
     public void TestCanPlaceAt_Valid() {
         Game.Board.Biomes[new TilePosition(0, 0)] = Biome.Grassy;
-        var placement = Game.CanPlaceAt(new WorldPosition(), ConstructionDescriptor.OfType<TestConstruction>());
+        Game.Player.Inventory.Add(new Resource(ResourceIds.IdLog, 10));
+        
+        var placement = Game.CanPlaceAt(new WorldPosition(), CreateTestConstruction());
 
         Assert.Multiple(() =>
         {
@@ -56,13 +58,22 @@ public abstract class AbstractGameTest<TGame, TBoard, TPosition>(Func<IGameConte
             Assert.That(placement.InvalidBecause, Is.EqualTo(ConstructionPlacement.InvalidReason.Unknown));
         });
     }
-    
+
+    protected static ConstructionDescriptor CreateTestConstruction()
+    {
+        return ConstructionDescriptor.OfType<TestConstruction>(new Dictionary<string, int>
+        {
+            { ResourceIds.IdLog, 1 },
+        });
+    }
+
     [Test]
     public void TestCanPlaceAt_InValidBecauseConstruction() {
         Game.Board.Biomes[new TilePosition(2, 3)] = Biome.Grassy;
         Game.Board.AddConstruction(CreatePosition(2, 3), new TestConstruction());
+        Game.Player.Inventory.Add(new Resource(ResourceIds.IdLog, 10));
         
-        var placement = Game.CanPlaceAt(new WorldPosition(2.3f, 3.3f), ConstructionDescriptor.OfType<TestConstruction>());
+        var placement = Game.CanPlaceAt(new WorldPosition(2.3f, 3.3f), CreateTestConstruction());
 
         Assert.Multiple(() =>
         {
@@ -71,18 +82,46 @@ public abstract class AbstractGameTest<TGame, TBoard, TPosition>(Func<IGameConte
         });
     }
     
-    
     [Test]
     public void TestCanPlaceAt_InValidBecauseOfBiome()
     {
         Game.Board.Biomes[new TilePosition(2, 3)] = Biome.Air;
+        Game.Player.Inventory.Add(new Resource(ResourceIds.IdLog, 10));
         
-        var placement = Game.CanPlaceAt(new WorldPosition(2.3f, 3.3f), ConstructionDescriptor.OfType<TestConstruction>());
+        var placement = Game.CanPlaceAt(new WorldPosition(2.3f, 3.3f), CreateTestConstruction());
 
         Assert.Multiple(() =>
         {
             Assert.That(placement.Valid, Is.EqualTo(false));
             Assert.That(placement.InvalidBecause, Is.EqualTo(ConstructionPlacement.InvalidReason.WrongBiome));
+        });
+    }
+    
+    [Test]
+    public void TestCanPlaceAt_InValidBecauseUnplaceable() {
+        Game.Board.Biomes[new TilePosition(0, 0)] = Biome.Grassy;
+        Game.Player.Inventory.Add(new Resource(ResourceIds.IdLog, 10));
+        
+        var placement = Game.CanPlaceAt(new WorldPosition(2.3f, 3.3f), ConstructionDescriptor.OfType<TestConstruction>(new Dictionary<string, int>()));
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(placement.Valid, Is.EqualTo(false));
+            Assert.That(placement.InvalidBecause, Is.EqualTo(ConstructionPlacement.InvalidReason.Unplaceable));
+        });
+    }
+    
+    [Test]
+    public void TestCanPlaceAt_InValidBecauseMissingResources()
+    {
+        Game.Board.Biomes[new TilePosition(2, 3)] = Biome.Grassy;
+        
+        var placement = Game.CanPlaceAt(new WorldPosition(2.3f, 3.3f), CreateTestConstruction());
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(placement.Valid, Is.EqualTo(false));
+            Assert.That(placement.InvalidBecause, Is.EqualTo(ConstructionPlacement.InvalidReason.MissingResources));
         });
     }
 }

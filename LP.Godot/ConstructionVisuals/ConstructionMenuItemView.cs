@@ -30,7 +30,7 @@ public partial class ConstructionMenuItemView : Button
 			Region = new Rect2(0, 0, 256, 256)
 		};
 		_texture.Texture = atlas;
-		_name.Text = descriptor.ConstructionType.Name;
+		_name.Text = visual.DisplayName;
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.

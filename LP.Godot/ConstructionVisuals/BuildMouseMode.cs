@@ -59,6 +59,7 @@ public class BuildMouseMode(
 				if (_lastConstructionPlacement is null || !_lastConstructionPlacement.Valid)
 				{
 					game.GameContext.GetService<AudioController>().PlaySfx(AudioController.SfxError);
+					GD.Print($"Could not place because {_lastConstructionPlacement?.InvalidBecause}");
 				}
 				else
 				{

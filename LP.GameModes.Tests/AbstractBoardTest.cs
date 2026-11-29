@@ -39,7 +39,7 @@ public abstract class AbstractBoardTest<TBoard, TPosition>
     public void TestAddConstruction() {
         var construction = new TestConstruction();
         var position = CreatePosition(9, 8);
-        Board.AddConstruction(position, new ConstructionDescriptor("id", () => construction, typeof(TestConstruction)));
+        Board.AddConstruction(position, new ConstructionDescriptor("id", () => construction, new ResourceCost(new Dictionary<string, int>()), typeof(TestConstruction)));
 
         Assert.That(Board.GetConstruction(position), Is.SameAs(construction));
     }

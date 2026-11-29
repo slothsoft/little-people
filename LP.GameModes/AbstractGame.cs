@@ -27,7 +27,6 @@ public abstract class AbstractGame<TBoard> : IGame<TBoard>, IUpdateContext
         Board = board;
     }
 
-    
     public async Task UpdateAsync(float timePassedInSecs)
     {
         await GameObjects.ToArray().UpdateAsync(this, (long)(timePassedInSecs * 1000));
@@ -37,6 +36,11 @@ public abstract class AbstractGame<TBoard> : IGame<TBoard>, IUpdateContext
     {
         var localPosition = ToLocalPosition(position);
         var tilePosition = position.ToTilePosition();
+        if (!descriptor.ResourceCosts.CanBuild(Board.FindAllConstructions()))
+        {
+            return new ConstructionPlacement(localPosition, false, ConstructionPlacement.InvalidReason.Unplaceable);
+        }
+        
         var biome = Board.GetBiome(tilePosition);
         if (!biome.AllowsPlacement)
         {
@@ -49,14 +53,43 @@ public abstract class AbstractGame<TBoard> : IGame<TBoard>, IUpdateContext
             return new ConstructionPlacement(localPosition, false, ConstructionPlacement.InvalidReason.ConstructionInWay);
         }
 
+        var resourceCosts = descriptor.ResourceCosts.CalculateResourceCosts(Board.FindAllConstructions());
+        if (!CanPay(resourceCosts))
+        {
+            return new ConstructionPlacement(localPosition, false, ConstructionPlacement.InvalidReason.MissingResources);
+        }
+        
         return new ConstructionPlacement(localPosition);
+    }
+
+    private bool CanPay(IDictionary<string, int> resourceCosts)
+    {
+        foreach (var (resource, cost) in resourceCosts)
+        {
+            if (Player.Inventory.CountElements(resource) < cost)
+            {
+                return false;
+            }
+        }
+        return true;
     }
 
     protected abstract IPosition ToLocalPosition(IPosition position);
 
     public void PlaceAt(IPosition position, ConstructionDescriptor descriptor)
     {
+        // TODO: I think this method is not tested yet
+        var resourceCosts = descriptor.ResourceCosts.CalculateResourceCosts(Board.FindAllConstructions());
         var newConstruction = descriptor.Factory();
         Board.AddConstruction(position, newConstruction);
+        Pay(resourceCosts);
+    }
+    
+    private void Pay(IDictionary<string, int> resourceCosts)
+    {
+        foreach (var (resource, cost) in resourceCosts)
+        {
+            Player.Inventory.RemoveById(resource, cost);
+        }
     }
 }

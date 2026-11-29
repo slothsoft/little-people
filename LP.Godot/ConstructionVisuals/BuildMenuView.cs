@@ -27,7 +27,7 @@ public partial class BuildMenuView : CanvasLayer
 			
 		foreach (var constructionDescriptor in gameContext.Constructions.FindAll())
 		{
-			if (!constructionDescriptor.Config.ShowInMenu)
+			if (!constructionDescriptor.ShowInMenu)
 			{
 				continue;
 			}

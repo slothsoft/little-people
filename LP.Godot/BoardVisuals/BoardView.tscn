@@ -47,6 +47,7 @@ visible = false
 z_index = 4000
 
 [node name="DebugGridView" type="Node2D" parent="." unique_id=863085513]
+visible = false
 z_index = 3500
 script = ExtResource("9_vhaha")
 DebugFont = ExtResource("10_yror8")

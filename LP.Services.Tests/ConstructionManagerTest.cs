@@ -11,6 +11,7 @@ public class ConstructionManagerTest() : AbstractManagerTest<string, Constructio
         return new ConstructionDescriptor(
             Id: nameof(Warehouse).PascalCaseToKebabCase(),
             Factory: () => new Warehouse(),
+            new ResourceCost(new Dictionary<string, int>()),
             ConstructionType: typeof(Warehouse));
     }
 
@@ -19,6 +20,7 @@ public class ConstructionManagerTest() : AbstractManagerTest<string, Constructio
         return new ConstructionDescriptor(
             Id: nameof(PeopleSource).PascalCaseToKebabCase(),
             Factory: () => new PeopleSource(),
+            new ResourceCost(new Dictionary<string, int>()),
             ConstructionType: typeof(PeopleSource));
     }
 }
