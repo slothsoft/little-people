@@ -200,8 +200,8 @@ public partial class BoardView : Node2D
 						TextureFilter = TextureFilterEnum.LinearWithMipmaps,
 						Centered = false,
 						Position = new Vector2(
-							x * TileDisplaySize.X,
-							y * TileDisplaySize.Y
+							(x + 0.5f) * TileDisplaySize.X,
+							(y + 0.5f) * TileDisplaySize.Y
 						),
 					};
 					sprite.SetScaledTextureRegion(selectedTileSet.Texture, rect.Value, TileDisplaySize.ToVector2());
@@ -235,7 +235,6 @@ public partial class BoardView : Node2D
 			var constructionView = GD.Load<PackedScene>("res://ConstructionVisuals/ConstructionView.tscn").Instantiate<ConstructionView>();
 			_constructionContainer.AddChild(constructionView);
 			constructionView.Initialize(_gameContext, _board, constructionInfo.Construction, _resourceContainer, _peopleViews);
-			// TODO: I think this positions for the construction is wrong (needs - tileSize/2), see physics shapes because there the -0.5 seems wrong
 			constructionView.Position = new Vector2( 
 				position.X * TileDisplaySize.X,
 				position.Y * TileDisplaySize.Y

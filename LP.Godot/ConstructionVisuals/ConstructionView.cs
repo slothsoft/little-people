@@ -4,6 +4,7 @@ using LP.GodotGame.BoardVisuals;
 using LP.GodotGame.Common;
 using LP.GodotGame.Common.Physics;
 using LP.GodotGame.ResourceVisuals;
+using LP.GodotGame.Utils;
 
 namespace LP.GodotGame.ConstructionVisuals;
 
@@ -61,7 +62,8 @@ public partial class ConstructionView : StaticBody2D
 							_peopleViews.Remove(peop.Id);
 							GD.Print($"Removed people view {peop.Id}");
 						};
-						peopView.Position = Position;
+						// move from top left to center of the construction
+						peopView.Position = Position + (BoardView.TileDisplaySize / 2).ToVector2();
 						_peopleViews.Add(peop.Id, peopView);
 					}
 				}
@@ -80,7 +82,8 @@ public partial class ConstructionView : StaticBody2D
 					{
 						GD.Print($"Removed resource view {resource.Id}");
 					};
-					resourceView.Position = Position;
+					// move from top left to center of the construction
+					resourceView.Position = Position + (BoardView.TileDisplaySize / 2).ToVector2();
 				}
 				_construction.Inventory.Clear();
 			}

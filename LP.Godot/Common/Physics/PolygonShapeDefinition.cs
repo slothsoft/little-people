@@ -20,7 +20,6 @@ public class PolygonShapeDefinition(params Vector2[] points): IShapeDefinition
         var center = (min + max) / 2;
         return new CollisionShape2D
         {
-            //Position = new Vector2(center.X - 0.5f, center.Y - 0.5f),
             Shape = new ConvexPolygonShape2D
             {
                 Points = points.Select(p => p - center).ToArray()
