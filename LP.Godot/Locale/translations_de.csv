@@ -1,4 +1,12 @@
-﻿keys,de
+keys,de
+
+# Errors
+# ------
+ERROR_InvalidReason_Unknown,Unbekannt
+ERROR_InvalidReason_ConstructionInWay,Konstruktion ist im Weg
+ERROR_InvalidReason_WrongBiome,Kann nicht in dieses Biom gebaut werden
+ERROR_InvalidReason_Unplaceable,Konstruktion kann nicht mehr platziert werden
+ERROR_InvalidReason_MissingResources,Nicht genug Ressourcen
 
 # Constructions
 # -------------

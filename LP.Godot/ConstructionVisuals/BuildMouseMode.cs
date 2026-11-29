@@ -1,9 +1,9 @@
 using Godot;
 using LP.GameModes;
-using LP.GodotGame.Audio;
 using LP.GodotGame.BoardVisuals;
 using LP.GodotGame.Common.Hud;
-using LP.GodotGame.GameVisuals;
+using LP.GodotGame.Utils;
+using ActionController = LP.GodotGame.GameVisuals.ActionController;
 
 namespace LP.GodotGame.ConstructionVisuals;
 
@@ -58,12 +58,11 @@ public class BuildMouseMode(
 			{
 				if (_lastConstructionPlacement is null || !_lastConstructionPlacement.Valid)
 				{
-					game.GameContext.GetService<AudioController>().PlaySfx(AudioController.SfxError);
-					GD.Print($"Could not place because {_lastConstructionPlacement?.InvalidBecause}");
+					game.GameContext.GetService<ActionController>().ShowError(_lastConstructionPlacement!.InvalidBecause);
 				}
 				else
 				{
-					game.GameContext.GetService<AudioController>().PlaySfx(AudioController.SfxClick);
+					game.GameContext.GetService<AudioController>().PlaySfx(AudioFiles.SfxClick);
 					game.PlaceAt(_lastConstructionPlacement.Position, descriptor);
 				}
 			}
