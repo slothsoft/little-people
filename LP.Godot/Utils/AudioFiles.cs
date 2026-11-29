@@ -1,0 +1,10 @@
+﻿namespace LP.GodotGame.Utils;
+
+public static class AudioFiles
+{
+    public const string SfxClick = "res://Assets/SoundEffects/click.mp3";
+    public const string SfxBack = "res://Assets/SoundEffects/back.mp3";
+    public const string SfxError = "res://Assets/SoundEffects/error.mp3";
+    
+    
+}

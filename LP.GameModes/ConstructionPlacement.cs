@@ -7,5 +7,7 @@ public record ConstructionPlacement(IPosition Position, bool Valid = true, Const
         Unknown,
         ConstructionInWay,
         WrongBiome,
+        Unplaceable,
+        MissingResources,
     }
 }

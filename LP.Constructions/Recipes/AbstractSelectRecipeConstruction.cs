@@ -30,7 +30,7 @@ public abstract class AbstractSelectRecipeConstruction : AbstractConstruction {
             // calculate based on the input resources, how many of the resources can be created
             var resourcesCount = timeForCreationOfXResources;
             foreach (var inputResource in recipe.InputResources) {
-                resourcesCount = Math.Min(resourcesCount, Inventory.ElementCount(inputResource.Key) / inputResource.Value);
+                resourcesCount = Math.Min(resourcesCount, Inventory.CountElements(inputResource.Key) / inputResource.Value);
             }
 
             if (resourcesCount <= 0) {

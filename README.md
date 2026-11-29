@@ -24,6 +24,11 @@
     - [Denny's](https://purrfect-bucket-080.notion.site/Game-Design-Document-f5dc38b6f2dd420299a85eea8540d3b2)
     - [Basic Template](https://drive.google.com/file/d/1-yiF2Pq-OgJaTXsMAQbIckoDzGINz26O/view)
     - [Reddit Thread](https://www.reddit.com/r/gamedesign/comments/7ze7xq/finished_game_design_document_examples/)
+- **Documentation**
+  - [Z Indexes](./Manual/LittlePeopleZ.md)
+- **Licenses**
+  - [Fonts](./LP.Godot/Assets/Fonts/Licenses.md)
+  - [Sound Effects](./LP.Godot/Assets/SoundEffects/Licenses.md)
 
 ### How Tos
 - [How to Create Biome](../Manual/CreateBiome.md)

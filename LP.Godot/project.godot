@@ -30,6 +30,10 @@ texture={
 &"mipmaps/generate": true
 }
 
+[internationalization]
+
+locale/translations=PackedStringArray("res://Locale/translations.en.translation", "res://Locale/translations_de.de.translation")
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

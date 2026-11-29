@@ -5,14 +5,8 @@ namespace LP.GodotGame.Common.Hud;
 public partial class MouseModeController : Node
 {
 	private IMouseMode _activeMode = IMouseMode.Empty;
-	private IGameContext _gameContext = null!;
 	
-	public event Action<MouseModeController> OnSwitchToEmpty;
-	
-	public void Initialize(IGameContext gameContext)
-	{
-		_gameContext = gameContext;
-	}
+	public event Action<MouseModeController>? OnSwitchToEmpty;
 	
 	public void SwitchMode(IMouseMode newMode)
 	{

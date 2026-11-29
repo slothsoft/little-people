@@ -6,7 +6,10 @@ public class ClassicConstructionsComponent : IGameComponent {
     public ICollection<string> DependsOnExtensions { get; } = Array.Empty<string>();
 
     public void RegisterConstructions(IConstructionRegistry constructionRegistry) {
-        constructionRegistry.RegisterDefault<GeneralSlide>();
+        constructionRegistry.Register(ConstructionDescriptor.OfType<GeneralSlide>(new Dictionary<string, int>
+        {
+            { ResourceIds.IdLog, 1 },
+        }));
     }
 
     public void RegisterServices(IServiceManager serviceManager) {

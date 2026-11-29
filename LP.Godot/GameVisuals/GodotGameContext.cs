@@ -9,6 +9,6 @@ public class GodotGameContext : GameContext
 
     public void RegisterSingleton<TType>(TType singleton)
     {
-        _services.Register(new ServiceDescriptor(singleton!.GetType().FullName!, () => singleton));
+        _services.Register(ServiceDescriptor.ForSingleton(singleton));
     }
 }

@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://buw5pf8oxfvrv" path="res://Assets/Tilesets/old/second-biom-DG5.png" id="6_po4w7"]
 [ext_resource type="Script" uid="uid://dv2aglfae5nll" path="res://BoardVisuals/CameraController.cs" id="7_2g2wo"]
 [ext_resource type="PackedScene" uid="uid://852t3ggq5uev" path="res://ConstructionVisuals/ConstructionVisualView.tscn" id="8_0j3u2"]
+[ext_resource type="Script" uid="uid://dpgdb652kiutv" path="res://BoardVisuals/DebugGridView.cs" id="9_vhaha"]
+[ext_resource type="FontFile" uid="uid://3q3h880krmnh" path="res://Assets/Fonts/Tiny5-Regular.ttf" id="10_yror8"]
 
 [sub_resource type="Resource" id="Resource_8n7sp"]
 script = ExtResource("3_2g2wo")
@@ -42,4 +44,10 @@ script = ExtResource("7_2g2wo")
 
 [node name="ConstructionPreview" parent="." unique_id=1085287712 instance=ExtResource("8_0j3u2")]
 visible = false
-z_index = 100
+z_index = 4000
+
+[node name="DebugGridView" type="Node2D" parent="." unique_id=863085513]
+visible = false
+z_index = 3500
+script = ExtResource("9_vhaha")
+DebugFont = ExtResource("10_yror8")

@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://b6oh054p2jsim"]
+
+[ext_resource type="Script" uid="uid://chuiwskayq1ka" path="res://Common/Hud/DevConsole/DevConsoleView.cs" id="1_06h6a"]
+[ext_resource type="FontFile" uid="uid://bm5yyrt5ff4e4" path="res://Assets/Fonts/JetBrainsMono-Bold.ttf" id="2_7pwqc"]
+
+[node name="DevConsoleView" type="PanelContainer" unique_id=1571574340]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_06h6a")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1689979139]
+layout_mode = 2
+
+[node name="Output" type="RichTextLabel" parent="VBoxContainer" unique_id=210990546]
+layout_mode = 2
+size_flags_vertical = 3
+focus_mode = 0
+theme_override_fonts/normal_font = ExtResource("2_7pwqc")
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+selection_enabled = true
+deselect_on_focus_loss_enabled = false
+
+[node name="Input" type="LineEdit" parent="VBoxContainer" unique_id=730436129]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_7pwqc")
+theme_override_font_sizes/font_size = 12
+placeholder_text = "<enter command>"
+keep_editing_on_text_submit = true

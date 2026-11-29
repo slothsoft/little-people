@@ -1,8 +1,10 @@
 using Godot;
 using Godot.Collections;
 using LP.GameModes;
+using LP.GodotGame.Common.Hud.DevConsole;
 using LP.GodotGame.ConstructionVisuals;
 using LP.GodotGame.Utils;
+using LP.Ui.DevConsole;
 using LP.Ui.Tilemaps;
 using LP.Utils;
 
@@ -28,6 +30,7 @@ public partial class BoardView : Node2D
 	private IBoard? _board;
 	private DualGridTilemap? _tilemap;
 	private CameraController? _camera;
+	private DebugGridView _debugGrid = null!;
 	private Node2D _tileContainer = null!;
 	private Node2D _constructionContainer = null!;
 	private Node2D _resourceContainer = null!;
@@ -54,7 +57,8 @@ public partial class BoardView : Node2D
 	{
 		_camera = GetNode<CameraController>("Camera2D");
 		ConstructionPreview = GetNode<ConstructionVisualView>("ConstructionPreview");
-			
+		_debugGrid = GetNode<DebugGridView>("DebugGridView");
+		
 		_tileContainer = new Node2D
 		{
 			Name = "VisibleTiles",
@@ -64,14 +68,14 @@ public partial class BoardView : Node2D
 		_constructionContainer = new Node2D
 		{
 			Name = "VisibleConstructions",
-			ZIndex = 10,
+			ZIndex = 100,
 		};
 		AddChild(_constructionContainer);
 		
 		_resourceContainer = new Node2D
 		{
 			Name = "VisibleResources",
-			ZIndex = 20,
+			ZIndex = 200,
 		};
 		AddChild(_resourceContainer);
 	}
@@ -86,6 +90,10 @@ public partial class BoardView : Node2D
 		{
 			ReturnNullForEmpty = true,
 		};
+		
+		// prepare debug grid command
+		_debugGrid.Initialize(board);
+		_gameContext.GetService<CommandManager>().Register(new Node2DVisibilityCommand("debuggrid", "debug grid", _debugGrid));
 
 		UpdateCameraLimits();
 		UpdateVisibleTiles();
@@ -192,8 +200,8 @@ public partial class BoardView : Node2D
 						TextureFilter = TextureFilterEnum.LinearWithMipmaps,
 						Centered = false,
 						Position = new Vector2(
-							x * TileDisplaySize.X,
-							y * TileDisplaySize.Y
+							(x + 0.5f) * TileDisplaySize.X,
+							(y + 0.5f) * TileDisplaySize.Y
 						),
 					};
 					sprite.SetScaledTextureRegion(selectedTileSet.Texture, rect.Value, TileDisplaySize.ToVector2());
@@ -227,7 +235,6 @@ public partial class BoardView : Node2D
 			var constructionView = GD.Load<PackedScene>("res://ConstructionVisuals/ConstructionView.tscn").Instantiate<ConstructionView>();
 			_constructionContainer.AddChild(constructionView);
 			constructionView.Initialize(_gameContext, _board, constructionInfo.Construction, _resourceContainer, _peopleViews);
-			// TODO: I think this positions for the construction is wrong (needs - tileSize/2), see physics shapes because there the -0.5 seems wrong
 			constructionView.Position = new Vector2( 
 				position.X * TileDisplaySize.X,
 				position.Y * TileDisplaySize.Y

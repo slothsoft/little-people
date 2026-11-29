@@ -4,8 +4,11 @@
 [ext_resource type="PackedScene" uid="uid://ch7bag1o4qgqa" path="res://BoardVisuals/BoardView.tscn" id="2_owema"]
 [ext_resource type="PackedScene" uid="uid://ca4bkjfff5ldb" path="res://ConstructionVisuals/BuildMenuView.tscn" id="3_pkp7a"]
 [ext_resource type="PackedScene" uid="uid://6fh7650aerb5" path="res://ResourceVisuals/InventoryView.tscn" id="4_ik15l"]
-[ext_resource type="PackedScene" uid="uid://bk45yxl4v6cov" path="res://Audio/AudioController.tscn" id="5_pkp7a"]
-[ext_resource type="Script" uid="uid://os6t0nys1cjx" path="res://Common/Hud/MouseModeController.cs" id="6_ik15l"]
+[ext_resource type="PackedScene" uid="uid://d0fbil4o8ult1" path="res://GameVisuals/ActionController.tscn" id="7_7nmdu"]
+[ext_resource type="PackedScene" uid="uid://b6oh054p2jsim" path="res://Common/Hud/DevConsole/DevConsoleView.tscn" id="7_nsgqq"]
+[ext_resource type="Theme" uid="uid://bmp52ko3a6kgd" path="res://Ui/Themes/GameTheme.tres" id="8_7nmdu"]
+[ext_resource type="AudioStream" uid="uid://s6sg15cmevis" path="res://Assets/SoundEffects/back.mp3" id="8_kol7f"]
+[ext_resource type="AudioStream" uid="uid://cocusdv07pyu1" path="res://Assets/SoundEffects/error.mp3" id="9_tplpi"]
 
 [node name="GameView" type="Node2D" unique_id=1968224844]
 script = ExtResource("1_heqtg")
@@ -14,13 +17,26 @@ script = ExtResource("1_heqtg")
 
 [node name="BuildMenuView" parent="." unique_id=822383155 instance=ExtResource("3_pkp7a")]
 
+[node name="DevConsole" parent="BuildMenuView" unique_id=1571574340 instance=ExtResource("7_nsgqq")]
+z_index = 4096
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 23.0
+offset_top = 441.0
+offset_right = 648.0
+offset_bottom = 627.0
+grow_horizontal = 1
+grow_vertical = 1
+theme = ExtResource("8_7nmdu")
+
 [node name="TableView" parent="BuildMenuView" unique_id=1335047709 instance=ExtResource("4_ik15l")]
+z_index = 100
 offset_left = 971.0
 offset_top = 442.0
 offset_right = 1121.0
 offset_bottom = 642.0
 
-[node name="AudioController" parent="." unique_id=42219698 instance=ExtResource("5_pkp7a")]
-
-[node name="MouseModeController" type="Node" parent="." unique_id=1774237558]
-script = ExtResource("6_ik15l")
+[node name="ActionManager" parent="." unique_id=675581578 instance=ExtResource("7_7nmdu")]
+BackSound = ExtResource("8_kol7f")
+ErrorSound = ExtResource("9_tplpi")

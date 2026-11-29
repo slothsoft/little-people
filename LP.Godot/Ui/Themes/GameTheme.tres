@@ -1,5 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://bmp52ko3a6kgd"]
 
+[ext_resource type="StyleBox" uid="uid://dmo1i5tg0trmh" path="res://Ui/Themes/input_control.stylebox" id="1_5aidy"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aelhm"]
 content_margin_left = 4.0
 content_margin_top = 4.0
@@ -33,7 +35,14 @@ border_color = Color(0.20392157, 0.26666668, 0.22745098, 1)
 
 [resource]
 Label/colors/font_color = Color(0, 0, 0, 1)
+LineEdit/colors/caret_color = Color(0, 0, 0, 1)
+LineEdit/colors/font_color = Color(0, 0, 0, 1)
+LineEdit/colors/font_placeholder_color = Color(1, 1, 1, 1)
+LineEdit/styles/focus = ExtResource("1_5aidy")
+LineEdit/styles/normal = ExtResource("1_5aidy")
+LineEdit/styles/read_only = ExtResource("1_5aidy")
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_aelhm")
+RichTextLabel/colors/default_color = Color(0, 0, 0, 1)
 TableCellEven/base_type = &"PanelContainer"
 TableCellEven/styles/panel = SubResource("StyleBoxFlat_5sco2")
 TableCellOdd/base_type = &"PanelContainer"

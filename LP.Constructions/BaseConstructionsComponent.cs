@@ -8,14 +8,24 @@ public class BaseConstructionsComponent : IGameComponent {
     public ICollection<string> DependsOnExtensions { get; } = Array.Empty<string>();
 
     public void RegisterConstructions(IConstructionRegistry constructionRegistry) {
-        constructionRegistry.RegisterDefault<PeopleSource>();
-        constructionRegistry.RegisterDefault<WoodenSource>();
-        constructionRegistry.RegisterDefault<RockySource>();
-        constructionRegistry.RegisterDefault<ResourceSource>(new ConstructionConfig
+        constructionRegistry.Register(ConstructionDescriptor.OfType<PeopleSource>(new PeopleSourceResourceCost()));
+        constructionRegistry.Register(ConstructionDescriptor.OfType<WoodenSource>(new Dictionary<string, int>
+        {
+            { ResourceIds.IdStone, 10 },
+        }));
+        constructionRegistry.Register(ConstructionDescriptor.OfType<RockySource>(new Dictionary<string, int>
+        {
+            { ResourceIds.IdLog, 10 },
+        }));
+        constructionRegistry.Register(ConstructionDescriptor.OfType<ResourceSource>(new Dictionary<string, int>(), new ConstructionDescriptorData
         {
             ShowInMenu = false,
-        });
-        constructionRegistry.RegisterDefault<Warehouse>();
+        }));
+        constructionRegistry.Register(ConstructionDescriptor.OfType<Warehouse>(new Dictionary<string, int>
+        {
+            { ResourceIds.IdLog, 10 },
+            { ResourceIds.IdStone, 20 },
+        }));
     }
 
     public void RegisterServices(IServiceManager serviceManager) {

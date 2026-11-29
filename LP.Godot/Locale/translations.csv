@@ -1,0 +1,17 @@
+keys,en,_notes
+
+# Errors
+# ------
+ERROR_InvalidReason_Unknown,Unknown,
+ERROR_InvalidReason_ConstructionInWay,Construction is in the way,
+ERROR_InvalidReason_WrongBiome,Cannot place in this biome,
+ERROR_InvalidReason_Unplaceable,This construction cannot be placed at all,
+ERROR_InvalidReason_MissingResources,Not enough resources,
+
+# Constructions
+# -------------
+CONSTRUCTION_PeopleSource,Nest,
+CONSTRUCTION_WoodenSource,Lumberjack,
+CONSTRUCTION_RockySource,Stonemason,
+CONSTRUCTION_ResourceSource,Resource Source,
+CONSTRUCTION_Warehouse,Warehouse,

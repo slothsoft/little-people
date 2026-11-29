@@ -7,6 +7,11 @@ public record ServiceDescriptor(string Id, Func<object> Creator) : IHasId<string
         return new ServiceDescriptor(type.FullName!, () => Activator.CreateInstance(type)!);
     }
     
+    public static ServiceDescriptor ForSingleton<TSingleton>(TSingleton singleton)
+    {
+        return new ServiceDescriptor(singleton!.GetType().FullName!, () => singleton);
+    }
+    
     public string Id { get; set; } = Id;
     public Func<object> Creator { get; set; } = Creator;
     

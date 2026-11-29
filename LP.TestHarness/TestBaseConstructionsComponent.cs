@@ -6,7 +6,7 @@ public class TestBaseConstructionsComponent : IGameComponent {
     public ICollection<string> DependsOnExtensions { get; } = Array.Empty<string>();
 
     public void RegisterConstructions(IConstructionRegistry constructionRegistry) {
-        constructionRegistry.RegisterDefault<TestConstruction>();
+        constructionRegistry.Register(ConstructionDescriptor.OfType<TestConstruction>(new Dictionary<string, int>()));
     }
 
     public void RegisterServices(IServiceManager serviceManager) {

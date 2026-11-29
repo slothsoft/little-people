@@ -1,9 +1,8 @@
 using Godot;
 using LP.GameModes;
-using LP.GodotGame.Audio;
-using LP.GodotGame.GameVisuals;
+using LP.GodotGame.Common.Hud;
+using LP.GodotGame.Utils;
 using LP.Utils;
-using MouseModeController = LP.GodotGame.Common.Hud.MouseModeController;
 
 namespace LP.GodotGame.ConstructionVisuals;
 
@@ -27,7 +26,7 @@ public partial class BuildMenuView : CanvasLayer
 			
 		foreach (var constructionDescriptor in gameContext.Constructions.FindAll())
 		{
-			if (!constructionDescriptor.Config.ShowInMenu)
+			if (!constructionDescriptor.ShowInMenu)
 			{
 				continue;
 			}
@@ -44,7 +43,7 @@ public partial class BuildMenuView : CanvasLayer
 			menuItem.Initialize(gameContext, constructionDescriptor, visual);
 			menuItem.Pressed += () =>
 			{
-				gameContext.GetService<AudioController>().PlaySfx(AudioController.SfxClick);
+				gameContext.GetService<AudioController>().PlaySfx(AudioFiles.SfxClick);
 				var buildMode = new BuildMouseMode(game, constructionPreview, constructionDescriptor, visual);
 				gameContext.GetService<MouseModeController>().SwitchMode(buildMode);
 			};
