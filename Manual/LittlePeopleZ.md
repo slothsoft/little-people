@@ -7,6 +7,7 @@
 | 0    | tiles                                                                                       |
 | 100  | constructions                                                                               |
 | 200  | resources and peops                                                                         |
+| 3500 | debug grid view                                                                             |
 | 4000 | construction preview (the red or green construction on your mouse before placing something) |
 
 

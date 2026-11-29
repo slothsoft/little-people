@@ -1,8 +1,10 @@
 using Godot;
 using Godot.Collections;
 using LP.GameModes;
+using LP.GodotGame.Common.Hud.DevConsole;
 using LP.GodotGame.ConstructionVisuals;
 using LP.GodotGame.Utils;
+using LP.Ui.DevConsole;
 using LP.Ui.Tilemaps;
 using LP.Utils;
 
@@ -28,6 +30,7 @@ public partial class BoardView : Node2D
 	private IBoard? _board;
 	private DualGridTilemap? _tilemap;
 	private CameraController? _camera;
+	private DebugGridView _debugGrid = null!;
 	private Node2D _tileContainer = null!;
 	private Node2D _constructionContainer = null!;
 	private Node2D _resourceContainer = null!;
@@ -54,7 +57,8 @@ public partial class BoardView : Node2D
 	{
 		_camera = GetNode<CameraController>("Camera2D");
 		ConstructionPreview = GetNode<ConstructionVisualView>("ConstructionPreview");
-			
+		_debugGrid = GetNode<DebugGridView>("DebugGridView");
+		
 		_tileContainer = new Node2D
 		{
 			Name = "VisibleTiles",
@@ -86,6 +90,10 @@ public partial class BoardView : Node2D
 		{
 			ReturnNullForEmpty = true,
 		};
+		
+		// prepare debug grid command
+		_debugGrid.Initialize(board);
+		_gameContext.GetService<CommandManager>().Register(new Node2DVisibilityCommand("debuggrid", "debug grid", _debugGrid));
 
 		UpdateCameraLimits();
 		UpdateVisibleTiles();

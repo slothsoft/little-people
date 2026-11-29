@@ -12,6 +12,8 @@ public partial class GameView : Node2D
 	private ConstructionVisuals.BuildMenuView _buildMenuView = null!;
 	private IGame _game = null!;
 	private InventoryView _inventory = null!;
+	private DevConsoleView _devConsole = null!;
+	private Audio.AudioController _audioController = null!;
 
 	private MouseModeController _mouseModeController = null!;
 	
@@ -21,6 +23,8 @@ public partial class GameView : Node2D
 		_boardView = GetNode<BoardView>("BoardView");
 		_buildMenuView = GetNode<ConstructionVisuals.BuildMenuView>("BuildMenuView");
 		_inventory = GetNode<InventoryView>("BuildMenuView/TableView");
+		_devConsole = GetNode<DevConsoleView>("BuildMenuView/DevConsole");
+		_audioController = GetNode<Audio.AudioController>("AudioController");
 		
 		_mouseModeController = GetNode<MouseModeController>("MouseModeController");
 		_mouseModeController.OnSwitchToEmpty += _ => _game.GameContext.Services.GetSingleton<Audio.AudioController>().PlaySfx(Audio.AudioController.SfxBack);
@@ -30,7 +34,8 @@ public partial class GameView : Node2D
 	{
 		var result = new GodotGameContext(gameExtensions.Concat([new BaseConstructionsComponent(), new GodotComponent()]).ToArray());
 		result.RegisterSingleton(_mouseModeController);
-		result.RegisterSingleton(GetNode<Audio.AudioController>("AudioController"));
+		result.RegisterSingleton(_audioController);
+		result.RegisterSingleton(_devConsole.CommandManager);
 		return result;
 	}
 	
