@@ -11,14 +11,15 @@ public partial class AudioController : Node
 		_sfxPlayer = GetNode<AudioStreamPlayer2D>("SfxPlayer");
 	}
 
-	public void PlaySfx(string sfx)
+	public void PlaySfx(string sfx, float pitchScale = 1.0f)
 	{
-		PlaySfx(GD.Load<AudioStream>(sfx));
+		PlaySfx(GD.Load<AudioStream>(sfx), pitchScale);
 	}
 	
-	public void PlaySfx(AudioStream sfx)
+	public void PlaySfx(AudioStream sfx, float pitchScale = 1.0f)
 	{
 		_sfxPlayer.Stream = sfx;
+		_sfxPlayer.PitchScale = pitchScale;
 		_sfxPlayer.Play();
 	}
 }

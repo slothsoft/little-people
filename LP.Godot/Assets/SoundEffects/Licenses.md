@@ -1,4 +1,4 @@
-﻿# Sound Effect Licenses
+# Sound Effect Licenses
 
 - [Pixabay Content License](https://pixabay.com/service/license-summary/)
 
@@ -7,6 +7,8 @@
 | back.mp3  | [pixabay](https://pixabay.com/sound-effects/film-special-effects-ui-click-43196/) | Pixabay Content License  | 2026-11-22 |
 | click.mp3 | [pixabay](https://pixabay.com/sound-effects/film-special-effects-click-345983/) | Pixabay Content License  | 2026-11-22 |
 | error.mp3 | [pixabay](https://pixabay.com/sound-effects/film-special-effects-ui-error-pop-515668/) | Pixabay Content License  | 2026-11-22 |
+| slurp.mp3 | [pixabay](https://pixabay.com/sound-effects/film-special-effects-cartoon-slurp-37066/) | Pixabay Content License  | 2026-11-30 |
+
 
 
 

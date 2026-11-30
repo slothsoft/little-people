@@ -10,6 +10,7 @@ namespace LP.GodotGame.ResourceVisuals;
 public partial class ResourceView : FallableView
 {
 	private Sprite2D _sprite = null!;
+	public IResource? Resource { get; private set; }
 	
 	public override void _Ready()
 	{
@@ -19,6 +20,7 @@ public partial class ResourceView : FallableView
 	
 	public void Initialize(IGameContext gameContext, IResource resource)
 	{
+		Resource = resource;
 		var visual = gameContext.GetService<ResourceVisualManager>().FindOrDefault(resource.Id);
 		var displaySize = BoardView.ResourceDisplaySize.ToVector2();
 		_sprite.SetScaledTextureRegion(visual.Texture, new Rectangle(0, 0, 128, 128), displaySize);

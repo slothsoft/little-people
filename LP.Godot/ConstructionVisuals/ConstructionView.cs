@@ -1,7 +1,9 @@
+using System.Drawing;
 using Godot;
 using LP.GameModes;
 using LP.GodotGame.BoardVisuals;
 using LP.GodotGame.Common;
+using LP.GodotGame.Common.Hud;
 using LP.GodotGame.Common.Physics;
 using LP.GodotGame.ResourceVisuals;
 using LP.GodotGame.Utils;
@@ -46,23 +48,45 @@ public partial class ConstructionView : StaticBody2D
 			AcceptPeop(peopView);
 		}
 		
-		if (body is ResourceView resourceView && _construction.ConsumesInventory.Length > 0)
+		if (body is ResourceView resourceView && _construction.ConsumesInventory.Contains(resourceView.Resource?.Id))
 		{
-			// the construction might need this resource
-			AcceptResourceIfPossible(resourceView);
+			// the construction needs this resource
+			AcceptResource(resourceView);
 		}
 	}
 
 	private void AcceptPeop(PeopView peopView)
 	{
 		if (_construction is null) throw new ArgumentException("Construction cannot be null here!");
-		_construction.People.Add(peopView.Peop);
-		peopView.Destroy();
+		if (peopView.Peop is not null)
+		{
+			_construction.People.Add(peopView.Peop);
+		}
+		DestroyAcceptedNode(peopView);
 	}
-	
-	private void AcceptResourceIfPossible(ResourceView resourceView)
+
+	private void DestroyAcceptedNode(FallableView node)
 	{
-		GD.Print("AcceptResourceIfPossible()");
+		var center = GlobalPosition + BoardView.TileDisplaySize.ToVector2() / 2;
+
+		var tween = CreateTween();
+		tween.SetParallel(true);
+
+		tween.TweenProperty(node, "global_position", center, 0.5);
+		tween.TweenProperty(node, "scale", Vector2.Zero, 0.5);
+
+		_gameContext?.GetService<AudioController>().PlaySfx(AudioFiles.SfxSlurp, 2.0f);
+		tween.Chain().TweenCallback(Callable.From(node.Destroy));;
+	}
+
+	private void AcceptResource(ResourceView resourceView)
+	{
+		if (_construction is null) throw new ArgumentException("Construction cannot be null here!");
+		if (resourceView.Resource is not null)
+		{
+			_construction.Inventory.Add(resourceView.Resource);
+		}
+		DestroyAcceptedNode(resourceView);
 	}
 
 	public void Initialize(IGameContext gameContext, IBoard board, IConstruction construction, Node resourceContainer,
