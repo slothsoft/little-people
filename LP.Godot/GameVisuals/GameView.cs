@@ -10,7 +10,7 @@ public partial class GameView : Node2D
 	// set in _Ready()
 	private BoardView _boardView = null!;
 	private ConstructionVisuals.BuildMenuView _buildMenuView = null!;
-	private InventoryView _inventory = null!;
+	private ResourceVisuals.InventoryView _inventory = null!;
 	private DevConsoleView _devConsole = null!;
 	private ActionController _actionController = null!;
 	
@@ -21,7 +21,7 @@ public partial class GameView : Node2D
 	{
 		_boardView = GetNode<BoardView>("BoardView");
 		_buildMenuView = GetNode<ConstructionVisuals.BuildMenuView>("BuildMenuView");
-		_inventory = GetNode<InventoryView>("BuildMenuView/TableView");
+		_inventory = GetNode<ResourceVisuals.InventoryView>("BuildMenuView/TableView");
 		_devConsole = GetNode<DevConsoleView>("BuildMenuView/DevConsole");
 		_actionController = GetNode<ActionController>("ActionManager");
 	}

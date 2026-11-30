@@ -1,8 +1,7 @@
 using Godot;
-using LP;
 using LP.GodotGame.Common.Hud.Table;
-using LP.GodotGame.ResourceVisuals;
-using Resource = LP.Resource;
+
+namespace LP.GodotGame.ResourceVisuals;
 
 public partial class InventoryView : TableView
 {

@@ -1,12 +1,13 @@
 using Godot;
-using LP.GodotGame.Common.Hud.Table;
+
+namespace LP.GodotGame.Common.Hud.Table;
 
 public partial class TableView : Control
 {
 	private HBoxContainer _headers = null!;
 	private GridContainer _cells = null!;
 	
-	private ITableModel _model;
+	private ITableModel? _model;
 	
 	public override void _Ready()
 	{
@@ -14,10 +15,10 @@ public partial class TableView : Control
 		_cells = GetNode<GridContainer>("TwoRows/Data/Cells");
 	}
 
-	public void Initialize(ITableModel model)
+	protected void Initialize(ITableModel model)
 	{
 		_model = model;
-		_model.OnChange += (s, e) => RecreateTableNodes();
+		_model.OnChange += (_, _) => RecreateTableNodes();
 		CreateTableNodes();
 	}
 
@@ -44,6 +45,8 @@ public partial class TableView : Control
 	
 	private void CreateTableNodes()
 	{
+		if (_model is null) return;
+		
 		for (var c = 0; c < _model.ColumnCount; c++)
 		{
 			_headers.AddChild(_model.CreateHeaderNode(c));
