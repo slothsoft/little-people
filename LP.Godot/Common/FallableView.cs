@@ -7,8 +7,8 @@ namespace LP.GodotGame.Common;
 /// </summary>
 public partial class FallableView : RigidBody2D
 {    
-	public event Action<FallableView, double> OnProcess;
-	public event Action<FallableView> OnDestroy;
+	public event Action<FallableView, double>? OnProcess;
+	public event Action<FallableView>? OnDestroy;
 	
 	public override void _Process(double delta)
 	{

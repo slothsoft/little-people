@@ -7,6 +7,12 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <PropertyGroup>
+    <!-- We do not want to see this warning for this simple tools project:
+         > Package 'SixLabors.ImageSharp' 2.1.13 has a known high severity vulnerability -->
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+
   <ItemGroup>
     <PackageReference Include="SixLabors.ImageSharp" Version="2.1.13" />
   </ItemGroup>

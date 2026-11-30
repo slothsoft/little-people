@@ -1,6 +1,6 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
-
+﻿<Project>
     <PropertyGroup>
+        <Version>0.6.0</Version>
         <ImplicitUsings>enable</ImplicitUsings>
         <TargetFramework>net10.0</TargetFramework>
         <LangVersion>latest</LangVersion>

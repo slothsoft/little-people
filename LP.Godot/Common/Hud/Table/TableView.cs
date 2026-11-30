@@ -3,8 +3,8 @@ using LP.GodotGame.Common.Hud.Table;
 
 public partial class TableView : Control
 {
-	private HBoxContainer _headers;
-	private GridContainer _cells;
+	private HBoxContainer _headers = null!;
+	private GridContainer _cells = null!;
 	
 	public override void _Ready()
 	{
