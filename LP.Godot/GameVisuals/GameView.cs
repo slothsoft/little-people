@@ -2,22 +2,21 @@ using Godot;
 using LP.Constructions;
 using LP.GameModes;
 using LP.GodotGame.BoardVisuals;
-using LP.GodotGame.Common;
-using LP.GodotGame.Common.Hud;
-using LP.GodotGame.Utils;
 
 namespace LP.GodotGame.GameVisuals;
 
 public partial class GameView : Node2D
 {
+	// set in _Ready()
 	private BoardView _boardView = null!;
 	private ConstructionVisuals.BuildMenuView _buildMenuView = null!;
-	private IGame _game = null!;
 	private InventoryView _inventory = null!;
 	private DevConsoleView _devConsole = null!;
 	private ActionController _actionController = null!;
 	
-	// Called when the node enters the scene tree for the first time.
+	// set in Initialize()
+	private IGame? _game;
+	
 	public override void _Ready()
 	{
 		_boardView = GetNode<BoardView>("BoardView");
@@ -45,9 +44,19 @@ public partial class GameView : Node2D
 		_inventory.Initialize(game.GameContext, game.Player.Inventory);
 	}
 
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
-		_game.Update((float)delta);
+		_game?.Update((float)delta);
+	}
+
+	public override void _UnhandledInput(InputEvent @event)
+	{
+		if (@event is InputEventKey keyEvent && keyEvent.Pressed && !keyEvent.Echo)
+		{
+			if (keyEvent.PhysicalKeycode == Key.Quoteleft)
+			{
+				_devConsole.Visible =  !_devConsole.Visible;
+			}
+		}
 	}
 }

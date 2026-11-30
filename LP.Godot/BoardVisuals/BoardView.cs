@@ -23,35 +23,37 @@ public partial class BoardView : Node2D
 	private static readonly TilePosition RenderDistanceInTiles = new(3, 3);
 
 	[Export] 
-	public Array<BiomeTileSet> BiomeTileSets { get; set; } = null!;
+	public Array<BiomeTileSet>? BiomeTileSets { get; set; }
 
-	private ILogger _logger = null!;
-	private IGameContext _gameContext = null!;
-	private IBoard? _board;
-	private DualGridTilemap? _tilemap;
-	private CameraController? _camera;
+	// set in _Ready()
+	private CameraController _camera = null!;
+	public ConstructionVisualView ConstructionPreview { get; private set; } = null!;
 	private DebugGridView _debugGrid = null!;
 	private Node2D _tileContainer = null!;
 	private Node2D _constructionContainer = null!;
 	private Node2D _resourceContainer = null!;
+	
+	// set in Initialize()
+	private ILogger? _logger;
+	private IGameContext? _gameContext;
+	private IBoard? _board;
+	private DualGridTilemap? _tilemap;
 
 	private TilePosition _lastMinTilePosition = new(int.MinValue, int.MinValue);
 	private TilePosition _lastMaxTilePosition = new(int.MinValue, int.MinValue);
+	private readonly IDictionary<string, PeopView> _peopleViews = new System.Collections.Generic.Dictionary<string, PeopView>();
 	
 	private IDictionary<string, BiomeTileSet[]> BiomeToTileSets
 	{
 		get
 		{
+			if (BiomeTileSets == null) throw new ArgumentException("BiomeTileSets was not initialized!");
 			field ??= BiomeTileSets
 				.GroupBy(t => t.BiomeId, t => t)
 				.ToDictionary(g => g.Key, g => g.ToArray());
 			return field!;
 		}
 	}
-
-	public ConstructionVisualView ConstructionPreview { get; private set; } = null!;
-	
-	private IDictionary<string, PeopView> _peopleViews = new System.Collections.Generic.Dictionary<string, PeopView>();
 
 	public override void _Ready()
 	{
@@ -101,16 +103,16 @@ public partial class BoardView : Node2D
 
 	private void UpdateCameraLimits()
 	{
-		if (_board is null || _camera is null)
+		if (_board is null)
 		{
-			_logger.Error("UpdateCameraLimits() was called even though camera was null!");
+			_logger.SafeError("UpdateCameraLimits() was called even though board was null!");
 			return;
 		}
 		
 		var min = _board.CalculateMinPosition();
 		var max = _board.CalculateMaxPosition();
 		
-		_camera!.LimitLeft = (min.X - CameraBorderInTiles.X) * TileDisplaySize.X;
+		_camera.LimitLeft = (min.X - CameraBorderInTiles.X) * TileDisplaySize.X;
 		_camera.LimitTop = (min.Y - CameraBorderInTiles.Y) * TileDisplaySize.Y;
 		_camera.LimitRight = (max.X + CameraBorderInTiles.X) * TileDisplaySize.X;
 		_camera.LimitBottom = (max.Y + CameraBorderInTiles.Y) * TileDisplaySize.Y;
@@ -118,9 +120,9 @@ public partial class BoardView : Node2D
 
 	private void UpdateVisibleTiles(bool force = false)
 	{
-		if (_board is null || _tilemap is null || _camera is null || _tileContainer is null)
+		if (_board is null || _tilemap is null)
 		{
-			_logger.Error("UpdateCameraLimits() was called even though camera was null!");
+			_logger.SafeError("UpdateVisibleTiles() was called even though board was null!");
 			return;
 		}
 		
@@ -229,6 +231,12 @@ public partial class BoardView : Node2D
 	
 	private void CreateConstructionsForViewPort(TilePosition minConstruction, TilePosition maxConstruction)
 	{
+		if (_gameContext is null)
+		{
+			_logger.SafeError("CreateConstructionsForViewPort() was called even though game context was null!");
+			return;
+		}
+		
 		foreach (var constructionInfo in _board!.FindConstructionInfos(minConstruction, maxConstruction - minConstruction))
 		{
 			var position = constructionInfo.Position.ToWorldPosition();
