@@ -13,7 +13,7 @@ public class StadiumShapeDefinition(Vector2 position, Vector2 size): IShapeDefin
         
     }
 
-    public CollisionShape2D CreateCollisionShape()
+    public CollisionShape2D CreateCollisionShape(float margin)
     {
         var center = position + size / 2; 
         return new CollisionShape2D
@@ -22,8 +22,8 @@ public class StadiumShapeDefinition(Vector2 position, Vector2 size): IShapeDefin
             Rotation = Mathf.Pi / 2,
             Shape = new CapsuleShape2D
             {
-                Height = size.X,
-                Radius = size.Y / 2,
+                Height = (1 + margin) * size.X,
+                Radius = (1 + margin) * size.Y / 2,
             },
         };
     }

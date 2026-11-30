@@ -7,14 +7,14 @@ namespace LP.GodotGame.Common.Physics;
 /// </summary>
 public class CircleShapeDefinition(Vector2 topLeft, float radius) : IShapeDefinition
 {
-    public CollisionShape2D CreateCollisionShape()
+    public CollisionShape2D CreateCollisionShape(float margin)
     {
         return new CollisionShape2D
         {
-            Position = new Vector2(topLeft.X, topLeft.Y),
+            Position = topLeft * (1 - margin / 2.0f),
             Shape = new CircleShape2D
             {
-                Radius = radius
+                Radius = (1 + margin) * radius
             }
         };
     }

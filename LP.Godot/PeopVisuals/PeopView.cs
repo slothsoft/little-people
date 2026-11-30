@@ -10,6 +10,7 @@ using LP.GodotGame.Utils;
 public partial class PeopView : FallableView
 {
 	private Sprite2D _sprite = null!;
+	public IPeop Peop { get; private set; }
 
 	public override void _Ready()
 	{
@@ -19,6 +20,7 @@ public partial class PeopView : FallableView
 	
 	public void Initialize(IGameContext gameContext, IPeop peop)
 	{	
+		Peop = peop;
 		var visual = gameContext.GetService<PeopVisualManager>().FindOrDefault(peop.TypeId);
 		var displaySize = BoardView.PeopDisplaySize.ToVector2();
 		_sprite.SetScaledTextureRegion(visual.Texture, new Rectangle(0, 0, 128, 128), displaySize);

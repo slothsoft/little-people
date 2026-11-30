@@ -7,5 +7,10 @@ namespace LP.GodotGame.Common.Physics;
 /// </summary>
 public interface IShapeDefinition
 {
-    CollisionShape2D CreateCollisionShape();
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="margin">makes the shape slightly bigger or smaller, depending on if the margin is positive or negative.</param>
+    /// <returns></returns>
+    CollisionShape2D CreateCollisionShape(float margin = 0f);
 }

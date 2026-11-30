@@ -1,12 +1,12 @@
 namespace LP.Constructions.Resources;
 
 public class WoodenSource : AbstractAdjustingRecipeSource {
-    public const long TimeForBranchInMs = 1000;
-    public const long TimeForLogInMs = 1500;
+    public const long TimeForLogInMs = 3000;
+    public const long TimeForHatchetLogInMs = 2000;
 
     public WoodenSource() : base(
-        CreateRecipe(ResourceIds.IdLog, TimeForLogInMs, ResourceIds.IdHatchet),
-        CreateRecipe(ResourceIds.IdBranch, TimeForBranchInMs)
+        CreateRecipe(ResourceIds.IdLog, TimeForHatchetLogInMs, ResourceIds.IdHatchet),
+        CreateRecipe(ResourceIds.IdLog, TimeForLogInMs)
     ) {
     }
 }
