@@ -35,16 +35,8 @@ public static class StorageExtensions {
 
     extension<TElement>(IStorage<TElement> storage)
     {
-        public void AddRange(IEnumerable<TElement> elements) {
-            foreach (var element in elements) {
-                storage.Add(element);
-            }
-        }
-
         public void AddRange(params TElement[] elements) {
-            foreach (var element in elements) {
-                storage.Add(element);
-            }
+            storage.AddRange(elements.AsEnumerable());
         }
     }
 
@@ -73,16 +65,8 @@ public static class StorageExtensions {
 
     extension<TElement>(IStorage<TElement> storage)
     {
-        public void RemoveRange(IEnumerable<TElement> elements) {
-            foreach (var element in elements) {
-                storage.Remove(element);
-            }
-        }
-
         public void RemoveRange(params TElement[] elements) {
-            foreach (var element in elements) {
-                storage.Remove(element);
-            }
+            storage.RemoveRange(elements.AsEnumerable());
         }
     }
 

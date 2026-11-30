@@ -18,14 +18,7 @@ public partial class InventoryView : TableView
 		}
 		
 		
-		var tableModel = new TableModel<IResource>();
-		tableModel.AddElement(new Resource(ResourceIds.IdLog));
-		tableModel.AddElement(new Resource(ResourceIds.IdLog, 5));
-		tableModel.AddElement(new Resource(ResourceIds.IdLog, 12));
-		foreach (var resource in inventory)
-		{
-			tableModel.AddElement(resource);
-		}
+		var tableModel = new StorageTableModel<IResource>(inventory);
 
 		tableModel.AddColumn(new ColumnConfig<IResource>(string.Empty, r => GetVisual(r.Id).Texture)
 		{

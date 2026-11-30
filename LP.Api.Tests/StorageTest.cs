@@ -185,4 +185,92 @@ public abstract class AbstractStorageTest<TItem>
             Assert.That(existingItem!.Count, Is.EqualTo(3));
         });
     }
+    [Test]
+    public void Add_FiresChangedEventWithItemId()
+    {
+        var item = CreateNew();
+        StorageChangedEvent? actual = null;
+
+        _storage.OnChange += (_, args) => actual = args;
+
+        _storage.Add(item);
+
+        Assert.That(actual, Is.Not.Null);
+        Assert.That(actual!.Ids, Contains.Item(item.Id));
+    }
+
+    [Test]
+    public void Remove_FiresChangedEventWithItemId()
+    {
+        var item = CreateNew();
+        _storage.Add(item);
+
+        StorageChangedEvent? actual = null;
+        _storage.OnChange += (_, args) => actual = args;
+
+        _storage.Remove(item);
+
+        Assert.That(actual, Is.Not.Null);
+        Assert.That(actual!.Ids, Contains.Item(item.Id));
+    }
+
+    [Test]
+    public void AddRange_FiresChangedEventOnlyOnceWithAllIds()
+    {
+        var items = new[]
+        {
+            CreateNew(),
+            CreateNew(),
+            CreateNew(),
+        };
+
+        var eventCount = 0;
+        StorageChangedEvent? actual = null;
+
+        _storage.OnChange += (_, args) =>
+        {
+            eventCount++;
+            actual = args;
+        };
+
+        _storage.AddRange(items);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(eventCount, Is.EqualTo(1));
+            Assert.That(actual, Is.Not.Null);
+            Assert.That(actual!.Ids, Is.EquivalentTo(items.Select(i => i.Id)));
+        });
+    }
+
+    [Test]
+    public void RemoveRange_FiresChangedEventOnlyOnceWithAllIds()
+    {
+        var items = new[]
+        {
+            CreateNew(),
+            CreateNew(),
+            CreateNew(),
+        };
+
+        _storage.AddRange(items);
+
+        var eventCount = 0;
+        StorageChangedEvent? actual = null;
+
+        _storage.OnChange += (_, args) =>
+        {
+            eventCount++;
+            actual = args;
+        };
+
+        _storage.RemoveRange(items);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(eventCount, Is.EqualTo(1));
+            Assert.That(actual, Is.Not.Null);
+            Assert.That(actual!.Ids, Is.EquivalentTo(items.Select(i => i.Id)));
+        });
+    }
 }

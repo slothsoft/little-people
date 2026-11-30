@@ -8,6 +8,10 @@ ERROR_InvalidReason_WrongBiome,Kann nicht in dieses Biom gebaut werden
 ERROR_InvalidReason_Unplaceable,Konstruktion kann nicht mehr platziert werden
 ERROR_InvalidReason_MissingResources,Nicht genug Ressourcen
 
+# Resources
+# ---------
+RESOURCE_log,Stamm,
+
 # Constructions
 # -------------
 CONSTRUCTION_PeopleSource,Nest

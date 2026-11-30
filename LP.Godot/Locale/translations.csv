@@ -8,6 +8,10 @@ ERROR_InvalidReason_WrongBiome,Cannot place in this biome,
 ERROR_InvalidReason_Unplaceable,This construction cannot be placed at all,
 ERROR_InvalidReason_MissingResources,Not enough resources,
 
+# Resources
+# ---------
+RESOURCE_log,Log,
+
 # Constructions
 # -------------
 CONSTRUCTION_PeopleSource,Nest,
