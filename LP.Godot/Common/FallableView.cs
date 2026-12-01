@@ -20,10 +20,19 @@ public partial class FallableView : RigidBody2D
 	private Vector2 _lastMousePosition;
 	private Vector2 _dragVelocity;
 
-	
-	public sealed override void _Process(double delta)
+	public sealed override void _Ready()
 	{
 		InputEvent += OnInputEvent;
+		__Ready();
+	}
+	
+	public virtual void __Ready()
+	{
+		base._Ready();
+	}
+
+	public sealed override void _Process(double delta)
+	{
 		OnProcess?.Invoke(this, delta);
 		__Process(delta);
 	}

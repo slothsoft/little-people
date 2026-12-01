@@ -13,9 +13,8 @@ public partial class ResourceView : FallableView
 	private Sprite2D _sprite = null!;
 	public IResource? Resource { get; private set; }
 	
-	public override void _Ready()
+	public override void __Ready()
 	{
-		base._Ready();
 		_sprite = GetNode<Sprite2D>("Sprite2D");
 		InputPickable = true;
 	}

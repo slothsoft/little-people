@@ -13,7 +13,7 @@ public partial class PeopView : FallableView
 	private Sprite2D _sprite = null!;
 	public IPeop? Peop { get; private set; }
 
-	public override void _Ready()
+	public override void __Ready()
 	{
 		_sprite = GetNode<Sprite2D>("Sprite2D");
 		InputPickable = true;
