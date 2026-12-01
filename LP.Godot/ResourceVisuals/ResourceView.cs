@@ -2,6 +2,7 @@ using System.Drawing;
 using Godot;
 using LP.GodotGame.BoardVisuals;
 using LP.GodotGame.Common;
+using LP.GodotGame.Common.Hud;
 using LP.GodotGame.Common.Physics;
 using LP.GodotGame.Utils;
 
@@ -16,6 +17,7 @@ public partial class ResourceView : FallableView
 	{
 		base._Ready();
 		_sprite = GetNode<Sprite2D>("Sprite2D");
+		InputPickable = true;
 	}
 	
 	public void Initialize(IGameContext gameContext, IResource resource)
@@ -25,5 +27,8 @@ public partial class ResourceView : FallableView
 		var displaySize = BoardView.ResourceDisplaySize.ToVector2();
 		_sprite.SetScaledTextureRegion(visual.Texture, new Rectangle(0, 0, 128, 128), displaySize);
 		visual.Physics.ApplyTo(this, displaySize);
+		
+		OnStartDragging += _ => gameContext?.GetService<AudioController>().PlaySfx(AudioFiles.SfxTwe);
+		OnStopDragging += _ =>gameContext?.GetService<AudioController>().PlaySfx(AudioFiles.SfxEet);
 	}
 }

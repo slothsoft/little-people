@@ -12,20 +12,22 @@ public static class PhysicsDefinitionExtensions
     
     extension(PhysicsDefinition physicsDefinition)
     {
-        public void ApplyTo(RigidBody2D node, Vector2? targetSize = null)
+        public CollisionShape2D ApplyTo(RigidBody2D node, Vector2? targetSize = null)
         {
-            physicsDefinition.ApplyToBase(node, targetSize, ColorRigid);
+            var result = physicsDefinition.ApplyToBase(node, targetSize, ColorRigid);
             node.PhysicsMaterialOverride  = physicsDefinition.CreatePhysicsMaterial();
             node.Mass = physicsDefinition.Mass;
+            return result;
         }
 
-        public void ApplyTo(StaticBody2D node, Vector2? targetSize = null)
+        public CollisionShape2D ApplyTo(StaticBody2D node, Vector2? targetSize = null)
         {
-            physicsDefinition.ApplyToBase(node, targetSize, ColorStatic);
+            var result = physicsDefinition.ApplyToBase(node, targetSize, ColorStatic);
             node.PhysicsMaterialOverride = physicsDefinition.CreatePhysicsMaterial();
+            return result;
         }
         
-        public void ApplyTo(Area2D node, float margin = 0, Vector2? targetSize = null)
+        public CollisionShape2D ApplyTo(Area2D node, float margin = 0, Vector2? targetSize = null)
         {
             targetSize ??= BoardView.TileDisplaySize.ToVector2();
 
@@ -35,9 +37,10 @@ public static class PhysicsDefinitionExtensions
             collisionShape.DebugColor = ColorArea;
             collisionShape.ZIndex = node.ZIndex - 1;
             node.AddChild(collisionShape);
+            return  collisionShape;
         }
 
-        private void ApplyToBase(PhysicsBody2D node, Vector2? targetSize, Color debugColor)
+        private CollisionShape2D ApplyToBase(PhysicsBody2D node, Vector2? targetSize, Color debugColor)
         {
             targetSize ??= BoardView.TileDisplaySize.ToVector2();
 
@@ -47,6 +50,7 @@ public static class PhysicsDefinitionExtensions
             collisionShape.DebugColor = debugColor;
             collisionShape.ZIndex = node.ZIndex + 1;
             node.AddChild(collisionShape);
+            return collisionShape;
         }
         
         private PhysicsMaterial CreatePhysicsMaterial()
