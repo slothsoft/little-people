@@ -9,11 +9,15 @@ public class CommandParser(IProvider<string, IConsoleCommand> commandProvider)
         {
             return new ConsoleResult();
         }
+        return Parse(commandAndArguments);
+    }
 
+    public ConsoleResult Parse(params string[] commandAndArguments)
+    {
         var command = commandProvider.Find(commandAndArguments[0].ToLower());
         var lines = new List<ConsoleLine>
         {
-            new("> " + input),
+            new("> " + string.Join(" ", commandAndArguments)),
         };
         
         if (command == null)
