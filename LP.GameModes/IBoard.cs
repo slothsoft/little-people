@@ -11,8 +11,11 @@ public interface IBoard : IHasStringify {
     void RemoveConstruction(string constructionId);
     IConstruction? GetConstruction(IPosition position);
     IEnumerable<IConstruction> FindAllConstructions();
+
+    IEnumerable<ConstructionInfo> FindAllConstructionInfos();
     IEnumerable<ConstructionInfo> FindConstructionInfos(IPosition position, IPosition size);
-    event Action<BoardChangeEvent>? Changed;
+
+    event Action<BoardChangeEvent>? OnChange;
 
     int CalculateMinX();
     int CalculateMinY();

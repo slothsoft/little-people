@@ -23,7 +23,7 @@ public class PeopleSource : AbstractConstruction {
             People.Add(new Peop
             {
                 TimeLeftToSimulate = entireWorkingTime - timeItHappened,
-                AllowPeopsMerge = ForceAllowPeopsMerge ?? context.AllowPeopsMerge,
+                AllowPeopsMerge = ForceAllowPeopsMerge ?? context.GameSettings.AllowPeopsMerge,
             });
         }
 

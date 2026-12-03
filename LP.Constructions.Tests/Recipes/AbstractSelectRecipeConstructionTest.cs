@@ -8,7 +8,7 @@ public abstract class AbstractSelectRecipeConstructionTest<TConstruction> : IUpd
     public IEnumerable<IConstruction> GameObjects { get; }
     public IPlayer Player { get; } = new Player();
     public TConstruction ClassUnderTest;
-    public bool AllowPeopsMerge => true;
+    public IGameSettings GameSettings { get; } = new GameSettings();
 
     public AbstractSelectRecipeConstructionTest() {
         ClassUnderTest = new TConstruction();

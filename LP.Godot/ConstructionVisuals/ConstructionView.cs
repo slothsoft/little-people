@@ -20,8 +20,7 @@ public partial class ConstructionView : StaticBody2D
 	private Area2D _acceptanceArea = null!;
 
 	// initialized in Initialize()
-	private IGameContext? _gameContext;
-	private IBoard? _board;
+	private IGame? _game;
 	private IConstruction? _construction;
 	private Node? _resourceContainer;
 	private IDictionary<string, PeopView>? _peopleViews;
@@ -75,8 +74,8 @@ public partial class ConstructionView : StaticBody2D
 		tween.TweenProperty(node, "global_position", center, 0.5);
 		tween.TweenProperty(node, "scale", Vector2.Zero, 0.5);
 
-		_gameContext?.GetService<AudioController>().PlaySfx(AudioFiles.SfxSlurp, 2.0f);
-		tween.Chain().TweenCallback(Callable.From(node.Destroy));;
+		_game?.GameContext.GetService<AudioController>().PlaySfx(AudioFiles.SfxSlurp, 2.0f);
+		tween.Chain().TweenCallback(Callable.From(node.Destroy));
 	}
 
 	private void AcceptResource(ResourceView resourceView)
@@ -89,18 +88,17 @@ public partial class ConstructionView : StaticBody2D
 		DestroyAcceptedNode(resourceView);
 	}
 
-	public void Initialize(IGameContext gameContext, IBoard board, IConstruction construction, Node resourceContainer,
+	public void Initialize(IGame game, IConstruction construction, Node resourceContainer,
 		IDictionary<string, PeopView> peopleViews)
 	{
-		_gameContext = gameContext;
-		_board = board;
+		_game = game;
 		_construction = construction;
 		_resourceContainer = resourceContainer;
 		_peopleViews = peopleViews;
 
-		var descriptor = gameContext.Constructions.GetByType(construction.GetType());
-		var visual = gameContext.GetService<ConstructionVisualManager>().Get(descriptor.Id);
-		_constructionVisualView.Initialize(gameContext, visual);
+		var descriptor = _game.GameContext.Constructions.GetByType(construction.GetType());
+		var visual = _game.GameContext.GetService<ConstructionVisualManager>().Get(descriptor.Id);
+		_constructionVisualView.Initialize(_game.GameContext, visual);
 		visual.Physics.ApplyTo(this);
 		visual.Physics.ApplyTo(_acceptanceArea, 0.1f);
 	}
@@ -108,22 +106,22 @@ public partial class ConstructionView : StaticBody2D
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
-		if (_gameContext is null || _board is null || _construction is null || _resourceContainer is null ||
+		if (_game is null || _construction is null || _resourceContainer is null ||
 			_peopleViews is null)
 		{
-			_gameContext?.Logger.SafeError("_Process() was called even though Initialize() was not called yet!");
+			_game?.GameContext.Logger.SafeError("_Process() was called even though Initialize() was not called yet!");
 			return;
 		}
 
-		if (_construction.ProducesPeople && _construction.People.CountElements() > 0)
+		if (_game.GameSettings.ResourcesAreGameObjects && _construction.ProducesPeople && _construction.People.CountElements() > 0)
 		{
 			var packedScene = GD.Load<PackedScene>("res://PeopVisuals/PeopView.tscn");
 			foreach (var peop in _construction.People.Where(p => !_peopleViews.ContainsKey(p.Id)))
 			{
 				var peopView = packedScene.Instantiate<PeopView>();
 				_resourceContainer.AddChild(peopView);
-				peopView.Initialize(_gameContext, peop);
-				peopView.DestroyIfFallsBelow(() => _board.CalculateMaxY() * BoardView.TileDisplaySize.Y);
+				peopView.Initialize(_game.GameContext, peop);
+				peopView.DestroyIfFallsBelow(() => _game.BaseBoard.CalculateMaxY() * BoardView.TileDisplaySize.Y);
 				peopView.OnDestroy += _ =>
 				{
 					_peopleViews.Remove(peop.Id);
@@ -135,15 +133,15 @@ public partial class ConstructionView : StaticBody2D
 			}
 		}
 
-		if (_construction.Inventory.CountElements() > 0)
+		if (_game.GameSettings.ResourcesAreGameObjects && _construction.Inventory.CountElements() > 0)
 		{
 			var packedScene = GD.Load<PackedScene>("res://ResourceVisuals/ResourceView.tscn");
 			foreach (var resource in _construction.Inventory)
 			{
 				var resourceView = packedScene.Instantiate<ResourceView>();
 				_resourceContainer.AddChild(resourceView);
-				resourceView.Initialize(_gameContext, resource);
-				resourceView.DestroyIfFallsBelow(() => _board.CalculateMaxY() * BoardView.TileDisplaySize.Y);
+				resourceView.Initialize(_game.GameContext, resource);
+				resourceView.DestroyIfFallsBelow(() => _game.BaseBoard.CalculateMaxY() * BoardView.TileDisplaySize.Y);
 				resourceView.OnDestroy += _ => { GD.Print($"Removed resource view {resource.Id}"); };
 				// move from top left to center of the construction
 				resourceView.Position = Position + (BoardView.TileDisplaySize / 2).ToVector2();

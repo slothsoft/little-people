@@ -39,7 +39,7 @@ public partial class GameView : Node2D
 	public void Initialize(IGame game)
 	{
 		_game = game;
-		_boardView.Initialize(game.GameContext, game.BaseBoard);
+		_boardView.Initialize(game);
 		_buildMenuView.Initialize(game, _boardView.ConstructionPreview);
 		_inventory.Initialize(game.GameContext, game.Player.Inventory);
 	}

@@ -8,23 +8,22 @@ namespace LP.GameModes;
 public abstract class AbstractGame<TBoard> : IGame<TBoard>, IUpdateContext
     where TBoard : IBoard, new()
 {
-
     public TBoard Board { get; }
     public IBoard BaseBoard => Board;
     public IPlayer Player { get; } = new Player();
     public IGameContext GameContext { get; }
     public IEnumerable<IConstruction> GameObjects => Board.FindAllConstructions();
+    public IGameSettings GameSettings { get; }
     
-    public abstract bool AllowPeopsMerge { get; }
-    
-    public AbstractGame(IGameContext gameContext) : this(gameContext, new TBoard())
+    public AbstractGame(IGameContext gameContext) : this(gameContext, new TBoard(), new GameSettings())
     {
     }
 
-    public AbstractGame(IGameContext gameContext, TBoard board)
+    public AbstractGame(IGameContext gameContext, TBoard board, IGameSettings gameSettings)
     {
         GameContext = gameContext;
         Board = board;
+        GameSettings = gameSettings;
     }
 
     public async Task UpdateAsync(float timePassedInSecs)

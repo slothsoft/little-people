@@ -11,7 +11,7 @@ public abstract class AbstractBoard : IBoard {
     public IDictionary<TilePosition, Biome> Biomes { get; init; } = new Dictionary<TilePosition, Biome>();
     private IDictionary<TilePosition, TileKind> TileKinds { get; } = new Dictionary<TilePosition, TileKind>();
     protected readonly List<ConstructionInfo> Constructions = new();
-    public event Action<BoardChangeEvent>? Changed;
+    public event Action<BoardChangeEvent>? OnChange;
 
     
     public IEnumerable<TilePosition> FindPresentBiomeData() {
@@ -53,7 +53,7 @@ public abstract class AbstractBoard : IBoard {
     
     public void AddConstruction(IPosition position, IConstruction construction) {
         Constructions.Add(new ConstructionInfo(construction, position, new TilePosition(1, 1)));
-        Changed?.Invoke(new BoardChangeEvent(BoardChangeType.ConstructionAdded, this, position));
+        OnChange?.Invoke(new BoardChangeEvent(BoardChangeType.ConstructionAdded, this, position));
     }
 
     public IConstruction? GetConstruction(IPosition position)
@@ -72,7 +72,12 @@ public abstract class AbstractBoard : IBoard {
         var foundConstruction = Constructions.SingleOrDefault(i => i.Construction.Id == constructionId);
         if (foundConstruction is null) return;
         Constructions.Remove(foundConstruction);
-        Changed?.Invoke(new BoardChangeEvent(BoardChangeType.ConstructionRemoved, this, foundConstruction.Position));
+        OnChange?.Invoke(new BoardChangeEvent(BoardChangeType.ConstructionRemoved, this, foundConstruction.Position));
+    }
+
+    public IEnumerable<ConstructionInfo> FindAllConstructionInfos()
+    {
+        return Constructions.AsReadOnly();
     }
 
     public IEnumerable<ConstructionInfo> FindConstructionInfos(IPosition position, IPosition size)

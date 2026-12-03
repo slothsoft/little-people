@@ -35,9 +35,9 @@ public partial class BoardView : Node2D
 	private Node2D _resourceContainer = null!;
 	
 	// set in Initialize()
-	private ILogger? _logger;
-	private IGameContext? _gameContext;
+	private IGame? _game;
 	private IBoard? _board;
+	private ILogger? _logger;
 	private DualGridTilemap? _tilemap;
 
 	private TilePosition _lastMinTilePosition = new(int.MinValue, int.MinValue);
@@ -90,23 +90,45 @@ public partial class BoardView : Node2D
 		AddChild(_resourceContainer);
 	}
 	
-	public void Initialize(IGameContext gameContext, IBoard board)
+	public void Initialize(IGame game)
 	{
-		_logger = gameContext.Logger.OfType<BoardView>();
-		_gameContext = gameContext;
-		_board = board;
-		_board.Changed += _ => UpdateVisibleTiles(true);
-		_tilemap = new DualGridTilemap(board)
+		_game = game;
+		_logger = game.GameContext.Logger.OfType<BoardView>();
+		_board = game.BaseBoard;
+		_board.OnChange += _ => UpdateVisibleTiles(true);
+		_tilemap = new DualGridTilemap(_board)
 		{
 			ReturnNullForEmpty = true,
 		};
 		
 		// prepare debug grid command
-		_debugGrid.Initialize(board);
-		_gameContext.GetService<CommandManager>().Register(new Node2DVisibilityCommand("debuggrid", "debug grid", _debugGrid));
+		_debugGrid.Initialize(_board);
+		_game.GameContext.GetService<CommandManager>().Register(new Node2DVisibilityCommand("debuggrid", "debug grid", _debugGrid));
 
 		UpdateCameraLimits();
 		UpdateVisibleTiles();
+		
+		// we only need to do this once
+		_constructionContainer.ClearChildren();
+		CreateConstructionsForViewPort();
+		// because we can listen directly to the events
+		_game.BaseBoard.OnChange += e =>
+		{
+			if (e.Type == BoardChangeType.ConstructionAdded)
+			{
+				var newConstruction = game.BaseBoard.FindAllConstructionInfos()
+					.SingleOrDefault(c => c.Position == e.Position);
+				if (newConstruction is null)
+				{
+					_logger.Error(
+						$"There was an {BoardChangeType.ConstructionAdded} event but no construction found at position {e.Position}!");
+				}
+				else
+				{
+					CreateConstructionInfo(newConstruction);
+				}
+			}
+		};
 	}
 
 	private void UpdateCameraLimits()
@@ -148,9 +170,6 @@ public partial class BoardView : Node2D
 		
 		_tileContainer.ClearChildren();
 		CreateTilesForViewPort(_tileContainer, minTile, maxTile);
-		
-		_constructionContainer.ClearChildren();
-		CreateConstructionsForViewPort(minTile, maxTile);
 	}
 
 	private (TilePosition Min, TilePosition Max) CalculateViewportTilePosition()
@@ -213,6 +232,19 @@ public partial class BoardView : Node2D
 					};
 					sprite.SetScaledTextureRegion(selectedTileSet.Texture, rect.Value, TileDisplaySize.ToVector2());
 
+					/*
+					if (modulate && _game!.BaseBoard.GetBiome(x - 1, y).Id == Biome.Air.Id)
+					{
+						// it needs more logic than that if only the visible left side should be sheared
+						const float shear = -0.03f;
+						sprite.Transform = new Transform2D(
+							new Vector2(sprite.Scale.X, shear),						// shear the horizontal axis
+							new Vector2(0, sprite.Scale.Y),							// vertical axis remains as is
+							sprite.Position + new Vector2(0, - shear * TileDisplaySize.Y)
+						);
+					} 
+					*/
+
 					parent.AddChild(sprite);
 				}
 			}
@@ -225,27 +257,32 @@ public partial class BoardView : Node2D
 		return (int)((((position.X * 13L + position.Y) * 7L + 87) % tilesetCount + tilesetCount) % tilesetCount);
 	}
 	
-	private void CreateConstructionsForViewPort(TilePosition minConstruction, TilePosition maxConstruction)
+	private void CreateConstructionsForViewPort()
 	{
-		if (_gameContext is null)
+		foreach (var constructionInfo in _board!.FindAllConstructionInfos())
 		{
-			_logger.SafeError("CreateConstructionsForViewPort() was called even though game context was null!");
+			CreateConstructionInfo(constructionInfo);
+		} 
+	}
+
+	private void CreateConstructionInfo(ConstructionInfo constructionInfo)
+	{
+		if (_game is null)
+		{
+			_logger.SafeError("CreateConstructionsForViewPort() was called even though game was null!");
 			return;
 		}
 		
-		foreach (var constructionInfo in _board!.FindConstructionInfos(minConstruction, maxConstruction - minConstruction))
-		{
-			var position = constructionInfo.Position.ToWorldPosition();
-			var constructionView = GD.Load<PackedScene>("res://ConstructionVisuals/ConstructionView.tscn").Instantiate<ConstructionView>();
-			_constructionContainer.AddChild(constructionView);
-			constructionView.Initialize(_gameContext, _board, constructionInfo.Construction, _resourceContainer, _peopleViews);
-			constructionView.Position = new Vector2( 
-				position.X * TileDisplaySize.X,
-				position.Y * TileDisplaySize.Y
-			);
-		} 
+		var position = constructionInfo.Position.ToWorldPosition();
+		var constructionView = GD.Load<PackedScene>("res://ConstructionVisuals/ConstructionView.tscn").Instantiate<ConstructionView>();
+		_constructionContainer.AddChild(constructionView);
+		constructionView.Initialize(_game!, constructionInfo.Construction, _resourceContainer, _peopleViews);
+		constructionView.Position = new Vector2( 
+			position.X * TileDisplaySize.X,
+			position.Y * TileDisplaySize.Y
+		);
 	}
-	
+
 	public override void _Process(double delta)
 	{
 		UpdateVisibleTiles();
