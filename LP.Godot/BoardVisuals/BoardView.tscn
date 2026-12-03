@@ -1,43 +1,63 @@
 [gd_scene format=3 uid="uid://ch7bag1o4qgqa"]
 
 [ext_resource type="Script" uid="uid://t4u5162oon3b" path="res://BoardVisuals/BoardView.cs" id="1_hxig7"]
-[ext_resource type="Texture2D" uid="uid://dd6b0whw8et5o" path="res://Assets/Tilesets/old/border-biom-DG1.png" id="2_sinaw"]
+[ext_resource type="Texture2D" uid="uid://bouylkhs87xgg" path="res://Assets/Tilesets/border.png" id="2_u30y7"]
 [ext_resource type="Script" uid="uid://du5g883w3aumu" path="res://BoardVisuals/BiomeTileSet.cs" id="3_2g2wo"]
 [ext_resource type="Texture2D" uid="uid://028sye18bxuj" path="res://Assets/Tilesets/grassy.png" id="4_2g2wo"]
 [ext_resource type="Texture2D" uid="uid://ba6shr8tc3agr" path="res://Assets/Tilesets/rocky.png" id="5_ufcck"]
 [ext_resource type="Texture2D" uid="uid://buw5pf8oxfvrv" path="res://Assets/Tilesets/old/second-biom-DG5.png" id="6_po4w7"]
 [ext_resource type="Script" uid="uid://dv2aglfae5nll" path="res://BoardVisuals/CameraController.cs" id="7_2g2wo"]
+[ext_resource type="Texture2D" uid="uid://cfaof7bue47ec" path="res://Assets/Tilesets/grassy_overgrown.png" id="7_pnhvs"]
 [ext_resource type="PackedScene" uid="uid://852t3ggq5uev" path="res://ConstructionVisuals/ConstructionVisualView.tscn" id="8_0j3u2"]
+[ext_resource type="Texture2D" uid="uid://h1fnjbrrw22m" path="res://Assets/Tilesets/rocky_overgrown.png" id="8_wrejc"]
 [ext_resource type="Script" uid="uid://dpgdb652kiutv" path="res://BoardVisuals/DebugGridView.cs" id="9_vhaha"]
 [ext_resource type="FontFile" uid="uid://3q3h880krmnh" path="res://Assets/Fonts/Tiny5-Regular.ttf" id="10_yror8"]
 
 [sub_resource type="Resource" id="Resource_8n7sp"]
 script = ExtResource("3_2g2wo")
 BiomeId = "border"
-Texture = ExtResource("2_sinaw")
+Texture = ExtResource("2_u30y7")
+ModulateColorForBackground = Color(0.6784314, 0.5294118, 0.7490196, 1)
 metadata/_custom_type_script = "uid://du5g883w3aumu"
 
 [sub_resource type="Resource" id="Resource_05ua2"]
 script = ExtResource("3_2g2wo")
 BiomeId = "grassy"
 Texture = ExtResource("4_2g2wo")
+ModulateColorForBackground = Color(0.80784315, 0.53333336, 0.42745098, 1)
 metadata/_custom_type_script = "uid://du5g883w3aumu"
 
 [sub_resource type="Resource" id="Resource_61nyl"]
 script = ExtResource("3_2g2wo")
 BiomeId = "rocky"
 Texture = ExtResource("5_ufcck")
+ModulateColorForBackground = Color(0.5764706, 0.627451, 0.6431373, 1)
 metadata/_custom_type_script = "uid://du5g883w3aumu"
 
 [sub_resource type="Resource" id="Resource_igu1h"]
 script = ExtResource("3_2g2wo")
 BiomeId = "violett"
 Texture = ExtResource("6_po4w7")
+ModulateColorForBackground = Color(1, 0.6627451, 1, 1)
+metadata/_custom_type_script = "uid://du5g883w3aumu"
+
+[sub_resource type="Resource" id="Resource_w01rd"]
+script = ExtResource("3_2g2wo")
+BiomeId = "grassy"
+Texture = ExtResource("7_pnhvs")
+ModulateColorForBackground = Color(0.80784315, 0.53333336, 0.42745098, 1)
+metadata/_custom_type_script = "uid://du5g883w3aumu"
+
+[sub_resource type="Resource" id="Resource_yv4jm"]
+script = ExtResource("3_2g2wo")
+BiomeId = "rocky"
+Texture = ExtResource("8_wrejc")
+ModulateColorForBackground = Color(0.5764706, 0.627451, 0.6431373, 1)
 metadata/_custom_type_script = "uid://du5g883w3aumu"
 
 [node name="BoardView" type="Node2D" unique_id=1472928586]
 script = ExtResource("1_hxig7")
-BiomeTileSets = Array[Object]([SubResource("Resource_8n7sp"), SubResource("Resource_05ua2"), SubResource("Resource_61nyl"), SubResource("Resource_igu1h")])
+BiomeTileSets = Array[Object]([SubResource("Resource_8n7sp"), SubResource("Resource_05ua2"), SubResource("Resource_61nyl"), SubResource("Resource_igu1h"), SubResource("Resource_w01rd"), SubResource("Resource_yv4jm")])
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=85070129]
 script = ExtResource("7_2g2wo")

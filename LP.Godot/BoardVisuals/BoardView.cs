@@ -29,6 +29,7 @@ public partial class BoardView : Node2D
 	private CameraController _camera = null!;
 	public ConstructionVisualView ConstructionPreview { get; private set; } = null!;
 	private DebugGridView _debugGrid = null!;
+	private Node2D _backgroundTileContainer = null!;
 	private Node2D _tileContainer = null!;
 	private Node2D _constructionContainer = null!;
 	private Node2D _resourceContainer = null!;
@@ -60,6 +61,13 @@ public partial class BoardView : Node2D
 		_camera = GetNode<CameraController>("Camera2D");
 		ConstructionPreview = GetNode<ConstructionVisualView>("ConstructionPreview");
 		_debugGrid = GetNode<DebugGridView>("DebugGridView");
+		
+		_backgroundTileContainer = new Node2D
+		{
+			Name = "BackgroundTiles",
+			ZIndex = -50,
+		};
+		AddChild(_backgroundTileContainer);
 		
 		_tileContainer = new Node2D
 		{
@@ -135,10 +143,13 @@ public partial class BoardView : Node2D
 		_lastMinTilePosition = minTile;
 		_lastMaxTilePosition = maxTile;
 		
-		ClearTiles();
-		CreateTilesForViewPort(minTile, maxTile);
+		_backgroundTileContainer.ClearChildren();
+		CreateTilesForViewPort(_backgroundTileContainer, minTile, maxTile, modulate: true, new Vector2(-0.8f, 0.1f));
 		
-		ClearConstructions();
+		_tileContainer.ClearChildren();
+		CreateTilesForViewPort(_tileContainer, minTile, maxTile);
+		
+		_constructionContainer.ClearChildren();
 		CreateConstructionsForViewPort(minTile, maxTile);
 	}
 
@@ -167,18 +178,11 @@ public partial class BoardView : Node2D
 		return (min, max);
 
 	}
-
-	private void ClearTiles()
-	{
-		foreach (var child in _tileContainer.GetChildren())
-		{
-			_tileContainer.RemoveChild(child);
-			child.QueueFree();
-		}
-	}
 	
-	private void CreateTilesForViewPort(TilePosition minTile, TilePosition maxTile)
+	private void CreateTilesForViewPort(Node2D parent, TilePosition minTile, TilePosition maxTile, bool modulate = false, Vector2 ? offset = null)
 	{
+		offset ??= Vector2.Zero; // 1 means 1 tile, 0.5 means half a tile
+		
 		for (var y = minTile.Y; y < maxTile.Y; y++)
 		{
 			for (var x = minTile.X; x < maxTile.X; x++)
@@ -202,13 +206,14 @@ public partial class BoardView : Node2D
 						TextureFilter = TextureFilterEnum.LinearWithMipmaps,
 						Centered = false,
 						Position = new Vector2(
-							(x + 0.5f) * TileDisplaySize.X,
-							(y + 0.5f) * TileDisplaySize.Y
+							(x + 0.5f + offset.Value.X) * TileDisplaySize.X,
+							(y + 0.5f + offset.Value.Y) * TileDisplaySize.Y
 						),
+						Modulate = modulate ? selectedTileSet.ModulateColorForBackground : Colors.White,
 					};
 					sprite.SetScaledTextureRegion(selectedTileSet.Texture, rect.Value, TileDisplaySize.ToVector2());
 
-					_tileContainer.AddChild(sprite);
+					parent.AddChild(sprite);
 				}
 			}
 		}
@@ -218,15 +223,6 @@ public partial class BoardView : Node2D
 	{
 		var tilesetCount = tileSets.Length;
 		return (int)((((position.X * 13L + position.Y) * 7L + 87) % tilesetCount + tilesetCount) % tilesetCount);
-	}
-	
-	private void ClearConstructions()
-	{
-		foreach (var child in _constructionContainer.GetChildren())
-		{
-			_constructionContainer.RemoveChild(child);
-			child.QueueFree();
-		}
 	}
 	
 	private void CreateConstructionsForViewPort(TilePosition minConstruction, TilePosition maxConstruction)
