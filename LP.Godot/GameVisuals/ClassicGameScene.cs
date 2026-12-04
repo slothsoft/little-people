@@ -13,8 +13,8 @@ public partial class ClassicGameScene : Node2D
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		var landscaper = LandScapers.CreateNewest<ClassicBoard>();
-		var board = landscaper.Create(new LandScaperConfig
+		var landscaper = LandScapers.CreateNewest();
+		var board = landscaper.CreateBoard<ClassicBoard>(new LandScaperConfig
 		{
 			WidthInTiles = BoardView.WidthInTiles,
 			HeightInTiles = BoardView.HeightInTiles,

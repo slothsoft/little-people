@@ -12,8 +12,8 @@ public partial class TumbleGameScene : Node2D
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		var landscaper = LandScapers.CreateNewest<TumbleBoard>();
-		var board = landscaper.Create(new LandScaperConfig
+		var landscaper = LandScapers.CreateNewest();
+		var board = landscaper.CreateBoard<TumbleBoard>(new LandScaperConfig
 		{
 			WidthInTiles = BoardView.WidthInTiles,
 			HeightInTiles = BoardView.HeightInTiles,

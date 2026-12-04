@@ -5,9 +5,8 @@ namespace LP.GameModes.Creation;
 /// <summary>
 /// Created in Milestone 0.2.0
 /// </summary>
-public class LandScaper_V0_2_0<TBoard> : ILandScaper<TBoard>
-    where TBoard : AbstractBoard, new() {
-
+public class LandScaper_V0_2_0 : ILandScaper
+{
     private static readonly Random DefaultRandom = new();
 
     private Random _random = DefaultRandom;
@@ -15,13 +14,9 @@ public class LandScaper_V0_2_0<TBoard> : ILandScaper<TBoard>
     private TilePosition _topLeft = new(-1, -1);
     private TilePosition _bottomRight = new(-1, -1);
 
-    public TBoard Create(LandScaperConfig config) {
+    public IDictionary<TilePosition, Biome> CreateBiomeMap(LandScaperConfig config) {
         _random = new Random(config.Seed.GetHashCode());
-        var biomes = CreateBiomes(config);
-
-        return new TBoard {
-            Biomes = biomes,
-        };
+        return CreateBiomes(config);
     }
 
     private IDictionary<TilePosition, Biome> CreateBiomes(LandScaperConfig config) {

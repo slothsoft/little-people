@@ -4,9 +4,8 @@ namespace LP.GameModes;
 
 public static class LandScapers
 {
-    public static ILandScaper<TBoard> CreateNewest<TBoard>()
-        where TBoard : AbstractBoard, new() 
+    public static ILandScaper CreateNewest()
     {
-        return new LandScaper_V0_2_0<TBoard>();
+        return new LandScaper_V0_2_0();
     }
 }

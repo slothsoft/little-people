@@ -17,8 +17,8 @@ public abstract class LandScaperTest<TBoard>
     private static readonly PartOfBoard PartWater = new(nameof(PartWater).PascalCaseToKebabCase(), 350, Biome.Violet, BiomeWaterDummy);
 
     protected static readonly Func<LandScaperConfig?, (TBoard Board, BoardStatistics Statistics)> V0_2_0 = config => {
-        var landScaper = new LandScaper_V0_2_0<TBoard>();
-        var board = landScaper.Create(config ?? BasicConfig());
+        var landScaper = new LandScaper_V0_2_0();
+        var board = landScaper.CreateBoard<TBoard>(config ?? BasicConfig());
 
         Console.WriteLine("BOARD:\n======\n" + board.Stringify());
 
@@ -213,7 +213,7 @@ public abstract class LandScaperTest<TBoard>
     [Test]
     [TestCaseSource(nameof(CreateActualCoordinatesData))]
     public void CalculateActualCoordinates(int current, int next, int[] expected) {
-        var actual = LandScaper_V0_2_0<TBoard>.CalculateActualCoordinates(current, next);
+        var actual = LandScaper_V0_2_0.CalculateActualCoordinates(current, next);
         Assert.That(actual.ToArray(), Is.EqualTo(expected));
     }
 
