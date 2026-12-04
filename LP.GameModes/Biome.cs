@@ -20,6 +20,7 @@ public record struct Biome {
     public string Id { get; }
     public int Ordinal { get; }
     public bool AllowsPlacement { get; init; } = true;
+    public TileKind[] AllowedTileKinds => AllowsPlacement ? TileKind.All.ToArray() : [];
 
     public Biome(string id, int ordinal) : this(id, ordinal, false) {
     }

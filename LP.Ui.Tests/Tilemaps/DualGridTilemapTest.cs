@@ -179,4 +179,55 @@ public class DualGridTilemapTest {
             DualGridTilemap.TilesPerHeight * TileHeight);
         Assert.That(actualRect, Is.Null);
     }
+    
+    [Test]
+    [TestCase("woody-spot", 0, 4 * TileHeight)]
+    [TestCase("rocky-spot", TileWidth, 4 * TileHeight)]
+    [TestCase("nothing", 0, 3 * TileHeight)]
+    public void TestTileKindRect(string tileId, int x, int y) {
+        var tileKind = TileKind.All.Single(k => k.Id == tileId);
+        var board = CreateTileKindBoard("██", tileKind);
+        var tilemap = new DualGridTilemap(board);
+        var actualRect = tilemap.CalculateTileKindRectangle(
+            tileKind,
+            DualGridTilemap.TilesPerWidth * TileWidth, 
+            DualGridTilemap.TilesPerHeight * TileHeight);
+        Assert.That(actualRect, Is.EqualTo(new Rectangle(x, y, TileWidth, TileHeight)));
+    }
+    
+    private static IBoard CreateTileKindBoard(string tile, TileKind tileKind)
+    {
+        var biomes = new Dictionary<TilePosition, Biome>();
+        AddTwoRows(biomes, '█', 0); 
+        AddTwoRows(biomes, '█', 1);
+        
+        var kinds = new Dictionary<TilePosition, TileKind>();
+        AddTwoKindRows(kinds, tile[0], tileKind, 0); 
+        AddTwoKindRows(kinds, tile[1], tileKind, 1);
+        
+        return new ClassicBoard
+        {
+            Biomes = biomes,
+            TileKinds = kinds,
+        };
+    }
+    
+    private static void AddTwoKindRows(Dictionary<TilePosition, TileKind> biomes, char tile, TileKind tileKind, int x)
+    {
+        var (top, bottom) = TileToBools(tile);
+        biomes.Add(new TilePosition(x, 0), top ? tileKind : TileKind.Nothing);
+        biomes.Add(new TilePosition(x, 1), bottom ? tileKind : TileKind.Nothing);
+    }
+
+    [Test]
+    public void TestTileKindRectUnknown() {
+        var tileKind = TileKind.Nothing;
+        var board = CreateTileKindBoard("██", tileKind);
+        var tilemap = new DualGridTilemap(board);
+        var actualRect = tilemap.CalculateTileKindRectangle(
+            tileKind,
+            DualGridTilemap.TilesPerWidth * TileWidth, 
+            DualGridTilemap.TilesPerHeight * TileHeight);
+        Assert.That(actualRect, Is.EqualTo(new Rectangle(0, 3 * TileHeight, TileWidth, TileHeight)));
+    }
 }

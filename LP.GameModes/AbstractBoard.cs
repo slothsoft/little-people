@@ -9,7 +9,7 @@ namespace LP.GameModes;
 public abstract class AbstractBoard : IBoard {
     
     public IDictionary<TilePosition, Biome> Biomes { get; init; } = new Dictionary<TilePosition, Biome>();
-    private IDictionary<TilePosition, TileKind> TileKinds { get; } = new Dictionary<TilePosition, TileKind>();
+    public IDictionary<TilePosition, TileKind> TileKinds { get; init;  } = new Dictionary<TilePosition, TileKind>();
     protected readonly List<ConstructionInfo> Constructions = new();
     public event Action<BoardChangeEvent>? OnChange;
 

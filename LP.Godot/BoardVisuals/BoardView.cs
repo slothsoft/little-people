@@ -31,6 +31,7 @@ public partial class BoardView : Node2D
 	private DebugGridView _debugGrid = null!;
 	private Node2D _backgroundTileContainer = null!;
 	private Node2D _tileContainer = null!;
+	private Node2D _tileKindsContainer = null!;
 	private Node2D _constructionContainer = null!;
 	private Node2D _resourceContainer = null!;
 	
@@ -74,6 +75,13 @@ public partial class BoardView : Node2D
 			Name = "VisibleTiles",
 		};
 		AddChild(_tileContainer);
+		
+		_tileKindsContainer = new Node2D
+		{
+			Name = "VisibleTileKinds",
+			ZIndex = 50,
+		};
+		AddChild(_tileKindsContainer);
 		
 		_constructionContainer = new Node2D
 		{
@@ -170,6 +178,9 @@ public partial class BoardView : Node2D
 		
 		_tileContainer.ClearChildren();
 		CreateTilesForViewPort(_tileContainer, minTile, maxTile);
+		
+		_tileKindsContainer.ClearChildren();
+		CreateTileKindsForViewPort(_tileKindsContainer, minTile, maxTile);
 	}
 
 	private (TilePosition Min, TilePosition Max) CalculateViewportTilePosition()
@@ -208,9 +219,9 @@ public partial class BoardView : Node2D
 			{
 				var position = new TilePosition(x, y);
 
-				foreach (var (biomeId, tileSets) in BiomeToTileSets)
+				foreach (var biomeId in BiomeToTileSets.Keys)
 				{
-					var selectedTileSet = tileSets[CalculateTileSetIndex(tileSets, position)];
+					var selectedTileSet = CalculateTileSet(biomeId, position);
 					var rect = _tilemap!.CalculateSpriteRectangle(
 						position,
 						biomeId,
@@ -251,6 +262,12 @@ public partial class BoardView : Node2D
 		}
 	}
 
+	private BiomeTileSet CalculateTileSet(string biomeId, TilePosition position)
+	{
+		var tileSets = BiomeToTileSets[biomeId];
+		return tileSets[CalculateTileSetIndex(tileSets, position)];
+	}
+
 	private static int CalculateTileSetIndex(BiomeTileSet[] tileSets, TilePosition position)
 	{
 		var tilesetCount = tileSets.Length;
@@ -281,6 +298,41 @@ public partial class BoardView : Node2D
 			position.X * TileDisplaySize.X,
 			position.Y * TileDisplaySize.Y
 		);
+	}
+	
+	private void CreateTileKindsForViewPort(Node2D parent, TilePosition minTile, TilePosition maxTile)
+	{
+		for (var y = minTile.Y; y < maxTile.Y; y++)
+		{
+			for (var x = minTile.X; x < maxTile.X; x++)
+			{
+				var position = new TilePosition(x, y);
+				var tileKind = _board?.GetTileKind(position) ?? TileKind.Nothing;
+				if (tileKind == TileKind.Nothing)
+				{
+					continue;
+				}
+				var biome = _board?.GetBiome(position);
+				var selectedTileSet = CalculateTileSet(biome!.Value.Id, position);
+				var rect = _tilemap!.CalculateTileKindRectangle(
+					tileKind,
+					selectedTileSet.Texture.GetWidth(),
+					selectedTileSet.Texture.GetHeight()
+				);
+				var sprite = new Sprite2D
+				{
+					TextureFilter = TextureFilterEnum.LinearWithMipmaps,
+					Centered = false,
+					Position = new Vector2(
+						x * TileDisplaySize.X,
+						y * TileDisplaySize.Y
+					),
+				};
+				sprite.SetScaledTextureRegion(selectedTileSet.Texture, rect, TileDisplaySize.ToVector2());
+
+				parent.AddChild(sprite);
+			}
+		}
 	}
 
 	public override void _Process(double delta)

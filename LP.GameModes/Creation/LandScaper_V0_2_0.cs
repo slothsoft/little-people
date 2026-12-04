@@ -14,9 +14,11 @@ public class LandScaper_V0_2_0 : ILandScaper
     private TilePosition _topLeft = new(-1, -1);
     private TilePosition _bottomRight = new(-1, -1);
 
-    public IDictionary<TilePosition, Biome> CreateBiomeMap(LandScaperConfig config) {
+    public BoardData CreateBiomeMap(LandScaperConfig config) {
         _random = new Random(config.Seed.GetHashCode());
-        return CreateBiomes(config);
+        var biomes = CreateBiomes(config);
+        var tileKinds = CreateSpecialTileKinds(config, biomes);
+        return new BoardData(biomes, tileKinds);
     }
 
     private IDictionary<TilePosition, Biome> CreateBiomes(LandScaperConfig config) {
@@ -324,5 +326,36 @@ public class LandScaper_V0_2_0 : ILandScaper
         biomes.FillRectangle((_topLeft.X, _topLeft.Y - border), (_bottomRight.X, _topLeft.Y - 1), borderBiome);
         // bottom
         biomes.FillRectangle((_topLeft.X, _bottomRight.Y + 1), (_bottomRight.X, _bottomRight.Y + border), borderBiome);
+    }
+    
+    private Dictionary<TilePosition, TileKind> CreateSpecialTileKinds(LandScaperConfig config, IDictionary<TilePosition, Biome> biomes)
+    {
+        var result = new Dictionary<TilePosition, TileKind>();
+        foreach (var (tileKind, quota) in config.TileKindQuotas)
+        {
+            foreach (var tilePosition in CreateSpecialTileKind(biomes, tileKind, quota, config, result.Keys))
+            {
+                result.Add(tilePosition, tileKind);
+            }
+        }
+
+        return result;
+    }
+    
+    private IEnumerable<TilePosition> CreateSpecialTileKind(IDictionary<TilePosition, Biome> biomes, TileKind kind, float quota, LandScaperConfig config, ICollection<TilePosition> alreadyUsed)
+    {
+        var count = (int) Math.Round(config.HeightInTiles * config.WidthInTiles * quota);
+        while (count > 0)
+        {
+            var x = _random.Next(config.WidthInTiles) - config.WidthInTiles / 2;
+            var y = _random.Next(config.HeightInTiles);
+            var position = new TilePosition(x, y);
+            var biome = biomes[position];
+            if (biome.AllowedTileKinds.Contains(kind) && !alreadyUsed.Contains(position))
+            {
+                count--;
+                yield return position;
+            } 
+        }
     }
 }
