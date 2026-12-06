@@ -19,7 +19,7 @@ public class TumbleGameTest() : AbstractGameTest<TumbleGame, TumbleBoard, WorldP
         Assert.Multiple(() =>
         {
             Assert.That(placement.Valid, Is.EqualTo(true));
-            Assert.That(placement.InvalidBecause, Is.EqualTo(ConstructionPlacement.InvalidReason.Unknown));
+            Assert.That(placement.InvalidBecause, Is.EqualTo(PlacementResult.InvalidReason.Unknown));
             Assert.That(placement.Position, Is.EqualTo(new WorldPosition(2.3f, 3.3f)));
         });
     }

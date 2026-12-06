@@ -1,4 +1,4 @@
-﻿namespace LP.GameModes;
+﻿namespace LP;
 
 /// <summary>
 /// The position in the game world, starting on the top left. Increasing X moves to the right, increasing Y to the bottom.

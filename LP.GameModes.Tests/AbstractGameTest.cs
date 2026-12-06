@@ -55,7 +55,7 @@ public abstract class AbstractGameTest<TGame, TBoard, TPosition>(Func<IGameConte
         Assert.Multiple(() =>
         {
             Assert.That(placement.Valid, Is.EqualTo(true));
-            Assert.That(placement.InvalidBecause, Is.EqualTo(ConstructionPlacement.InvalidReason.Unknown));
+            Assert.That(placement.InvalidBecause, Is.EqualTo(PlacementResult.InvalidReason.Unknown));
         });
     }
 
@@ -78,7 +78,7 @@ public abstract class AbstractGameTest<TGame, TBoard, TPosition>(Func<IGameConte
         Assert.Multiple(() =>
         {
             Assert.That(placement.Valid, Is.EqualTo(false));
-            Assert.That(placement.InvalidBecause, Is.EqualTo(ConstructionPlacement.InvalidReason.ConstructionInWay));
+            Assert.That(placement.InvalidBecause, Is.EqualTo(PlacementResult.InvalidReason.ConstructionInWay));
         });
     }
     
@@ -93,7 +93,7 @@ public abstract class AbstractGameTest<TGame, TBoard, TPosition>(Func<IGameConte
         Assert.Multiple(() =>
         {
             Assert.That(placement.Valid, Is.EqualTo(false));
-            Assert.That(placement.InvalidBecause, Is.EqualTo(ConstructionPlacement.InvalidReason.WrongBiome));
+            Assert.That(placement.InvalidBecause, Is.EqualTo(PlacementResult.InvalidReason.WrongBiome));
         });
     }
     
@@ -107,7 +107,7 @@ public abstract class AbstractGameTest<TGame, TBoard, TPosition>(Func<IGameConte
         Assert.Multiple(() =>
         {
             Assert.That(placement.Valid, Is.EqualTo(false));
-            Assert.That(placement.InvalidBecause, Is.EqualTo(ConstructionPlacement.InvalidReason.Unplaceable));
+            Assert.That(placement.InvalidBecause, Is.EqualTo(PlacementResult.InvalidReason.Unplaceable));
         });
     }
     
@@ -121,7 +121,7 @@ public abstract class AbstractGameTest<TGame, TBoard, TPosition>(Func<IGameConte
         Assert.Multiple(() =>
         {
             Assert.That(placement.Valid, Is.EqualTo(false));
-            Assert.That(placement.InvalidBecause, Is.EqualTo(ConstructionPlacement.InvalidReason.MissingResources));
+            Assert.That(placement.InvalidBecause, Is.EqualTo(PlacementResult.InvalidReason.MissingResources));
         });
     }
 }

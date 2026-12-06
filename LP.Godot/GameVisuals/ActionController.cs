@@ -29,9 +29,9 @@ public partial class ActionController : Node
 	}
 
 
-	public void ShowError(ConstructionPlacement.InvalidReason invalidReason)
+	public void ShowError(PlacementResult.InvalidReason invalidReason)
 	{
 		AudioController.PlaySfx(ErrorSound);	
-		NotificationController.ShowNotification(TranslationServer.Translate("ERROR_" + nameof(ConstructionPlacement.InvalidReason) + '_' + invalidReason), color: ColorError);
+		NotificationController.ShowNotification(TranslationServer.Translate("ERROR_" + nameof(PlacementResult.InvalidReason) + '_' + invalidReason), color: ColorError);
 	}
 }

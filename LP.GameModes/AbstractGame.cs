@@ -31,34 +31,34 @@ public abstract class AbstractGame<TBoard> : IGame<TBoard>, IUpdateContext
         await GameObjects.ToArray().UpdateAsync(this, (long)(timePassedInSecs * 1000));
     }
 
-    public ConstructionPlacement CanPlaceAt(IPosition position, ConstructionDescriptor descriptor)
+    public PlacementResult CanPlaceAt(IPosition position, ConstructionDescriptor descriptor)
     {
         var localPosition = ToLocalPosition(position);
         var tilePosition = position.ToTilePosition();
         if (!descriptor.ResourceCosts.CanBuild(Board.FindAllConstructions()))
         {
-            return new ConstructionPlacement(localPosition, false, ConstructionPlacement.InvalidReason.Unplaceable);
+            return new PlacementResult(localPosition, false, PlacementResult.InvalidReason.Unplaceable);
         }
         
         var biome = Board.GetBiome(tilePosition);
         if (!biome.AllowsPlacement)
         {
-            return new ConstructionPlacement(localPosition, false, ConstructionPlacement.InvalidReason.WrongBiome);
+            return new PlacementResult(localPosition, false, PlacementResult.InvalidReason.WrongBiome);
         }
 
         var existingConstruction = Board.GetConstruction(localPosition);
         if (existingConstruction is not null)
         {
-            return new ConstructionPlacement(localPosition, false, ConstructionPlacement.InvalidReason.ConstructionInWay);
+            return new PlacementResult(localPosition, false, PlacementResult.InvalidReason.ConstructionInWay);
         }
 
         var resourceCosts = descriptor.ResourceCosts.CalculateResourceCosts(Board.FindAllConstructions());
         if (!CanPay(resourceCosts))
         {
-            return new ConstructionPlacement(localPosition, false, ConstructionPlacement.InvalidReason.MissingResources);
+            return new PlacementResult(localPosition, false, PlacementResult.InvalidReason.MissingResources);
         }
         
-        return new ConstructionPlacement(localPosition);
+        return new PlacementResult(localPosition);
     }
 
     private bool CanPay(IDictionary<string, int> resourceCosts)

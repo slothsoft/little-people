@@ -124,7 +124,7 @@ public partial class BoardView : Node2D
 		{
 			if (e.Type == BoardChangeType.ConstructionAdded)
 			{
-				var newConstruction = game.BaseBoard.FindAllConstructionInfos()
+				var newConstruction = game.BaseBoard.FindAllConstructionPlacements()
 					.SingleOrDefault(c => c.Position == e.Position);
 				if (newConstruction is null)
 				{
@@ -133,7 +133,7 @@ public partial class BoardView : Node2D
 				}
 				else
 				{
-					CreateConstructionInfo(newConstruction);
+					CreateConstructionPlacement(newConstruction);
 				}
 			}
 		};
@@ -276,13 +276,13 @@ public partial class BoardView : Node2D
 	
 	private void CreateConstructionsForViewPort()
 	{
-		foreach (var constructionInfo in _board!.FindAllConstructionInfos())
+		foreach (var constructionInfo in _board!.FindAllConstructionPlacements())
 		{
-			CreateConstructionInfo(constructionInfo);
+			CreateConstructionPlacement(constructionInfo);
 		} 
 	}
 
-	private void CreateConstructionInfo(ConstructionInfo constructionInfo)
+	private void CreateConstructionPlacement(ConstructionPlacement constructionPlacement)
 	{
 		if (_game is null)
 		{
@@ -290,10 +290,10 @@ public partial class BoardView : Node2D
 			return;
 		}
 		
-		var position = constructionInfo.Position.ToWorldPosition();
+		var position = constructionPlacement.Position.ToWorldPosition();
 		var constructionView = GD.Load<PackedScene>("res://ConstructionVisuals/ConstructionView.tscn").Instantiate<ConstructionView>();
 		_constructionContainer.AddChild(constructionView);
-		constructionView.Initialize(_game!, constructionInfo.Construction, _resourceContainer, _peopleViews);
+		constructionView.Initialize(_game!, constructionPlacement.Construction, _resourceContainer, _peopleViews);
 		constructionView.Position = new Vector2( 
 			position.X * TileDisplaySize.X,
 			position.Y * TileDisplaySize.Y

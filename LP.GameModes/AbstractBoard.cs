@@ -10,7 +10,7 @@ public abstract class AbstractBoard : IBoard {
     
     public IDictionary<TilePosition, Biome> Biomes { get; init; } = new Dictionary<TilePosition, Biome>();
     public IDictionary<TilePosition, TileKind> TileKinds { get; init;  } = new Dictionary<TilePosition, TileKind>();
-    protected readonly List<ConstructionInfo> Constructions = new();
+    protected readonly List<ConstructionPlacement> Constructions = new();
     public event Action<BoardChangeEvent>? OnChange;
 
     
@@ -52,19 +52,8 @@ public abstract class AbstractBoard : IBoard {
     
     
     public void AddConstruction(IPosition position, IConstruction construction) {
-        Constructions.Add(new ConstructionInfo(construction, position, new TilePosition(1, 1)));
+        Constructions.Add(new ConstructionPlacement(construction, position, new TilePosition(1, 1)));
         OnChange?.Invoke(new BoardChangeEvent(BoardChangeType.ConstructionAdded, this, position));
-    }
-
-    public IConstruction? GetConstruction(IPosition position)
-    {
-        return GetConstructionInfo(position)?.Construction;
-    }
-    
-    protected abstract ConstructionInfo? GetConstructionInfo(IPosition position);
-
-    public IEnumerable<IConstruction> FindAllConstructions() {
-        return Constructions.Select(i => i.Construction);
     }
 
     public void RemoveConstruction(string constructionId)
@@ -75,20 +64,8 @@ public abstract class AbstractBoard : IBoard {
         OnChange?.Invoke(new BoardChangeEvent(BoardChangeType.ConstructionRemoved, this, foundConstruction.Position));
     }
 
-    public IEnumerable<ConstructionInfo> FindAllConstructionInfos()
+    public IEnumerable<ConstructionPlacement> FindAllConstructionPlacements()
     {
         return Constructions.AsReadOnly();
-    }
-
-    public IEnumerable<ConstructionInfo> FindConstructionInfos(IPosition position, IPosition size)
-    {
-        foreach (var tilePosition in position.GenerateTilePositions(size))
-        {
-            var constructionInfo = GetConstructionInfo(tilePosition);
-            if (constructionInfo is not null)
-            {
-                yield return constructionInfo;
-            }
-        }
     }
 }

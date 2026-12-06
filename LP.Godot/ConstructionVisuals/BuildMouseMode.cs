@@ -16,7 +16,7 @@ public class BuildMouseMode(
 	private static readonly Color ColorValid = new(0f, 1f, 0f);
 	private static readonly Color ColorBlocked = new(1f, 0f, 0f);
 	
-	private ConstructionPlacement? _lastConstructionPlacement;
+	private PlacementResult? _lastConstructionPlacement;
 	
 	public void Activate()
 	{

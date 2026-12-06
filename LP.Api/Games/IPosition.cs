@@ -1,4 +1,4 @@
-﻿namespace LP.GameModes;
+﻿namespace LP;
 
 public interface IPosition
 {

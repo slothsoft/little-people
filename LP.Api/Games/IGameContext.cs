@@ -11,8 +11,6 @@ namespace LP;
 /// </summary>
 public interface IGameContext {
     
-    // TODO: think about this interface - we cannot use IGame here, but this seems like at least one layer too much
-    
     public ILogger Logger { get; }
 
     public IConstructionProvider Constructions { get; }
