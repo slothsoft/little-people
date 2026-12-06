@@ -7,6 +7,7 @@ public record PlacementResult(IPosition Position, bool Valid = true, PlacementRe
         Unknown,
         ConstructionInWay,
         WrongBiome,
+        WrongKind,
         Unplaceable,
         MissingResources,
     }

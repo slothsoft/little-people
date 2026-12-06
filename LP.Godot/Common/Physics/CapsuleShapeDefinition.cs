@@ -13,7 +13,7 @@ public class CapsuleShapeDefinition(Vector2 position, Vector2 size): IShapeDefin
     
     }
     
-    public CollisionShape2D CreateCollisionShape(float margin)
+    public CollisionShape2D CreateCollisionShape(float scale)
     {
         var center = position + size / 2; 
         return new CollisionShape2D
@@ -21,8 +21,8 @@ public class CapsuleShapeDefinition(Vector2 position, Vector2 size): IShapeDefin
             Position = center,
             Shape = new CapsuleShape2D
             {
-                Radius = (1 + margin) * size.X / 2,
-                Height = (1 + margin) * size.Y,
+                Radius = scale * size.X / 2,
+                Height = scale * size.Y,
             },
         };
     }

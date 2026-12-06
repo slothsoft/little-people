@@ -12,5 +12,5 @@ public interface IShapeDefinition
     /// </summary>
     /// <param name="margin">makes the shape slightly bigger or smaller, depending on if the margin is positive or negative.</param>
     /// <returns></returns>
-    CollisionShape2D CreateCollisionShape(float margin = 0f);
+    CollisionShape2D CreateCollisionShape(float margin = 1f);
 }

@@ -31,7 +31,7 @@ public static class PhysicsDefinitionExtensions
         {
             targetSize ??= BoardView.TileDisplaySize.ToVector2();
 
-            var collisionShape = physicsDefinition.Shape.CreateCollisionShape(margin);
+            var collisionShape = physicsDefinition.Shape.CreateCollisionShape(1 + margin);
             collisionShape.Position *= targetSize.Value;
             collisionShape.Scale = targetSize.Value;
             collisionShape.DebugColor = ColorArea;

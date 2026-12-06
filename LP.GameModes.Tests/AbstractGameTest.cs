@@ -98,6 +98,23 @@ public abstract class AbstractGameTest<TGame, TBoard, TPosition>(Func<IGameConte
     }
     
     [Test]
+    public void TestCanPlaceAt_InValidBecauseOfKind()
+    {
+        Game.Board.Biomes[new TilePosition(2, 3)] = Biome.Grassy;
+        Game.Player.Inventory.Add(new Resource(ResourceIds.IdLog, 10));
+
+        var descriptor = CreateTestConstruction();
+        descriptor.AllowedTileKinds = [TileKind.RockySpot];
+        var placement = Game.CanPlaceAt(new WorldPosition(2.3f, 3.3f), descriptor);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(placement.Valid, Is.EqualTo(false));
+            Assert.That(placement.InvalidBecause, Is.EqualTo(PlacementResult.InvalidReason.WrongKind));
+        });
+    }
+    
+    [Test]
     public void TestCanPlaceAt_InValidBecauseUnplaceable() {
         Game.Board.Biomes[new TilePosition(0, 0)] = Biome.Grassy;
         Game.Player.Inventory.Add(new Resource(ResourceIds.IdLog, 10));

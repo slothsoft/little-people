@@ -45,6 +45,12 @@ public abstract class AbstractGame<TBoard> : IGame<TBoard>, IUpdateContext
         {
             return new PlacementResult(localPosition, false, PlacementResult.InvalidReason.WrongBiome);
         }
+        
+        var kind = Board.GetTileKind(tilePosition);
+        if (!descriptor.AllowedTileKinds.Contains(kind))
+        {
+            return new PlacementResult(localPosition, false, PlacementResult.InvalidReason.WrongKind);
+        }
 
         var existingConstruction = Board.GetConstruction(localPosition);
         if (existingConstruction is not null)

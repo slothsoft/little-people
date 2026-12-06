@@ -12,7 +12,7 @@ public class PolygonShapeDefinition(params Vector2[] points): IShapeDefinition
     
     }
     
-    public CollisionShape2D CreateCollisionShape(float margin)
+    public CollisionShape2D CreateCollisionShape(float scale)
     {
         var min = points.Aggregate((a, b) => new Vector2(Mathf.Min(a.X, b.X), Mathf.Min(a.Y, b.Y)));
         var max = points.Aggregate((a, b) => new Vector2(Mathf.Max(a.X, b.X), Mathf.Max(a.Y, b.Y)));
@@ -20,6 +20,7 @@ public class PolygonShapeDefinition(params Vector2[] points): IShapeDefinition
         var center = (min + max) / 2;
         return new CollisionShape2D
         {
+            Position = center,
             Shape = new ConvexPolygonShape2D
             {
                 Points = points.Select(p => p - center).ToArray()
