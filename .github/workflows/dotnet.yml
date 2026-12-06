@@ -15,6 +15,9 @@ permissions:
   contents: read
 
 jobs:
+  # ----------------------------------------------------------------------------------------------------------------
+  #  BUILD JOB - build and test for every commit       
+  # ----------------------------------------------------------------------------------------------------------------
   build:
 
     permissions: write-all
@@ -100,3 +103,39 @@ jobs:
         with:
           recreate: false
           path: code-coverage-results.md
+    
+# ----------------------------------------------------------------------------------------------------------------
+#  EXPORT WINDOWS - export the Godot game as Window EXE       
+# ----------------------------------------------------------------------------------------------------------------
+      - name: 🎮 Setup Godot
+        # if: github.ref == 'refs/heads/main'
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.7.2
+          use-dotnet: true
+          include-templates: true
+
+      - name: 🏗️ Generate Godot bindings
+        # if: github.ref == 'refs/heads/main'
+        run: godot --headless --path LP.Godot --build-solutions --quit
+
+      - name: 🏗️ Build Godot project
+        # if: github.ref == 'refs/heads/main'
+        run: dotnet build LP.Godot/LP.Godot.csproj --configuration Release
+
+      - name: 📦 Export Windows game
+        # if: github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p artifacts
+          godot --headless --path LP.Godot \
+            --export-release "Windows Desktop" \
+            "$GITHUB_WORKSPACE/artifacts/Peeplets.exe"
+
+      - name: 📤 Upload game artifact
+        # if: github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v7
+        with:
+          name: Peeplets-Windows-${{ github.sha }}
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 14
