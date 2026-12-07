@@ -52,7 +52,7 @@
     </LoggerRunSettings>
 
     <GdUnit4>
-        <Parameters>--headless --audio-driver Dummy</Parameters>
+        <Parameters>--headless --audio-driver Dummy --verbose</Parameters>
         <DisplayName>FullyQualifiedName</DisplayName>
     </GdUnit4>
 </RunSettings>
