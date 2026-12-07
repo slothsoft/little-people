@@ -64,6 +64,11 @@ jobs:
           --results-directory TestResults
           --collect:"XPlat Code Coverage"
 
+      - name: 🧹 Clean GdUnit4 runner cache
+        run: |
+          rm -rf LP.Godot.IntegrationTests/gdunit4_testadapter
+          rm -rf LP.Godot.IntegrationTests/gdunit4_testadapter_v5
+
       - name: 🎮 Test (Godot / Microsoft Code Coverage)
         run: >
           dotnet test LP.Godot.IntegrationTests/LP.Godot.IntegrationTests.csproj
