@@ -66,7 +66,7 @@ public partial class FallableView : RigidBody2D
 		}
 	}
 
-	private void StartDragging()
+	public void StartDragging()
 	{
 		if (_dragging) {
 			return;

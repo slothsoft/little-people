@@ -18,7 +18,7 @@ public class TableModel<TElement> : AbstractTableModel<TElement>
 		FireOnChange(element);
 	}
 
-	protected override TElement GetElement(int row)
+	public override TElement GetElement(int row)
 	{
 		return _elements[row];
 	}

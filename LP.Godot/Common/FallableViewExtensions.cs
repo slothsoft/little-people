@@ -1,4 +1,6 @@
-﻿namespace LP.GodotGame.Common;
+﻿using Godot;
+
+namespace LP.GodotGame.Common;
 
 public static class FallableViewExtensions
 {
@@ -12,5 +14,16 @@ public static class FallableViewExtensions
                 view.Destroy();
             }
         };
+    }
+
+    public static void AwakeSleepingFallableViews(this Node parent)
+    {
+        foreach (var child in parent.GetChildren())
+        {
+            if (child is FallableView fallable)
+            {
+                fallable.Sleeping = false;
+            }
+        }
     }
 }

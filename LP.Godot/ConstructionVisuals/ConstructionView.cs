@@ -3,6 +3,7 @@ using LP.GodotGame.BoardVisuals;
 using LP.GodotGame.Common;
 using LP.GodotGame.Common.Hud;
 using LP.GodotGame.Common.Physics;
+using LP.GodotGame.PeopVisuals;
 using LP.GodotGame.ResourceVisuals;
 using LP.GodotGame.Utils;
 using LP.Utils;
@@ -23,7 +24,6 @@ public partial class ConstructionView : StaticBody2D
 	private ILogger _logger = new GodotLogger();
 	private IConstruction? _construction;
 	private Node? _resourceContainer;
-	private IDictionary<string, PeopView>? _peopleViews;
 	
 	public IConstruction? Construction => _construction;
 
@@ -90,14 +90,12 @@ public partial class ConstructionView : StaticBody2D
 		DestroyAcceptedNode(resourceView);
 	}
 
-	public void Initialize(IGame game, IConstruction construction, Node resourceContainer,
-		IDictionary<string, PeopView> peopleViews)
+	public void Initialize(IGame game, IConstruction construction, Node resourceContainer)
 	{
 		_game = game;
 		_logger = game.GameContext.Logger;
 		_construction = construction;
 		_resourceContainer = resourceContainer;
-		_peopleViews = peopleViews;
 
 		var descriptor = _game.GameContext.Constructions.GetByType(construction.GetType());
 		var visual = _game.GameContext.GetService<ConstructionVisualManager>().Get(descriptor.Id);
@@ -131,22 +129,13 @@ public partial class ConstructionView : StaticBody2D
 		_game?.BaseBoard.OnChange -= OnChange;
 		CreatePeopleAsViews(_construction.People);
 		CreateResourcesAsViews(_construction.Inventory);
-		
-		foreach (var child in _resourceContainer.GetChildren())
-		{
-			if (child is FallableView fallable)
-			{
-				fallable.Sleeping = false;
-			}
-		}
+		_resourceContainer.AwakeSleepingFallableViews();
 		QueueFree();
 	}
 
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
-		if (_game is null || _construction is null || _resourceContainer is null ||
-			_peopleViews is null)
+		if (_game is null || _construction is null)
 		{
 			_logger.SafeError("_Process() was called even though Initialize() was not called yet!");
 			return;
@@ -165,58 +154,29 @@ public partial class ConstructionView : StaticBody2D
 
 	private void CreatePeopleAsViews(IEnumerable<IPeop> people)
 	{
-		if (_peopleViews is null)
+		if (_game is null || _construction is null)
 		{
 			_logger.SafeError("CreatePeopleAsViews() was called even though Initialize() was not called yet!");
 			return;
 		}
-		foreach (var peop in people.Where(p => !_peopleViews.ContainsKey(p.Id)))
-		{
-			CreatePeopAsView(peop);
-		}
-	}
 
-	private void CreatePeopAsView(IPeop peop)
-	{
-		if (_game is null || _resourceContainer is null || _peopleViews is null)
-		{
-			_logger.SafeError("CreatePeopAsView() was called even though Initialize() was not called yet!");
-			return;
-		}
-		var packedScene = GD.Load<PackedScene>("res://PeopVisuals/PeopView.tscn");
-		var peopView = packedScene.Instantiate<PeopView>();
-		_resourceContainer.AddChild(peopView);
-		peopView.Initialize(_game.GameContext, peop);
-		peopView.DestroyIfFallsBelow(() => _game.BaseBoard.CalculateMaxY() * BoardView.TileDisplaySize.Y);
-		peopView.OnDestroy += _ =>
-		{
-			_peopleViews.Remove(peop.Id);
-			GD.Print($"Removed people view {peop.Id}");
-		};
 		// move from top left to center of the construction
-		peopView.Position = Position + (BoardView.TileDisplaySize / 2).ToVector2();
-		_peopleViews.Add(peop.Id, peopView);
+		var position = Position + (BoardView.TileDisplaySize / 2).ToVector2();
+		_game.GameContext.GetService<PeopViewFactory>().CreatePeopleAsViews(people, position).ToArray();
+		// _construction.People.Clear(); // one nest can only have 5 peops so do not clear?
 	}
 	
 	private void CreateResourcesAsViews(IEnumerable<IResource> resources)
 	{
-		if (_game is null || _resourceContainer is null || _construction is null)
+		if (_game is null || _construction is null)
 		{
 			_logger.SafeError("CreateResourcesAsViews() was called even though Initialize() was not called yet!");
 			return;
 		}
-		var packedScene = GD.Load<PackedScene>("res://ResourceVisuals/ResourceView.tscn");
-		foreach (var resource in resources)
-		{
-			var resourceView = packedScene.Instantiate<ResourceView>();
-			_resourceContainer.AddChild(resourceView);
-			resourceView.Initialize(_game.GameContext, resource);
-			resourceView.DestroyIfFallsBelow(() => _game.BaseBoard.CalculateMaxY() * BoardView.TileDisplaySize.Y);
-			resourceView.OnDestroy += _ => { GD.Print($"Removed resource view {resource.Id}"); };
-			// move from top left to center of the construction
-			resourceView.Position = Position + (BoardView.TileDisplaySize / 2).ToVector2();
-		}
-
-		_construction.Inventory.Clear();
+		
+		// move from top left to center of the construction
+		var position = Position + (BoardView.TileDisplaySize / 2).ToVector2();
+		_game.GameContext.GetService<ResourceViewFactory>().CreateResourcesAsViews(resources, position).ToArray();
+		_construction.Inventory.Clear();		
 	}
 }

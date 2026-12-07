@@ -3,6 +3,8 @@ using Godot.Collections;
 using LP.GodotGame.Common.Hud.DevConsole;
 using LP.GodotGame.ConstructionVisuals;
 using LP.GodotGame.GameVisuals;
+using LP.GodotGame.PeopVisuals;
+using LP.GodotGame.ResourceVisuals;
 using LP.GodotGame.Utils;
 using LP.Ui.DevConsole;
 using LP.Ui.Tilemaps;
@@ -43,7 +45,6 @@ public partial class BoardView : Node2D
 
 	private TilePosition _lastMinTilePosition = new(int.MinValue, int.MinValue);
 	private TilePosition _lastMaxTilePosition = new(int.MinValue, int.MinValue);
-	private readonly IDictionary<string, PeopView> _peopleViews = new System.Collections.Generic.Dictionary<string, PeopView>();
 	
 	private IDictionary<string, BiomeTileSet[]> BiomeToTileSets
 	{
@@ -112,16 +113,23 @@ public partial class BoardView : Node2D
 		// prepare debug grid command
 		_debugGrid.Initialize(_board);
 
+		// update command manager from board
 		var commandManager = _game.GameContext.GetService<CommandManager>();
 		commandManager.Register(new Node2DVisibilityCommand("debuggrid", "debug grid", _debugGrid));
 		commandManager.Register(new SandboxCommand(game));
 
+		// update services from board
+		var godotContext = (GodotGameContext)game.GameContext;
+		godotContext.RegisterSingleton(new ResourceViewFactory(game, _resourceContainer));
+		godotContext.RegisterSingleton(new PeopViewFactory(game, _resourceContainer));
+		
 		UpdateCameraLimits();
 		UpdateVisibleTiles();
 		
 		// we only need to do this once
 		_constructionContainer.ClearChildren();
 		CreateConstructionsForViewPort();
+		
 		// because we can listen directly to the events
 		_game.BaseBoard.OnChange += e =>
 		{
@@ -296,7 +304,7 @@ public partial class BoardView : Node2D
 		var position = constructionPlacement.Position.ToWorldPosition();
 		var constructionView = GD.Load<PackedScene>("res://ConstructionVisuals/ConstructionView.tscn").Instantiate<ConstructionView>();
 		_constructionContainer.AddChild(constructionView);
-		constructionView.Initialize(_game!, constructionPlacement.Construction, _resourceContainer, _peopleViews);
+		constructionView.Initialize(_game!, constructionPlacement.Construction, _resourceContainer);
 		constructionView.Position = new Vector2( 
 			position.X * TileDisplaySize.X,
 			position.Y * TileDisplaySize.Y
