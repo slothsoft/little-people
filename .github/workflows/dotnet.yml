@@ -97,6 +97,84 @@ jobs:
             cat code-coverage-results.md >> "$GITHUB_STEP_SUMMARY"
           fi
           
+      - name: 🔍 Display least-covered classes
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import os
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          report = Path("Cobertura.xml")
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+
+          if not report.exists():
+              message = "### Classes with the lowest line coverage\n\nCoverage report not found."
+          else:
+              root = ET.parse(report).getroot()
+              classes = []
+
+              for item in root.findall(".//class"):
+                  lines = item.findall("./lines/line")
+                  if not lines:
+                      continue
+
+                  total = len(lines)
+                  covered = 0
+                  for line in lines:
+                      try:
+                          hits = int(line.get("hits", "0"))
+                      except (TypeError, ValueError):
+                          hits = 0
+                      covered += hits > 0
+
+                  missed = total - covered
+                  classes.append({
+                      "name": item.get("name", "(unknown class)"),
+                      "file": item.get("filename", "(unknown file)"),
+                      "covered": covered,
+                      "total": total,
+                      "missed": missed,
+                      "rate": covered / total,
+                  })
+
+              # Show completely uncovered classes first, then the lowest coverage.
+              classes.sort(key=lambda c: (
+                  c["rate"] != 0,
+                  c["rate"],
+                  -c["missed"],
+                  c["file"],
+                  c["name"],
+              ))
+              top = classes[:3]
+
+              if not top:
+                  message = "### Classes with the lowest line coverage\n\nNo class-level coverage data found."
+              else:
+                  rows = [
+                      "### Classes with the lowest line coverage",
+                      "",
+                      "_Classes with 0% coverage are listed first; remaining slots use the lowest coverage._",
+                      "",
+                      "| Class | File | Line coverage | Uncovered lines |",
+                      "| --- | --- | ---: | ---: |",
+                  ]
+                  for item in top:
+                      name = item["name"].replace("|", "\\|")
+                      filename = item["file"].replace("|", "\\|")
+                      rate = f'{item["rate"]:.0%} ({item["covered"]}/{item["total"]})'
+                      rows.append(
+                          f'| {name} | {filename} | {rate} | {item["missed"]} |'
+                      )
+                  message = "\n".join(rows)
+
+          if summary_path:
+              with open(summary_path, "a", encoding="utf-8") as summary:
+                  summary.write(message + "\n")
+          else:
+              print(message)
+          PY
+
       - name: ⚠️ Add Coverage PR Comment
         uses: marocchino/sticky-pull-request-comment@v2
         if: github.event_name == 'pull_request'
