@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://Common/Hud/Table/TableView.tscn" id="1_table"]
+[ext_resource type="Script" path="res://Common/Hud/Table/TestTableView.cs" id="2_test_script"]
+
+[node name="TestTableView" instance=ExtResource("1_table")]
+script = ExtResource("2_test_script")
