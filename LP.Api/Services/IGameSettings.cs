@@ -7,4 +7,6 @@ public interface IGameSettings
 {
     bool AllowPeopsMerge { get; }
     bool ResourcesAreGameObjects { get; }
+    
+    bool Sandbox { get; set; }
 }

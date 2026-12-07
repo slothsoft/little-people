@@ -65,7 +65,7 @@ public partial class CameraController : Camera2D
 	{
 		if (@event is InputEventMouseButton mouseButton)
 		{
-			if (mouseButton.ButtonIndex == MouseButton.Right)
+			if (mouseButton.ButtonIndex == MouseButton.Middle)
 			{
 				_isDragging = mouseButton.Pressed;
 			}

@@ -1,8 +1,8 @@
 using Godot;
 using Godot.Collections;
-using LP.GameModes;
 using LP.GodotGame.Common.Hud.DevConsole;
 using LP.GodotGame.ConstructionVisuals;
+using LP.GodotGame.GameVisuals;
 using LP.GodotGame.Utils;
 using LP.Ui.DevConsole;
 using LP.Ui.Tilemaps;
@@ -111,7 +111,10 @@ public partial class BoardView : Node2D
 		
 		// prepare debug grid command
 		_debugGrid.Initialize(_board);
-		_game.GameContext.GetService<CommandManager>().Register(new Node2DVisibilityCommand("debuggrid", "debug grid", _debugGrid));
+
+		var commandManager = _game.GameContext.GetService<CommandManager>();
+		commandManager.Register(new Node2DVisibilityCommand("debuggrid", "debug grid", _debugGrid));
+		commandManager.Register(new SandboxCommand(game));
 
 		UpdateCameraLimits();
 		UpdateVisibleTiles();

@@ -11,6 +11,7 @@ public interface IGame {
     
     PlacementResult CanPlaceAt(IPosition position, ConstructionDescriptor descriptor);
     void PlaceAt(IPosition position, ConstructionDescriptor descriptor);
+    void DemolishConstruction(IConstruction construction);
     
     Task UpdateAsync(float timePassedInSecs);
 }

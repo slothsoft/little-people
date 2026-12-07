@@ -19,11 +19,6 @@ public partial class ConstructionMenuItemView : Button
 	public void Initialize(IGameContext gameContext, ConstructionDescriptor descriptor, ConstructionVisual visual)
 	{
 		_logger = gameContext.Logger.OfType<ConstructionMenuItemView>();
-		if (_texture is null || _name is null)
-		{
-			_logger.Error("One of the components on this view is null!");
-			return;
-		}
 		var atlas = new AtlasTexture
 		{
 			Atlas = visual.Texture,

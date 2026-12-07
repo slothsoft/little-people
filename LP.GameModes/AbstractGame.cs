@@ -58,7 +58,7 @@ public abstract class AbstractGame<TBoard> : IGame<TBoard>, IUpdateContext
             return new PlacementResult(localPosition, false, PlacementResult.InvalidReason.ConstructionInWay);
         }
 
-        var resourceCosts = descriptor.ResourceCosts.CalculateResourceCosts(Board.FindAllConstructions());
+        var resourceCosts = GetBuyCosts(descriptor).CalculateResourceCosts(Board.FindAllConstructions());
         if (!CanPay(resourceCosts))
         {
             return new PlacementResult(localPosition, false, PlacementResult.InvalidReason.MissingResources);
@@ -84,7 +84,7 @@ public abstract class AbstractGame<TBoard> : IGame<TBoard>, IUpdateContext
     public void PlaceAt(IPosition position, ConstructionDescriptor descriptor)
     {
         // TODO: I think this method is not tested yet
-        var resourceCosts = descriptor.ResourceCosts.CalculateResourceCosts(Board.FindAllConstructions());
+        var resourceCosts = GetBuyCosts(descriptor).CalculateResourceCosts(Board.FindAllConstructions());
         var newConstruction = descriptor.Factory();
         Board.AddConstruction(position, newConstruction);
         Pay(resourceCosts);
@@ -95,6 +95,32 @@ public abstract class AbstractGame<TBoard> : IGame<TBoard>, IUpdateContext
         foreach (var (resource, cost) in resourceCosts)
         {
             Player.Inventory.RemoveById(resource, cost);
+        }
+    }
+    
+    private IResourceCost GetBuyCosts(ConstructionDescriptor descriptor)
+    {
+        return GameSettings.Sandbox ? new NoResourceCost() : descriptor.ResourceCosts; 
+    }
+    
+    public void DemolishConstruction(IConstruction construction)
+    {
+        // TODO: I think this method is not tested yet
+        var descriptor = GameContext.Constructions.GetByType(construction.GetType());
+        var resourceCosts = descriptor.ResourceCosts.CalculateResourceCosts(Board.FindAllConstructions().Where(c => c != construction));
+        Board.RemoveConstruction(construction);
+        Refund(resourceCosts);
+    }
+    
+    private void Refund(IDictionary<string, int> resourceCosts, float percentage = 1.0f)
+    {
+        foreach (var (resource, cost) in resourceCosts)
+        {
+            var deductedCost = (int) Math.Round(cost * percentage);
+            if (deductedCost > 0)
+            {
+                Player.Inventory.Add(new Resource(resource, deductedCost));
+            }
         }
     }
 }

@@ -1,6 +1,5 @@
 using Godot;
 using LP.Constructions;
-using LP.GameModes;
 using LP.GodotGame.BoardVisuals;
 
 namespace LP.GodotGame.GameVisuals;
@@ -13,6 +12,7 @@ public partial class GameView : Node2D
 	private ResourceVisuals.InventoryView _inventory = null!;
 	private DevConsoleView _devConsole = null!;
 	private ActionController _actionController = null!;
+	private DemolishConstruction _demolishConstruction = null!;
 	
 	// set in Initialize()
 	private IGame? _game;
@@ -24,6 +24,7 @@ public partial class GameView : Node2D
 		_inventory = GetNode<ResourceVisuals.InventoryView>("BuildMenuView/TableView");
 		_devConsole = GetNode<DevConsoleView>("BuildMenuView/DevConsole");
 		_actionController = GetNode<ActionController>("ActionManager");
+		_demolishConstruction = GetNode<DemolishConstruction>("BuildMenuView/DeleteConstruction");
 	}
 
 	public IGameContext CreateGameContext(params IGameComponent[] gameExtensions)
@@ -42,6 +43,7 @@ public partial class GameView : Node2D
 		_boardView.Initialize(game);
 		_buildMenuView.Initialize(game, _boardView.ConstructionPreview);
 		_inventory.Initialize(game.GameContext, game.Player.Inventory);
+		_demolishConstruction.Initialize(game);
 	}
 
 	public override void _Process(double delta)
