@@ -1,9 +1,8 @@
 using LP.GameModes.Classic;
-using LP.TestHarness;
 
 namespace LP.GameModes.Tests;
 
-public class ClassicGameTest() : AbstractGameTest<ClassicGame, ClassicBoard, TilePosition>(gc => new ClassicGame(gc)) {
+public class ClassicGameTest() : AbstractGameTest<ClassicGame, ClassicBoard, TilePosition>((c, s) => new ClassicGame(c, s)) {
     protected override TilePosition CreatePosition(int x, int y)
     {
         return new TilePosition(x, y);

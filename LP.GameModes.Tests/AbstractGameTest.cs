@@ -2,7 +2,7 @@ using LP.TestHarness;
 
 namespace LP.GameModes.Tests;
 
-public abstract class AbstractGameTest<TGame, TBoard, TPosition>(Func<IGameContext, TGame> gameContextConstructor)
+public abstract class AbstractGameTest<TGame, TBoard, TPosition>(Func<IGameContext, IGameSettings, TGame> gameContextConstructor)
     where TGame : IGame<TBoard>
     where TBoard : AbstractBoard
     where TPosition : IPosition
@@ -12,7 +12,10 @@ public abstract class AbstractGameTest<TGame, TBoard, TPosition>(Func<IGameConte
     [SetUp]
     public void Setup()
     {
-        Game = gameContextConstructor(new TestGameContext());
+        Game = gameContextConstructor(new TestGameContext(), new GameSettings
+        {
+            Sandbox = false,
+        });
     }
 
     [Test]
@@ -137,7 +140,7 @@ public abstract class AbstractGameTest<TGame, TBoard, TPosition>(Func<IGameConte
 
         Assert.Multiple(() =>
         {
-            Assert.That(placement.Valid, Is.EqualTo(false));
+            Assert.That(placement.Valid, Is.EqualTo(false), placement.InvalidBecause.ToString());
             Assert.That(placement.InvalidBecause, Is.EqualTo(PlacementResult.InvalidReason.MissingResources));
         });
     }

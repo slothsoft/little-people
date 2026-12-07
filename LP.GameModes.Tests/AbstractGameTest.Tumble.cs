@@ -1,9 +1,8 @@
 using LP.GameModes.Tumble;
-using LP.TestHarness;
 
 namespace LP.GameModes.Tests;
 
-public class TumbleGameTest() : AbstractGameTest<TumbleGame, TumbleBoard, WorldPosition>(gc => new TumbleGame(gc)) {
+public class TumbleGameTest() : AbstractGameTest<TumbleGame, TumbleBoard, WorldPosition>((c, s) => new TumbleGame(c, s)) {
     protected override WorldPosition CreatePosition(int x, int y)
     {
         return new WorldPosition(x, y);

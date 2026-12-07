@@ -24,7 +24,7 @@ public partial class GameView : Node2D
 		_inventory = GetNode<ResourceVisuals.InventoryView>("BuildMenuView/TableView");
 		_devConsole = GetNode<DevConsoleView>("BuildMenuView/DevConsole");
 		_actionController = GetNode<ActionController>("ActionManager");
-		_demolishConstruction = GetNode<DemolishConstruction>("BuildMenuView/DeleteConstruction");
+		_demolishConstruction = GetNode<DemolishConstruction>("BuildMenuView/DestroyConstruction");
 	}
 
 	public IGameContext CreateGameContext(params IGameComponent[] gameExtensions)

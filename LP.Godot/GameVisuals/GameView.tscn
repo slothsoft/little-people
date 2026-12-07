@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://6fh7650aerb5" path="res://ResourceVisuals/InventoryView.tscn" id="4_ik15l"]
 [ext_resource type="PackedScene" uid="uid://d0fbil4o8ult1" path="res://GameVisuals/ActionController.tscn" id="7_7nmdu"]
 [ext_resource type="PackedScene" uid="uid://b6oh054p2jsim" path="res://Common/Hud/DevConsole/DevConsoleView.tscn" id="7_nsgqq"]
-[ext_resource type="Script" uid="uid://bl5y4xx6tfnvg" path="res://GameVisuals/DeleteConstruction.cs" id="7_tplpi"]
+[ext_resource type="Script" uid="uid://bl5y4xx6tfnvg" path="res://GameVisuals/DestroyConstruction.cs" id="7_tplpi"]
 [ext_resource type="Theme" uid="uid://bmp52ko3a6kgd" path="res://Ui/Themes/GameTheme.tres" id="8_7nmdu"]
 [ext_resource type="AudioStream" uid="uid://s6sg15cmevis" path="res://Assets/SoundEffects/back.mp3" id="8_kol7f"]
 [ext_resource type="Script" uid="uid://h8ok2gvcdh8e" path="res://Common/Hud/NodePicker.cs" id="8_urbnw"]
@@ -39,14 +39,14 @@ offset_top = 442.0
 offset_right = 1121.0
 offset_bottom = 642.0
 
-[node name="DeleteConstruction" type="Button" parent="BuildMenuView" unique_id=561591556]
+[node name="DestroyConstruction" type="Button" parent="BuildMenuView" unique_id=561591556]
 offset_left = 910.0
 offset_top = 584.0
 offset_right = 964.0
 offset_bottom = 639.0
 script = ExtResource("7_tplpi")
 
-[node name="NodePicker" type="Node2D" parent="BuildMenuView/DeleteConstruction" unique_id=1066932416]
+[node name="NodePicker" type="Node2D" parent="BuildMenuView/DestroyConstruction" unique_id=1066932416]
 position = Vector2(-3, -541)
 script = ExtResource("8_urbnw")
 
