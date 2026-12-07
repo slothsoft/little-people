@@ -75,6 +75,7 @@ jobs:
       - name: 🎮 Test (Godot / dotnet-coverage)
         run: >
           ./.tools/dotnet-coverage collect
+          --include-files "$GITHUB_WORKSPACE/LP.Godot/.godot/mono/temp/bin/Debug/LP.Godot.dll"
           --output TestResults/gdunit4-coverage.cobertura.xml
           --output-format cobertura
           --log-file TestResults/dotnet-coverage.log
@@ -303,6 +304,17 @@ jobs:
           else:
               print(message)
           PY
+
+      - name: 📤 Upload Godot coverage diagnostics
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: Godot-coverage-diagnostics
+          path: |
+            TestResults/dotnet-coverage.log
+            TestResults/gdunit4-coverage.cobertura.xml
+          if-no-files-found: warn
+          retention-days: 7
 
       - name: 📤 Upload coverage report
         if: always()
