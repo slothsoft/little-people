@@ -125,7 +125,51 @@ jobs:
               root = ET.parse(report).getroot()
               classes = []
 
+              def get_repository_source_path(filename):
+                  raw_path = filename.replace("\\", "/")
+                  source_path = Path(raw_path)
+
+                  if source_path.is_absolute():
+                      try:
+                          source_path = source_path.resolve().relative_to(workspace)
+                      except ValueError:
+                          return None
+
+                  # Generated/build output is not actionable project source.
+                  ignored_directories = {".godot", "obj", "bin"}
+                  if any(part.lower() in ignored_directories for part in source_path.parts):
+                      return None
+
+                  lower_name = source_path.name.lower()
+                  generated_suffixes = (
+                      ".generated.cs",
+                      ".g.cs",
+                      ".designer.cs",
+                      ".assemblyinfo.cs",
+                      ".assemblyattributes.cs",
+                  )
+                  if lower_name.endswith(generated_suffixes):
+                      return None
+
+                  resolved_path = (workspace / source_path).resolve()
+                  try:
+                      relative_path = resolved_path.relative_to(workspace)
+                  except ValueError:
+                      return None
+
+                  # Only link files that actually exist in the checked-out repository.
+                  if not resolved_path.is_file():
+                      return None
+
+                  return relative_path.as_posix()
+
               for item in root.findall(".//class"):
+                  relative_file = get_repository_source_path(
+                      item.get("filename", "")
+                  )
+                  if relative_file is None:
+                      continue
+
                   lines = item.findall("./lines/line")
                   if not lines:
                       continue
@@ -142,7 +186,7 @@ jobs:
                   missed = total - covered
                   classes.append({
                       "name": item.get("name", "(unknown class)"),
-                      "file": item.get("filename", "(unknown file)"),
+                      "file": relative_file,
                       "covered": covered,
                       "total": total,
                       "missed": missed,
@@ -174,20 +218,7 @@ jobs:
 
                   for item in top:
                       name = item["name"].replace("|", "\\|")
-                      raw_file = item["file"].replace("\\", "/")
-                      workspace_text = workspace.as_posix().rstrip("/")
-                      if raw_file.startswith(workspace_text + "/"):
-                          relative_file = raw_file[len(workspace_text) + 1:]
-                      else:
-                          file_path = Path(raw_file)
-                          if file_path.is_absolute():
-                              try:
-                                  relative_file = file_path.resolve().relative_to(workspace).as_posix()
-                              except ValueError:
-                                  relative_file = file_path.name
-                          else:
-                              relative_file = file_path.as_posix()
-
+                      relative_file = item["file"]
                       filename = Path(relative_file).name.replace("|", "\\|")
                       file_url = (
                           f"https://github.com/{repository}/blob/{quote(revision, safe='/')}/"
