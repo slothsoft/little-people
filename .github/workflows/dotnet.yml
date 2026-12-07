@@ -5,7 +5,7 @@ name: .NET 🕸
 
 # Number of least-covered classes shown in the job summary.
 env:
-  COVERAGE_TOP_COUNT: 10
+  COVERAGE_TOP_COUNT: "10"
 
 on:
   push:
@@ -113,7 +113,7 @@ jobs:
           summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
           workspace = Path(os.environ["GITHUB_WORKSPACE"]).resolve()
           repository = os.environ["GITHUB_REPOSITORY"]
-          revision = os.environ["GITHUB_SHA"]
+          revision = os.environ.get("GITHUB_REF_NAME", os.environ["GITHUB_SHA"])
           try:
               top_count = max(1, int(os.environ.get("COVERAGE_TOP_COUNT", "10")))
           except ValueError:
@@ -190,7 +190,7 @@ jobs:
 
                       filename = Path(relative_file).name.replace("|", "\\|")
                       file_url = (
-                          f"https://github.com/{repository}/blob/{revision}/"
+                          f"https://github.com/{repository}/blob/{quote(revision, safe='/')}/"
                           f"{quote(relative_file, safe='/')}"
                       )
                       rate = f'{item["rate"]:.0%} ({item["covered"]}/{item["total"]})'
