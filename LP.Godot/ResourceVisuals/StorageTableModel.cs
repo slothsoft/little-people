@@ -28,7 +28,7 @@ public class StorageTableModel<TElement> : AbstractTableModel<TElement>
 
 	public override int RowCount => _elements.Count;
 
-	protected override TElement GetElement(int row)
+	public override TElement GetElement(int row)
 	{
 		return _elements[row].element;
 	}

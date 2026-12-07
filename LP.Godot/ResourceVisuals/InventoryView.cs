@@ -73,8 +73,7 @@ public partial class InventoryView : TableView
 				var view = game.GameContext.GetService<ResourceViewFactory>().CreateResourceAsView(singleResource, worldPositionHalf);
 				view.StartDragging();
 				
-				game.Player.Inventory.Remove(new Resource(resource.Id, 10));
-				game.Player.Inventory.Add(new Resource(resource.Id, 1));
+				game.Player.Inventory.Remove(new Resource(resource.Id, 1));
 			}
 		}
 	}
