@@ -19,7 +19,7 @@ public class RockySourceTest {
     [Test]
     public void UpdateWithoutPeople_Empty() {
         var source = new RockySource();
-        source.Update(Math.Max(RockySource.TimeForStoneInMs, RockySource.TimeForBlockInMs));
+        source.Update(Math.Max(RockySource.TimeForStoneInMs, RockySource.TimeForPickaxeStoneInMs));
         Assert.That(source.Inventory, Is.Empty);
     }
 
@@ -28,7 +28,7 @@ public class RockySourceTest {
         var source = new RockySource();
         source.People.Add(new Peop());
 
-        source.Update(Math.Max(RockySource.TimeForStoneInMs, RockySource.TimeForBlockInMs));
+        source.Update(RockySource.TimeForStoneInMs);
 
         Assert.Multiple(() => {
             Assert.That(source.Inventory, Is.Not.Empty);
@@ -36,7 +36,7 @@ public class RockySourceTest {
 
             var stone = source.Inventory.SingleOrDefault(i => i.Id == ResourceIds.IdStone);
             Assert.That(stone, Is.Not.Null);
-            Assert.That(stone?.Count, Is.EqualTo(2)); // you can create 2 stones in time of 1 block
+            Assert.That(stone?.Count, Is.EqualTo(1)); 
         });
     }
 
@@ -45,13 +45,13 @@ public class RockySourceTest {
         var source = new RockySource();
         source.People.Add(new Peop {Inventory = new Resource(ResourceIds.IdPickaxe).InStorage<IResource>()});
 
-        source.Update(Math.Max(RockySource.TimeForStoneInMs, RockySource.TimeForBlockInMs));
+        source.Update(RockySource.TimeForPickaxeStoneInMs);
 
         Assert.Multiple(() => {
             Assert.That(source.Inventory, Is.Not.Empty);
             Assert.That(source.Inventory.Count(), Is.EqualTo(1));
 
-            var block = source.Inventory.SingleOrDefault(i => i.Id == ResourceIds.IdBlock);
+            var block = source.Inventory.SingleOrDefault(i => i.Id == ResourceIds.IdStone);
             Assert.That(block, Is.Not.Null);
             Assert.That(block?.Count, Is.EqualTo(1));
         });
@@ -62,7 +62,7 @@ public class RockySourceTest {
         var source = new RockySource();
         source.People.Add(new Peop {Inventory = new Resource(ResourceIds.IdHatchet).InStorage<IResource>()});
 
-        source.Update(Math.Max(RockySource.TimeForStoneInMs, RockySource.TimeForBlockInMs));
+        source.Update(Math.Max(RockySource.TimeForStoneInMs, RockySource.TimeForPickaxeStoneInMs));
 
         Assert.Multiple(() => {
             Assert.That(source.Inventory, Is.Not.Empty);
@@ -70,7 +70,7 @@ public class RockySourceTest {
 
             var stone = source.Inventory.SingleOrDefault(i => i.Id == ResourceIds.IdStone);
             Assert.That(stone, Is.Not.Null);
-            Assert.That(stone?.Count, Is.EqualTo(2));
+            Assert.That(stone?.Count, Is.EqualTo(1));
         });
     }
 
@@ -83,19 +83,15 @@ public class RockySourceTest {
             Count = 2,
         });
 
-        source.Update(2 * RockySource.TimeForBlockInMs);
+        source.Update(2 * RockySource.TimeForPickaxeStoneInMs);
 
         Assert.Multiple(() => {
             Assert.That(source.Inventory, Is.Not.Empty);
-            Assert.That(source.Inventory.Count(), Is.EqualTo(2));
+            Assert.That(source.Inventory.Count(), Is.EqualTo(1));
 
             var stone = source.Inventory.SingleOrDefault(i => i.Id == ResourceIds.IdStone);
             Assert.That(stone, Is.Not.Null);
-            Assert.That(stone?.Count, Is.EqualTo(4));
-
-            var block = source.Inventory.SingleOrDefault(i => i.Id == ResourceIds.IdBlock);
-            Assert.That(block, Is.Not.Null);
-            Assert.That(block?.Count, Is.EqualTo(4));
+            Assert.That(stone?.Count, Is.EqualTo(1 + 2 * 2));
         });
     }
 }

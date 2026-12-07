@@ -19,7 +19,7 @@ public class WoodenSourceTest {
     [Test]
     public void UpdateWithoutPeople_Empty() {
         var source = new WoodenSource();
-        source.Update(Math.Max(WoodenSource.TimeForBranchInMs, WoodenSource.TimeForLogInMs));
+        source.Update(Math.Max(WoodenSource.TimeForHatchetLogInMs, WoodenSource.TimeForLogInMs));
         Assert.That(source.Inventory, Is.Empty);
     }
 
@@ -28,13 +28,13 @@ public class WoodenSourceTest {
         var source = new WoodenSource();
         source.People.Add(new Peop());
 
-        source.Update(WoodenSource.TimeForBranchInMs);
+        source.Update(WoodenSource.TimeForLogInMs);
 
         Assert.Multiple(() => {
             Assert.That(source.Inventory, Is.Not.Empty);
             Assert.That(source.Inventory.Count, Is.EqualTo(1));
 
-            var branch = source.Inventory.SingleOrDefault(i => i.Id == ResourceIds.IdBranch);
+            var branch = source.Inventory.SingleOrDefault(i => i.Id == ResourceIds.IdLog);
             Assert.That(branch, Is.Not.Null);
             Assert.That(branch?.Count, Is.EqualTo(1));
         });
@@ -45,7 +45,7 @@ public class WoodenSourceTest {
         var source = new WoodenSource();
         source.People.Add(new Peop {Inventory = new Resource(ResourceIds.IdHatchet).InStorage<IResource>()});
 
-        source.Update(Math.Max(WoodenSource.TimeForBranchInMs, WoodenSource.TimeForLogInMs));
+        source.Update(Math.Max(WoodenSource.TimeForHatchetLogInMs, WoodenSource.TimeForLogInMs));
 
         Assert.Multiple(() => {
             Assert.That(source.Inventory, Is.Not.Empty);
@@ -62,13 +62,13 @@ public class WoodenSourceTest {
         var source = new WoodenSource();
         source.People.Add(new Peop {Inventory = new Resource(ResourceIds.IdPickaxe).InStorage<IResource>()});
 
-        source.Update(Math.Max(WoodenSource.TimeForBranchInMs, WoodenSource.TimeForLogInMs));
+        source.Update(WoodenSource.TimeForLogInMs);
 
         Assert.Multiple(() => {
             Assert.That(source.Inventory, Is.Not.Empty);
             Assert.That(source.Inventory.Count(), Is.EqualTo(1));
 
-            var branch = source.Inventory.SingleOrDefault(i => i.Id == ResourceIds.IdBranch);
+            var branch = source.Inventory.SingleOrDefault(i => i.Id == ResourceIds.IdLog);
             Assert.That(branch, Is.Not.Null);
             Assert.That(branch?.Count, Is.EqualTo(1));
         });
@@ -80,19 +80,15 @@ public class WoodenSourceTest {
         source.People.Add(new Peop {Count = 2});
         source.People.Add(new Peop {Inventory = new Resource(ResourceIds.IdHatchet).InStorage<IResource>()});
 
-        source.Update(2 * WoodenSource.TimeForLogInMs);
+        source.Update(2 * WoodenSource.TimeForHatchetLogInMs);
 
         Assert.Multiple(() => {
             Assert.That(source.Inventory, Is.Not.Empty);
-            Assert.That(source.Inventory.Count(), Is.EqualTo(2));
-
-            var branch = source.Inventory.SingleOrDefault(i => i.Id == ResourceIds.IdBranch);
-            Assert.That(branch, Is.Not.Null);
-            Assert.That(branch?.Count, Is.EqualTo(6));
+            Assert.That(source.Inventory.Count(), Is.EqualTo(1));
 
             var log = source.Inventory.SingleOrDefault(i => i.Id == ResourceIds.IdLog);
             Assert.That(log, Is.Not.Null);
-            Assert.That(log?.Count, Is.EqualTo(2));
+            Assert.That(log?.Count, Is.EqualTo(2 + 2));
         });
     }
 }

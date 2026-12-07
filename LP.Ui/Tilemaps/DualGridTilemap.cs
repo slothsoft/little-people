@@ -61,7 +61,24 @@ public class DualGridTilemap(IBoard board)
         };
 
     public bool ReturnNullForEmpty { get; set; }
-    
+
+    public Rectangle CalculateTileKindRectangle(TileKind kind, int textureWidth, int textureHeight)
+    {
+        var spriteWidth = textureWidth / TilesPerWidth;
+        var spriteHeight = textureHeight / TilesPerHeight;
+        
+        switch (kind.Ordinal)
+        {
+            // WoodenSpot
+            case 1: return new Rectangle(0, 4 *  spriteHeight, spriteWidth, spriteHeight);
+            // RockySpot
+            case 2: return new Rectangle(spriteWidth, 4 *  spriteHeight, spriteWidth, spriteHeight);
+            // nothing and unknown
+            default:
+            return new Rectangle(0, 3 *  spriteHeight, spriteWidth, spriteHeight);
+        }
+    }
+
     /// <summary>
     /// Calculates the position of the specific tile sprite position on the tilemap. X and Y start top left and
     /// increment towards down right.

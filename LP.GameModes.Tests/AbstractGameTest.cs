@@ -2,7 +2,7 @@ using LP.TestHarness;
 
 namespace LP.GameModes.Tests;
 
-public abstract class AbstractGameTest<TGame, TBoard, TPosition>(Func<IGameContext, TGame> gameContextConstructor)
+public abstract class AbstractGameTest<TGame, TBoard, TPosition>(Func<IGameContext, IGameSettings, TGame> gameContextConstructor)
     where TGame : IGame<TBoard>
     where TBoard : AbstractBoard
     where TPosition : IPosition
@@ -12,7 +12,10 @@ public abstract class AbstractGameTest<TGame, TBoard, TPosition>(Func<IGameConte
     [SetUp]
     public void Setup()
     {
-        Game = gameContextConstructor(new TestGameContext());
+        Game = gameContextConstructor(new TestGameContext(), new GameSettings
+        {
+            Sandbox = false,
+        });
     }
 
     [Test]
@@ -55,7 +58,7 @@ public abstract class AbstractGameTest<TGame, TBoard, TPosition>(Func<IGameConte
         Assert.Multiple(() =>
         {
             Assert.That(placement.Valid, Is.EqualTo(true));
-            Assert.That(placement.InvalidBecause, Is.EqualTo(ConstructionPlacement.InvalidReason.Unknown));
+            Assert.That(placement.InvalidBecause, Is.EqualTo(PlacementResult.InvalidReason.Unknown));
         });
     }
 
@@ -78,7 +81,7 @@ public abstract class AbstractGameTest<TGame, TBoard, TPosition>(Func<IGameConte
         Assert.Multiple(() =>
         {
             Assert.That(placement.Valid, Is.EqualTo(false));
-            Assert.That(placement.InvalidBecause, Is.EqualTo(ConstructionPlacement.InvalidReason.ConstructionInWay));
+            Assert.That(placement.InvalidBecause, Is.EqualTo(PlacementResult.InvalidReason.ConstructionInWay));
         });
     }
     
@@ -93,7 +96,24 @@ public abstract class AbstractGameTest<TGame, TBoard, TPosition>(Func<IGameConte
         Assert.Multiple(() =>
         {
             Assert.That(placement.Valid, Is.EqualTo(false));
-            Assert.That(placement.InvalidBecause, Is.EqualTo(ConstructionPlacement.InvalidReason.WrongBiome));
+            Assert.That(placement.InvalidBecause, Is.EqualTo(PlacementResult.InvalidReason.WrongBiome));
+        });
+    }
+    
+    [Test]
+    public void TestCanPlaceAt_InValidBecauseOfKind()
+    {
+        Game.Board.Biomes[new TilePosition(2, 3)] = Biome.Grassy;
+        Game.Player.Inventory.Add(new Resource(ResourceIds.IdLog, 10));
+
+        var descriptor = CreateTestConstruction();
+        descriptor.AllowedTileKinds = [TileKind.RockySpot];
+        var placement = Game.CanPlaceAt(new WorldPosition(2.3f, 3.3f), descriptor);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(placement.Valid, Is.EqualTo(false));
+            Assert.That(placement.InvalidBecause, Is.EqualTo(PlacementResult.InvalidReason.WrongKind));
         });
     }
     
@@ -107,7 +127,7 @@ public abstract class AbstractGameTest<TGame, TBoard, TPosition>(Func<IGameConte
         Assert.Multiple(() =>
         {
             Assert.That(placement.Valid, Is.EqualTo(false));
-            Assert.That(placement.InvalidBecause, Is.EqualTo(ConstructionPlacement.InvalidReason.Unplaceable));
+            Assert.That(placement.InvalidBecause, Is.EqualTo(PlacementResult.InvalidReason.Unplaceable));
         });
     }
     
@@ -120,8 +140,8 @@ public abstract class AbstractGameTest<TGame, TBoard, TPosition>(Func<IGameConte
 
         Assert.Multiple(() =>
         {
-            Assert.That(placement.Valid, Is.EqualTo(false));
-            Assert.That(placement.InvalidBecause, Is.EqualTo(ConstructionPlacement.InvalidReason.MissingResources));
+            Assert.That(placement.Valid, Is.EqualTo(false), placement.InvalidBecause.ToString());
+            Assert.That(placement.InvalidBecause, Is.EqualTo(PlacementResult.InvalidReason.MissingResources));
         });
     }
 }

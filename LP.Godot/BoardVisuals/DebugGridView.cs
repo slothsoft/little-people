@@ -7,7 +7,7 @@ public partial class DebugGridView : Node2D
 {
 	[Export] public Font? DebugFont { get; set; }
 	
-	private IBoard _board;
+	private IBoard _board = null!;
 
 	public void Initialize(IBoard board)
 	{

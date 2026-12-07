@@ -32,6 +32,8 @@ public record ConstructionDescriptor(
             ConstructionType: typeof(TConstruction)) {
             
             ShowInMenu = constructionConfig.ShowInMenu,
+            Group = constructionConfig.Group,
+            AllowedTileKinds = constructionConfig.AllowedTileKinds,
         };
     }
 

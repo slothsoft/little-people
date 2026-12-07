@@ -21,6 +21,7 @@ public partial class CameraController : Camera2D
 	public float MaxZoom { get; set; } = 3.0f;
 
 	private Vector2 _velocity = Vector2.Zero;
+	private bool _isDragging;
 	
 	public override void _Process(double delta)
 	{
@@ -59,20 +60,12 @@ public partial class CameraController : Camera2D
 
 		Position += _velocity * (float)delta;
 	}
-	private bool _isDragging;
 
 	public override void _UnhandledInput(InputEvent @event)
 	{
-		var focusedControl = GetViewport().GuiGetFocusOwner();
-		if (focusedControl is LineEdit or TextEdit)
-		{
-			// these controls need all the keys they can get to write
-			return;
-		}
-		
 		if (@event is InputEventMouseButton mouseButton)
 		{
-			if (mouseButton.ButtonIndex == MouseButton.Right)
+			if (mouseButton.ButtonIndex == MouseButton.Middle)
 			{
 				_isDragging = mouseButton.Pressed;
 			}

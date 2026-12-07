@@ -1,4 +1,4 @@
-namespace LP.GameModes;
+namespace LP;
 
 public record struct TileKind {
     public static readonly TileKind Nothing = new(nameof(Nothing).PascalCaseToKebabCase(), 0);

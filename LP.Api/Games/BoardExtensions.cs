@@ -1,4 +1,4 @@
-namespace LP.GameModes;
+namespace LP;
 
 public static class BoardExtensions {
 
@@ -26,6 +26,40 @@ public static class BoardExtensions {
         public TilePosition CalculateMaxPosition()
         {
             return new TilePosition(board.CalculateMaxX(), board.CalculateMaxY());
+        }
+
+        public IConstruction? GetConstruction(IPosition position)
+        {
+            return board.GetConstructionPlacement(position)?.Construction;
+        }
+        
+        public ConstructionPlacement? GetConstructionPlacement(IPosition position)
+        {
+            var worldPosition = position.ToWorldPosition();
+            return board.FindAllConstructionPlacements().Where(c =>
+            {
+                var cPos = c.Position.ToWorldPosition();
+                var maxX = cPos.X + c.Size.X;
+                var maxY = cPos.Y + c.Size.Y;
+                return cPos.X <= worldPosition.X && worldPosition.X <= maxX && cPos.Y <= worldPosition.Y && worldPosition.Y <= maxY;
+            }).FirstOrDefault();
+        }
+
+        public IEnumerable<IConstruction> FindAllConstructions()
+        {
+            return board.FindAllConstructionPlacements().Select(p => p.Construction);
+        }
+
+        public IEnumerable<ConstructionPlacement> FindConstructionPlacements(IPosition position, IPosition size)
+        {
+            foreach (var tilePosition in position.GenerateTilePositions(size))
+            {
+                var constructionInfo = board.GetConstructionPlacement(tilePosition);
+                if (constructionInfo is not null)
+                {
+                    yield return constructionInfo;
+                }
+            }
         }
     }
     

@@ -1,9 +1,8 @@
 using LP.GameModes.Classic;
-using LP.TestHarness;
 
 namespace LP.GameModes.Tests;
 
-public class ClassicGameTest() : AbstractGameTest<ClassicGame, ClassicBoard, TilePosition>(gc => new ClassicGame(gc)) {
+public class ClassicGameTest() : AbstractGameTest<ClassicGame, ClassicBoard, TilePosition>((c, s) => new ClassicGame(c, s)) {
     protected override TilePosition CreatePosition(int x, int y)
     {
         return new TilePosition(x, y);
@@ -19,7 +18,7 @@ public class ClassicGameTest() : AbstractGameTest<ClassicGame, ClassicBoard, Til
         Assert.Multiple(() =>
         {
             Assert.That(placement.Valid, Is.EqualTo(true));
-            Assert.That(placement.InvalidBecause, Is.EqualTo(ConstructionPlacement.InvalidReason.Unknown));
+            Assert.That(placement.InvalidBecause, Is.EqualTo(PlacementResult.InvalidReason.Unknown));
             Assert.That(placement.Position, Is.EqualTo(new TilePosition(2, 3)));
         });
     }

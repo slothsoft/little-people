@@ -1,6 +1,6 @@
-﻿namespace LP.GameModes;
+﻿namespace LP;
 
-public record ConstructionInfo(IConstruction Construction, IPosition Position, TilePosition Size)
+public record ConstructionPlacement(IConstruction Construction, IPosition Position, TilePosition Size)
 {
     public IConstruction Construction { get; } = Construction;
     public IPosition Position { get; } = Position;

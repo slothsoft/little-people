@@ -1,11 +1,10 @@
 <Project Sdk="Godot.NET.Sdk/4.7.2">
-    
+
+    <Import Project="../Build/Common.targets"/>
+
     <PropertyGroup>
-        <ImplicitUsings>enable</ImplicitUsings>
         <TargetFramework>net10.0</TargetFramework>
         <TargetFramework Condition=" '$(GodotTargetPlatform)' == 'android' ">net10.0</TargetFramework>
-        <LangVersion>latest</LangVersion>
-        <Nullable>enable</Nullable>
         <EnableDynamicLoading>true</EnableDynamicLoading>
         <RootNamespace>LP.GodotGame</RootNamespace>
     </PropertyGroup>
@@ -15,5 +14,4 @@
         <ProjectReference Include="..\LP.Services\LP.Services.csproj" />
         <ProjectReference Include="..\LP.Ui\LP.Ui.csproj" />
     </ItemGroup>
-    
 </Project>

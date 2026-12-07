@@ -12,7 +12,7 @@ public class RectangleShapeDefinition(Vector2 position, Vector2 size) : IShapeDe
         
     }
 
-    public CollisionShape2D CreateCollisionShape()
+    public CollisionShape2D CreateCollisionShape(float scale)
     {
         var center = position + size / 2;
         return new CollisionShape2D
@@ -20,7 +20,7 @@ public class RectangleShapeDefinition(Vector2 position, Vector2 size) : IShapeDe
             Position = center,
             Shape = new RectangleShape2D
             {
-                Size = size
+                Size = scale * size
             }
         };
     }

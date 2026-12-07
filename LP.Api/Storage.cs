@@ -7,13 +7,15 @@ public record Storage<TItem> : IStorage<TItem>
     where TItem : class, IHasId, IHasCount {
 
     private readonly IList<TItem> _delegate = new List<TItem>();
+    
+    public event EventHandler<StorageChangedEvent>? OnChange;
 
     public Storage() {
         // nothing special to do
     }
 
     public Storage(IEnumerable<TItem> items) {
-        this.AddRange(items);
+        AddRange(items);
     }
 
     public IEnumerator GetEnumerator() {
@@ -32,22 +34,65 @@ public record Storage<TItem> : IStorage<TItem>
         return _delegate?.Where(predicate).Select(e => e.Count).Sum() ?? 0;
     }
 
+    public void AddRange(IEnumerable<TItem> elements)
+    {
+        var ids = new List<string>();
+        foreach (var item in elements)
+        {
+            AddSingle(item);
+            ids.Add(item.Id);
+        }
+
+        if (ids.Any())
+        {
+            OnChange?.Invoke(this, new StorageChangedEvent(ids.ToArray()));
+        }
+    }
+
     public void Add(TItem item) {
+        AddSingle(item);
+        OnChange?.Invoke(this, new StorageChangedEvent(item.Id));
+    }
+    
+    private void AddSingle(TItem item) {
         foreach (var hasCount in _delegate) {
             if (hasCount.IsSameAs(item)) {
                 hasCount.Count += item.Count;
                 return;
             }
         }
-
         _delegate.Add(item);
     }
 
+    public void RemoveRange(IEnumerable<TItem> elements)
+    {
+        var ids = new List<string>();
+        foreach (var item in elements)
+        {
+            if (RemoveSingle(item))
+            {
+                ids.Add(item.Id);
+            }
+        }
+
+        if (ids.Any())
+        {
+            OnChange?.Invoke(this, new StorageChangedEvent(ids.ToArray()));
+        }
+    }
+
     public void Remove(TItem item) {
+        if (RemoveSingle(item))
+        {
+            OnChange?.Invoke(this, new StorageChangedEvent(item.Id));
+        }
+    }
+
+    private bool RemoveSingle(TItem item) {
         foreach (var hasCount in _delegate) {
             if (hasCount == item) {
                 _delegate.Remove(hasCount);
-                return;
+                return true;
             }
 
             if (hasCount.IsSameAs(item)) {
@@ -60,11 +105,12 @@ public record Storage<TItem> : IStorage<TItem>
                     _delegate.Remove(hasCount);
                 }
 
-                return;
+                return true;
             }
         }
 
         Loggers.Instance.Warning($"Could not find {item.TryStringify()} to remove.");
+        return false;
     }
 
     public virtual bool Equals(Storage<TItem>? other) {

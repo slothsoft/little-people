@@ -5,5 +5,5 @@ public interface IUpdateContext {
     IEnumerable<IConstruction> GameObjects { get; }
     
     // configs set by the game itself
-    bool AllowPeopsMerge { get; }
+    IGameSettings GameSettings { get; }
 }

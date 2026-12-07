@@ -8,23 +8,22 @@ namespace LP.GameModes;
 public abstract class AbstractGame<TBoard> : IGame<TBoard>, IUpdateContext
     where TBoard : IBoard, new()
 {
-
     public TBoard Board { get; }
     public IBoard BaseBoard => Board;
     public IPlayer Player { get; } = new Player();
     public IGameContext GameContext { get; }
     public IEnumerable<IConstruction> GameObjects => Board.FindAllConstructions();
+    public IGameSettings GameSettings { get; }
     
-    public abstract bool AllowPeopsMerge { get; }
-    
-    public AbstractGame(IGameContext gameContext) : this(gameContext, new TBoard())
+    public AbstractGame(IGameContext gameContext) : this(gameContext, new TBoard(), new GameSettings())
     {
     }
 
-    public AbstractGame(IGameContext gameContext, TBoard board)
+    public AbstractGame(IGameContext gameContext, TBoard board, IGameSettings gameSettings)
     {
         GameContext = gameContext;
         Board = board;
+        GameSettings = gameSettings;
     }
 
     public async Task UpdateAsync(float timePassedInSecs)
@@ -32,34 +31,40 @@ public abstract class AbstractGame<TBoard> : IGame<TBoard>, IUpdateContext
         await GameObjects.ToArray().UpdateAsync(this, (long)(timePassedInSecs * 1000));
     }
 
-    public ConstructionPlacement CanPlaceAt(IPosition position, ConstructionDescriptor descriptor)
+    public PlacementResult CanPlaceAt(IPosition position, ConstructionDescriptor descriptor)
     {
         var localPosition = ToLocalPosition(position);
         var tilePosition = position.ToTilePosition();
         if (!descriptor.ResourceCosts.CanBuild(Board.FindAllConstructions()))
         {
-            return new ConstructionPlacement(localPosition, false, ConstructionPlacement.InvalidReason.Unplaceable);
+            return new PlacementResult(localPosition, false, PlacementResult.InvalidReason.Unplaceable);
         }
         
         var biome = Board.GetBiome(tilePosition);
         if (!biome.AllowsPlacement)
         {
-            return new ConstructionPlacement(localPosition, false, ConstructionPlacement.InvalidReason.WrongBiome);
+            return new PlacementResult(localPosition, false, PlacementResult.InvalidReason.WrongBiome);
+        }
+        
+        var kind = Board.GetTileKind(tilePosition);
+        if (!descriptor.AllowedTileKinds.Contains(kind))
+        {
+            return new PlacementResult(localPosition, false, PlacementResult.InvalidReason.WrongKind);
         }
 
         var existingConstruction = Board.GetConstruction(localPosition);
         if (existingConstruction is not null)
         {
-            return new ConstructionPlacement(localPosition, false, ConstructionPlacement.InvalidReason.ConstructionInWay);
+            return new PlacementResult(localPosition, false, PlacementResult.InvalidReason.ConstructionInWay);
         }
 
-        var resourceCosts = descriptor.ResourceCosts.CalculateResourceCosts(Board.FindAllConstructions());
+        var resourceCosts = GetBuyCosts(descriptor).CalculateResourceCosts(Board.FindAllConstructions());
         if (!CanPay(resourceCosts))
         {
-            return new ConstructionPlacement(localPosition, false, ConstructionPlacement.InvalidReason.MissingResources);
+            return new PlacementResult(localPosition, false, PlacementResult.InvalidReason.MissingResources);
         }
         
-        return new ConstructionPlacement(localPosition);
+        return new PlacementResult(localPosition);
     }
 
     private bool CanPay(IDictionary<string, int> resourceCosts)
@@ -79,7 +84,7 @@ public abstract class AbstractGame<TBoard> : IGame<TBoard>, IUpdateContext
     public void PlaceAt(IPosition position, ConstructionDescriptor descriptor)
     {
         // TODO: I think this method is not tested yet
-        var resourceCosts = descriptor.ResourceCosts.CalculateResourceCosts(Board.FindAllConstructions());
+        var resourceCosts = GetBuyCosts(descriptor).CalculateResourceCosts(Board.FindAllConstructions());
         var newConstruction = descriptor.Factory();
         Board.AddConstruction(position, newConstruction);
         Pay(resourceCosts);
@@ -90,6 +95,32 @@ public abstract class AbstractGame<TBoard> : IGame<TBoard>, IUpdateContext
         foreach (var (resource, cost) in resourceCosts)
         {
             Player.Inventory.RemoveById(resource, cost);
+        }
+    }
+    
+    private IResourceCost GetBuyCosts(ConstructionDescriptor descriptor)
+    {
+        return GameSettings.Sandbox ? new NoResourceCost() : descriptor.ResourceCosts; 
+    }
+    
+    public void DemolishConstruction(IConstruction construction)
+    {
+        // TODO: I think this method is not tested yet
+        var descriptor = GameContext.Constructions.GetByType(construction.GetType());
+        var resourceCosts = descriptor.ResourceCosts.CalculateResourceCosts(Board.FindAllConstructions().Where(c => c != construction));
+        Board.RemoveConstruction(construction);
+        Refund(resourceCosts);
+    }
+    
+    private void Refund(IDictionary<string, int> resourceCosts, float percentage = 1.0f)
+    {
+        foreach (var (resource, cost) in resourceCosts)
+        {
+            var deductedCost = (int) Math.Round(cost * percentage);
+            if (deductedCost > 0)
+            {
+                Player.Inventory.Add(new Resource(resource, deductedCost));
+            }
         }
     }
 }

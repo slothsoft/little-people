@@ -77,7 +77,7 @@ public abstract class AbstractBoardTest<TBoard, TPosition>
     public void TestChangeEvent_ConstructionAdded()
     {
         BoardChangeEvent? changeEvent = null;
-        Board.Changed += e => changeEvent = e;
+        Board.OnChange += e => changeEvent = e;
 
         var construction = new TestConstruction();
         var position = CreatePosition(2, 3);
@@ -101,7 +101,7 @@ public abstract class AbstractBoardTest<TBoard, TPosition>
         Board.AddConstruction(position, construction);
         
         BoardChangeEvent? changeEvent = null;
-        Board.Changed += e => changeEvent = e;
+        Board.OnChange += e => changeEvent = e;
 
         Board.RemoveConstruction(construction);
 

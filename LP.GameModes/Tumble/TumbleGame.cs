@@ -4,28 +4,19 @@ namespace LP.GameModes.Tumble;
 /// This game is physics-engine based and would let people tumble
 /// through the cliff level.
 /// </summary>
-public class TumbleGame(IGameContext gameContext, TumbleBoard board) : AbstractGame<TumbleBoard>(gameContext, board) {
+public class TumbleGame(IGameContext gameContext, TumbleBoard board, IGameSettings? gameSettings = null) : AbstractGame<TumbleBoard>(gameContext, board, gameSettings ?? CreateGameSettings()) {
 
-    public TumbleGame(IGameContext gameContext) : this(gameContext, new TumbleBoard())
+    public TumbleGame(IGameContext gameContext, IGameSettings? gameSettings = null) : this(gameContext, new TumbleBoard(), gameSettings)
     {
     }
 
-    public override bool AllowPeopsMerge => false;
-
+    private static GameSettings CreateGameSettings() => new()
+    {
+        AllowPeopsMerge = false,
+        ResourcesAreGameObjects = true,
+    };
+    
     protected override IPosition ToLocalPosition(IPosition position) => position.ToWorldPosition();
 }
 
-public class TumbleBoard : AbstractBoard {
-
-    protected override ConstructionInfo? GetConstructionInfo(IPosition position)
-    {
-        var worldPosition = position.ToWorldPosition();
-        return Constructions.Where(c =>
-        {
-            var cPos = c.Position.ToWorldPosition();
-            var maxX = cPos.X + c.Size.X;
-            var maxY = cPos.Y + c.Size.Y;
-            return cPos.X <= worldPosition.X && worldPosition.X <= maxX && cPos.Y <= worldPosition.Y && worldPosition.Y <= maxY;
-        }).FirstOrDefault();
-    }
-}
+public class TumbleBoard : AbstractBoard;

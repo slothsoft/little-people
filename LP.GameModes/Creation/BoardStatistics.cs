@@ -8,12 +8,12 @@ public class BoardStatistics {
         _board = board;
     }
 
-    public int MinX => GetOrCalc(nameof(MinX), () => _board.FindPresentBiomeData().Select(b => b.X).Min());
-    public int MaxX => GetOrCalc(nameof(MaxX), () => _board.FindPresentBiomeData().Select(b => b.X).Max());
+    public int MinX => GetOrCalc(nameof(MinX), () => _board.CalculateMinX());
+    public int MaxX => GetOrCalc(nameof(MaxX), () => _board.CalculateMaxX());
     public int Width => GetOrCalc(nameof(Width), () => MaxX - MinX + 1);
 
-    public int MinY => GetOrCalc(nameof(MinY), () => _board.FindPresentBiomeData().Select(b => b.Y).Min());
-    public int MaxY => GetOrCalc(nameof(MaxY), () => _board.FindPresentBiomeData().Select(b => b.Y).Max());
+    public int MinY => GetOrCalc(nameof(MinY), () => _board.CalculateMinY());
+    public int MaxY => GetOrCalc(nameof(MaxY), () => _board.CalculateMaxY());
     public int Height => GetOrCalc(nameof(Height), () => MaxY - MinY + 1);
 
     private TResult GetOrCalc<TResult>(string id, Func<TResult> calculation) {

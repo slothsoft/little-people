@@ -1,5 +1,4 @@
 ﻿using LP.Ui.DevConsole;
-using NUnit.Framework;
 
 namespace LP.Ui.Tests.DevConsole;
 
@@ -41,8 +40,7 @@ public class ConsoleCommandTest
     [Test]
     public void Execute_ReturnsDelegateResult()
     {
-        var expected = new ConsoleResult(
-            new ConsoleLine("Hello", ConsoleStyle.Normal));
+        var expected = new ConsoleResult(new ConsoleLine("Hello"));
 
         var command = new ConsoleCommand("test", _ => expected);
 
@@ -129,7 +127,7 @@ public class ConsoleCommandTest
     private class OtherCommand(string id) : IConsoleCommand
     {
         public string Id { get; } = id;
-        public string Name => id;
+        public string Name => Id;
         public string Description => string.Empty;
 
         public ConsoleResult Execute(IReadOnlyList<string> arguments) => new();

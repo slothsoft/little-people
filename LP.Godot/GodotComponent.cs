@@ -45,6 +45,8 @@ public class GodotComponent : IGameComponent {
     {
         visualManager.Register(ResourceVisual.OfId(ResourceIds.IdLog,
             new PhysicsDefinition(new CircleShapeDefinition(new Vector2(0.06f, 0.06f), 0.45f))));
+        visualManager.Register(ResourceVisual.OfId(ResourceIds.IdStone,
+            new PhysicsDefinition(new RectangleShapeDefinition(0.02f, 0.26f, 0.96f,0.45f))));
     }
     
     private static void RegisterPeops(PeopVisualManager visualManager)

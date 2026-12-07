@@ -1,5 +1,4 @@
-namespace LP.GameModes;
-
+namespace LP;
 
 /// <summary>
 /// Everything a game needs, no matter the actual game mode.
@@ -8,9 +7,11 @@ public interface IGame {
     IBoard BaseBoard { get; }
     IPlayer Player { get; }
     IGameContext GameContext { get; }
+    IGameSettings GameSettings { get; }
     
-    ConstructionPlacement CanPlaceAt(IPosition position, ConstructionDescriptor descriptor);
+    PlacementResult CanPlaceAt(IPosition position, ConstructionDescriptor descriptor);
     void PlaceAt(IPosition position, ConstructionDescriptor descriptor);
+    void DemolishConstruction(IConstruction construction);
     
     Task UpdateAsync(float timePassedInSecs);
 }

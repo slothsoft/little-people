@@ -9,9 +9,9 @@ namespace LP.GameModes;
 public abstract class AbstractBoard : IBoard {
     
     public IDictionary<TilePosition, Biome> Biomes { get; init; } = new Dictionary<TilePosition, Biome>();
-    private IDictionary<TilePosition, TileKind> TileKinds { get; } = new Dictionary<TilePosition, TileKind>();
-    protected readonly List<ConstructionInfo> Constructions = new();
-    public event Action<BoardChangeEvent>? Changed;
+    public IDictionary<TilePosition, TileKind> TileKinds { get; init;  } = new Dictionary<TilePosition, TileKind>();
+    protected readonly List<ConstructionPlacement> Constructions = new();
+    public event Action<BoardChangeEvent>? OnChange;
 
     
     public IEnumerable<TilePosition> FindPresentBiomeData() {
@@ -52,19 +52,8 @@ public abstract class AbstractBoard : IBoard {
     
     
     public void AddConstruction(IPosition position, IConstruction construction) {
-        Constructions.Add(new ConstructionInfo(construction, position, new TilePosition(1, 1)));
-        Changed?.Invoke(new BoardChangeEvent(BoardChangeType.ConstructionAdded, this, position));
-    }
-
-    public IConstruction? GetConstruction(IPosition position)
-    {
-        return GetConstructionInfo(position)?.Construction;
-    }
-    
-    protected abstract ConstructionInfo? GetConstructionInfo(IPosition position);
-
-    public IEnumerable<IConstruction> FindAllConstructions() {
-        return Constructions.Select(i => i.Construction);
+        Constructions.Add(new ConstructionPlacement(construction, position, new TilePosition(1, 1)));
+        OnChange?.Invoke(new BoardChangeEvent(BoardChangeType.ConstructionAdded, this, position));
     }
 
     public void RemoveConstruction(string constructionId)
@@ -72,18 +61,11 @@ public abstract class AbstractBoard : IBoard {
         var foundConstruction = Constructions.SingleOrDefault(i => i.Construction.Id == constructionId);
         if (foundConstruction is null) return;
         Constructions.Remove(foundConstruction);
-        Changed?.Invoke(new BoardChangeEvent(BoardChangeType.ConstructionRemoved, this, foundConstruction.Position));
+        OnChange?.Invoke(new BoardChangeEvent(BoardChangeType.ConstructionRemoved, this, foundConstruction.Position));
     }
 
-    public IEnumerable<ConstructionInfo> FindConstructionInfos(IPosition position, IPosition size)
+    public IEnumerable<ConstructionPlacement> FindAllConstructionPlacements()
     {
-        foreach (var tilePosition in position.GenerateTilePositions(size))
-        {
-            var constructionInfo = GetConstructionInfo(tilePosition);
-            if (constructionInfo is not null)
-            {
-                yield return constructionInfo;
-            }
-        }
+        return Constructions.AsReadOnly();
     }
 }

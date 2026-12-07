@@ -1,8 +1,10 @@
 using Godot;
 using Godot.Collections;
-using LP.GameModes;
 using LP.GodotGame.Common.Hud.DevConsole;
 using LP.GodotGame.ConstructionVisuals;
+using LP.GodotGame.GameVisuals;
+using LP.GodotGame.PeopVisuals;
+using LP.GodotGame.ResourceVisuals;
 using LP.GodotGame.Utils;
 using LP.Ui.DevConsole;
 using LP.Ui.Tilemaps;
@@ -23,17 +25,23 @@ public partial class BoardView : Node2D
 	private static readonly TilePosition RenderDistanceInTiles = new(3, 3);
 
 	[Export] 
-	public Array<BiomeTileSet> BiomeTileSets { get; set; } = null!;
+	public Array<BiomeTileSet>? BiomeTileSets { get; set; }
 
-	private ILogger _logger = null!;
-	private IGameContext _gameContext = null!;
-	private IBoard? _board;
-	private DualGridTilemap? _tilemap;
-	private CameraController? _camera;
+	// set in _Ready()
+	private CameraController _camera = null!;
+	public ConstructionVisualView ConstructionPreview { get; private set; } = null!;
 	private DebugGridView _debugGrid = null!;
+	private Node2D _backgroundTileContainer = null!;
 	private Node2D _tileContainer = null!;
+	private Node2D _tileKindsContainer = null!;
 	private Node2D _constructionContainer = null!;
 	private Node2D _resourceContainer = null!;
+	
+	// set in Initialize()
+	private IGame? _game;
+	private IBoard? _board;
+	private ILogger? _logger;
+	private DualGridTilemap? _tilemap;
 
 	private TilePosition _lastMinTilePosition = new(int.MinValue, int.MinValue);
 	private TilePosition _lastMaxTilePosition = new(int.MinValue, int.MinValue);
@@ -42,6 +50,7 @@ public partial class BoardView : Node2D
 	{
 		get
 		{
+			if (BiomeTileSets == null) throw new ArgumentException("BiomeTileSets was not initialized!");
 			field ??= BiomeTileSets
 				.GroupBy(t => t.BiomeId, t => t)
 				.ToDictionary(g => g.Key, g => g.ToArray());
@@ -49,21 +58,31 @@ public partial class BoardView : Node2D
 		}
 	}
 
-	public ConstructionVisualView ConstructionPreview { get; private set; } = null!;
-	
-	private IDictionary<string, PeopView> _peopleViews = new System.Collections.Generic.Dictionary<string, PeopView>();
-
 	public override void _Ready()
 	{
 		_camera = GetNode<CameraController>("Camera2D");
 		ConstructionPreview = GetNode<ConstructionVisualView>("ConstructionPreview");
 		_debugGrid = GetNode<DebugGridView>("DebugGridView");
 		
+		_backgroundTileContainer = new Node2D
+		{
+			Name = "BackgroundTiles",
+			ZIndex = -50,
+		};
+		AddChild(_backgroundTileContainer);
+		
 		_tileContainer = new Node2D
 		{
 			Name = "VisibleTiles",
 		};
 		AddChild(_tileContainer);
+		
+		_tileKindsContainer = new Node2D
+		{
+			Name = "VisibleTileKinds",
+			ZIndex = 50,
+		};
+		AddChild(_tileKindsContainer);
 		
 		_constructionContainer = new Node2D
 		{
@@ -80,37 +99,69 @@ public partial class BoardView : Node2D
 		AddChild(_resourceContainer);
 	}
 	
-	public void Initialize(IGameContext gameContext, IBoard board)
+	public void Initialize(IGame game)
 	{
-		_logger = gameContext.Logger.OfType<BoardView>();
-		_gameContext = gameContext;
-		_board = board;
-		_board.Changed += _ => UpdateVisibleTiles(true);
-		_tilemap = new DualGridTilemap(board)
+		_game = game;
+		_logger = game.GameContext.Logger.OfType<BoardView>();
+		_board = game.BaseBoard;
+		_board.OnChange += _ => UpdateVisibleTiles(true);
+		_tilemap = new DualGridTilemap(_board)
 		{
 			ReturnNullForEmpty = true,
 		};
 		
 		// prepare debug grid command
-		_debugGrid.Initialize(board);
-		_gameContext.GetService<CommandManager>().Register(new Node2DVisibilityCommand("debuggrid", "debug grid", _debugGrid));
+		_debugGrid.Initialize(_board);
 
+		// update command manager from board
+		var commandManager = _game.GameContext.GetService<CommandManager>();
+		commandManager.Register(new Node2DVisibilityCommand("debuggrid", "debug grid", _debugGrid));
+		commandManager.Register(new SandboxCommand(game));
+
+		// update services from board
+		var godotContext = (GodotGameContext)game.GameContext;
+		godotContext.RegisterSingleton(new ResourceViewFactory(game, _resourceContainer));
+		godotContext.RegisterSingleton(new PeopViewFactory(game, _resourceContainer));
+		
 		UpdateCameraLimits();
 		UpdateVisibleTiles();
+		
+		// we only need to do this once
+		_constructionContainer.ClearChildren();
+		CreateConstructionsForViewPort();
+		
+		// because we can listen directly to the events
+		_game.BaseBoard.OnChange += e =>
+		{
+			if (e.Type == BoardChangeType.ConstructionAdded)
+			{
+				var newConstruction = game.BaseBoard.FindAllConstructionPlacements()
+					.SingleOrDefault(c => c.Position == e.Position);
+				if (newConstruction is null)
+				{
+					_logger.Error(
+						$"There was an {BoardChangeType.ConstructionAdded} event but no construction found at position {e.Position}!");
+				}
+				else
+				{
+					CreateConstructionPlacement(newConstruction);
+				}
+			}
+		};
 	}
 
 	private void UpdateCameraLimits()
 	{
-		if (_board is null || _camera is null)
+		if (_board is null)
 		{
-			_logger.Error("UpdateCameraLimits() was called even though camera was null!");
+			_logger.SafeError("UpdateCameraLimits() was called even though board was null!");
 			return;
 		}
 		
 		var min = _board.CalculateMinPosition();
 		var max = _board.CalculateMaxPosition();
 		
-		_camera!.LimitLeft = (min.X - CameraBorderInTiles.X) * TileDisplaySize.X;
+		_camera.LimitLeft = (min.X - CameraBorderInTiles.X) * TileDisplaySize.X;
 		_camera.LimitTop = (min.Y - CameraBorderInTiles.Y) * TileDisplaySize.Y;
 		_camera.LimitRight = (max.X + CameraBorderInTiles.X) * TileDisplaySize.X;
 		_camera.LimitBottom = (max.Y + CameraBorderInTiles.Y) * TileDisplaySize.Y;
@@ -118,9 +169,9 @@ public partial class BoardView : Node2D
 
 	private void UpdateVisibleTiles(bool force = false)
 	{
-		if (_board is null || _tilemap is null || _camera is null || _tileContainer is null)
+		if (_board is null || _tilemap is null)
 		{
-			_logger.Error("UpdateCameraLimits() was called even though camera was null!");
+			_logger.SafeError("UpdateVisibleTiles() was called even though board was null!");
 			return;
 		}
 		
@@ -133,11 +184,14 @@ public partial class BoardView : Node2D
 		_lastMinTilePosition = minTile;
 		_lastMaxTilePosition = maxTile;
 		
-		ClearTiles();
-		CreateTilesForViewPort(minTile, maxTile);
+		_backgroundTileContainer.ClearChildren();
+		CreateTilesForViewPort(_backgroundTileContainer, minTile, maxTile, modulate: true, new Vector2(-0.8f, 0.1f));
 		
-		ClearConstructions();
-		CreateConstructionsForViewPort(minTile, maxTile);
+		_tileContainer.ClearChildren();
+		CreateTilesForViewPort(_tileContainer, minTile, maxTile);
+		
+		_tileKindsContainer.ClearChildren();
+		CreateTileKindsForViewPort(_tileKindsContainer, minTile, maxTile);
 	}
 
 	private (TilePosition Min, TilePosition Max) CalculateViewportTilePosition()
@@ -165,27 +219,20 @@ public partial class BoardView : Node2D
 		return (min, max);
 
 	}
-
-	private void ClearTiles()
-	{
-		foreach (var child in _tileContainer.GetChildren())
-		{
-			_tileContainer.RemoveChild(child);
-			child.QueueFree();
-		}
-	}
 	
-	private void CreateTilesForViewPort(TilePosition minTile, TilePosition maxTile)
+	private void CreateTilesForViewPort(Node2D parent, TilePosition minTile, TilePosition maxTile, bool modulate = false, Vector2 ? offset = null)
 	{
+		offset ??= Vector2.Zero; // 1 means 1 tile, 0.5 means half a tile
+		
 		for (var y = minTile.Y; y < maxTile.Y; y++)
 		{
 			for (var x = minTile.X; x < maxTile.X; x++)
 			{
 				var position = new TilePosition(x, y);
 
-				foreach (var (biomeId, tileSets) in BiomeToTileSets)
+				foreach (var biomeId in BiomeToTileSets.Keys)
 				{
-					var selectedTileSet = tileSets[CalculateTileSetIndex(tileSets, position)];
+					var selectedTileSet = CalculateTileSet(biomeId, position);
 					var rect = _tilemap!.CalculateSpriteRectangle(
 						position,
 						biomeId,
@@ -200,16 +247,36 @@ public partial class BoardView : Node2D
 						TextureFilter = TextureFilterEnum.LinearWithMipmaps,
 						Centered = false,
 						Position = new Vector2(
-							(x + 0.5f) * TileDisplaySize.X,
-							(y + 0.5f) * TileDisplaySize.Y
+							(x + 0.5f + offset.Value.X) * TileDisplaySize.X,
+							(y + 0.5f + offset.Value.Y) * TileDisplaySize.Y
 						),
+						Modulate = modulate ? selectedTileSet.ModulateColorForBackground : Colors.White,
 					};
 					sprite.SetScaledTextureRegion(selectedTileSet.Texture, rect.Value, TileDisplaySize.ToVector2());
 
-					_tileContainer.AddChild(sprite);
+					/*
+					if (modulate && _game!.BaseBoard.GetBiome(x - 1, y).Id == Biome.Air.Id)
+					{
+						// it needs more logic than that if only the visible left side should be sheared
+						const float shear = -0.03f;
+						sprite.Transform = new Transform2D(
+							new Vector2(sprite.Scale.X, shear),						// shear the horizontal axis
+							new Vector2(0, sprite.Scale.Y),							// vertical axis remains as is
+							sprite.Position + new Vector2(0, - shear * TileDisplaySize.Y)
+						);
+					} 
+					*/
+
+					parent.AddChild(sprite);
 				}
 			}
 		}
+	}
+
+	private BiomeTileSet CalculateTileSet(string biomeId, TilePosition position)
+	{
+		var tileSets = BiomeToTileSets[biomeId];
+		return tileSets[CalculateTileSetIndex(tileSets, position)];
 	}
 
 	private static int CalculateTileSetIndex(BiomeTileSet[] tileSets, TilePosition position)
@@ -218,30 +285,67 @@ public partial class BoardView : Node2D
 		return (int)((((position.X * 13L + position.Y) * 7L + 87) % tilesetCount + tilesetCount) % tilesetCount);
 	}
 	
-	private void ClearConstructions()
+	private void CreateConstructionsForViewPort()
 	{
-		foreach (var child in _constructionContainer.GetChildren())
+		foreach (var constructionInfo in _board!.FindAllConstructionPlacements())
 		{
-			_constructionContainer.RemoveChild(child);
-			child.QueueFree();
-		}
-	}
-	
-	private void CreateConstructionsForViewPort(TilePosition minConstruction, TilePosition maxConstruction)
-	{
-		foreach (var constructionInfo in _board!.FindConstructionInfos(minConstruction, maxConstruction - minConstruction))
-		{
-			var position = constructionInfo.Position.ToWorldPosition();
-			var constructionView = GD.Load<PackedScene>("res://ConstructionVisuals/ConstructionView.tscn").Instantiate<ConstructionView>();
-			_constructionContainer.AddChild(constructionView);
-			constructionView.Initialize(_gameContext, _board, constructionInfo.Construction, _resourceContainer, _peopleViews);
-			constructionView.Position = new Vector2( 
-				position.X * TileDisplaySize.X,
-				position.Y * TileDisplaySize.Y
-			);
+			CreateConstructionPlacement(constructionInfo);
 		} 
 	}
+
+	private void CreateConstructionPlacement(ConstructionPlacement constructionPlacement)
+	{
+		if (_game is null)
+		{
+			_logger.SafeError("CreateConstructionsForViewPort() was called even though game was null!");
+			return;
+		}
+		
+		var position = constructionPlacement.Position.ToWorldPosition();
+		var constructionView = GD.Load<PackedScene>("res://ConstructionVisuals/ConstructionView.tscn").Instantiate<ConstructionView>();
+		_constructionContainer.AddChild(constructionView);
+		constructionView.Initialize(_game!, constructionPlacement.Construction, _resourceContainer);
+		constructionView.Position = new Vector2( 
+			position.X * TileDisplaySize.X,
+			position.Y * TileDisplaySize.Y
+		);
+	}
 	
+	private void CreateTileKindsForViewPort(Node2D parent, TilePosition minTile, TilePosition maxTile)
+	{
+		for (var y = minTile.Y; y < maxTile.Y; y++)
+		{
+			for (var x = minTile.X; x < maxTile.X; x++)
+			{
+				var position = new TilePosition(x, y);
+				var tileKind = _board?.GetTileKind(position) ?? TileKind.Nothing;
+				if (tileKind == TileKind.Nothing)
+				{
+					continue;
+				}
+				var biome = _board?.GetBiome(position);
+				var selectedTileSet = CalculateTileSet(biome!.Value.Id, position);
+				var rect = _tilemap!.CalculateTileKindRectangle(
+					tileKind,
+					selectedTileSet.Texture.GetWidth(),
+					selectedTileSet.Texture.GetHeight()
+				);
+				var sprite = new Sprite2D
+				{
+					TextureFilter = TextureFilterEnum.LinearWithMipmaps,
+					Centered = false,
+					Position = new Vector2(
+						x * TileDisplaySize.X,
+						y * TileDisplaySize.Y
+					),
+				};
+				sprite.SetScaledTextureRegion(selectedTileSet.Texture, rect, TileDisplaySize.ToVector2());
+
+				parent.AddChild(sprite);
+			}
+		}
+	}
+
 	public override void _Process(double delta)
 	{
 		UpdateVisibleTiles();

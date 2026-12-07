@@ -35,6 +35,7 @@ public abstract class AbstractStorageTest<TItem>
     private TItem CreateNew(int count = 1) {
         return CreateWithId(Guid.NewGuid().ToString(), count);
     }
+    
     protected abstract TItem CreateWithId(string id, int count = 1);
 
     [Test]
@@ -183,6 +184,123 @@ public abstract class AbstractStorageTest<TItem>
             var existingItem = _storage.SingleOrDefault(s => s.Id.Contains(id));
             Assert.That(existingItem, Is.Not.Null);
             Assert.That(existingItem!.Count, Is.EqualTo(3));
+        });
+    }
+    
+    [Test]
+    public void Add_FiresChangedEventWithItemId()
+    {
+        var item = CreateNew();
+        StorageChangedEvent? actual = null;
+
+        _storage.OnChange += (_, args) => actual = args;
+
+        _storage.Add(item);
+
+        Assert.That(actual, Is.Not.Null);
+        Assert.That(actual!.Ids, Contains.Item(item.Id));
+    }
+    
+    
+    [Test]
+    public void AddRange_NoChangedEventForNoChange()
+    {
+        StorageChangedEvent? actual = null;
+
+        _storage.OnChange += (_, args) => actual = args;
+
+        _storage.AddRange();
+
+        Assert.That(actual, Is.Null);
+    }
+
+    [Test]
+    public void Remove_FiresChangedEventWithItemId()
+    {
+        var item = CreateNew();
+        _storage.Add(item);
+
+        StorageChangedEvent? actual = null;
+        _storage.OnChange += (_, args) => actual = args;
+
+        _storage.Remove(item);
+
+        Assert.That(actual, Is.Not.Null);
+        Assert.That(actual!.Ids, Contains.Item(item.Id));
+    }
+
+
+    [Test]
+    public void RemoveRange_NoChangedEventForNoChange()
+    {
+        var item = CreateNew();
+        _storage.Add(item);
+
+        StorageChangedEvent? actual = null;
+        _storage.OnChange += (_, args) => actual = args;
+
+        _storage.RemoveRange();
+
+        Assert.That(actual, Is.Null);
+    }
+    
+    [Test]
+    public void AddRange_FiresChangedEventOnlyOnceWithAllIds()
+    {
+        var items = new[]
+        {
+            CreateNew(),
+            CreateNew(),
+            CreateNew(),
+        };
+
+        var eventCount = 0;
+        StorageChangedEvent? actual = null;
+
+        _storage.OnChange += (_, args) =>
+        {
+            eventCount++;
+            actual = args;
+        };
+
+        _storage.AddRange(items);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(eventCount, Is.EqualTo(1));
+            Assert.That(actual, Is.Not.Null);
+            Assert.That(actual!.Ids, Is.EquivalentTo(items.Select(i => i.Id)));
+        });
+    }
+
+    [Test]
+    public void RemoveRange_FiresChangedEventOnlyOnceWithAllIds()
+    {
+        var items = new[]
+        {
+            CreateNew(),
+            CreateNew(),
+            CreateNew(),
+        };
+
+        _storage.AddRange(items);
+
+        var eventCount = 0;
+        StorageChangedEvent? actual = null;
+
+        _storage.OnChange += (_, args) =>
+        {
+            eventCount++;
+            actual = args;
+        };
+
+        _storage.RemoveRange(items);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(eventCount, Is.EqualTo(1));
+            Assert.That(actual, Is.Not.Null);
+            Assert.That(actual!.Ids, Is.EquivalentTo(items.Select(i => i.Id)));
         });
     }
 }

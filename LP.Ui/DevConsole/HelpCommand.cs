@@ -31,9 +31,4 @@ public class HelpCommand(IProvider<string, IConsoleCommand> commandProvider) : I
         
         return new ConsoleResult(lines.ToArray());
     }
-    
-    public bool IsSameAs(IHasId<string> other) {
-        if (GetType() != other.GetType()) return false;
-        return Id == other.Id;
-    }
 }

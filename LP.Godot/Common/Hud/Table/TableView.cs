@@ -1,10 +1,13 @@
 using Godot;
-using LP.GodotGame.Common.Hud.Table;
+
+namespace LP.GodotGame.Common.Hud.Table;
 
 public partial class TableView : Control
 {
-	private HBoxContainer _headers;
-	private GridContainer _cells;
+	private HBoxContainer _headers = null!;
+	private GridContainer _cells = null!;
+	
+	private ITableModel? _model;
 	
 	public override void _Ready()
 	{
@@ -12,23 +15,54 @@ public partial class TableView : Control
 		_cells = GetNode<GridContainer>("TwoRows/Data/Cells");
 	}
 
-	public void Initialize(ITableModel model)
+	protected void Initialize(ITableModel model)
 	{
-		for (var c = 0; c < model.ColumnCount; c++)
+		_model = model;
+		_model.OnChange += (_, _) => RecreateTableNodes();
+		CreateTableNodes();
+	}
+
+
+	private void RecreateTableNodes()
+	{
+		ClearTableNodes();
+		CreateTableNodes();
+	}
+
+	private void ClearTableNodes()
+	{
+		foreach (var child in _headers.GetChildren())
 		{
-			_headers.AddChild(model.CreateHeaderNode(c));
+			_headers.RemoveChild(child);
+			child.QueueFree();
+		}
+		foreach (var child in _cells.GetChildren())
+		{
+			_cells.RemoveChild(child);
+			child.QueueFree();
+		}
+	}
+	
+	private void CreateTableNodes()
+	{
+		if (_model is null) return;
+		
+		for (var c = 0; c < _model.ColumnCount; c++)
+		{
+			_headers.AddChild(_model.CreateHeaderNode(c));
 		}
 		
 			
-		_cells.Columns = model.ColumnCount;
-		for (var r = 0; r < model.RowCount; r++)
+		_cells.Columns = _model.ColumnCount;
+		for (var r = 0; r < _model.RowCount; r++)
 		{
-			for (var c = 0; c < model.ColumnCount; c++)
+			for (var c = 0; c < _model.ColumnCount; c++)
 			{
-				_cells.AddChild(model.CreateCellNode(r, c));
+				_cells.AddChild(_model.CreateCellNode(r, c));
 			}
 		}
 	}
+	
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)

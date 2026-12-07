@@ -9,3 +9,5 @@ script = ExtResource("1_w17jy")
 
 [node name="ConstructionVisualView" parent="." unique_id=1085287712 instance=ExtResource("2_efdtx")]
 z_index = 20
+
+[node name="AcceptanceArea" type="Area2D" parent="." unique_id=1867593473]

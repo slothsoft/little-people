@@ -6,69 +6,69 @@ namespace LP.Godot.Tests.Common.Hud.Table;
 [TestFixture]
 public class TableModelTest
 {
+    private TableModel<string> _model = null!;
+
+    [SetUp]
+    public void Setup()
+    {
+        _model = new TableModel<string>();
+    }
+    
     [Test]
     public void AddElement_IncreasesRowCount()
     {
-        var model = new TableModel<string>();
+        _model.AddElement("A");
+        _model.AddElement("B");
 
-        model.AddElement("A");
-        model.AddElement("B");
-
-        Assert.That(model.RowCount, Is.EqualTo(2));
+        Assert.That(_model.RowCount, Is.EqualTo(2));
     }
 
     [Test]
     public void RemoveElement_DecreasesRowCount()
     {
-        var model = new TableModel<string>();
-        model.AddElement("A");
-        model.AddElement("B");
+        _model.AddElement("A");
+        _model.AddElement("B");
 
-        model.RemoveElement("A");
+        _model.RemoveElement("A");
 
-        Assert.That(model.RowCount, Is.EqualTo(1));
+        Assert.That(_model.RowCount, Is.EqualTo(1));
     }
 
     [Test]
     public void RemoveUnknownElement_DoesNotChangeRowCount()
     {
-        var model = new TableModel<string>();
-        model.AddElement("A");
+        _model.AddElement("A");
 
-        model.RemoveElement("B");
+        _model.RemoveElement("B");
 
-        Assert.That(model.RowCount, Is.EqualTo(1));
+        Assert.That(_model.RowCount, Is.EqualTo(1));
     }
 
     [Test]
     public void AddColumn_IncreasesColumnCount()
     {
-        var model = new TableModel<string>();
+        _model.AddColumn(new ColumnConfig<string>("A", s => s));
+        _model.AddColumn(new ColumnConfig<string>("B", s => s));
 
-        model.AddColumn(new ColumnConfig<string>("A", s => s));
-        model.AddColumn(new ColumnConfig<string>("B", s => s));
-
-        Assert.That(model.ColumnCount, Is.EqualTo(2));
+        Assert.That(_model.ColumnCount, Is.EqualTo(2));
     }
 
     [Test]
     public void RemoveColumn_DecreasesColumnCount()
     {
-        var model = new TableModel<string>();
         var column = new ColumnConfig<string>("A", s => s);
 
-        model.AddColumn(column);
-        model.AddColumn(new ColumnConfig<string>("B", s => s));
+        _model.AddColumn(column);
+        _model.AddColumn(new ColumnConfig<string>("B", s => s));
 
-        model.RemoveColumn(column);
+        _model.RemoveColumn(column);
 
-        Assert.That(model.ColumnCount, Is.EqualTo(1));
+        Assert.That(_model.ColumnCount, Is.EqualTo(1));
     }
 
     [Test]
     public void CreateHeaderNode_UsesHeaderRendererAndColumnWidth()
     {
-        var model = new TableModel<string>();
         var renderer = new TestCellRenderer();
 
         var column = new ColumnConfig<string>("Header", s => s)
@@ -77,9 +77,9 @@ public class TableModelTest
             HeaderRenderer = renderer,
         };
 
-        model.AddColumn(column);
+        _model.AddColumn(column);
 
-        model.CreateHeaderNode(0);
+        _model.CreateHeaderNode(0);
 
         Assert.That(renderer.LastCellInfo, Is.EqualTo(new CellInfo(0)));
     }
@@ -87,7 +87,6 @@ public class TableModelTest
     [Test]
     public void CreateCellNode_UsesGetterRendererAndColumnWidth()
     {
-        var model = new TableModel<string>();
         var renderer = new TestCellRenderer();
 
         var column = new ColumnConfig<string>("Length", s => s.Length)
@@ -96,15 +95,39 @@ public class TableModelTest
             CellRenderer = renderer,
         };
 
-        model.AddColumn(column);
-        model.AddElement("Hello");
+        _model.AddColumn(column);
+        _model.AddElement("Hello");
 
-        model.CreateCellNode(0, 0);
+        _model.CreateCellNode(0, 0);
 
         Assert.That(renderer.LastCellInfo, Is.EqualTo(new CellInfo(0, 0)));
         Assert.That(renderer.LastValue, Is.EqualTo(5));
     }
 
+    [Test]
+    public void AddElement_FiresChangedEvent()
+    {
+        var eventCount = 0;
+        _model.OnChange += (_, _) => eventCount++;
+
+        _model.AddElement("wood");
+
+        Assert.That(eventCount, Is.EqualTo(1));
+    }
+
+    [Test]
+    public void RemoveElement_FiresChangedEvent()
+    {
+        _model.AddElement("wood");
+
+        var eventCount = 0;
+        _model.OnChange += (_, _) => eventCount++;
+
+        _model.RemoveElement("wood");
+
+        Assert.That(eventCount, Is.EqualTo(1));
+    }
+    
     private class TestCellRenderer : ICellRenderer
     {
         public CellInfo? LastCellInfo { get; private set; }

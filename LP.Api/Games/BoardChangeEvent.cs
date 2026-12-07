@@ -1,4 +1,4 @@
-﻿namespace LP.GameModes;
+﻿namespace LP;
 
 public record BoardChangeEvent(BoardChangeType Type, IBoard Board, IPosition Position);
 

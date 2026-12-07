@@ -1,11 +1,11 @@
 namespace LP.Constructions.Resources;
 
 public class RockySource : AbstractAdjustingRecipeSource {
-    public const long TimeForStoneInMs = 1000;
-    public const long TimeForBlockInMs = 2000;
+    public const long TimeForStoneInMs = 3000;
+    public const long TimeForPickaxeStoneInMs = 2000;
 
     public RockySource() : base(
-        CreateRecipe(ResourceIds.IdBlock, TimeForBlockInMs, ResourceIds.IdPickaxe),
+        CreateRecipe(ResourceIds.IdStone, TimeForPickaxeStoneInMs, ResourceIds.IdPickaxe),
         CreateRecipe(ResourceIds.IdStone, TimeForStoneInMs)
     ) {
     }

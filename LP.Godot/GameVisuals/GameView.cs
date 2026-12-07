@@ -1,30 +1,30 @@
 using Godot;
 using LP.Constructions;
-using LP.GameModes;
 using LP.GodotGame.BoardVisuals;
-using LP.GodotGame.Common;
-using LP.GodotGame.Common.Hud;
-using LP.GodotGame.Utils;
 
 namespace LP.GodotGame.GameVisuals;
 
 public partial class GameView : Node2D
 {
+	// set in _Ready()
 	private BoardView _boardView = null!;
 	private ConstructionVisuals.BuildMenuView _buildMenuView = null!;
-	private IGame _game = null!;
-	private InventoryView _inventory = null!;
+	private ResourceVisuals.InventoryView _inventory = null!;
 	private DevConsoleView _devConsole = null!;
 	private ActionController _actionController = null!;
+	private DemolishConstruction _demolishConstruction = null!;
 	
-	// Called when the node enters the scene tree for the first time.
+	// set in Initialize()
+	private IGame? _game;
+	
 	public override void _Ready()
 	{
 		_boardView = GetNode<BoardView>("BoardView");
 		_buildMenuView = GetNode<ConstructionVisuals.BuildMenuView>("BuildMenuView");
-		_inventory = GetNode<InventoryView>("BuildMenuView/TableView");
+		_inventory = GetNode<ResourceVisuals.InventoryView>("BuildMenuView/TableView");
 		_devConsole = GetNode<DevConsoleView>("BuildMenuView/DevConsole");
 		_actionController = GetNode<ActionController>("ActionManager");
+		_demolishConstruction = GetNode<DemolishConstruction>("BuildMenuView/DestroyConstruction");
 	}
 
 	public IGameContext CreateGameContext(params IGameComponent[] gameExtensions)
@@ -40,14 +40,25 @@ public partial class GameView : Node2D
 	public void Initialize(IGame game)
 	{
 		_game = game;
-		_boardView.Initialize(game.GameContext, game.BaseBoard);
+		_boardView.Initialize(game);
 		_buildMenuView.Initialize(game, _boardView.ConstructionPreview);
-		_inventory.Initialize(game.GameContext, game.Player.Inventory);
+		_inventory.Initialize(game, game.Player.Inventory);
+		_demolishConstruction.Initialize(game);
 	}
 
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
-		_game.Update((float)delta);
+		_game?.Update((float)delta);
+	}
+
+	public override void _UnhandledInput(InputEvent @event)
+	{
+		if (@event is InputEventKey keyEvent && keyEvent.Pressed && !keyEvent.Echo)
+		{
+			if (keyEvent.PhysicalKeycode == Key.Quoteleft)
+			{
+				_devConsole.Visible =  !_devConsole.Visible;
+			}
+		}
 	}
 }
