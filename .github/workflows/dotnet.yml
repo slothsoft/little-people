@@ -62,7 +62,8 @@ jobs:
           --no-build
           --logger trx
           --results-directory TestResults
-          --collect:"XPlat Code Coverage"
+          --settings "LP.Godot.IntegrationTests/.runsettings"
+          --collect:"Code Coverage"
           
       - name: 🖥️ Display Test Results
         if: ${{ !cancelled() }}
