@@ -1,0 +1,11 @@
+; Godot project used only to host GdUnit4 integration tests.
+config_version=5
+
+[application]
+
+config/name="LP.Godot.IntegrationTests"
+config/features=PackedStringArray("4.7", "C#")
+
+[dotnet]
+
+project/assembly_name="LP.Godot.IntegrationTests"
