@@ -3,6 +3,10 @@
 
 name: .NET 🕸
 
+# Number of least-covered classes shown in the job summary.
+env:
+  COVERAGE_TOP_COUNT: "10"
+
 on:
   push:
     branches: [ "**" ]
@@ -32,6 +36,18 @@ jobs:
           dotnet-version: 10.0.x
       - name: 🕸️ Restore dependencies
         run: dotnet restore
+      - name: 🎮 Setup Godot
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.7.2
+          use-dotnet: true
+          include-templates: ${{ github.ref == 'refs/heads/main' }}
+
+      - name: 🔧 Configure Godot for GdUnit4
+        run: echo "GODOT_BIN=$(command -v godot)" >> "$GITHUB_ENV"
+
+      - name: 🏗️ Generate Godot bindings
+        run: godot --headless --path LP.Godot --build-solutions --quit
       - name: 🏗️ Build
         run: dotnet build  --configuration Release --no-restore
         
@@ -39,20 +55,43 @@ jobs:
       #  Test Setup       
       # ----------------------------------------------------------------------------------------------------------------
       
-      - name: 🎢 Test
+      - name: 🎢 Test (.NET / Coverlet)
         run: >
-          dotnet test LittlePeople.sln
+          dotnet test LittlePeople.UnitTests.slnf
           --configuration Release
           --no-build
           --logger trx
           --results-directory TestResults
           --collect:"XPlat Code Coverage"
-          
+
+      - name: 🧹 Clean GdUnit4 runner cache
+        run: |
+          rm -rf LP.Godot.IntegrationTests/gdunit4_testadapter
+          rm -rf LP.Godot.IntegrationTests/gdunit4_testadapter_v5
+
+      - name: 🧰 Install dotnet-coverage
+        run: dotnet tool install dotnet-coverage --tool-path ./.tools
+
+      - name: 🎮 Test (Godot / dotnet-coverage)
+        run: >
+          ./.tools/dotnet-coverage collect
+          --include-files "$GITHUB_WORKSPACE/LP.Godot/.godot/mono/temp/bin/Debug/LP.Godot.dll"
+          --output TestResults/gdunit4-coverage.cobertura.xml
+          --output-format cobertura
+          --log-file TestResults/dotnet-coverage.log
+          --log-level Verbose
+          "dotnet test LP.Godot.IntegrationTests/LP.Godot.IntegrationTests.csproj
+          --configuration Release
+          --no-build
+          --logger trx
+          --results-directory TestResults
+          --settings LP.Godot.IntegrationTests/.runsettings"
+
       - name: 🖥️ Display Test Results
         if: ${{ !cancelled() }}
         uses: dorny/test-reporter@v3
         with:
-          name: NUnit-Tests
+          name: .NET Tests
           path: TestResults/**/*.trx
           reporter: dotnet-trx
           use-actions-summary: 'true'
@@ -65,7 +104,39 @@ jobs:
       # https://seankilleen.com/2024/03/beautiful-net-test-reports-using-github-actions/          
       # ----------------------------------------------------------------------------------------------------------------
       
+      - name: 🔎 Display TableView coverage
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          report = Path("TestResults/gdunit4-coverage.cobertura.xml")
+          if not report.exists():
+              print("GdUnit4 coverage report not found.")
+              raise SystemExit(0)
+
+          root = ET.parse(report).getroot()
+          matches = [
+              item for item in root.findall(".//class")
+              if "TableView" in item.get("name", "")
+              or item.get("filename", "").replace("\\\\", "/").endswith("/TableView.cs")
+          ]
+
+          if not matches:
+              print("TableView class is not present in the GdUnit4 coverage report.")
+              raise SystemExit(0)
+
+          for item in matches:
+              lines = item.findall("./lines/line")
+              covered = sum(int(line.get("hits", "0")) > 0 for line in lines)
+              total = len(lines)
+              rate = covered / total if total else 0
+              print(f'{item.get("name")}: {rate:.0%} ({covered}/{total} lines) — {item.get("filename")}')
+          PY
+
       - name: 🥢 Combine Coverage Reports
+        if: always()
         uses: danielpalme/ReportGenerator-GitHub-Action@5.6.0
         with:
           reports: "**/*.cobertura.xml"
@@ -77,6 +148,7 @@ jobs:
           customSettings: ""
           
       - name: 🧾 Publish Code Coverage Report
+        if: always()
         # See https://github.com/irongut/CodeCoverageSummary
         uses: irongut/CodeCoverageSummary@v1.3.0
         with:
@@ -97,6 +169,162 @@ jobs:
             cat code-coverage-results.md >> "$GITHUB_STEP_SUMMARY"
           fi
           
+      - name: 🔍 Display least-covered classes
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import os
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          report = Path("Cobertura.xml")
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+          workspace = Path(os.environ["GITHUB_WORKSPACE"]).resolve()
+          repository = os.environ["GITHUB_REPOSITORY"]
+          revision = os.environ.get("GITHUB_REF_NAME", os.environ["GITHUB_SHA"])
+          try:
+              top_count = max(1, int(os.environ.get("COVERAGE_TOP_COUNT", "10")))
+          except ValueError:
+              top_count = 10
+
+          if not report.exists():
+              message = "### Classes with the lowest line coverage\n\nCoverage report not found."
+          else:
+              root = ET.parse(report).getroot()
+              classes = []
+
+              def get_repository_source_path(filename):
+                  raw_path = filename.replace("\\", "/")
+                  source_path = Path(raw_path)
+
+                  if source_path.is_absolute():
+                      try:
+                          source_path = source_path.resolve().relative_to(workspace)
+                      except ValueError:
+                          return None
+
+                  # Generated/build output is not actionable project source.
+                  ignored_directories = {".godot", "obj", "bin"}
+                  if any(part.lower() in ignored_directories for part in source_path.parts):
+                      return None
+
+                  lower_name = source_path.name.lower()
+                  generated_suffixes = (
+                      ".generated.cs",
+                      ".g.cs",
+                      ".designer.cs",
+                      ".assemblyinfo.cs",
+                      ".assemblyattributes.cs",
+                  )
+                  if lower_name.endswith(generated_suffixes):
+                      return None
+
+                  resolved_path = (workspace / source_path).resolve()
+                  try:
+                      relative_path = resolved_path.relative_to(workspace)
+                  except ValueError:
+                      return None
+
+                  # Only link files that actually exist in the checked-out repository.
+                  if not resolved_path.is_file():
+                      return None
+
+                  return relative_path.as_posix()
+
+              for item in root.findall(".//class"):
+                  relative_file = get_repository_source_path(
+                      item.get("filename", "")
+                  )
+                  if relative_file is None:
+                      continue
+
+                  lines = item.findall("./lines/line")
+                  if not lines:
+                      continue
+
+                  total = len(lines)
+                  covered = 0
+                  for line in lines:
+                      try:
+                          hits = int(line.get("hits", "0"))
+                      except (TypeError, ValueError):
+                          hits = 0
+                      covered += hits > 0
+
+                  missed = total - covered
+                  classes.append({
+                      "name": item.get("name", "(unknown class)"),
+                      "file": relative_file,
+                      "covered": covered,
+                      "total": total,
+                      "missed": missed,
+                      "rate": covered / total,
+                  })
+
+              # Show completely uncovered classes first, then the lowest coverage.
+              classes.sort(key=lambda c: (
+                  c["rate"] != 0,
+                  c["rate"],
+                  -c["missed"],
+                  c["file"],
+                  c["name"],
+              ))
+              top = classes[:top_count]
+
+              if not top:
+                  message = "### Classes with the lowest line coverage\n\nNo class-level coverage data found."
+              else:
+                  rows = [
+                      "### Classes with the lowest line coverage",
+                      "",
+                      "_Classes with 0% coverage are listed first; remaining slots use the lowest coverage._",
+                      "",
+                      "| Class | File | Line coverage | Uncovered lines |",
+                      "| --- | --- | ---: | ---: |",
+                  ]
+                  from urllib.parse import quote
+
+                  for item in top:
+                      name = item["name"].replace("|", "\\|")
+                      relative_file = item["file"]
+                      filename = Path(relative_file).name.replace("|", "\\|")
+                      file_url = (
+                          f"https://github.com/{repository}/blob/{quote(revision, safe='/')}/"
+                          f"{quote(relative_file, safe='/')}"
+                      )
+                      rate = f'{item["rate"]:.0%} ({item["covered"]}/{item["total"]})'
+                      rows.append(
+                          f'| {name} | [{filename}]({file_url}) | {rate} | {item["missed"]} |'
+                      )
+                  message = "\n".join(rows)
+
+          if summary_path:
+              with open(summary_path, "a", encoding="utf-8") as summary:
+                  summary.write(message + "\n")
+          else:
+              print(message)
+          PY
+
+      - name: 📤 Upload Godot coverage diagnostics
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: Godot-coverage-diagnostics
+          path: |
+            TestResults/dotnet-coverage.log
+            TestResults/gdunit4-coverage.cobertura.xml
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: 📤 Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: Coverage-report
+          path: Cobertura.xml
+          if-no-files-found: warn
+          retention-days: 14
+
       - name: ⚠️ Add Coverage PR Comment
         uses: marocchino/sticky-pull-request-comment@v2
         if: github.event_name == 'pull_request'
@@ -107,18 +335,6 @@ jobs:
 # ----------------------------------------------------------------------------------------------------------------
 #  EXPORT WINDOWS - export the Godot game as Window EXE       
 # ----------------------------------------------------------------------------------------------------------------
-      - name: 🎮 Setup Godot
-        if: github.ref == 'refs/heads/main'
-        uses: chickensoft-games/setup-godot@v2
-        with:
-          version: 4.7.2
-          use-dotnet: true
-          include-templates: true
-
-      - name: 🏗️ Generate Godot bindings
-        if: github.ref == 'refs/heads/main'
-        run: godot --headless --path LP.Godot --build-solutions --quit
-
       - name: 🏗️ Build Godot project
         if: github.ref == 'refs/heads/main'
         run: dotnet build LP.Godot/LP.Godot.csproj --configuration Release
