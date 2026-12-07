@@ -7,6 +7,40 @@
         <TreatNoTestsAsError>true</TreatNoTestsAsError>
     </RunConfiguration>
 
+    <DataCollectionRunSettings>
+        <DataCollectors>
+            <DataCollector friendlyName="Code Coverage"
+                           uri="datacollector://Microsoft/CodeCoverage/2.0"
+                           assemblyQualifiedName="Microsoft.VisualStudio.Coverage.DynamicCoverageDataCollector, Microsoft.VisualStudio.TraceCollector, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+                <Configuration>
+                    <Format>cobertura</Format>
+                    <CoverageFileName>coverage.cobertura.xml</CoverageFileName>
+                    <CodeCoverage>
+                        <ModulePaths>
+                            <Include>
+                                <ModulePath>.*\\.dll$</ModulePath>
+                            </Include>
+                            <Exclude>
+                                <ModulePath>.*GodotSharp.dll</ModulePath>
+                                <ModulePath>.*GodotPlugins.dll</ModulePath>
+                                <ModulePath>.*gdUnit4Api.dll</ModulePath>
+                                <ModulePath>.*gdUnit4.TestAdapter.dll</ModulePath>
+                            </Exclude>
+                        </ModulePaths>
+                        <Sources>
+                            <Exclude>
+                                <Source>.*/Godot.SourceGenerators/.*</Source>
+                            </Exclude>
+                        </Sources>
+                        <UseVerifiableInstrumentation>True</UseVerifiableInstrumentation>
+                        <AllowLowIntegrityProcesses>True</AllowLowIntegrityProcesses>
+                        <CollectFromChildProcesses>True</CollectFromChildProcesses>
+                    </CodeCoverage>
+                </Configuration>
+            </DataCollector>
+        </DataCollectors>
+    </DataCollectionRunSettings>
+
     <LoggerRunSettings>
         <Loggers>
             <Logger friendlyName="console" enabled="True">
