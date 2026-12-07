@@ -55,9 +55,19 @@ jobs:
       #  Test Setup       
       # ----------------------------------------------------------------------------------------------------------------
       
-      - name: 🎢 Test
+      - name: 🎢 Test (.NET / Coverlet)
         run: >
           dotnet test LittlePeople.sln
+          --configuration Release
+          --no-build
+          --filter "FullyQualifiedName!~LP.Godot.IntegrationTests"
+          --logger trx
+          --results-directory TestResults
+          --collect:"XPlat Code Coverage"
+
+      - name: 🎮 Test (Godot / Microsoft Code Coverage)
+        run: >
+          dotnet test LP.Godot.IntegrationTests/LP.Godot.IntegrationTests.csproj
           --configuration Release
           --no-build
           --logger trx
@@ -83,6 +93,7 @@ jobs:
       # ----------------------------------------------------------------------------------------------------------------
       
       - name: 🥢 Combine Coverage Reports
+        if: always()
         uses: danielpalme/ReportGenerator-GitHub-Action@5.6.0
         with:
           reports: "**/*.cobertura.xml"
