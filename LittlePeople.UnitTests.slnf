@@ -1,0 +1,14 @@
+{
+  "solution": {
+    "path": "LittlePeople.sln",
+    "projects": [
+      "LP.Api.Tests/LP.Api.Tests.csproj",
+      "LP.Constructions.Tests/LP.Constructions.Tests.csproj",
+      "LP.Savegame.Tests/LP.Savegame.Tests.csproj",
+      "LP.Services.Tests/LP.Services.Tests.csproj",
+      "LP.GameModes.Tests/LP.GameModes.Tests.csproj",
+      "LP.Ui.Tests/LP.Ui.Tests.csproj",
+      "LP.Godot.Tests/LP.Godot.Tests.csproj"
+    ]
+  }
+}
