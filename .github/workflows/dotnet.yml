@@ -57,10 +57,9 @@ jobs:
       
       - name: 🎢 Test (.NET / Coverlet)
         run: >
-          dotnet test LittlePeople.sln
+          dotnet test LittlePeople.UnitTests.slnf
           --configuration Release
           --no-build
-          --filter "FullyQualifiedName!~LP.Godot.IntegrationTests"
           --logger trx
           --results-directory TestResults
           --collect:"XPlat Code Coverage"
