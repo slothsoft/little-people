@@ -18,7 +18,7 @@
                     <CodeCoverage>
                         <ModulePaths>
                             <Include>
-                                <ModulePath>.*\\.dll$</ModulePath>
+                                <ModulePath>.*\.dll$</ModulePath>
                             </Include>
                             <Exclude>
                                 <ModulePath>.*GodotSharp.dll</ModulePath>
