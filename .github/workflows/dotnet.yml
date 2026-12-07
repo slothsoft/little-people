@@ -36,6 +36,18 @@ jobs:
           dotnet-version: 10.0.x
       - name: 🕸️ Restore dependencies
         run: dotnet restore
+      - name: 🎮 Setup Godot
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.7.2
+          use-dotnet: true
+          include-templates: ${{ github.ref == 'refs/heads/main' }}
+
+      - name: 🔧 Configure Godot for GdUnit4
+        run: echo "GODOT_BIN=$(command -v godot)" >> "$GITHUB_ENV"
+
+      - name: 🏗️ Generate Godot bindings
+        run: godot --headless --path LP.Godot --build-solutions --quit
       - name: 🏗️ Build
         run: dotnet build  --configuration Release --no-restore
         
@@ -56,7 +68,7 @@ jobs:
         if: ${{ !cancelled() }}
         uses: dorny/test-reporter@v3
         with:
-          name: NUnit-Tests
+          name: .NET Tests
           path: TestResults/**/*.trx
           reporter: dotnet-trx
           use-actions-summary: 'true'
@@ -247,18 +259,6 @@ jobs:
 # ----------------------------------------------------------------------------------------------------------------
 #  EXPORT WINDOWS - export the Godot game as Window EXE       
 # ----------------------------------------------------------------------------------------------------------------
-      - name: 🎮 Setup Godot
-        if: github.ref == 'refs/heads/main'
-        uses: chickensoft-games/setup-godot@v2
-        with:
-          version: 4.7.2
-          use-dotnet: true
-          include-templates: true
-
-      - name: 🏗️ Generate Godot bindings
-        if: github.ref == 'refs/heads/main'
-        run: godot --headless --path LP.Godot --build-solutions --quit
-
       - name: 🏗️ Build Godot project
         if: github.ref == 'refs/heads/main'
         run: dotnet build LP.Godot/LP.Godot.csproj --configuration Release
