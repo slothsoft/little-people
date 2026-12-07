@@ -9,8 +9,11 @@ public class Warehouse : AbstractConstruction {
     }
     
     public override Task UpdateSelfAsync(IUpdateContext context, long timePassedInMs) {
-        context.Player.Inventory.AddRange(Inventory);
-        Inventory.Clear();
+        if (Inventory.Any())
+        {
+            context.Player.Inventory.AddRange(Inventory);
+            Inventory.Clear();
+        }
         return Task.CompletedTask;
     }
 }

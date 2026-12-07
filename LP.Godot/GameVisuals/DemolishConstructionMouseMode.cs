@@ -19,6 +19,7 @@ public class DemolishConstructionMouseMode(IGame game, NodePicker nodePicker) : 
 
     public void Deactivate()
     {
+        DeselectLastConstruction();
     }
 
     public void HandleInput(InputEvent @event)
@@ -47,15 +48,22 @@ public class DemolishConstructionMouseMode(IGame game, NodePicker nodePicker) : 
             return;
         }
 
-        // remove last construction 
+        DeselectLastConstruction();
+        SelectConstruction(construction);
+    }
+
+    private void DeselectLastConstruction()
+    {
         if (_lastConstruction is not null)
         {
             _lastConstruction.Modulate = _lastModulate ?? Colors.White;
             _lastConstruction = null;
             _lastModulate = null;
         }
-
-        // add new construction
+    }
+    
+    private void SelectConstruction(ConstructionView? construction)
+    {
         _lastConstruction = construction;
         if (_lastConstruction is not null)
         {

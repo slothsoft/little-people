@@ -42,7 +42,11 @@ public record Storage<TItem> : IStorage<TItem>
             AddSingle(item);
             ids.Add(item.Id);
         }
-        OnChange?.Invoke(this, new StorageChangedEvent(ids.ToArray()));
+
+        if (ids.Any())
+        {
+            OnChange?.Invoke(this, new StorageChangedEvent(ids.ToArray()));
+        }
     }
 
     public void Add(TItem item) {
@@ -70,7 +74,11 @@ public record Storage<TItem> : IStorage<TItem>
                 ids.Add(item.Id);
             }
         }
-        OnChange?.Invoke(this, new StorageChangedEvent(ids.ToArray()));
+
+        if (ids.Any())
+        {
+            OnChange?.Invoke(this, new StorageChangedEvent(ids.ToArray()));
+        }
     }
 
     public void Remove(TItem item) {
