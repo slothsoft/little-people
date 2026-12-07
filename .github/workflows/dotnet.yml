@@ -69,16 +69,23 @@ jobs:
           rm -rf LP.Godot.IntegrationTests/gdunit4_testadapter
           rm -rf LP.Godot.IntegrationTests/gdunit4_testadapter_v5
 
-      - name: 🎮 Test (Godot / Microsoft Code Coverage)
+      - name: 🧰 Install dotnet-coverage
+        run: dotnet tool install dotnet-coverage --tool-path ./.tools
+
+      - name: 🎮 Test (Godot / dotnet-coverage)
         run: >
-          dotnet test LP.Godot.IntegrationTests/LP.Godot.IntegrationTests.csproj
+          ./.tools/dotnet-coverage collect
+          --output TestResults/gdunit4-coverage.cobertura.xml
+          --output-format cobertura
+          --log-file TestResults/dotnet-coverage.log
+          --log-level Verbose
+          "dotnet test LP.Godot.IntegrationTests/LP.Godot.IntegrationTests.csproj
           --configuration Release
           --no-build
           --logger trx
           --results-directory TestResults
-          --settings "LP.Godot.IntegrationTests/.runsettings"
-          --collect:"Code Coverage"
-          
+          --settings LP.Godot.IntegrationTests/.runsettings"
+
       - name: 🖥️ Display Test Results
         if: ${{ !cancelled() }}
         uses: dorny/test-reporter@v3
