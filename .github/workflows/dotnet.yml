@@ -92,6 +92,37 @@ jobs:
       # https://seankilleen.com/2024/03/beautiful-net-test-reports-using-github-actions/          
       # ----------------------------------------------------------------------------------------------------------------
       
+      - name: 🔎 Display TableView coverage
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          report = Path("Cobertura.xml")
+          if not report.exists():
+              print("Cobertura.xml not found; no combined coverage report is available.")
+              raise SystemExit(0)
+
+          root = ET.parse(report).getroot()
+          matches = [
+              item for item in root.findall(".//class")
+              if "TableView" in item.get("name", "")
+              or item.get("filename", "").replace("\\\\", "/").endswith("/TableView.cs")
+          ]
+
+          if not matches:
+              print("TableView class is not present in the combined Cobertura report.")
+              raise SystemExit(0)
+
+          for item in matches:
+              lines = item.findall("./lines/line")
+              covered = sum(int(line.get("hits", "0")) > 0 for line in lines)
+              total = len(lines)
+              rate = covered / total if total else 0
+              print(f'{item.get("name")}: {rate:.0%} ({covered}/{total} lines) — {item.get("filename")}')
+          PY
+
       - name: 🥢 Combine Coverage Reports
         if: always()
         uses: danielpalme/ReportGenerator-GitHub-Action@5.6.0
@@ -105,6 +136,7 @@ jobs:
           customSettings: ""
           
       - name: 🧾 Publish Code Coverage Report
+        if: always()
         # See https://github.com/irongut/CodeCoverageSummary
         uses: irongut/CodeCoverageSummary@v1.3.0
         with:
@@ -260,6 +292,15 @@ jobs:
           else:
               print(message)
           PY
+
+      - name: 📤 Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: Coverage-report
+          path: Cobertura.xml
+          if-no-files-found: warn
+          retention-days: 14
 
       - name: ⚠️ Add Coverage PR Comment
         uses: marocchino/sticky-pull-request-comment@v2
