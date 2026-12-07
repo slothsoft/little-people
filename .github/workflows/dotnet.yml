@@ -111,9 +111,9 @@ jobs:
           import xml.etree.ElementTree as ET
           from pathlib import Path
 
-          report = Path("Cobertura.xml")
+          report = Path("TestResults/gdunit4-coverage.cobertura.xml")
           if not report.exists():
-              print("Cobertura.xml not found; no combined coverage report is available.")
+              print("GdUnit4 coverage report not found.")
               raise SystemExit(0)
 
           root = ET.parse(report).getroot()
@@ -124,7 +124,7 @@ jobs:
           ]
 
           if not matches:
-              print("TableView class is not present in the combined Cobertura report.")
+              print("TableView class is not present in the GdUnit4 coverage report.")
               raise SystemExit(0)
 
           for item in matches:
