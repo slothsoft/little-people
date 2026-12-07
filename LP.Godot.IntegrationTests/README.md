@@ -2,13 +2,15 @@
 
 Experimental integration-test project for the Godot game, using GdUnit4Net.
 
-This project is intentionally separate from `LittlePeople.sln` and the existing NUnit test projects. It is a proof of concept and does not change the current CI test run.
+This project is included in `LittlePeople.sln` and runs alongside the existing NUnit test projects in GitHub Actions. It uses GdUnit4Net for tests that need a real Godot runtime.
 
 ## Requirements
 
 - .NET 10 SDK
 - Godot 4.7.2 .NET/Mono build
 - A `GODOT_BIN` environment variable pointing to the Godot .NET executable
+
+GitHub Actions installs Godot 4.7.2 and configures `GODOT_BIN` automatically.
 
 ## Run locally
 
