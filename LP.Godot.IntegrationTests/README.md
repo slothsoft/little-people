@@ -12,6 +12,10 @@ This project is included in `LittlePeople.sln` and runs alongside the existing N
 
 GitHub Actions installs Godot 4.7.2 and configures `GODOT_BIN` automatically.
 
+The GitHub Actions workflow collects coverage separately for the two test environments:
+- Existing .NET/NUnit projects use Coverlet.
+- GdUnit4 integration tests use Microsoft's Code Coverage collector with `CollectFromChildProcesses` enabled, so the Godot runtime process can contribute to the Cobertura report.
+
 ## Run locally
 
 PowerShell example:
