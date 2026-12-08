@@ -24,6 +24,10 @@ window/stretch/aspect="expand"
 
 project/assembly_name="LP.Godot"
 
+[editor]
+
+import/use_multiple_threads=false
+
 [importer_defaults]
 
 texture={
@@ -41,7 +45,3 @@ locale/translations=PackedStringArray("res://Locale/translations.en.translation"
 [rendering]
 
 rendering_device/driver.windows="d3d12"
-
-[editor]
-
-import/use_multiple_threads=false
