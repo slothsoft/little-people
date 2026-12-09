@@ -10,7 +10,7 @@ public abstract class AbstractGame<TBoard> : IGame<TBoard>, IUpdateContext
 {
     public TBoard Board { get; }
     public IBoard BaseBoard => Board;
-    public IPlayer Player { get; } = new Player();
+    public IPlayer Player { get; init; } = new Player();
     public IGameContext GameContext { get; }
     public IEnumerable<IConstruction> GameObjects => Board.FindAllConstructions();
     public IGameSettings GameSettings { get; }
@@ -100,7 +100,7 @@ public abstract class AbstractGame<TBoard> : IGame<TBoard>, IUpdateContext
     
     private IResourceCost GetBuyCosts(ConstructionDescriptor descriptor)
     {
-        return GameSettings.Sandbox ? new NoResourceCost() : descriptor.ResourceCosts; 
+        return Player.Settings.Sandbox ? new NoResourceCost() : descriptor.ResourceCosts; 
     }
     
     public void DemolishConstruction(IConstruction construction)

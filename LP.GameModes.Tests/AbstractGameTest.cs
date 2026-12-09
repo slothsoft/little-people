@@ -2,7 +2,7 @@ using LP.TestHarness;
 
 namespace LP.GameModes.Tests;
 
-public abstract class AbstractGameTest<TGame, TBoard, TPosition>(Func<IGameContext, IGameSettings, TGame> gameContextConstructor)
+public abstract class AbstractGameTest<TGame, TBoard, TPosition>(Func<IGameContext, IPlayerSettings, TGame> gameContextConstructor)
     where TGame : IGame<TBoard>
     where TBoard : AbstractBoard
     where TPosition : IPosition
@@ -12,7 +12,7 @@ public abstract class AbstractGameTest<TGame, TBoard, TPosition>(Func<IGameConte
     [SetUp]
     public void Setup()
     {
-        Game = gameContextConstructor(new TestGameContext(), new GameSettings
+        Game = gameContextConstructor(new TestGameContext(), new PlayerSettings
         {
             Sandbox = false,
         });
