@@ -275,7 +275,10 @@ public partial class BoardView : Node2D
 
 	private BiomeTileSet CalculateTileSet(string biomeId, TilePosition position)
 	{
-		var tileSets = BiomeToTileSets[biomeId];
+		if (!BiomeToTileSets.TryGetValue(biomeId, out var tileSets))
+		{
+			throw new ArgumentException($"Could not find biome with ID \"{biomeId}\"! Found IDs {string.Join(", ", BiomeToTileSets.Keys)}");
+		}
 		return tileSets[CalculateTileSetIndex(tileSets, position)];
 	}
 
