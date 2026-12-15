@@ -4,7 +4,16 @@
 [ext_resource type="Script" uid="uid://jsshbho0v72v" path="res://ResourceVisuals/InventoryView.cs" id="2_1kvr1"]
 [ext_resource type="Theme" uid="uid://bmp52ko3a6kgd" path="res://Ui/Themes/GameTheme.tres" id="2_xoebf"]
 
-[node name="TableView" unique_id=1335047709 instance=ExtResource("1_1j5lq")]
+[node name="InventoryView" type="PanelContainer" unique_id=1432073941]
 custom_minimum_size = Vector2(150, 200)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme = ExtResource("2_xoebf")
 script = ExtResource("2_1kvr1")
+
+[node name="Table" parent="." unique_id=1335047709 instance=ExtResource("1_1j5lq")]
+unique_name_in_owner = true
+layout_mode = 2

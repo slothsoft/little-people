@@ -17,17 +17,33 @@ public partial class TableView : Control
 		
 		if (Engine.IsEditorHint())
 		{
-			Initialize(new PreviewTableModel());
+			Model = new PreviewTableModel();
 		}
 	}
 
-	protected void Initialize(ITableModel model)
+	public ITableModel? Model
 	{
-		_model = model;
-		_model.OnChange += (_, _) => RecreateTableNodes();
-		CreateTableNodes();
+		get => _model;
+		set
+		{
+			if (_model is not null)
+			{
+				_model?.OnChange -= OnModelChanged;
+			}
+			
+			_model = value;
+			
+			if (_model is not null)
+			{
+				_model.OnChange += OnModelChanged;
+			}
+			
+			RecreateTableNodes();
+		}
 	}
 
+	private void OnModelChanged(object? _, ChangedEvent __) => RecreateTableNodes();
+	
 	private void RecreateTableNodes()
 	{
 		ClearTableNodes();

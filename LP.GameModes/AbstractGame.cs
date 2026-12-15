@@ -24,6 +24,9 @@ public abstract class AbstractGame<TBoard> : IGame<TBoard>, IUpdateContext
         GameContext = gameContext;
         Board = board;
         GameSettings = gameSettings;
+
+        Player.Inventory.Add(new Resource(ResourceIds.IdLog, 20));
+        Player.Inventory.Add(new Resource(ResourceIds.IdStone, 20));
     }
 
     public async Task UpdateAsync(float timePassedInSecs)

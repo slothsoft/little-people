@@ -2,12 +2,15 @@
 
 [ext_resource type="Script" uid="uid://d00cv787w63mj" path="res://Common/Hud/Table/TableView.cs" id="1_mn5d0"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xoebf"]
+
 [node name="TableView" type="PanelContainer" unique_id=1335047709]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_xoebf")
 script = ExtResource("1_mn5d0")
 
 [node name="HorizontalScroll" type="ScrollContainer" parent="." unique_id=1378615555]

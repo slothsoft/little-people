@@ -5,8 +5,15 @@ using LP.GodotGame.Utils;
 
 namespace LP.GodotGame.ResourceVisuals;
 
-public partial class InventoryView : TableView
+public partial class InventoryView : Container
 {
+	private TableView _table = null!;
+	
+	public override void _Ready()
+	{
+		_table = GetNode<TableView>("%Table");
+	}
+
 	public void Initialize(IGame game, IStorage<IResource> inventory)
 	{
 		var visualManager = game.GameContext.GetService<ResourceVisualManager>();
@@ -30,7 +37,7 @@ public partial class InventoryView : TableView
 		});
 
 		WrapWithDragAndDropRenderer(tableModel, game);
-		Initialize(tableModel);
+		_table.Model = tableModel;
 		return;
 
 		ResourceVisual GetVisual(string id)
