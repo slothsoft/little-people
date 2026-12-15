@@ -2,6 +2,7 @@ using Godot;
 
 namespace LP.GodotGame.Common.Hud.Table;
 
+[Tool]
 public partial class TableView : Control
 {
 	private HBoxContainer _headers = null!;
@@ -11,8 +12,13 @@ public partial class TableView : Control
 	
 	public override void _Ready()
 	{
-		_headers = GetNode<HBoxContainer>("TwoRows/Headers");
-		_cells = GetNode<GridContainer>("TwoRows/Data/Cells");
+		_headers = GetNode<HBoxContainer>("%Headers");
+		_cells = GetNode<GridContainer>("%Cells");
+		
+		if (Engine.IsEditorHint())
+		{
+			Initialize(new PreviewTableModel());
+		}
 	}
 
 	protected void Initialize(ITableModel model)
@@ -21,7 +27,6 @@ public partial class TableView : Control
 		_model.OnChange += (_, _) => RecreateTableNodes();
 		CreateTableNodes();
 	}
-
 
 	private void RecreateTableNodes()
 	{

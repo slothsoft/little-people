@@ -3,22 +3,36 @@
 [ext_resource type="Script" uid="uid://d00cv787w63mj" path="res://Common/Hud/Table/TableView.cs" id="1_mn5d0"]
 
 [node name="TableView" type="PanelContainer" unique_id=1335047709]
-offset_bottom = 4.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_mn5d0")
 
-[node name="TwoRows" type="VBoxContainer" parent="." unique_id=207796834]
+[node name="HorizontalScroll" type="ScrollContainer" parent="." unique_id=1378615555]
+propagate_maximum_size = true
 layout_mode = 2
+scroll_horizontal_by_default = true
 
-[node name="Headers" type="HBoxContainer" parent="TwoRows" unique_id=2107824920]
+[node name="TwoRows" type="VBoxContainer" parent="HorizontalScroll" unique_id=207796834]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Headers" type="HBoxContainer" parent="HorizontalScroll/TwoRows" unique_id=2107824920]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="Data" type="ScrollContainer" parent="TwoRows" unique_id=1754444919]
+[node name="VerticalScroll" type="ScrollContainer" parent="HorizontalScroll/TwoRows" unique_id=1754444919]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Cells" type="GridContainer" parent="TwoRows/Data" unique_id=68189176]
+[node name="Cells" type="GridContainer" parent="HorizontalScroll/TwoRows/VerticalScroll" unique_id=68189176]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/h_separation = 0
 theme_override_constants/v_separation = 0
+columns = 12
