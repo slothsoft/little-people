@@ -44,6 +44,7 @@ public partial class GameView : Node2D
 		_buildMenuView.Initialize(game, _boardView.ConstructionPreview);
 		_inventory.Initialize(game, game.Player.Inventory);
 		_demolishConstruction.Initialize(game);
+		_actionController.MouseModeController.DefaultMouseMode = new SelectGameObjectsMouseMode(game, _boardView.GetGlobalMousePosition);
 	}
 
 	public override void _Process(double delta)

@@ -4,6 +4,19 @@ namespace LP.GodotGame.Common.Hud;
 
 public partial class MouseModeController : Node
 {
+	public IMouseMode DefaultMouseMode
+	{
+		get;
+		set
+		{
+			var defaultMode = _activeMode == field;
+			field = value;
+			if (defaultMode)
+			{
+				SwitchMode(value);
+			}
+		}
+	} = IMouseMode.Empty;
 	private IMouseMode _activeMode = IMouseMode.Empty;
 	
 	public event Action<MouseModeController>? OnSwitchToEmpty;
@@ -31,10 +44,10 @@ public partial class MouseModeController : Node
 
 	private void SwitchModeToEmptyIfNecessary()
 	{
-		if (_activeMode != IMouseMode.Empty)
+		if (_activeMode != DefaultMouseMode)
 		{
 			OnSwitchToEmpty?.Invoke(this);
-			SwitchMode(IMouseMode.Empty);
+			SwitchMode(DefaultMouseMode);
 		}
 	}
 }

@@ -14,7 +14,6 @@ public partial class ActionController : Node
 	public static readonly Color ColorSuccess = Color.FromHtml("#22C55E");
 	public static readonly Color ColorNormal = Color.FromHtml("#FFFFFF");
 	
-	
 	public AudioController AudioController { get; private set; } = null!;
 	public MouseModeController MouseModeController { get; private set; } = null!;
 	public NotificationController NotificationController { get; private set; } = null!;
@@ -28,10 +27,14 @@ public partial class ActionController : Node
 		MouseModeController.OnSwitchToEmpty += _ => AudioController.PlaySfx(BackSound);
 	}
 
-
 	public void ShowError(PlacementResult.InvalidReason invalidReason)
 	{
 		AudioController.PlaySfx(ErrorSound);	
 		NotificationController.ShowNotification(TranslationServer.Translate("ERROR_" + nameof(PlacementResult.InvalidReason) + '_' + invalidReason), color: ColorError);
+	}
+	
+	public void ShowMessage(string message)
+	{
+		NotificationController.ShowNotification(message, color: ColorNormal);
 	}
 }

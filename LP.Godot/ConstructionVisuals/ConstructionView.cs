@@ -162,7 +162,10 @@ public partial class ConstructionView : StaticBody2D
 
 		// move from top left to center of the construction
 		var position = Position + (BoardView.TileDisplaySize / 2).ToVector2();
-		_game.GameContext.GetService<PeopViewFactory>().CreatePeopleAsViews(people, position).ToArray();
+		foreach (var _ in _game.GameContext.GetService<PeopViewFactory>().CreatePeopleAsViews(people, position))
+		{
+			// Enumeration forces view creation
+		}
 		// _construction.People.Clear(); // one nest can only have 5 peops so do not clear?
 	}
 	
