@@ -25,7 +25,22 @@ public partial class InventoryView : Control
 	}
 	
 	[Export]
-	public string[] AlwaysShowResources { get; set; } = ResourceIds.All.ToArray();
+	public string[] AlwaysShowResourceIds { get;
+		set
+		{
+			field = value;
+			var model = _table?.Model as ResourceStorageTableModel;
+			model?.AlwaysShowResourceIds = AlwaysShowResourceIds;
+		} 
+	} = ResourceIds.All.ToArray();
+	[Export]
+	public string[]? OnlyShowResourceIds { get;
+		set
+		{
+			field = value;
+			var model = _table?.Model as ResourceStorageTableModel;
+			model?.ElementFilter = ShouldShowResource;
+		} }
 	
 	private TableView _table = null!;
 	
@@ -37,22 +52,26 @@ public partial class InventoryView : Control
 		
 		if (Engine.IsEditorHint())
 		{
-			var tableModel = new ResourceStorageTableModel(new Storage<IResource>(), GodotComponent.CreateEditorResourceVisualManager())
+			_table.Model = new ResourceStorageTableModel(new Storage<IResource>(), GodotComponent.CreateEditorResourceVisualManager())
 			{
-				AlwaysShowResources = AlwaysShowResources,
+				AlwaysShowResourceIds = AlwaysShowResourceIds,
+				ElementFilter = ShouldShowResource,
 			};
-			_table.Model = tableModel;
 		}
 	}
+	
+	private bool ShouldShowResource(IResource resource) => OnlyShowResourceIds == null || OnlyShowResourceIds.Length == 0 || OnlyShowResourceIds.Contains(resource.Id);
+	
 
 	public void Initialize(IGame game, IStorage<IResource> inventory)
 	{
 		var visualManager = game.GameContext.GetService<ResourceVisualManager>();
 		var resourceViewFactory = game.GameContext.GetService<ResourceViewFactory>();
-		
+
 		var tableModel = new ResourceStorageTableModel(inventory, visualManager)
 		{
-			AlwaysShowResources = AlwaysShowResources,
+			AlwaysShowResourceIds = AlwaysShowResourceIds,
+			ElementFilter = ShouldShowResource,
 		};
 		tableModel.HookDragAndDrop(resourceViewFactory);
 		_table.Model = tableModel;

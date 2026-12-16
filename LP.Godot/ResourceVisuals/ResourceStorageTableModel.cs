@@ -7,8 +7,6 @@ namespace LP.GodotGame.ResourceVisuals;
 
 public sealed class ResourceStorageTableModel : StorageTableModel<IResource>
 {
-	public string[] AlwaysShowResources { get; set; } = [ ResourceIds.IdLog, ResourceIds.IdStone ];
-
 	public ResourceStorageTableModel(IStorage<IResource> storage, ResourceVisualManager visualManager) : base(storage)
 	{
 		AddColumn(new ColumnConfig<IResource>(string.Empty, r => GetVisual(r.Id).Texture)
@@ -28,17 +26,19 @@ public sealed class ResourceStorageTableModel : StorageTableModel<IResource>
 			Width = 40,
 		});
 		
-		foreach (var alwaysShowResource in AlwaysShowResources)
-		{
-			storage.Add(new Resource(alwaysShowResource, 0));
-		}
-		
 		ResourceVisual GetVisual(string id)
 		{
 			var result = visualManager.Find(id);
 			result ??= ResourceVisual.Default;
 			return result;
 		}
+	}
+
+
+	public IEnumerable<string>? AlwaysShowResourceIds
+	{
+		get => AlwaysShowElements?.Select(e => e.Id);
+		set => AlwaysShowElements = value?.Select(id => new Resource(id, 0)).OfType<IResource>().ToArray();
 	}
 
 	public override void AddColumn(ColumnConfig<IResource> column)

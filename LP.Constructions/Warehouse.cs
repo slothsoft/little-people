@@ -9,9 +9,16 @@ public class Warehouse : AbstractConstruction {
     }
     
     public override Task UpdateSelfAsync(IUpdateContext context, long timePassedInMs) {
-        if (Inventory.Any())
+        var inventory = Inventory.ToArray();
+        if (inventory.Length > 0)
         {
-            context.Player.Inventory.AddRange(Inventory);
+            foreach (var resource in inventory)
+            {
+                // normalize resources for the main inventory
+                resource.CurrentProgress = null;
+                resource.TimeLeftToSimulate = null;
+            }
+            context.Player.Inventory.AddRange(inventory);
             Inventory.Clear();
         }
         return Task.CompletedTask;

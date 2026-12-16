@@ -30,7 +30,6 @@ text = "Input Resources:"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 25)
 layout_mode = 2
-size_flags_vertical = 1
 HideHeaders = true
 RowStyle = 2
 AlwaysShowResources = PackedStringArray()

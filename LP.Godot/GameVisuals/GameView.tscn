@@ -22,13 +22,13 @@ script = ExtResource("1_heqtg")
 [node name="SelectionView" parent="BoardView" unique_id=2025732030 instance=ExtResource("3_0emuq")]
 unique_name_in_owner = true
 visible = false
-z_index = 200
+z_index = 3000
 position = Vector2(1182, 361)
 
 [node name="ConstructionStatusView" parent="BoardView" unique_id=229856965 instance=ExtResource("3_uwnqb")]
 unique_name_in_owner = true
 visible = false
-z_index = 200
+z_index = 4000
 custom_minimum_size = Vector2(200, 180)
 anchors_preset = 4
 anchor_top = 0.5
