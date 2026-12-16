@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://tjabw1dtykw7"]
+
+[ext_resource type="Script" uid="uid://djxoda80mbvl7" path="res://GameVisuals/SelectionView.cs" id="1_7oygy"]
+
+[node name="SelectionView" type="Node2D" unique_id=2025732030]
+script = ExtResource("1_7oygy")
+
+[node name="Fill" type="Polygon2D" parent="." unique_id=2041297479]
+unique_name_in_owner = true
+color = Color(0.9019608, 0.63529414, 0.23529412, 0.2)
+polygon = PackedVector2Array(0, 0, 32, 0, 32, 32, 0, 32)
+
+[node name="Shadow" type="Line2D" parent="." unique_id=1379181327]
+unique_name_in_owner = true
+points = PackedVector2Array(0, 0, 32, 0, 32, 32, 0, 32)
+closed = true
+width = 5.0
+default_color = Color(0.3529412, 0.23137255, 0.1254902, 1)
+
+[node name="Outline" type="Line2D" parent="." unique_id=1808380060]
+unique_name_in_owner = true
+points = PackedVector2Array(0, 0, 32, 0, 32, 32, 0, 32)
+closed = true
+width = 3.0
+default_color = Color(0.9019608, 0.63529414, 0.23529412, 1)

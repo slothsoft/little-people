@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bk3vuf1yyffse"]
 
+[ext_resource type="Theme" uid="uid://bmp52ko3a6kgd" path="res://Ui/Themes/GameTheme.tres" id="1_1hpic"]
 [ext_resource type="Script" uid="uid://d00cv787w63mj" path="res://Common/Hud/Table/TableView.cs" id="1_mn5d0"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xoebf"]
@@ -10,6 +11,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("1_1hpic")
 theme_override_styles/panel = SubResource("StyleBoxEmpty_xoebf")
 script = ExtResource("1_mn5d0")
 

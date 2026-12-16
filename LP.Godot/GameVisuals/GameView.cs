@@ -16,6 +16,9 @@ public partial class GameView : Node2D
 	private ActionController _actionController = null!;
 	private DemolishConstruction _demolishConstruction = null!;
 	
+	private SelectionView _selectionView = null!;
+	private ConstructionVisuals.ConstructionStatusView _constructionStatusView = null!;
+	
 	// set in Initialize()
 	private IGame? _game;
 	
@@ -27,6 +30,9 @@ public partial class GameView : Node2D
 		_devConsole = GetNode<Common.Hud.DevConsole.DevConsoleView>("BuildMenuView/DevConsole");
 		_actionController = GetNode<ActionController>("ActionManager");
 		_demolishConstruction = GetNode<DemolishConstruction>("BuildMenuView/DestroyConstruction");
+		
+		_selectionView = GetNode<SelectionView>("%SelectionView");
+		_constructionStatusView = GetNode<ConstructionVisuals.ConstructionStatusView>("%ConstructionStatusView");
 	}
 
 	public IGameContext CreateGameContext(params IGameComponent[] gameExtensions)
@@ -46,7 +52,8 @@ public partial class GameView : Node2D
 		_buildMenuView.Initialize(game, _boardView.ConstructionPreview);
 		_inventory.Initialize(game, game.Player.Inventory);
 		_demolishConstruction.Initialize(game);
-		_actionController.MouseModeController.DefaultMouseMode = new SelectGameObjectsMouseMode(game, _boardView.GetGlobalMousePosition);
+		_actionController.MouseModeController.DefaultMouseMode = new SelectGameObjectsMouseMode(game, _selectionView, _constructionStatusView);
+		_constructionStatusView.Initialize(game);
 	}
 
 	public override void _Process(double delta)

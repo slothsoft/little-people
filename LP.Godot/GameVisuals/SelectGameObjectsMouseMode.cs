@@ -1,14 +1,14 @@
 ﻿using Godot;
 using LP.GodotGame.BoardVisuals;
 using LP.GodotGame.Common.Controllers;
-using LP.GodotGame.Common.Hud;
+using LP.GodotGame.ConstructionVisuals;
 using LP.GodotGame.Utils;
 using AudioController = LP.GodotGame.Common.Controllers.AudioController;
 using MouseModeController = LP.GodotGame.Common.Controllers.MouseModeController;
 
 namespace LP.GodotGame.GameVisuals;
 
-public class SelectGameObjectsMouseMode(IGame game, Func<Vector2> getGlobalMousePosition) : IMouseMode
+public class SelectGameObjectsMouseMode(IGame game, SelectionView selectionView, ConstructionStatusView constructionStatusView) : IMouseMode
 {
 
     public void Activate()
@@ -37,7 +37,7 @@ public class SelectGameObjectsMouseMode(IGame game, Func<Vector2> getGlobalMouse
     
     private void Select()
     {
-        var mousePosition = getGlobalMousePosition();
+        var mousePosition = selectionView.GetGlobalMousePosition();
         var boardPosition = new WorldPosition(
             mousePosition.X / BoardView.TileDisplaySize.X,
             mousePosition.Y / BoardView.TileDisplaySize.Y
@@ -48,9 +48,17 @@ public class SelectGameObjectsMouseMode(IGame game, Func<Vector2> getGlobalMouse
         {
             game.GameContext.GetService<AudioController>().PlaySfx(AudioFiles.SfxError);
             game.GameContext.GetService<ActionController>().ShowMessage("Hallo Welt!");
-        } else {
+        } else
+        {
             game.GameContext.GetService<AudioController>().PlaySfx(AudioFiles.SfxClick);
-            game.GameContext.GetService<MouseModeController>().SwitchMode(new ConstructionSelectedMouseMode(game, construction));
+            
+            selectionView.Visible = true;
+            selectionView.Position = construction.Position.ToWorldPosition().ToVector2() * BoardView.TileDisplaySize.ToVector2();
+            
+            constructionStatusView.Visible = true;
+            constructionStatusView.Construction = construction.Construction;
+            var statusSize = constructionStatusView.Size;
+            constructionStatusView.Position = selectionView.Position + new Vector2(selectionView.Size.X * 1.1f, - statusSize.Y / 2);
         }
     }
 }

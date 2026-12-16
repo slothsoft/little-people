@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://d0fbil4o8ult1"]
 
 [ext_resource type="Script" uid="uid://dkyf4rvjumgu8" path="res://GameVisuals/ActionController.cs" id="1_aewcy"]
-[ext_resource type="PackedScene" uid="uid://bk45yxl4v6cov" path="res://Common/Hud/AudioController.tscn" id="2_5ehoi"]
-[ext_resource type="Script" uid="uid://os6t0nys1cjx" path="res://Common/Hud/MouseModeController.cs" id="3_cou2g"]
-[ext_resource type="PackedScene" uid="uid://bft10cpo8ptsu" path="res://Common/Hud/NotificationController.tscn" id="4_62y1p"]
+[ext_resource type="PackedScene" uid="uid://bk45yxl4v6cov" path="res://Common/Controllers/AudioController.tscn" id="2_5ehoi"]
+[ext_resource type="Script" uid="uid://os6t0nys1cjx" path="res://Common/Controllers/MouseModeController.cs" id="3_cou2g"]
+[ext_resource type="PackedScene" uid="uid://bft10cpo8ptsu" path="res://Common/Controllers/NotificationController.tscn" id="4_62y1p"]
 
 [node name="ActionManager" type="Node" unique_id=675581578]
 script = ExtResource("1_aewcy")

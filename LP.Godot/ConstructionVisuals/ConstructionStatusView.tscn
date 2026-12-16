@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://dt6h275k5gn6a"]
+
+[ext_resource type="Theme" uid="uid://bmp52ko3a6kgd" path="res://Ui/Themes/GameTheme.tres" id="1_12lj2"]
+[ext_resource type="PackedScene" uid="uid://hehyeowqpyrl" path="res://Common/Hud/WindowView.tscn" id="1_o1s5k"]
+[ext_resource type="PackedScene" uid="uid://6fh7650aerb5" path="res://ResourceVisuals/InventoryView.tscn" id="2_2doyy"]
+[ext_resource type="Script" uid="uid://bd6gbfyavsqqx" path="res://ConstructionVisuals/ConstructionStatusView.cs" id="2_12lj2"]
+
+[node name="ConstructionStatusView" type="Control" unique_id=229856965]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_12lj2")
+script = ExtResource("2_12lj2")
+
+[node name="WindowView" parent="." unique_id=1176629052 instance=ExtResource("1_o1s5k")]
+layout_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="WindowView/VBoxContainer/Content" parent_id_path=PackedInt32Array(1176629052, 1264427724) index="0" unique_id=1276864116]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="InputLabel" type="Label" parent="WindowView/VBoxContainer/Content/VBoxContainer" unique_id=1095883252]
+layout_mode = 2
+text = "Input Resources:"
+
+[node name="InputResources" parent="WindowView/VBoxContainer/Content/VBoxContainer" unique_id=2070151635 instance=ExtResource("2_2doyy")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+size_flags_vertical = 1
+HideHeaders = true
+RowStyle = 2
+AlwaysShowResources = PackedStringArray()
+
+[node name="OutputLabel" type="Label" parent="WindowView/VBoxContainer/Content/VBoxContainer" unique_id=737867668]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Output Resources:"
+
+[node name="OutputResources" parent="WindowView/VBoxContainer/Content/VBoxContainer" unique_id=1783379703 instance=ExtResource("2_2doyy")]
+unique_name_in_owner = true
+layout_mode = 2
+HideHeaders = true
+RowStyle = 2
+
+[editable path="WindowView"]

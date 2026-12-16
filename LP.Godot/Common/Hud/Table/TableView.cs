@@ -15,8 +15,23 @@ public partial class TableView : Control
 			Headers?.Visible = !value;
 		} 
 	}
-	
+
+	[Export] 
+	public TableRowStyle RowStyle { get;
+		set
+		{
+			_originalTheme ??= Theme;
+			var needsUpdate = _originalTheme != null && field != value;
+			field = value;
+			if (needsUpdate)
+			{
+				DuplicateThemeForRowStyle();
+			}
+		}
+	}
+
 	private ITableModel? _model;
+	private Theme? _originalTheme;
 	
 	public override void _Ready()
 	{
@@ -54,6 +69,27 @@ public partial class TableView : Control
 	}
 
 	private void OnModelChanged(object? _, ChangedEvent __) => RecreateTableNodes();
+	
+	private void DuplicateThemeForRowStyle()
+	{
+		if (_originalTheme is null) return;
+
+		if (RowStyle == TableRowStyle.Alternating)
+		{
+			Theme = _originalTheme;
+			return;
+		}
+		var uniformTheme = (Theme)_originalTheme.Duplicate();
+		var usedType = RowStyle == TableRowStyle.AllEven ? CellInfoExtensions.VariationCellEven : CellInfoExtensions.VariationCellOdd;
+		var trashType = RowStyle == TableRowStyle.AllEven ? CellInfoExtensions.VariationCellOdd : CellInfoExtensions.VariationCellEven;
+
+		uniformTheme.SetStylebox(
+			"panel",
+			trashType,
+			uniformTheme.GetStylebox("panel", usedType)
+		);
+		Theme = uniformTheme;
+	}
 	
 	private void RecreateTableNodes()
 	{

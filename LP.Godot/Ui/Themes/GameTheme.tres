@@ -1,6 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://bmp52ko3a6kgd"]
 
 [ext_resource type="StyleBox" uid="uid://dmo1i5tg0trmh" path="res://Ui/Themes/input_control.stylebox" id="1_5aidy"]
+[ext_resource type="StyleBox" uid="uid://dkbia4hf6wsjm" path="res://Ui/Themes/TableHeader.tres" id="2_fgpp4"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aelhm"]
 content_margin_left = 4.0
@@ -27,11 +28,15 @@ bg_color = Color(0.9098039, 0.88235295, 0.7882353, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fgpp4"]
 bg_color = Color(0.78039217, 0.7254902, 0.60784316, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5aidy"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yd3qu"]
 content_margin_bottom = 4.0
-bg_color = Color(0.27058825, 0.34117648, 0.2901961, 1)
+bg_color = Color(0.20392157, 0.26666668, 0.22745098, 1)
 border_width_bottom = 4
 border_color = Color(0.20392157, 0.26666668, 0.22745098, 1)
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_fgpp4"]
+color = Color(0.20392157, 0.26666668, 0.22745098, 1)
+thickness = 8
 
 [resource]
 Label/colors/font_color = Color(0, 0, 0, 1)
@@ -49,6 +54,12 @@ TableCellOdd/base_type = &"PanelContainer"
 TableCellOdd/styles/panel = SubResource("StyleBoxFlat_fgpp4")
 TableHeader/base_type = &"PanelContainer"
 TableHeader/colors/font_color = Color(1, 1, 1, 1)
-TableHeader/styles/panel = SubResource("StyleBoxFlat_5aidy")
+TableHeader/styles/panel = ExtResource("2_fgpp4")
 TableHeaderLabel/base_type = &"Label"
 TableHeaderLabel/colors/font_color = Color(1, 1, 1, 1)
+WindowTitle/base_type = &"PanelContainer"
+WindowTitle/styles/panel = SubResource("StyleBoxFlat_yd3qu")
+WindowTitleContentSeparator/base_type = &"HSeparator"
+WindowTitleContentSeparator/styles/separator = SubResource("StyleBoxLine_fgpp4")
+WindowTitleLabel/base_type = &"Label"
+WindowTitleLabel/colors/font_color = Color(1, 1, 1, 1)

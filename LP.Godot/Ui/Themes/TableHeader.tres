@@ -1,0 +1,7 @@
+[gd_resource type="StyleBoxFlat" format=3 uid="uid://dkbia4hf6wsjm"]
+
+[resource]
+content_margin_bottom = 4.0
+bg_color = Color(0.27058825, 0.34117648, 0.2901961, 1)
+border_width_bottom = 4
+border_color = Color(0.20392157, 0.26666668, 0.22745098, 1)

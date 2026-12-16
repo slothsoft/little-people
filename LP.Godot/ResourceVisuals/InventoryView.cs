@@ -4,7 +4,7 @@ using LP.GodotGame.Common.Hud.Table;
 namespace LP.GodotGame.ResourceVisuals;
 
 [Tool]
-public partial class InventoryView : Container
+public partial class InventoryView : Control
 {
 	[Export] 
 	public bool HideHeaders { get;
@@ -15,6 +15,15 @@ public partial class InventoryView : Container
 		} 
 	}
 
+	[Export] 
+	public TableRowStyle RowStyle { get;
+		set
+		{
+			field = value;
+			_table?.RowStyle = value;
+		}
+	}
+	
 	[Export]
 	public string[] AlwaysShowResources { get; set; } = ResourceIds.All.ToArray();
 	
@@ -23,6 +32,8 @@ public partial class InventoryView : Container
 	public override void _Ready()
 	{
 		_table = GetNode<TableView>("%Table");
+		_table.HideHeaders = HideHeaders;
+		_table.RowStyle = RowStyle;
 		
 		if (Engine.IsEditorHint())
 		{
