@@ -1,6 +1,6 @@
 using Godot;
 
-namespace LP.GodotGame.Common.Hud;
+namespace LP.GodotGame.Common.Controllers;
 
 [Tool]
 public partial class AudioController : Node

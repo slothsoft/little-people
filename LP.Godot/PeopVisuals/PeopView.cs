@@ -7,6 +7,7 @@ using LP.GodotGame.Common.Hud;
 using LP.GodotGame.Common.Physics;
 using LP.GodotGame.PeopVisuals;
 using LP.GodotGame.Utils;
+using AudioController = LP.GodotGame.Common.Controllers.AudioController;
 
 public partial class PeopView : FallableView
 {

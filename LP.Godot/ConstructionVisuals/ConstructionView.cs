@@ -7,6 +7,7 @@ using LP.GodotGame.PeopVisuals;
 using LP.GodotGame.ResourceVisuals;
 using LP.GodotGame.Utils;
 using LP.Utils;
+using AudioController = LP.GodotGame.Common.Controllers.AudioController;
 
 namespace LP.GodotGame.ConstructionVisuals;
 

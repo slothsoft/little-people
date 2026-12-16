@@ -1,7 +1,10 @@
 ﻿using Godot;
 using LP.GodotGame.BoardVisuals;
+using LP.GodotGame.Common.Controllers;
 using LP.GodotGame.Common.Hud;
 using LP.GodotGame.Utils;
+using AudioController = LP.GodotGame.Common.Controllers.AudioController;
+using MouseModeController = LP.GodotGame.Common.Controllers.MouseModeController;
 
 namespace LP.GodotGame.GameVisuals;
 

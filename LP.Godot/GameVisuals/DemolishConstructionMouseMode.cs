@@ -1,8 +1,11 @@
 ﻿using Godot;
+using LP.GodotGame.Common.Controllers;
 using LP.GodotGame.Common.Hud;
 using LP.GodotGame.ConstructionVisuals;
 using LP.GodotGame.Utils;
 using LP.Utils;
+using AudioController = LP.GodotGame.Common.Controllers.AudioController;
+using NodePicker = LP.GodotGame.Common.Controllers.NodePicker;
 
 namespace LP.GodotGame.GameVisuals;
 
