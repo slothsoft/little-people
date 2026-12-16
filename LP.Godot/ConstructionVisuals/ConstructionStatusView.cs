@@ -60,6 +60,7 @@ public partial class ConstructionStatusView : Control
 		
 		_windowView.Title = _constructionVisual.DisplayName ?? "💀";
 		_inputResources.AlwaysShowResources = Construction.ConsumesInventory;
+		_inputResources.Initialize(_game, Construction.Inventory);
 
 		var height = CalculateHeight();
 		SetSize(new Vector2(200,  height));
@@ -71,12 +72,8 @@ public partial class ConstructionStatusView : Control
 		var result = 3;  // title, separator & input label
 		result += Construction?.ConsumesInventory.Length ?? 0; // input resource count
 		
-		if (_outputLabel.Visible)
-		{
 			result += 1;  // output label
 			result += Construction?.ProducesInventory.Length ?? 0; // output resource count
-		}
-
 		return result;
 	}
 
