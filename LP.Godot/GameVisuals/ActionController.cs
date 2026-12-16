@@ -1,5 +1,4 @@
 using Godot;
-using LP.GameModes;
 using LP.GodotGame.Common.Hud;
 
 namespace LP.GodotGame.GameVisuals;
@@ -16,7 +15,7 @@ public partial class ActionController : Node
 	
 	public AudioController AudioController { get; private set; } = null!;
 	public MouseModeController MouseModeController { get; private set; } = null!;
-	public NotificationController NotificationController { get; private set; } = null!;
+	public Common.Hud.NotificationController NotificationController { get; private set; } = null!;
 	
 	public override void _Ready()
 	{

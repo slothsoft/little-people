@@ -2,6 +2,7 @@ using Godot;
 
 namespace LP.GodotGame.BoardVisuals;
 
+[Tool]
 [GlobalClass]
 public partial class BiomeTileSet : Godot.Resource
 {

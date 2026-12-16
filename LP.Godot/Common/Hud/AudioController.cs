@@ -2,6 +2,7 @@ using Godot;
 
 namespace LP.GodotGame.Common.Hud;
 
+[Tool]
 public partial class AudioController : Node
 {
 	private AudioStreamPlayer2D _sfxPlayer = null!;

@@ -1,11 +1,11 @@
 using Godot;
-using LP;
-using LP.GodotGame;
 using LP.GodotGame.Common.Hud;
-using LP.GodotGame.GameVisuals;
 using LP.GodotGame.Utils;
 using LP.Utils;
 
+namespace LP.GodotGame.GameVisuals;
+
+[Tool]
 public partial class DemolishConstruction : Button
 {
 	private NodePicker _nodePicker = null!;

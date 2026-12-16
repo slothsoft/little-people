@@ -7,6 +7,13 @@ namespace LP.GodotGame;
 
 public partial class GodotComponent
 {
+    internal static ConstructionVisualManager CreateEditorConstructionVisualManager()
+    {
+        var result = new ConstructionVisualManager();
+        RegisterConstructions(result);
+        return result;
+    }
+
     private static void RegisterConstructions(ConstructionVisualManager visualManager)
     {
         visualManager.Register(ConstructionVisual.OfType<Warehouse>(

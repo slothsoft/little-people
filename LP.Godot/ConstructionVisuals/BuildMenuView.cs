@@ -5,6 +5,7 @@ using LP.Utils;
 
 namespace LP.GodotGame.ConstructionVisuals;
 
+[Tool]
 public partial class BuildMenuView : CanvasLayer
 {
 	private static readonly PackedScene ConstructionMenuItemView = GD.Load<PackedScene>("res://ConstructionVisuals/ConstructionMenuItemView.tscn");

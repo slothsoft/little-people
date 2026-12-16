@@ -2,6 +2,7 @@ using Godot;
 using Godot.Collections;
 using LP.GodotGame.Common.Hud.DevConsole;
 using LP.GodotGame.ConstructionVisuals;
+using LP.GodotGame.Editor;
 using LP.GodotGame.GameVisuals;
 using LP.GodotGame.PeopVisuals;
 using LP.GodotGame.ResourceVisuals;
@@ -12,6 +13,7 @@ using LP.Utils;
 
 namespace LP.GodotGame.BoardVisuals;
 
+[Tool]
 public partial class BoardView : Node2D
 {
 	internal const int WidthInTiles = 60;
@@ -97,6 +99,11 @@ public partial class BoardView : Node2D
 			ZIndex = 200,
 		};
 		AddChild(_resourceContainer);
+		
+		if (Engine.IsEditorHint())
+		{
+			Initialize(new EditorGame());
+		}
 	}
 	
 	public void Initialize(IGame game)

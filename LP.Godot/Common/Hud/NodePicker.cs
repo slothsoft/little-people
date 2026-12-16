@@ -2,6 +2,7 @@
 
 namespace LP.GodotGame.Common.Hud;
 
+[Tool]
 public partial class NodePicker : Node
 {
     public TNode2D? PickObject<TNode2D>(Vector2 mousePosition) where TNode2D : Node2D

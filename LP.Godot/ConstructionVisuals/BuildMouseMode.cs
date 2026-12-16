@@ -1,8 +1,8 @@
 using Godot;
 using LP.GodotGame.BoardVisuals;
 using LP.GodotGame.Common.Hud;
+using LP.GodotGame.GameVisuals;
 using LP.GodotGame.Utils;
-using ActionController = LP.GodotGame.GameVisuals.ActionController;
 
 namespace LP.GodotGame.ConstructionVisuals;
 

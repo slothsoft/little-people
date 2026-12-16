@@ -1,8 +1,8 @@
 using Godot;
-using LP.GameModes;
 
 namespace LP.GodotGame.BoardVisuals;
 
+[Tool]
 public partial class DebugGridView : Node2D
 {
 	[Export] public Font? DebugFont { get; set; }
