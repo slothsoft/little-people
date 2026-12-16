@@ -6,6 +6,13 @@ namespace LP.GodotGame;
 
 public partial class GodotComponent
 {
+    internal static ResourceVisualManager CreateEditorResourceVisualManager()
+    {
+        var result = new ResourceVisualManager();
+        RegisterResources(result);
+        return result;
+    }
+    
     private static void RegisterResources(ResourceVisualManager visualManager)
     {
         visualManager.Register(ResourceVisual.OfId(ResourceIds.IdLog,

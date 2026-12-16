@@ -10,14 +10,40 @@ namespace LP.Godot.IntegrationTests.Common.Hud.Table;
 public class TableViewTest
 {
     [TestCase]
-    public void Initialize_CreatesHeadersAndCells_AndRefreshesWhenModelChanges()
+    public void Model_RecreateTableNodes()
     {
-        var runner = ISceneRunner.Load<TestTableView>(
-            "res://Common/Hud/Table/TestTableView.tscn",
-            true
-        );
+        var runner = ISceneRunner.Load<TableView>(TableView.ResourcePath, true);
         var view = runner.Scene();
 
+        var model = CreateTableModel();
+        view.Model = model;
+
+        AssertThat(view.Headers.GetChildCount()).IsEqual(2);
+        AssertThat(view.Cells.Columns).IsEqual(2);
+        AssertThat(view.Cells.GetChildCount()).IsEqual(2);
+
+        var firstHeader = view.Headers.GetChild<Control>(0);
+        AssertThat(firstHeader.CustomMinimumSize.X).IsEqual(120f);
+        AssertThat(firstHeader.GetChild<Label>(0).Text).IsEqual("Name");
+
+        var firstCell = view.Cells.GetChild<Control>(0);
+        AssertThat(firstCell.CustomMinimumSize.X).IsEqual(120f);
+        AssertThat(firstCell.GetChild<Label>(0).Text).IsEqual("Ada");
+        AssertThat(view.Cells.GetChild<Control>(1).GetChild<Label>(0).Text).IsEqual("3");
+
+        model.AddElement("Grace");
+
+        AssertThat(view.Cells.GetChildCount()).IsEqual(4);
+        AssertThat(view.Cells.GetChild<Control>(2).GetChild<Label>(0).Text).IsEqual("Grace");
+
+        model.RemoveElement("Ada");
+
+        AssertThat(view.Cells.GetChildCount()).IsEqual(2);
+        AssertThat(view.Cells.GetChild<Control>(0).GetChild<Label>(0).Text).IsEqual("Grace");
+    }
+
+    private static TableModel<string> CreateTableModel()
+    {
         var model = new TableModel<string>();
         model.AddColumn(new ColumnConfig<string>("Name", value => value)
         {
@@ -28,33 +54,6 @@ public class TableViewTest
             Width = 48,
         });
         model.AddElement("Ada");
-
-        view.InitializeModel(model);
-
-        var headers = view.GetNode<HBoxContainer>("TwoRows/Headers");
-        var cells = view.GetNode<GridContainer>("TwoRows/Data/Cells");
-
-        AssertThat(headers.GetChildCount()).IsEqual(2);
-        AssertThat(cells.Columns).IsEqual(2);
-        AssertThat(cells.GetChildCount()).IsEqual(2);
-
-        var firstHeader = headers.GetChild<Control>(0);
-        AssertThat(firstHeader.CustomMinimumSize.X).IsEqual(120f);
-        AssertThat(firstHeader.GetChild<Label>(0).Text).IsEqual("Name");
-
-        var firstCell = cells.GetChild<Control>(0);
-        AssertThat(firstCell.CustomMinimumSize.X).IsEqual(120f);
-        AssertThat(firstCell.GetChild<Label>(0).Text).IsEqual("Ada");
-        AssertThat(cells.GetChild<Control>(1).GetChild<Label>(0).Text).IsEqual("3");
-
-        model.AddElement("Grace");
-
-        AssertThat(cells.GetChildCount()).IsEqual(4);
-        AssertThat(cells.GetChild<Control>(2).GetChild<Label>(0).Text).IsEqual("Grace");
-
-        model.RemoveElement("Ada");
-
-        AssertThat(cells.GetChildCount()).IsEqual(2);
-        AssertThat(cells.GetChild<Control>(0).GetChild<Label>(0).Text).IsEqual("Grace");
+        return model;
     }
 }

@@ -6,11 +6,13 @@ namespace LP.GodotGame.GameVisuals;
 
 public partial class GameView : Node2D
 {
+	public const string ResourcePath = "res://GameVisuals/GameView.tscn";
+	
 	// set in _Ready()
 	private BoardView _boardView = null!;
 	private ConstructionVisuals.BuildMenuView _buildMenuView = null!;
 	private ResourceVisuals.InventoryView _inventory = null!;
-	private DevConsoleView _devConsole = null!;
+	private Common.Hud.DevConsole.DevConsoleView _devConsole = null!;
 	private ActionController _actionController = null!;
 	private DemolishConstruction _demolishConstruction = null!;
 	
@@ -22,7 +24,7 @@ public partial class GameView : Node2D
 		_boardView = GetNode<BoardView>("BoardView");
 		_buildMenuView = GetNode<ConstructionVisuals.BuildMenuView>("BuildMenuView");
 		_inventory = GetNode<ResourceVisuals.InventoryView>("BuildMenuView/TableView");
-		_devConsole = GetNode<DevConsoleView>("BuildMenuView/DevConsole");
+		_devConsole = GetNode<Common.Hud.DevConsole.DevConsoleView>("BuildMenuView/DevConsole");
 		_actionController = GetNode<ActionController>("ActionManager");
 		_demolishConstruction = GetNode<DemolishConstruction>("BuildMenuView/DestroyConstruction");
 	}

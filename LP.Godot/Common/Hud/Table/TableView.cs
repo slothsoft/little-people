@@ -5,21 +5,32 @@ namespace LP.GodotGame.Common.Hud.Table;
 [Tool]
 public partial class TableView : Control
 {
-	private HBoxContainer _headers = null!;
-	private GridContainer _cells = null!;
+	public const string ResourcePath = "res://Common/Hud/Table/TableView.tscn";
+
+	[Export] 
+	public bool HideHeaders { get;
+		set
+		{
+			field = value;
+			Headers?.Visible = !value;
+		} 
+	}
 	
 	private ITableModel? _model;
 	
 	public override void _Ready()
 	{
-		_headers = GetNode<HBoxContainer>("%Headers");
-		_cells = GetNode<GridContainer>("%Cells");
+		Headers = GetNode<HBoxContainer>("%Headers");
+		Cells = GetNode<GridContainer>("%Cells");
 		
 		if (Engine.IsEditorHint())
 		{
 			Model = new PreviewTableModel();
 		}
 	}
+
+	internal HBoxContainer Headers { get; private set; } = null!;
+	internal GridContainer Cells { get; private set; } = null!;
 
 	public ITableModel? Model
 	{
@@ -52,14 +63,14 @@ public partial class TableView : Control
 
 	private void ClearTableNodes()
 	{
-		foreach (var child in _headers.GetChildren())
+		foreach (var child in Headers.GetChildren())
 		{
-			_headers.RemoveChild(child);
+			Headers.RemoveChild(child);
 			child.QueueFree();
 		}
-		foreach (var child in _cells.GetChildren())
+		foreach (var child in Cells.GetChildren())
 		{
-			_cells.RemoveChild(child);
+			Cells.RemoveChild(child);
 			child.QueueFree();
 		}
 	}
@@ -70,22 +81,20 @@ public partial class TableView : Control
 		
 		for (var c = 0; c < _model.ColumnCount; c++)
 		{
-			_headers.AddChild(_model.CreateHeaderNode(c));
+			Headers.AddChild(_model.CreateHeaderNode(c));
 		}
 		
 			
-		_cells.Columns = _model.ColumnCount;
+		Cells.Columns = _model.ColumnCount;
 		for (var r = 0; r < _model.RowCount; r++)
 		{
 			for (var c = 0; c < _model.ColumnCount; c++)
 			{
-				_cells.AddChild(_model.CreateCellNode(r, c));
+				Cells.AddChild(_model.CreateCellNode(r, c));
 			}
 		}
 	}
 	
-
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
 	}

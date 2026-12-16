@@ -7,9 +7,8 @@ namespace LP.GodotGame.GameVisuals;
 
 public partial class TumbleGameScene : Node2D
 {
-	private static readonly PackedScene GameViewScene = GD.Load<PackedScene>("res://GameVisuals/GameView.tscn");
+	private static readonly PackedScene GameViewScene = GD.Load<PackedScene>(GameView.ResourcePath);
 	
-	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 		var landscaper = LandScapers.CreateNewest();
@@ -22,10 +21,5 @@ public partial class TumbleGameScene : Node2D
 		AddChild(gameView);
 
 		gameView.Initialize(new TumbleGame(gameView.CreateGameContext(), board));
-	}
-
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
-	{
 	}
 }
