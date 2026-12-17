@@ -46,13 +46,13 @@ public class FlatColorCommand : IConsoleCommand
             var config = LoadConfig(configFile);
             var palette = BuildPalette(config);
 
-            using var source = new Bitmap(inputFile);
+            var source = new Bitmap(inputFile);
             using var result = Recolor(source, palette, config.MaxColorDistance);
+            source.Dispose();
 
             var directory = Path.GetDirectoryName(Path.GetFullPath(inputFile))!;
-            var outputFile = Path.Combine(
-                directory,
-                $"{Path.GetFileNameWithoutExtension(inputFile)}-flat.png");
+            var outputFile = inputFile;
+                // Path.Combine(directory, $"{Path.GetFileNameWithoutExtension(inputFile)}-flat.png");
 
             result.Save(outputFile, ImageFormat.Png);
 
