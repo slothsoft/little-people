@@ -54,7 +54,18 @@ _flatcolor.json_ is the config file for defining which colors to look for. Some 
 for this, but they should be minimal.
 
 
-
 | Before                   | After                         |
 |--------------------------|-------------------------------|
 | ![](./images/grassy.png) | ![](./images/flat-grassy.png) |
+
+The companion command to that is `palette`, which creates a PNG out of all the colors used in the config files 
+
+```
+cd .\LP.Tools\ 
+dotnet run -- flatcolor "C:\Development\workspaces\slothsoft\little-people\LP.Godot\Assets\Tilesets\grassy.png"
+```
+
+The result looks something like this:
+
+![](./images/palette.png) 
+
