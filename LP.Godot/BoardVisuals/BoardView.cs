@@ -102,10 +102,15 @@ public partial class BoardView : Node2D
 		
 		if (Engine.IsEditorHint())
 		{
-			Initialize(new EditorGame());
+			InitializeEditorGame();
 		}
 	}
-	
+
+	private void InitializeEditorGame()
+	{
+		Initialize(new EditorGame());
+	}
+
 	public void Initialize(IGame game)
 	{
 		_game = game;
@@ -178,7 +183,13 @@ public partial class BoardView : Node2D
 	{
 		if (_board is null || _tilemap is null)
 		{
-			_logger.SafeError("UpdateVisibleTiles() was called even though board was null!");
+			if (Engine.IsEditorHint())
+			{
+				// for some ungodly reason, the board gets lost in the editor
+				InitializeEditorGame();
+			} else {
+				_logger.SafeError("UpdateVisibleTiles() was called even though board was null!");
+			}
 			return;
 		}
 		

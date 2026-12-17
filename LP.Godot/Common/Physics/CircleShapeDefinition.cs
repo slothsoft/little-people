@@ -19,4 +19,23 @@ public class CircleShapeDefinition(Vector2 topLeft, float radius) : IShapeDefini
             }
         };
     }
+
+    public Vector2[] CreateApproximatePolygon(float scale = 1)
+    {
+        const int segments = 24;
+
+        var scaledRadius = radius * scale;
+        var center = topLeft + new Vector2(scaledRadius, scaledRadius);
+
+        return Enumerable.Range(0, segments)
+            .Select(i =>
+            {
+                var angle = i * Mathf.Tau / segments;
+                return center + new Vector2(
+                    Mathf.Cos(angle),
+                    Mathf.Sin(angle)
+                ) * scaledRadius;
+            })
+            .ToArray();
+    }
 }

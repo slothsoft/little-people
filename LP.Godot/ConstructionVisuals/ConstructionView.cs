@@ -19,6 +19,7 @@ public partial class ConstructionView : StaticBody2D
 	// initialized in _Ready()
 	private ConstructionVisualView _constructionVisualView = null!;
 	private Area2D _acceptanceArea = null!;
+	private LightOccluder2D _shadowThrower = null!;
 
 	// initialized in Initialize()
 	private IGame? _game;
@@ -32,8 +33,11 @@ public partial class ConstructionView : StaticBody2D
 	public override void _Ready()
 	{
 		_constructionVisualView = GetNode<ConstructionVisualView>("ConstructionVisualView");
+		
 		_acceptanceArea = GetNode<Area2D>("AcceptanceArea");
 		_acceptanceArea.BodyEntered += OnBodyEntered;
+		
+		_shadowThrower = GetNode<LightOccluder2D>("ShadowThrower");
 	}
 
 	private void OnBodyEntered(Node2D body)
@@ -103,6 +107,7 @@ public partial class ConstructionView : StaticBody2D
 		_constructionVisualView.Initialize(_game.GameContext, visual);
 		visual.Physics.ApplyTo(this);
 		visual.Physics.ApplyTo(_acceptanceArea, 0.1f);
+		visual.Physics.ApplyTo(_shadowThrower, -0.3f);
 		
 		// add listener to remove this view
 		game.BaseBoard.OnChange += OnChange;

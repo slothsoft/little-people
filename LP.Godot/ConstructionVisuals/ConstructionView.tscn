@@ -11,3 +11,5 @@ script = ExtResource("1_w17jy")
 z_index = 20
 
 [node name="AcceptanceArea" type="Area2D" parent="." unique_id=1867593473]
+
+[node name="ShadowThrower" type="LightOccluder2D" parent="." unique_id=1999427635]

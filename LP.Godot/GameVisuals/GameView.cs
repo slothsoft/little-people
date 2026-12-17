@@ -1,6 +1,8 @@
 using Godot;
 using LP.Constructions;
 using LP.GodotGame.BoardVisuals;
+using LP.GodotGame.Common;
+using LP.GodotGame.Utils;
 
 namespace LP.GodotGame.GameVisuals;
 
@@ -15,6 +17,7 @@ public partial class GameView : Node2D
 	private Common.Hud.DevConsole.DevConsoleView _devConsole = null!;
 	private ActionController _actionController = null!;
 	private DemolishConstruction _demolishConstruction = null!;
+	private DayNightCycle _dayNightCycle = null!;
 	
 	private SelectionView _selectionView = null!;
 	private ConstructionVisuals.ConstructionStatusView _constructionStatusView = null!;
@@ -30,6 +33,7 @@ public partial class GameView : Node2D
 		_devConsole = GetNode<Common.Hud.DevConsole.DevConsoleView>("BuildMenuView/DevConsole");
 		_actionController = GetNode<ActionController>("ActionManager");
 		_demolishConstruction = GetNode<DemolishConstruction>("BuildMenuView/DestroyConstruction");
+		_dayNightCycle = GetNode<DayNightCycle>("%DayNightCycle");
 		
 		_selectionView = GetNode<SelectionView>("%SelectionView");
 		_constructionStatusView = GetNode<ConstructionVisuals.ConstructionStatusView>("%ConstructionStatusView");
@@ -54,6 +58,21 @@ public partial class GameView : Node2D
 		_demolishConstruction.Initialize(game);
 		_actionController.MouseModeController.DefaultMouseMode = new SelectGameObjectsMouseMode(game, _selectionView, _constructionStatusView);
 		_constructionStatusView.Initialize(game);
+		
+		UpdateDayNightCycle();
+	}
+
+	private void UpdateDayNightCycle()
+	{
+		var min = _game!.BaseBoard.CalculateMinPosition();
+		var max = _game!.BaseBoard.CalculateMaxPosition();
+		var center = (min + max) / 2;
+
+		const int textureSize = 256;
+		_dayNightCycle.OrbitCenter = center.ToVector2() * BoardView.TileDisplaySize.ToVector2();
+		_dayNightCycle.OrbitRadius = (max - min).ToVector2() * BoardView.TileDisplaySize.ToVector2();
+		_dayNightCycle.SunScale = 2 * Math.Max(_dayNightCycle.OrbitRadius.X, _dayNightCycle.OrbitRadius.Y) / textureSize;
+		_dayNightCycle.MoonScale = Math.Min(_dayNightCycle.OrbitRadius.X, _dayNightCycle.OrbitRadius.Y) / textureSize;
 	}
 
 	public override void _Process(double delta)

@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://bm2latbx3q2ti"]
 
 [ext_resource type="Script" uid="uid://m3evj0twdrv7" path="res://GameVisuals/GameView.cs" id="1_heqtg"]
+[ext_resource type="PackedScene" uid="uid://cxbyy8pc3eodm" path="res://Common/DayNightCycle.tscn" id="2_4ou1u"]
 [ext_resource type="PackedScene" uid="uid://ch7bag1o4qgqa" path="res://BoardVisuals/BoardView.tscn" id="2_owema"]
 [ext_resource type="PackedScene" uid="uid://tjabw1dtykw7" path="res://GameVisuals/SelectionView.tscn" id="3_0emuq"]
+[ext_resource type="Script" uid="uid://dst3jf3yflenl" path="res://Common/LightDefinition.cs" id="3_4ou1u"]
 [ext_resource type="PackedScene" uid="uid://ca4bkjfff5ldb" path="res://ConstructionVisuals/BuildMenuView.tscn" id="3_pkp7a"]
 [ext_resource type="PackedScene" uid="uid://dt6h275k5gn6a" path="res://ConstructionVisuals/ConstructionStatusView.tscn" id="3_uwnqb"]
 [ext_resource type="PackedScene" uid="uid://6fh7650aerb5" path="res://ResourceVisuals/InventoryView.tscn" id="4_ik15l"]
@@ -14,8 +16,28 @@
 [ext_resource type="Script" uid="uid://h8ok2gvcdh8e" path="res://Common/Controllers/NodePicker.cs" id="8_urbnw"]
 [ext_resource type="AudioStream" uid="uid://cocusdv07pyu1" path="res://Assets/SoundEffects/error.mp3" id="9_tplpi"]
 
+[sub_resource type="Resource" id="Resource_f8v2s"]
+script = ExtResource("3_4ou1u")
+Energy = 0.6
+LightColor = Color(1, 0.9411765, 0.8117647, 1)
+ShadowColor = Color(1, 0.95686275, 0.8392157, 1)
+
+[sub_resource type="Resource" id="Resource_q4sph"]
+script = ExtResource("3_4ou1u")
+Energy = 0.2
+LightColor = Color(0.7254902, 0.84705883, 1, 1)
+ShadowColor = Color(0.42745098, 0.5176471, 0.7019608, 1)
+
 [node name="GameView" type="Node2D" unique_id=1968224844]
 script = ExtResource("1_heqtg")
+
+[node name="DayNightCycle" parent="." unique_id=1768401123 instance=ExtResource("2_4ou1u")]
+unique_name_in_owner = true
+TimeOfDay = 0.1423
+DayLight = SubResource("Resource_f8v2s")
+NightLight = SubResource("Resource_q4sph")
+OrbitCenter = Vector2(500, 500)
+SunScale = 2.0
 
 [node name="BoardView" parent="." unique_id=1472928586 instance=ExtResource("2_owema")]
 

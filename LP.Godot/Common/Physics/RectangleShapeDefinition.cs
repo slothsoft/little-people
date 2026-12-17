@@ -24,4 +24,18 @@ public class RectangleShapeDefinition(Vector2 position, Vector2 size) : IShapeDe
             }
         };
     }
+
+    public Vector2[] CreateApproximatePolygon(float scale = 1)
+    {
+        var center = position + size / 2;
+        var halfSize = size * scale / 2;
+
+        return
+        [
+            center + new Vector2(-halfSize.X, -halfSize.Y),
+            center + new Vector2( halfSize.X, -halfSize.Y),
+            center + new Vector2( halfSize.X,  halfSize.Y),
+            center + new Vector2(-halfSize.X,  halfSize.Y)
+        ];
+    }
 }

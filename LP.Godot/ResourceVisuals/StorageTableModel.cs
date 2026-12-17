@@ -61,7 +61,7 @@ public class StorageTableModel<TElement> : AbstractTableModel<TElement>
 			}
 		}
 		result.Sort((a, b) => string.Compare(a.displayName, b.displayName, StringComparison.Ordinal));
-	    return result;
+		return result;
 	}
 
 	public override int RowCount => _elements.Count;
