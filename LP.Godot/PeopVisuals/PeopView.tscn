@@ -2,11 +2,19 @@
 
 [ext_resource type="Script" uid="uid://bcpuq2bkms41b" path="res://PeopVisuals/PeopView.cs" id="1_dhqtd"]
 [ext_resource type="Texture2D" uid="uid://dik6huyb4y80j" path="res://Assets/Peops/unknown.png" id="1_nfhur"]
+[ext_resource type="Shader" uid="uid://ch3uv5blpc5dr" path="res://PeopVisuals/peops.gdshader" id="2_wbwle"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_phuud"]
+shader = ExtResource("2_wbwle")
+shader_parameter/birb_color = Color(1.540184e-06, 0.7888203, 0.57846016, 1)
+shader_parameter/color_tolerance = 0.2
 
 [node name="PeopView" type="RigidBody2D" unique_id=1088255556]
+input_pickable = true
 script = ExtResource("1_dhqtd")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=364256445]
+material = SubResource("ShaderMaterial_phuud")
 texture = ExtResource("1_nfhur")
 centered = false
 region_enabled = true
