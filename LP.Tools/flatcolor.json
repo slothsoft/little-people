@@ -1,0 +1,93 @@
+﻿{
+  "maxColorDistance": 20,
+  "materials": [
+    {
+      "name": "Outline",
+      "targetColor": "#171717",
+      "sourceColors": [
+        "#171717",
+        "#292725",
+        "#45413C",
+        "#55514B"
+      ]
+    },
+    {
+      "name": "Earth",
+      "targetColor": "#A65332",
+      "sourceColors": [
+        "#A65332",
+        "#B75E3D",
+        "#87432F",
+        "#C07855"
+      ]
+    },
+    {
+      "name": "EarthLight",
+      "targetColor": "#D9B3A4",
+      "sourceColors": [
+        "#C07855",
+        "#D08A65"
+      ]
+    },
+    {
+      "name": "EarthShadow",
+      "targetColor": "#95583D",
+      "sourceColors": [
+        "#713A2D",
+        "#80412F"
+      ]
+    },
+    {
+      "name": "Grass",
+      "targetColor": "#35B94A",
+      "sourceColors": [
+        "#35B94A",
+        "#278D3B",
+        "#55C85D",
+        "#75A94B"
+      ]
+    },
+    {
+      "name": "GrassLight",
+      "targetColor": "#41E259",
+      "sourceColors": [
+        "#55C85D",
+        "#75A94B",
+        "#8CCB68",
+        "#7CAD88"
+      ]
+    },
+    {
+      "name": "GrassShadow",
+      "targetColor": "#536B41",
+      "sourceColors": [
+        "#174D29",
+        "#286239",
+        "#386C42"
+      ]
+    },
+    {
+      "name": "StoneSource",
+      "targetColor": "#715F49",
+      "sourceColors": [
+        "#92918B",
+        "#777873",
+        "#B5B2A9"
+      ]
+    },
+    {
+      "name": "StoneSourceLight",
+      "targetColor": "#C9C4BF",
+      "sourceColors": [
+        "#C9C4BF" 
+      ]
+    },
+    {
+      "name": "StoneSourceShadow",
+      "targetColor": "#443A2C",
+      "sourceColors": [
+        "#6F665D"
+      ]
+    }
+  ]
+}

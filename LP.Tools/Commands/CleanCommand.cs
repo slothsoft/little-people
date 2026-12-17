@@ -57,7 +57,7 @@ public class CleanCommand : IConsoleCommand
         NeutralizeEdges(processed);
 
 
-        var outputFileName = $"merged-{Path.GetFileName(fileName)}";
+        var outputFileName = $"cleaned-{Path.GetFileName(fileName)}";
         processed.Save(outputFileName, ImageFormat.Png);
         yield return new ConsoleLine($"Saved cleaned tileset: {outputFileName}");
     }

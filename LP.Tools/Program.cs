@@ -6,6 +6,7 @@ var commandManager = new CommandManager();
 commandManager.Register(new HelpCommand(commandManager));
 commandManager.Register(new CleanCommand());
 commandManager.Register(new MergeCommand());
+commandManager.Register(new FlatColorCommand());
 
 var commandParser = new CommandParser(commandManager);
 var result = commandParser.Parse(args);

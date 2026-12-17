@@ -33,7 +33,7 @@ script = ExtResource("1_heqtg")
 
 [node name="DayNightCycle" parent="." unique_id=1768401123 instance=ExtResource("2_4ou1u")]
 unique_name_in_owner = true
-TimeOfDay = 0.1423
+TimeOfDay = 0.517
 DayLight = SubResource("Resource_f8v2s")
 NightLight = SubResource("Resource_q4sph")
 OrbitCenter = Vector2(500, 500)
