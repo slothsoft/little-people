@@ -12,9 +12,20 @@ public record PeopVisual(string Id, Texture2D Texture, PhysicsDefinition Physics
 
 	public static PeopVisual OfId(string id, PhysicsDefinition physics)
 	{
+		var diffuse = GD.Load<Texture2D>($"res://Assets/Peops/{id}.png");
+		var normal = GD.Load<Texture2D>($"res://Assets/Peops/{id}-normal.png");
+
+		var texture = normal == null
+			? diffuse
+			: new CanvasTexture
+			{
+				DiffuseTexture = diffuse,
+				NormalTexture = normal
+			};
+
 		return new PeopVisual(
 			Id: id,
-			Texture: GD.Load<Texture2D>($"res://Assets/Peops/{id}.png"),
+			Texture: texture,
 			physics
 		);
 	}

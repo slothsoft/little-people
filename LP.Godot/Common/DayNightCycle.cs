@@ -70,14 +70,7 @@ public partial class DayNightCycle : Node2D
 
 	public override void _Process(double delta)
 	{
-		if (Engine.IsEditorHint())
-		{
-			var now = DateTime.Now;
-			var miliseconds = (now.Second % 10) * 1000 + now.Millisecond; // 0'000 to 9'999
-			var timeOfDay = miliseconds / 10000f; // 0.0 to 0.999
-			TimeOfDay = timeOfDay ;
-		}
-		else
+		if (!Engine.IsEditorHint())
 		{
 			TimeOfDay = DateTime.Now.Second / 60.0f;
 		}
