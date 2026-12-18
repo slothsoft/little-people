@@ -62,7 +62,7 @@ The companion command to that is `palette`, which creates a PNG out of all the c
 
 ```
 cd .\LP.Tools\ 
-dotnet run -- flatcolor "C:\Development\workspaces\slothsoft\little-people\LP.Godot\Assets\Tilesets\grassy.png"
+dotnet run -- palette
 ```
 
 The result looks something like this:

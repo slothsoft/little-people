@@ -84,7 +84,7 @@ public partial class ConstructionStatusView : Control
 			result += Construction?.ProducesInventory.Length ?? 0; // output resource count
 		}
 
-		return result;
+		return result * lineHeight;
 	}
 
 	public void Initialize(IGame game)

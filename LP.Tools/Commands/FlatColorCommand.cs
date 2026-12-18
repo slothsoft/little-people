@@ -51,8 +51,8 @@ public class FlatColorCommand : IConsoleCommand
             source.Dispose();
 
             var directory = Path.GetDirectoryName(Path.GetFullPath(inputFile))!;
-            var outputFile = inputFile;
-                // Path.Combine(directory, $"{Path.GetFileNameWithoutExtension(inputFile)}-flat.png");
+            // use "outputFile == inputFile;" to overwrite file
+            var outputFile = Path.Combine(directory, $"{Path.GetFileNameWithoutExtension(inputFile)}-flat.png");
 
             result.Save(outputFile, ImageFormat.Png);
 
