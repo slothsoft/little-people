@@ -6,7 +6,7 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_phuud"]
 shader = ExtResource("2_wbwle")
-shader_parameter/birb_color = Color(1.540184e-06, 0.7888203, 0.57846016, 1)
+shader_parameter/birb_color = Color(0.6550744, 0.61891425, 0.9641145, 1)
 shader_parameter/color_tolerance = 0.2
 
 [node name="PeopView" type="RigidBody2D" unique_id=1088255556]

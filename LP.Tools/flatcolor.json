@@ -1,257 +1,424 @@
-﻿{
-  "MaxColorDistance": 16,
+{
+  "MaxColorDistance": 20,
   "Materials": [
     {
-      "Name": "Log",
-      "TargetColor": "#A8643F",
+      "Name": "Sunflower",
+      "TargetColor": "#E6C84F",
       "SourceColors": [
-        "#9F623F",
-        "#BD7A49",
-        "#B28664"
+        "#E6C84F"
       ]
     },
     {
-      "Name": "LogLight",
-      "TargetColor": "#D49A62",
+      "Name": "SunflowerLight",
+      "TargetColor": "#F5DE83",
       "SourceColors": [
-        "#D49A62",
-        "#BCA99E",
-        "#BDA99E",
-        "#D4A66E"
+        "#F5DE83"
       ]
     },
     {
-      "Name": "LogShadow",
-      "TargetColor": "#704D3D",
+      "Name": "SunflowerShadow",
+      "TargetColor": "#A98B32",
       "SourceColors": [
-        "#665547",
-        "#4A3E33",
-        "#7D766F"
+        "#A98B32"
       ]
     },
     {
-      "Name": "Box",
-      "TargetColor": "#B98242",
+      "Name": "Apricot",
+      "TargetColor": "#E89A72",
       "SourceColors": [
-        "#C48D4C",
-        "#9F7442",
-        "#AF8C6B"
+        "#E89A72"
       ]
     },
     {
-      "Name": "BoxLight",
-      "TargetColor": "#E0B66D",
+      "Name": "ApricotLight",
+      "TargetColor": "#F4BE9F",
       "SourceColors": [
-        "#C3A284",
-        "#C3AA9C",
-        "#E0AA4C",
-        "#C3A284"
+        "#F4BE9F"
       ]
     },
     {
-      "Name": "BoxShadow",
-      "TargetColor": "#66513D",
+      "Name": "ApricotShadow",
+      "TargetColor": "#A95F45",
       "SourceColors": [
-        "#615341",
-        "#483F34",
-        "#776958"
+        "#A95F45"
       ]
     },
     {
-      "Name": "BirdPink",
-      "TargetColor": "#B36F9D",
+      "Name": "Blush",
+      "TargetColor": "#DFA3A8",
       "SourceColors": [
-        "#8E6488",
-        "#A57FA5",
-        "#D39DA7"
+        "#DFA3A8"
       ]
     },
     {
-      "Name": "BirdPurple",
-      "TargetColor": "#9470B3",
+      "Name": "BlushLight",
+      "TargetColor": "#F1C7C8",
       "SourceColors": [
-        "#A57FA5",
-        "#A67FA5",
-        "#A57FA5"
+        "#F1C7C8"
       ]
     },
     {
-      "Name": "BirdRed",
-      "TargetColor": "#D45D70",
+      "Name": "BlushShadow",
+      "TargetColor": "#A96C79",
       "SourceColors": [
-        "#BE5867",
-        "#D73F5D"
+        "#A96C79"
       ]
     },
     {
-      "Name": "BirdLight",
-      "TargetColor": "#D6A9B0",
+      "Name": "Tangerine",
+      "TargetColor": "#E8783D",
       "SourceColors": [
-        "#D39DA7",
-        "#D6A9B0"
+        "#E8783D"
       ]
     },
     {
-      "Name": "Unknown",
-      "TargetColor": "#B84DAA",
+      "Name": "TangerineLight",
+      "TargetColor": "#F5A56F",
       "SourceColors": [
-        "#C358B7",
-        "#A3449E"
+        "#F5A56F"
       ]
     },
     {
-      "Name": "UnknownLight",
-      "TargetColor": "#D78BCB",
+      "Name": "TangerineShadow",
+      "TargetColor": "#A94E2F",
       "SourceColors": [
-        "#CF9BCC",
-        "#9F8F9F"
+        "#A94E2F"
       ]
     },
     {
-      "Name": "UnknownShadow",
-      "TargetColor": "#633D65",
+      "Name": "CoralRed",
+      "TargetColor": "#D94B55",
       "SourceColors": [
-        "#5E425B",
-        "#7B5C78",
-        "#423240"
+        "#D94B55"
       ]
     },
     {
-      "Name": "Stone",
-      "TargetColor": "#A69D92",
+      "Name": "CoralRedLight",
+      "TargetColor": "#EF7C7F",
       "SourceColors": [
-        "#6C625A",
-        "#7C736B",
-        "#5E554D"
+        "#EF7C7F"
       ]
     },
     {
-      "Name": "StoneLight",
-      "TargetColor": "#C7C0B7",
+      "Name": "CoralRedShadow",
+      "TargetColor": "#96313F",
       "SourceColors": [
-        "#A59E96",
-        "#B7B0A9",
-        "#C7C1BA"
+        "#96313F"
       ]
     },
     {
-      "Name": "StoneShadow",
-      "TargetColor": "#655B52",
+      "Name": "Rose",
+      "TargetColor": "#C93658",
       "SourceColors": [
-        "#4D443C",
-        "#5E554D",
-        "#6C625A"
+        "#C93658"
       ]
     },
     {
-      "Name": "Fire",
-      "TargetColor": "#D58A35",
+      "Name": "RoseLight",
+      "TargetColor": "#E66A83",
       "SourceColors": [
-        "#BB7D3C",
-        "#BA8B68",
-        "#92704E"
+        "#E66A83"
       ]
     },
     {
-      "Name": "FireLight",
-      "TargetColor": "#E9B84A",
+      "Name": "RoseShadow",
+      "TargetColor": "#84243F",
       "SourceColors": [
-        "#DAAE41",
-        "#D5B28C",
-        "#DAB241"
+        "#84243F"
       ]
     },
     {
-      "Name": "FireShadow",
-      "TargetColor": "#6A4935",
+      "Name": "Turquoise",
+      "TargetColor": "#36AEB3",
       "SourceColors": [
-        "#4F4539",
-        "#6A5C48"
+        "#36AEB3"
       ]
     },
     {
-      "Name": "RockyWood",
-      "TargetColor": "#B66A3D",
+      "Name": "TurquoiseLight",
+      "TargetColor": "#72D0CA",
       "SourceColors": [
-        "#CF6E37",
-        "#AD643E",
-        "#BE8675"
+        "#72D0CA"
       ]
     },
     {
-      "Name": "RockyWoodLight",
-      "TargetColor": "#D99568",
+      "Name": "TurquoiseShadow",
+      "TargetColor": "#236D78",
       "SourceColors": [
-        "#D69B8D",
-        "#D69B8D"
+        "#236D78"
       ]
     },
     {
-      "Name": "RockyWoodShadow",
-      "TargetColor": "#694A37",
+      "Name": "Azure",
+      "TargetColor": "#397FC5",
       "SourceColors": [
-        "#453A32",
-        "#5D554F"
+        "#397FC5"
       ]
     },
     {
-      "Name": "WarehouseRed",
-      "TargetColor": "#D43D59",
+      "Name": "AzureLight",
+      "TargetColor": "#76A9E3",
       "SourceColors": [
-        "#D33D59",
-        "#B75B6A"
+        "#76A9E3"
       ]
     },
     {
-      "Name": "WarehouseBlue",
-      "TargetColor": "#367ACD",
+      "Name": "AzureShadow",
+      "TargetColor": "#244B80",
       "SourceColors": [
-        "#3573D1",
-        "#4B72A8"
+        "#244B80"
       ]
     },
     {
-      "Name": "WarehouseGreen",
-      "TargetColor": "#269B78",
+      "Name": "Denim",
+      "TargetColor": "#4F91A9",
       "SourceColors": [
-        "#2A8C6D"
+        "#4F91A9"
       ]
     },
     {
-      "Name": "Wood",
-      "TargetColor": "#A96C3F",
+      "Name": "DenimLight",
+      "TargetColor": "#83B7C7",
       "SourceColors": [
-        "#BB7D3C",
-        "#92704E",
-        "#6A5C48"
+        "#83B7C7"
       ]
     },
     {
-      "Name": "Grass",
-      "TargetColor": "#4DAD55",
+      "Name": "DenimShadow",
+      "TargetColor": "#315D70",
       "SourceColors": [
-        "#489350",
-        "#95B298",
-        "#749B78"
+        "#315D70"
       ]
     },
     {
-      "Name": "Water",
-      "TargetColor": "#3AA7C9",
+      "Name": "Lavender",
+      "TargetColor": "#77718F",
       "SourceColors": [
-        "#3AAEC9"
+        "#77718F"
       ]
     },
     {
-      "Name": "Outline",
-      "TargetColor": "#292522",
+      "Name": "LavenderLight",
+      "TargetColor": "#A49DBB",
       "SourceColors": [
-        "#4A3F3D",
-        "#6A5A58",
-        "#5E425B",
-        "#423240",
-        "#403D3B",
-        "#5F5B5B"
+        "#A49DBB"
+      ]
+    },
+    {
+      "Name": "LavenderShadow",
+      "TargetColor": "#49445F",
+      "SourceColors": [
+        "#49445F"
+      ]
+    },
+    {
+      "Name": "Purple",
+      "TargetColor": "#8C68B2",
+      "SourceColors": [
+        "#8C68B2"
+      ]
+    },
+    {
+      "Name": "PurpleLight",
+      "TargetColor": "#B69AD3",
+      "SourceColors": [
+        "#B69AD3"
+      ]
+    },
+    {
+      "Name": "PurpleShadow",
+      "TargetColor": "#573F78",
+      "SourceColors": [
+        "#573F78"
+      ]
+    },
+    {
+      "Name": "Mauve",
+      "TargetColor": "#A96B9A",
+      "SourceColors": [
+        "#A96B9A"
+      ]
+    },
+    {
+      "Name": "MauveLight",
+      "TargetColor": "#D19ABC",
+      "SourceColors": [
+        "#D19ABC"
+      ]
+    },
+    {
+      "Name": "MauveShadow",
+      "TargetColor": "#684363",
+      "SourceColors": [
+        "#684363"
+      ]
+    },
+    {
+      "Name": "Leaf",
+      "TargetColor": "#4C9D59",
+      "SourceColors": [
+        "#4C9D59"
+      ]
+    },
+    {
+      "Name": "LeafLight",
+      "TargetColor": "#80C98A",
+      "SourceColors": [
+        "#80C98A"
+      ]
+    },
+    {
+      "Name": "LeafShadow",
+      "TargetColor": "#2D663B",
+      "SourceColors": [
+        "#2D663B"
+      ]
+    },
+    {
+      "Name": "Jade",
+      "TargetColor": "#299B7F",
+      "SourceColors": [
+        "#299B7F"
+      ]
+    },
+    {
+      "Name": "JadeLight",
+      "TargetColor": "#68C6A7",
+      "SourceColors": [
+        "#68C6A7"
+      ]
+    },
+    {
+      "Name": "JadeShadow",
+      "TargetColor": "#1E6657",
+      "SourceColors": [
+        "#1E6657"
+      ]
+    },
+    {
+      "Name": "Moss",
+      "TargetColor": "#71865A",
+      "SourceColors": [
+        "#71865A"
+      ]
+    },
+    {
+      "Name": "MossLight",
+      "TargetColor": "#A5B58A",
+      "SourceColors": [
+        "#A5B58A"
+      ]
+    },
+    {
+      "Name": "MossShadow",
+      "TargetColor": "#46553B",
+      "SourceColors": [
+        "#46553B"
+      ]
+    },
+    {
+      "Name": "Umber",
+      "TargetColor": "#81554F",
+      "SourceColors": [
+        "#81554F"
+      ]
+    },
+    {
+      "Name": "UmberLight",
+      "TargetColor": "#B17D72",
+      "SourceColors": [
+        "#B17D72"
+      ]
+    },
+    {
+      "Name": "UmberShadow",
+      "TargetColor": "#523733",
+      "SourceColors": [
+        "#523733"
+      ]
+    },
+    {
+      "Name": "Terracotta",
+      "TargetColor": "#C87552",
+      "SourceColors": [
+        "#C87552"
+      ]
+    },
+    {
+      "Name": "TerracottaLight",
+      "TargetColor": "#E6A17D",
+      "SourceColors": [
+        "#E6A17D"
+      ]
+    },
+    {
+      "Name": "TerracottaShadow",
+      "TargetColor": "#854633",
+      "SourceColors": [
+        "#854633"
+      ]
+    },
+    {
+      "Name": "Ochre",
+      "TargetColor": "#D39A3F",
+      "SourceColors": [
+        "#D39A3F"
+      ]
+    },
+    {
+      "Name": "OchreLight",
+      "TargetColor": "#EDC16B",
+      "SourceColors": [
+        "#EDC16B"
+      ]
+    },
+    {
+      "Name": "OchreShadow",
+      "TargetColor": "#8C642B",
+      "SourceColors": [
+        "#8C642B"
+      ]
+    },
+    {
+      "Name": "Slate",
+      "TargetColor": "#71818A",
+      "SourceColors": [
+        "#71818A"
+      ]
+    },
+    {
+      "Name": "SlateLight",
+      "TargetColor": "#AAB7BD",
+      "SourceColors": [
+        "#AAB7BD"
+      ]
+    },
+    {
+      "Name": "SlateShadow",
+      "TargetColor": "#46545D",
+      "SourceColors": [
+        "#46545D"
+      ]
+    },
+    {
+      "Name": "Charcoal",
+      "TargetColor": "#444044",
+      "SourceColors": [
+        "#444044"
+      ]
+    },
+    {
+      "Name": "CharcoalLight",
+      "TargetColor": "#777078",
+      "SourceColors": [
+        "#777078"
+      ]
+    },
+    {
+      "Name": "CharcoalShadow",
+      "TargetColor": "#242328",
+      "SourceColors": [
+        "#242328"
       ]
     }
   ]
