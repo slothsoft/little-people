@@ -7,6 +7,9 @@ public class RockySource : AbstractAdjustingRecipeSource {
     public RockySource() : base(
         CreateRecipe(ResourceIds.IdStone, TimeForPickaxeStoneInMs, ResourceIds.IdPickaxe),
         CreateRecipe(ResourceIds.IdStone, TimeForStoneInMs)
-    ) {
+    )
+    {
+        ProducesInventory = [ResourceIds.IdStone];
+        ConsumesInventory = [ResourceIds.IdPickaxe];
     }
 }

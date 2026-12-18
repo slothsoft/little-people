@@ -1,10 +1,21 @@
 using Godot;
-using LP.GodotGame.Common.Hud.DevConsole;
 using LP.Ui.DevConsole;
 
+namespace LP.GodotGame.Common.Hud.DevConsole;
+
+[Tool]
 public partial class DevConsoleView : PanelContainer
 {
-	private CommandParser _parser;
+	[Export]
+	public string ColorNormal { get; set; } = "Darkslategray";
+	[Export]
+	public string ColorWarning { get; set; } = "blue";
+	[Export]
+	public string ColorError { get; set; } = "brown";
+	[Export]
+	public string ColorException { get; set; } = "red";
+	
+	private readonly CommandParser _parser;
 	private RichTextLabel _output = null!;
 	private LineEdit _input = null!;
 
@@ -30,6 +41,11 @@ public partial class DevConsoleView : PanelContainer
 		_input = GetNode<LineEdit>("VBoxContainer/Input");
 
 		_input.TextSubmitted += OnTextSubmitted;
+
+		if (Engine.IsEditorHint())
+		{
+			OnTextSubmitted("help");
+		}
 	}
 
 	private void OnTextSubmitted(string text)
@@ -43,14 +59,14 @@ public partial class DevConsoleView : PanelContainer
 		_input.Clear();
 	}
 
-	private static string Format(ConsoleLine line)
+	private string Format(ConsoleLine line)
 	{
 		return line.Style switch
 		{
-			ConsoleStyle.Warning => $"[color=blue]{line.Text}[/color]",
-			ConsoleStyle.Error => $"[color=brown]{line.Text}[/color]",
-			ConsoleStyle.Exception => $"[b][color=red]{line.Text}[/color][b]",
-			_ => line.Text.StartsWith('>') ? $"[color=Darkslategray]{line.Text}[/color]" : line.Text,
+			ConsoleStyle.Warning => $"[color={ColorWarning}]{line.Text}[/color]",
+			ConsoleStyle.Error => $"[color={ColorError}]{line.Text}[/color]",
+			ConsoleStyle.Exception => $"[b][color={ColorException}]{line.Text}[/color][b]",
+			_ => line.Text.StartsWith('>') ? $"[color={ColorNormal}]{line.Text}[/color]" : line.Text,
 		};
 	}
 }

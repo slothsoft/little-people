@@ -1,8 +1,10 @@
 using Godot;
 using LP.GodotGame.BoardVisuals;
+using LP.GodotGame.Common.Controllers;
 using LP.GodotGame.Common.Hud;
+using LP.GodotGame.GameVisuals;
 using LP.GodotGame.Utils;
-using ActionController = LP.GodotGame.GameVisuals.ActionController;
+using AudioController = LP.GodotGame.Common.Controllers.AudioController;
 
 namespace LP.GodotGame.ConstructionVisuals;
 

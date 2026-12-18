@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://hehyeowqpyrl"]
+
+[ext_resource type="Script" uid="uid://cmn1m06erla7l" path="res://Common/Hud/WindowView.cs" id="1_yf80s"]
+
+[node name="WindowView" type="PanelContainer" unique_id=1176629052]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yf80s")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=626011264]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer" unique_id=933002201]
+layout_mode = 2
+theme_type_variation = &"WindowTitle"
+
+[node name="Title" type="Label" parent="VBoxContainer/PanelContainer" unique_id=2059340858]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"WindowTitleLabel"
+text = "Title"
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=1356958055]
+layout_mode = 2
+theme_type_variation = &"WindowTitleContentSeparator"
+
+[node name="Content" type="VBoxContainer" parent="VBoxContainer" unique_id=1264427724]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3

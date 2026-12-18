@@ -1,6 +1,8 @@
 using Godot;
-using System;
 
+namespace LP.GodotGame.Common.Controllers;
+
+[Tool]
 public partial class NotificationController : CanvasLayer
 {
 	private Control _notifications = null!;

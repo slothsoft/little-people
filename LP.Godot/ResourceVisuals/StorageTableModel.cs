@@ -1,3 +1,4 @@
+using Godot;
 using LP.GodotGame.Common.Hud.Table;
 
 namespace LP.GodotGame.ResourceVisuals;
@@ -5,25 +6,62 @@ namespace LP.GodotGame.ResourceVisuals;
 public class StorageTableModel<TElement> : AbstractTableModel<TElement>
 	where TElement : IHasId
 {
-	private readonly IStorage<TElement> _storage;
+	internal readonly IStorage<TElement> Storage;
 	private List<(string displayName, TElement element)> _elements;
 	private readonly Func<TElement, string> _displayNameGetter;
 
 	public StorageTableModel(IStorage<TElement> storage, Func<TElement, string>? getDisplayName = null)
 	{
-		_storage = storage;
+		Storage = storage;
 		_displayNameGetter = getDisplayName ?? (e => e.Id);
-		_storage.OnChange += (s, e) =>
-		{
-			_elements = FetchDisplayNames();
-			FireOnChange();
-		};
+		Storage.OnChange += (_, _) => OnStorageChanged();
 		_elements = FetchDisplayNames();
+	}
+
+	public Func<TElement, bool> ElementFilter
+	{
+		get;
+		set
+		{
+			field = value;
+			OnStorageChanged();
+		}
+	} = _ => true;
+
+	public TElement[]? AlwaysShowElements
+	{
+		get;
+		set
+		{
+			field = value;
+			OnStorageChanged();
+		}
+	}
+
+	private void OnStorageChanged()
+	{
+		_elements = FetchDisplayNames();
+		FireOnChange();
 	}
 
 	private List<(string, TElement)> FetchDisplayNames()
 	{
-		return _storage.Select(e => (displayName: _displayNameGetter(e), element: e)).OrderBy(ne => ne.displayName).ToList();
+		var result = Storage
+			.Where(ElementFilter)
+			.Select(e => (displayName: _displayNameGetter(e), element: e))
+			.ToList();
+		if (AlwaysShowElements != null)
+		{
+			foreach (var alwaysShowElement in AlwaysShowElements)
+			{
+				if (!result.Any(ie => ie.element.Id == alwaysShowElement.Id))
+				{
+					result.Add((_displayNameGetter(alwaysShowElement), alwaysShowElement));
+				}
+			}
+		}
+		result.Sort((a, b) => string.Compare(a.displayName, b.displayName, StringComparison.Ordinal));
+		return result;
 	}
 
 	public override int RowCount => _elements.Count;

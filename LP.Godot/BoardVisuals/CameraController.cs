@@ -2,6 +2,7 @@ using Godot;
 
 namespace LP.GodotGame.BoardVisuals;
 
+[Tool]
 public partial class CameraController : Camera2D
 {
 	// WASD movement

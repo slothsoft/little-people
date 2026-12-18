@@ -6,6 +6,7 @@ namespace LP.GameModes;
 /// <summary>
 /// This is a basic board that makes no assumptions about where and how constructions are placed. 
 /// </summary>
+///  TODO: do we actually need two implementations of board?
 public abstract class AbstractBoard : IBoard {
     
     public IDictionary<TilePosition, Biome> Biomes { get; init; } = new Dictionary<TilePosition, Biome>();

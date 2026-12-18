@@ -2,27 +2,95 @@ using Godot;
 
 namespace LP.GodotGame.Common.Hud.Table;
 
+[Tool]
 public partial class TableView : Control
 {
-	private HBoxContainer _headers = null!;
-	private GridContainer _cells = null!;
-	
+	public const string ResourcePath = "res://Common/Hud/Table/TableView.tscn";
+
+	[Export] 
+	public bool HideHeaders { get;
+		set
+		{
+			field = value;
+			Headers?.Visible = !value;
+		} 
+	}
+
+	[Export] 
+	public TableRowStyle RowStyle { get;
+		set
+		{
+			_originalTheme ??= Theme;
+			var needsUpdate = _originalTheme != null && field != value;
+			field = value;
+			if (needsUpdate)
+			{
+				DuplicateThemeForRowStyle();
+			}
+		}
+	}
+
 	private ITableModel? _model;
+	private Theme? _originalTheme;
 	
 	public override void _Ready()
 	{
-		_headers = GetNode<HBoxContainer>("TwoRows/Headers");
-		_cells = GetNode<GridContainer>("TwoRows/Data/Cells");
+		Headers = GetNode<HBoxContainer>("%Headers");
+		Cells = GetNode<GridContainer>("%Cells");
+		
+		if (Engine.IsEditorHint())
+		{
+			Model = new PreviewTableModel();
+		}
 	}
 
-	protected void Initialize(ITableModel model)
+	internal HBoxContainer Headers { get; private set; } = null!;
+	internal GridContainer Cells { get; private set; } = null!;
+
+	public ITableModel? Model
 	{
-		_model = model;
-		_model.OnChange += (_, _) => RecreateTableNodes();
-		CreateTableNodes();
+		get => _model;
+		set
+		{
+			if (_model is not null)
+			{
+				_model?.OnChange -= OnModelChanged;
+			}
+			
+			_model = value;
+			
+			if (_model is not null)
+			{
+				_model.OnChange += OnModelChanged;
+			}
+			
+			RecreateTableNodes();
+		}
 	}
 
+	private void OnModelChanged(object? _, ChangedEvent __) => RecreateTableNodes();
+	
+	private void DuplicateThemeForRowStyle()
+	{
+		if (_originalTheme is null) return;
 
+		if (RowStyle == TableRowStyle.Alternating)
+		{
+			Theme = _originalTheme;
+			return;
+		}
+		var uniformTheme = (Theme)_originalTheme.Duplicate();
+		var usedType = RowStyle == TableRowStyle.AllEven ? CellInfoExtensions.VariationCellEven : CellInfoExtensions.VariationCellOdd;
+		var trashType = RowStyle == TableRowStyle.AllEven ? CellInfoExtensions.VariationCellOdd : CellInfoExtensions.VariationCellEven;
+
+		uniformTheme.SetStylebox(
+			"panel",
+			trashType,
+			uniformTheme.GetStylebox("panel", usedType)
+		);
+		Theme = uniformTheme;
+	}
+	
 	private void RecreateTableNodes()
 	{
 		ClearTableNodes();
@@ -31,14 +99,14 @@ public partial class TableView : Control
 
 	private void ClearTableNodes()
 	{
-		foreach (var child in _headers.GetChildren())
+		foreach (var child in Headers.GetChildren())
 		{
-			_headers.RemoveChild(child);
+			Headers.RemoveChild(child);
 			child.QueueFree();
 		}
-		foreach (var child in _cells.GetChildren())
+		foreach (var child in Cells.GetChildren())
 		{
-			_cells.RemoveChild(child);
+			Cells.RemoveChild(child);
 			child.QueueFree();
 		}
 	}
@@ -49,22 +117,20 @@ public partial class TableView : Control
 		
 		for (var c = 0; c < _model.ColumnCount; c++)
 		{
-			_headers.AddChild(_model.CreateHeaderNode(c));
+			Headers.AddChild(_model.CreateHeaderNode(c));
 		}
 		
 			
-		_cells.Columns = _model.ColumnCount;
+		Cells.Columns = _model.ColumnCount;
 		for (var r = 0; r < _model.RowCount; r++)
 		{
 			for (var c = 0; c < _model.ColumnCount; c++)
 			{
-				_cells.AddChild(_model.CreateCellNode(r, c));
+				Cells.AddChild(_model.CreateCellNode(r, c));
 			}
 		}
 	}
 	
-
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
 	}

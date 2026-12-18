@@ -2,7 +2,7 @@ namespace LP.GodotGame.Common.Hud.Table;
 
 public class TableModel<TElement> : AbstractTableModel<TElement>
 {
-	private List<TElement> _elements = new();
+	private readonly List<TElement> _elements = new();
 
 	public override int RowCount => _elements.Count;
 	

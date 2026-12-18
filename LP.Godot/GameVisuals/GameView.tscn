@@ -1,21 +1,65 @@
 [gd_scene format=3 uid="uid://bm2latbx3q2ti"]
 
 [ext_resource type="Script" uid="uid://m3evj0twdrv7" path="res://GameVisuals/GameView.cs" id="1_heqtg"]
+[ext_resource type="PackedScene" uid="uid://cxbyy8pc3eodm" path="res://Common/DayNightCycle.tscn" id="2_4ou1u"]
 [ext_resource type="PackedScene" uid="uid://ch7bag1o4qgqa" path="res://BoardVisuals/BoardView.tscn" id="2_owema"]
+[ext_resource type="PackedScene" uid="uid://tjabw1dtykw7" path="res://GameVisuals/SelectionView.tscn" id="3_0emuq"]
+[ext_resource type="Script" uid="uid://dst3jf3yflenl" path="res://Common/LightDefinition.cs" id="3_4ou1u"]
 [ext_resource type="PackedScene" uid="uid://ca4bkjfff5ldb" path="res://ConstructionVisuals/BuildMenuView.tscn" id="3_pkp7a"]
+[ext_resource type="PackedScene" uid="uid://dt6h275k5gn6a" path="res://ConstructionVisuals/ConstructionStatusView.tscn" id="3_uwnqb"]
 [ext_resource type="PackedScene" uid="uid://6fh7650aerb5" path="res://ResourceVisuals/InventoryView.tscn" id="4_ik15l"]
 [ext_resource type="PackedScene" uid="uid://d0fbil4o8ult1" path="res://GameVisuals/ActionController.tscn" id="7_7nmdu"]
 [ext_resource type="PackedScene" uid="uid://b6oh054p2jsim" path="res://Common/Hud/DevConsole/DevConsoleView.tscn" id="7_nsgqq"]
-[ext_resource type="Script" uid="uid://bl5y4xx6tfnvg" path="res://GameVisuals/DestroyConstruction.cs" id="7_tplpi"]
+[ext_resource type="Script" uid="uid://bl5y4xx6tfnvg" path="res://GameVisuals/DemolishConstruction.cs" id="7_tplpi"]
 [ext_resource type="Theme" uid="uid://bmp52ko3a6kgd" path="res://Ui/Themes/GameTheme.tres" id="8_7nmdu"]
 [ext_resource type="AudioStream" uid="uid://s6sg15cmevis" path="res://Assets/SoundEffects/back.mp3" id="8_kol7f"]
-[ext_resource type="Script" uid="uid://h8ok2gvcdh8e" path="res://Common/Hud/NodePicker.cs" id="8_urbnw"]
+[ext_resource type="Script" uid="uid://h8ok2gvcdh8e" path="res://Common/Controllers/NodePicker.cs" id="8_urbnw"]
 [ext_resource type="AudioStream" uid="uid://cocusdv07pyu1" path="res://Assets/SoundEffects/error.mp3" id="9_tplpi"]
+
+[sub_resource type="Resource" id="Resource_f8v2s"]
+script = ExtResource("3_4ou1u")
+Energy = 0.6
+LightColor = Color(1, 0.9411765, 0.8117647, 1)
+ShadowColor = Color(1, 0.95686275, 0.8392157, 1)
+
+[sub_resource type="Resource" id="Resource_q4sph"]
+script = ExtResource("3_4ou1u")
+Energy = 0.2
+LightColor = Color(0.7254902, 0.84705883, 1, 1)
+ShadowColor = Color(0.42745098, 0.5176471, 0.7019608, 1)
 
 [node name="GameView" type="Node2D" unique_id=1968224844]
 script = ExtResource("1_heqtg")
 
+[node name="DayNightCycle" parent="." unique_id=1768401123 instance=ExtResource("2_4ou1u")]
+unique_name_in_owner = true
+TimeOfDay = 0.517
+DayLight = SubResource("Resource_f8v2s")
+NightLight = SubResource("Resource_q4sph")
+OrbitCenter = Vector2(500, 500)
+SunScale = 2.0
+
 [node name="BoardView" parent="." unique_id=1472928586 instance=ExtResource("2_owema")]
+
+[node name="SelectionView" parent="BoardView" unique_id=2025732030 instance=ExtResource("3_0emuq")]
+unique_name_in_owner = true
+visible = false
+z_index = 3000
+position = Vector2(1182, 361)
+
+[node name="ConstructionStatusView" parent="BoardView" unique_id=229856965 instance=ExtResource("3_uwnqb")]
+unique_name_in_owner = true
+visible = false
+z_index = 4000
+custom_minimum_size = Vector2(200, 180)
+anchors_preset = 4
+anchor_top = 0.5
+anchor_right = 0.0
+anchor_bottom = 0.5
+grow_horizontal = 1
+size_flags_horizontal = 3
+size_flags_vertical = 3
+metadata/_edit_use_anchors_ = true
 
 [node name="BuildMenuView" parent="." unique_id=822383155 instance=ExtResource("3_pkp7a")]
 
@@ -34,10 +78,15 @@ theme = ExtResource("8_7nmdu")
 
 [node name="TableView" parent="BuildMenuView" unique_id=1335047709 instance=ExtResource("4_ik15l")]
 z_index = 100
-offset_left = 971.0
-offset_top = 442.0
-offset_right = 1121.0
-offset_bottom = 642.0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 967.0
+offset_top = 408.0
+offset_right = 1142.0
+offset_bottom = 639.0
+grow_horizontal = 1
+grow_vertical = 1
 
 [node name="DestroyConstruction" type="Button" parent="BuildMenuView" unique_id=561591556]
 offset_left = 910.0
@@ -47,7 +96,7 @@ offset_bottom = 639.0
 script = ExtResource("7_tplpi")
 
 [node name="NodePicker" type="Node2D" parent="BuildMenuView/DestroyConstruction" unique_id=1066932416]
-position = Vector2(-3, -541)
+position = Vector2(26, 26)
 script = ExtResource("8_urbnw")
 
 [node name="ActionManager" parent="." unique_id=675581578 instance=ExtResource("7_7nmdu")]

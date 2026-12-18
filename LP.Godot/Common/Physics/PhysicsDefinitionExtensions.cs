@@ -12,6 +12,18 @@ public static class PhysicsDefinitionExtensions
     
     extension(PhysicsDefinition physicsDefinition)
     {
+        public void ApplyTo(LightOccluder2D node, float margin = 0, Vector2? targetSize = null)
+        {
+            targetSize ??= BoardView.TileDisplaySize.ToVector2();
+            
+            node.Occluder = new OccluderPolygon2D
+            {
+                Polygon = physicsDefinition.Shape.CreateApproximatePolygon(1 + margin)
+            };
+            node.Position *= targetSize.Value;
+            node.Scale = targetSize.Value;
+        }
+        
         public CollisionShape2D ApplyTo(RigidBody2D node, Vector2? targetSize = null)
         {
             var result = physicsDefinition.ApplyToBase(node, targetSize, ColorRigid);

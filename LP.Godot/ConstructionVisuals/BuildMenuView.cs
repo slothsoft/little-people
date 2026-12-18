@@ -1,11 +1,13 @@
 using Godot;
-using LP.GameModes;
 using LP.GodotGame.Common.Hud;
 using LP.GodotGame.Utils;
 using LP.Utils;
+using AudioController = LP.GodotGame.Common.Controllers.AudioController;
+using MouseModeController = LP.GodotGame.Common.Controllers.MouseModeController;
 
 namespace LP.GodotGame.ConstructionVisuals;
 
+[Tool]
 public partial class BuildMenuView : CanvasLayer
 {
 	private static readonly PackedScene ConstructionMenuItemView = GD.Load<PackedScene>("res://ConstructionVisuals/ConstructionMenuItemView.tscn");

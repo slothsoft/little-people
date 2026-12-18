@@ -27,4 +27,39 @@ public class StadiumShapeDefinition(Vector2 position, Vector2 size): IShapeDefin
             },
         };
     }
+
+    public Vector2[] CreateApproximatePolygon(float scale = 1)
+    {
+        const int segments = 12;
+
+        var scaledSize = size * scale;
+        var radius = scaledSize.Y / 2;
+        var center = position + size / 2;
+
+        var halfStraight = scaledSize.X / 2 - radius;
+
+        var points = new List<Vector2>();
+
+        // Rechte Rundung
+        for (var i = 0; i <= segments; i++)
+        {
+            var angle = -Mathf.Pi / 2 + i * Mathf.Pi / segments;
+            points.Add(center + new Vector2(
+                halfStraight + Mathf.Cos(angle) * radius,
+                Mathf.Sin(angle) * radius
+            ));
+        }
+
+        // Linke Rundung
+        for (var i = 0; i <= segments; i++)
+        {
+            var angle = Mathf.Pi / 2 + i * Mathf.Pi / segments;
+            points.Add(center + new Vector2(
+                -halfStraight + Mathf.Cos(angle) * radius,
+                Mathf.Sin(angle) * radius
+            ));
+        }
+
+        return points.ToArray();
+    }
 }

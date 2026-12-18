@@ -1,0 +1,258 @@
+﻿{
+  "MaxColorDistance": 16,
+  "Materials": [
+    {
+      "Name": "Log",
+      "TargetColor": "#A8643F",
+      "SourceColors": [
+        "#9F623F",
+        "#BD7A49",
+        "#B28664"
+      ]
+    },
+    {
+      "Name": "LogLight",
+      "TargetColor": "#D49A62",
+      "SourceColors": [
+        "#D49A62",
+        "#BCA99E",
+        "#BDA99E",
+        "#D4A66E"
+      ]
+    },
+    {
+      "Name": "LogShadow",
+      "TargetColor": "#704D3D",
+      "SourceColors": [
+        "#665547",
+        "#4A3E33",
+        "#7D766F"
+      ]
+    },
+    {
+      "Name": "Box",
+      "TargetColor": "#B98242",
+      "SourceColors": [
+        "#C48D4C",
+        "#9F7442",
+        "#AF8C6B"
+      ]
+    },
+    {
+      "Name": "BoxLight",
+      "TargetColor": "#E0B66D",
+      "SourceColors": [
+        "#C3A284",
+        "#C3AA9C",
+        "#E0AA4C",
+        "#C3A284"
+      ]
+    },
+    {
+      "Name": "BoxShadow",
+      "TargetColor": "#66513D",
+      "SourceColors": [
+        "#615341",
+        "#483F34",
+        "#776958"
+      ]
+    },
+    {
+      "Name": "BirdPink",
+      "TargetColor": "#B36F9D",
+      "SourceColors": [
+        "#8E6488",
+        "#A57FA5",
+        "#D39DA7"
+      ]
+    },
+    {
+      "Name": "BirdPurple",
+      "TargetColor": "#9470B3",
+      "SourceColors": [
+        "#A57FA5",
+        "#A67FA5",
+        "#A57FA5"
+      ]
+    },
+    {
+      "Name": "BirdRed",
+      "TargetColor": "#D45D70",
+      "SourceColors": [
+        "#BE5867",
+        "#D73F5D"
+      ]
+    },
+    {
+      "Name": "BirdLight",
+      "TargetColor": "#D6A9B0",
+      "SourceColors": [
+        "#D39DA7",
+        "#D6A9B0"
+      ]
+    },
+    {
+      "Name": "Unknown",
+      "TargetColor": "#B84DAA",
+      "SourceColors": [
+        "#C358B7",
+        "#A3449E"
+      ]
+    },
+    {
+      "Name": "UnknownLight",
+      "TargetColor": "#D78BCB",
+      "SourceColors": [
+        "#CF9BCC",
+        "#9F8F9F"
+      ]
+    },
+    {
+      "Name": "UnknownShadow",
+      "TargetColor": "#633D65",
+      "SourceColors": [
+        "#5E425B",
+        "#7B5C78",
+        "#423240"
+      ]
+    },
+    {
+      "Name": "Stone",
+      "TargetColor": "#A69D92",
+      "SourceColors": [
+        "#6C625A",
+        "#7C736B",
+        "#5E554D"
+      ]
+    },
+    {
+      "Name": "StoneLight",
+      "TargetColor": "#C7C0B7",
+      "SourceColors": [
+        "#A59E96",
+        "#B7B0A9",
+        "#C7C1BA"
+      ]
+    },
+    {
+      "Name": "StoneShadow",
+      "TargetColor": "#655B52",
+      "SourceColors": [
+        "#4D443C",
+        "#5E554D",
+        "#6C625A"
+      ]
+    },
+    {
+      "Name": "Fire",
+      "TargetColor": "#D58A35",
+      "SourceColors": [
+        "#BB7D3C",
+        "#BA8B68",
+        "#92704E"
+      ]
+    },
+    {
+      "Name": "FireLight",
+      "TargetColor": "#E9B84A",
+      "SourceColors": [
+        "#DAAE41",
+        "#D5B28C",
+        "#DAB241"
+      ]
+    },
+    {
+      "Name": "FireShadow",
+      "TargetColor": "#6A4935",
+      "SourceColors": [
+        "#4F4539",
+        "#6A5C48"
+      ]
+    },
+    {
+      "Name": "RockyWood",
+      "TargetColor": "#B66A3D",
+      "SourceColors": [
+        "#CF6E37",
+        "#AD643E",
+        "#BE8675"
+      ]
+    },
+    {
+      "Name": "RockyWoodLight",
+      "TargetColor": "#D99568",
+      "SourceColors": [
+        "#D69B8D",
+        "#D69B8D"
+      ]
+    },
+    {
+      "Name": "RockyWoodShadow",
+      "TargetColor": "#694A37",
+      "SourceColors": [
+        "#453A32",
+        "#5D554F"
+      ]
+    },
+    {
+      "Name": "WarehouseRed",
+      "TargetColor": "#D43D59",
+      "SourceColors": [
+        "#D33D59",
+        "#B75B6A"
+      ]
+    },
+    {
+      "Name": "WarehouseBlue",
+      "TargetColor": "#367ACD",
+      "SourceColors": [
+        "#3573D1",
+        "#4B72A8"
+      ]
+    },
+    {
+      "Name": "WarehouseGreen",
+      "TargetColor": "#269B78",
+      "SourceColors": [
+        "#2A8C6D"
+      ]
+    },
+    {
+      "Name": "Wood",
+      "TargetColor": "#A96C3F",
+      "SourceColors": [
+        "#BB7D3C",
+        "#92704E",
+        "#6A5C48"
+      ]
+    },
+    {
+      "Name": "Grass",
+      "TargetColor": "#4DAD55",
+      "SourceColors": [
+        "#489350",
+        "#95B298",
+        "#749B78"
+      ]
+    },
+    {
+      "Name": "Water",
+      "TargetColor": "#3AA7C9",
+      "SourceColors": [
+        "#3AAEC9"
+      ]
+    },
+    {
+      "Name": "Outline",
+      "TargetColor": "#292522",
+      "SourceColors": [
+        "#4A3F3D",
+        "#6A5A58",
+        "#5E425B",
+        "#423240",
+        "#403D3B",
+        "#5F5B5B"
+      ]
+    }
+  ]
+}

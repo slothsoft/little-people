@@ -1,6 +1,12 @@
-namespace LP.Utils;
+﻿namespace LP;
 
-public static class RandomUtils {
+public static class RandomExtensions
+{
+    public static TElement RandomElement<TElement>(this Random random, TElement[] elements)
+    {
+        return elements[random.Next(0, elements.Length)];
+    }
+    
     /// <summary>
     /// This method returns the Y coordinates of a Gaußian normal distribution => https://en.wikipedia.org/wiki/Normal_distribution
     ///

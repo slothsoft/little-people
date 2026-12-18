@@ -9,7 +9,7 @@ public abstract class AbstractTableModel<TElement> : ITableModel
 	public abstract int RowCount { get; }
 	public event EventHandler<ChangedEvent>? OnChange;
 	
-	public void AddColumn(ColumnConfig<TElement> column)
+	public virtual void AddColumn(ColumnConfig<TElement> column)
 	{
 		Columns.Add(column);
 	}

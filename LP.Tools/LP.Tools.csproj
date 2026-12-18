@@ -15,4 +15,10 @@
     <ProjectReference Include="..\LP.Ui\LP.Ui.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="*.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
 </Project>

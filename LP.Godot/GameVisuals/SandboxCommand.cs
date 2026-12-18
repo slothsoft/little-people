@@ -19,12 +19,12 @@ public class SandboxCommand(IGame game) : IConsoleCommand
         }
         if (parsed is not null)
         {
-            game.GameSettings.Sandbox = parsed.Value;
+            game.Player.Settings.Sandbox = parsed.Value;
             result.Add(new ConsoleLine($"Set {Name} to {parsed}!"));
             return new ConsoleResult(result.ToArray());
         }
-        var toggle = !game.GameSettings.Sandbox;
-        game.GameSettings.Sandbox = toggle;
+        var toggle = !game.Player.Settings.Sandbox;
+        game.Player.Settings.Sandbox = toggle;
         return new ConsoleResult(new ConsoleLine($"Toggle {Name} to {toggle}"));
     }
     

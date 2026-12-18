@@ -1,6 +1,8 @@
 using System.Drawing;
 using Godot;
+using LP.Constructions;
 using LP.GodotGame.BoardVisuals;
+using LP.GodotGame.Editor;
 using LP.GodotGame.Utils;
 using LP.Utils;
 
@@ -9,6 +11,7 @@ namespace LP.GodotGame.ConstructionVisuals;
 /// <summary>
 /// This shows a single construction based on itsConstructionVisual alone. The default size is the same as the tiles in <tt>BoardView</tt>.
 /// </summary>
+[Tool]
 public partial class ConstructionVisualView : Node2D
 {
 	private ILogger _logger = null!;
@@ -29,6 +32,13 @@ public partial class ConstructionVisualView : Node2D
 	{
 		_sprite = GetNode<Sprite2D>("Sprite");
 		UpdateSize();
+		
+		if (Engine.IsEditorHint())
+		{
+			var gameContext = EditorGame.CreateGameContext();
+			var visual = gameContext.GetService<ConstructionVisualManager>().Get(typeof(Warehouse).GetGameObjectId());
+			Initialize(gameContext, visual);
+		}
 	}
 
 	public void Initialize(IGameContext gameContext, ConstructionVisual visual)

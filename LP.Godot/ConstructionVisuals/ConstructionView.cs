@@ -7,6 +7,7 @@ using LP.GodotGame.PeopVisuals;
 using LP.GodotGame.ResourceVisuals;
 using LP.GodotGame.Utils;
 using LP.Utils;
+using AudioController = LP.GodotGame.Common.Controllers.AudioController;
 
 namespace LP.GodotGame.ConstructionVisuals;
 
@@ -18,6 +19,7 @@ public partial class ConstructionView : StaticBody2D
 	// initialized in _Ready()
 	private ConstructionVisualView _constructionVisualView = null!;
 	private Area2D _acceptanceArea = null!;
+	private LightOccluder2D _shadowThrower = null!;
 
 	// initialized in Initialize()
 	private IGame? _game;
@@ -31,8 +33,11 @@ public partial class ConstructionView : StaticBody2D
 	public override void _Ready()
 	{
 		_constructionVisualView = GetNode<ConstructionVisualView>("ConstructionVisualView");
+		
 		_acceptanceArea = GetNode<Area2D>("AcceptanceArea");
 		_acceptanceArea.BodyEntered += OnBodyEntered;
+		
+		_shadowThrower = GetNode<LightOccluder2D>("ShadowThrower");
 	}
 
 	private void OnBodyEntered(Node2D body)
@@ -102,6 +107,7 @@ public partial class ConstructionView : StaticBody2D
 		_constructionVisualView.Initialize(_game.GameContext, visual);
 		visual.Physics.ApplyTo(this);
 		visual.Physics.ApplyTo(_acceptanceArea, 0.1f);
+		visual.Physics.ApplyTo(_shadowThrower, -0.3f);
 		
 		// add listener to remove this view
 		game.BaseBoard.OnChange += OnChange;
@@ -162,7 +168,10 @@ public partial class ConstructionView : StaticBody2D
 
 		// move from top left to center of the construction
 		var position = Position + (BoardView.TileDisplaySize / 2).ToVector2();
-		_game.GameContext.GetService<PeopViewFactory>().CreatePeopleAsViews(people, position).ToArray();
+		foreach (var _ in _game.GameContext.GetService<PeopViewFactory>().CreatePeopleAsViews(people, position))
+		{
+			// Enumeration forces view creation
+		}
 		// _construction.People.Clear(); // one nest can only have 5 peops so do not clear?
 	}
 	

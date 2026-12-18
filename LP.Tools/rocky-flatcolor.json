@@ -1,0 +1,72 @@
+{
+  "MaxColorDistance": 28,
+  "Materials": [
+    {
+      "Name": "Stone",
+      "TargetColor": "#64767D",
+      "SourceColors": [
+        "#617277",
+        "#67777C",
+        "#6D7D82",
+        "#748489",
+        "#5B6B70",
+        "#6D7D82",
+        "#556367",
+        "#7A969B",
+        "#72706A"
+      ]
+    },
+    {
+      "Name": "StoneLight",
+      "TargetColor": "#9FAAB0",
+      "SourceColors": [
+        "#7C8C91",
+        "#86969B",
+        "#918B84",
+        "#91877F",
+        "#9FACA9",
+        "#9D958E",
+        "#8D867F",
+        "#ACA59D",
+        "#BBC1C1"
+      ]
+    },
+    {
+      "Name": "StoneShadow",
+      "TargetColor": "#46535A",
+      "SourceColors": [
+        "#4C575A",
+        "#44565A",
+        "#3E4C4E",
+        "#404343",
+        "#373938",
+        "#3E3D3C",
+        "#4F5354",
+        "#5A5A59",
+        "#303231"
+      ]
+    },
+    {
+      "Name": "Outline",
+      "TargetColor": "#171717",
+      "SourceColors": [
+        "#404343",
+        "#373938",
+        "#3E3D3C",
+        "#4F5354",
+        "#5A5A59",
+        "#303231"
+      ]
+    },
+    {
+      "name": "Earth",
+      "targetColor": "#A65332",
+      "sourceColors": [
+        "#A65332",
+        "#B75E3D",
+        "#87432F",
+        "#C07855"
+      ]
+    }
+  ]
+}

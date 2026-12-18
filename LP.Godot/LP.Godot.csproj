@@ -14,4 +14,10 @@
         <ProjectReference Include="..\LP.Services\LP.Services.csproj" />
         <ProjectReference Include="..\LP.Ui\LP.Ui.csproj" />
     </ItemGroup>
+
+    <ItemGroup>
+        <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
+            <_Parameter1>$(AssemblyName).IntegrationTests</_Parameter1>
+        </AssemblyAttribute>
+    </ItemGroup>
 </Project>

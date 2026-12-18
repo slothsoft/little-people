@@ -7,4 +7,5 @@ public record Player : IPlayer {
     }
 
     public IStorage<IResource> Inventory { get; }
+    public IPlayerSettings Settings { get; init; } = new PlayerSettings();
 }

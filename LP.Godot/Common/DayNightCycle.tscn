@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://cxbyy8pc3eodm"]
+
+[ext_resource type="Script" uid="uid://x4rowuh1nxp3" path="res://Common/DayNightCycle.cs" id="1_c8qug"]
+[ext_resource type="Script" uid="uid://dst3jf3yflenl" path="res://Common/LightDefinition.cs" id="2_7jmnu"]
+[ext_resource type="Texture2D" uid="uid://bbnd4w5ms50gt" path="res://Assets/Lights/simple-circle.png" id="2_kir20"]
+
+[sub_resource type="Resource" id="Resource_3ykru"]
+script = ExtResource("2_7jmnu")
+Energy = 0.6
+LightColor = Color(1, 0.9411765, 0.8117647, 1)
+ShadowColor = Color(1, 0.95686275, 0.8392157, 1)
+
+[sub_resource type="Resource" id="Resource_hof3w"]
+script = ExtResource("2_7jmnu")
+Energy = 0.15
+LightColor = Color(0.7254902, 0.84705883, 1, 1)
+ShadowColor = Color(0.27450982, 0.33333334, 0.45882353, 1)
+
+[node name="DayNightCycle" type="Node2D" unique_id=1768401123]
+script = ExtResource("1_c8qug")
+DayLight = SubResource("Resource_3ykru")
+NightLight = SubResource("Resource_hof3w")
+
+[node name="WorldShadow" type="CanvasModulate" parent="." unique_id=1192013611]
+unique_name_in_owner = true
+color = Color(1, 0.9568628, 0.8392157, 1)
+
+[node name="WorldLight" type="DirectionalLight2D" parent="." unique_id=1298150780]
+unique_name_in_owner = true
+color = Color(1, 0.9411765, 0.8117647, 1)
+energy = 0.6
+max_distance = 2000.0
+
+[node name="Sun" type="PointLight2D" parent="." unique_id=945238986]
+unique_name_in_owner = true
+position = Vector2(270, 304)
+color = Color(1, 0.8901961, 0.6901961, 1)
+shadow_enabled = true
+texture = ExtResource("2_kir20")
+texture_scale = 2.0
+
+[node name="Moon" type="PointLight2D" parent="." unique_id=172570258]
+unique_name_in_owner = true
+position = Vector2(890, 292)
+color = Color(0.79607844, 0.8901961, 1, 1)
+shadow_enabled = true
+texture = ExtResource("2_kir20")
+texture_scale = 2.0

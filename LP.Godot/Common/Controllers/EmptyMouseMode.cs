@@ -1,6 +1,6 @@
 ﻿using Godot;
 
-namespace LP.GodotGame.Common.Hud;
+namespace LP.GodotGame.Common.Controllers;
 
 internal class EmptyMouseMode : IMouseMode
 {

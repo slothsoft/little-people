@@ -8,5 +8,7 @@ public class WoodenSource : AbstractAdjustingRecipeSource {
         CreateRecipe(ResourceIds.IdLog, TimeForHatchetLogInMs, ResourceIds.IdHatchet),
         CreateRecipe(ResourceIds.IdLog, TimeForLogInMs)
     ) {
+        ProducesInventory = [ResourceIds.IdLog];
+        ConsumesInventory = [ResourceIds.IdHatchet];
     }
 }

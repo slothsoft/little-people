@@ -2,6 +2,7 @@ using Godot;
 using Godot.Collections;
 using LP.GodotGame.Common.Hud.DevConsole;
 using LP.GodotGame.ConstructionVisuals;
+using LP.GodotGame.Editor;
 using LP.GodotGame.GameVisuals;
 using LP.GodotGame.PeopVisuals;
 using LP.GodotGame.ResourceVisuals;
@@ -12,6 +13,7 @@ using LP.Utils;
 
 namespace LP.GodotGame.BoardVisuals;
 
+[Tool]
 public partial class BoardView : Node2D
 {
 	internal const int WidthInTiles = 60;
@@ -97,8 +99,18 @@ public partial class BoardView : Node2D
 			ZIndex = 200,
 		};
 		AddChild(_resourceContainer);
+		
+		if (Engine.IsEditorHint())
+		{
+			InitializeEditorGame();
+		}
 	}
-	
+
+	private void InitializeEditorGame()
+	{
+		Initialize(new EditorGame());
+	}
+
 	public void Initialize(IGame game)
 	{
 		_game = game;
@@ -171,7 +183,13 @@ public partial class BoardView : Node2D
 	{
 		if (_board is null || _tilemap is null)
 		{
-			_logger.SafeError("UpdateVisibleTiles() was called even though board was null!");
+			if (Engine.IsEditorHint())
+			{
+				// for some ungodly reason, the board gets lost in the editor
+				InitializeEditorGame();
+			} else {
+				_logger.SafeError("UpdateVisibleTiles() was called even though board was null!");
+			}
 			return;
 		}
 		
@@ -275,7 +293,10 @@ public partial class BoardView : Node2D
 
 	private BiomeTileSet CalculateTileSet(string biomeId, TilePosition position)
 	{
-		var tileSets = BiomeToTileSets[biomeId];
+		if (!BiomeToTileSets.TryGetValue(biomeId, out var tileSets))
+		{
+			throw new ArgumentException($"Could not find biome with ID \"{biomeId}\"! Found IDs {string.Join(", ", BiomeToTileSets.Keys)}");
+		}
 		return tileSets[CalculateTileSetIndex(tileSets, position)];
 	}
 

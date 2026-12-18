@@ -1,5 +1,6 @@
 namespace LP.GameModes.Tests;
 
+[TestFixture]
 public class BiomeTest {
 
     [Test]
