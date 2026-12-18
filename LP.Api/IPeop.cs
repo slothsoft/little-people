@@ -1,6 +1,6 @@
 namespace LP;
 
-public interface IPeop : IHasIdAndCount, IHasInventory, IHasStringify, ISlidable {
+public interface IPeop : IHasIdAndCount, IHasInventory, IHasStringify, ISlidable, IHasProperties {
     string TypeId { get; }
     bool AllowPeopsMerge { get; }
 }

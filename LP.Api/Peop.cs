@@ -9,6 +9,7 @@ public record Peop(string? Id = null, string TypeId = PeopIds.IdBirb) : IPeop
     public long? TimeLeftToSimulate { get; set; }
     public long? CurrentProgress { get; set; }
     public bool AllowPeopsMerge { get; set; } = true;
+    private IHasProperties _properties = new HasProperties();
 
     string IHasStringify.Stringify() {
         var inventoryString = Inventory.Any() ? Inventory.Stringify() : "[]";
@@ -28,5 +29,15 @@ public record Peop(string? Id = null, string TypeId = PeopIds.IdBirb) : IPeop
         }
 
         return Id == (other as IHasIdAndCount)?.Id;
+    }
+
+    public string? GetProperty(string key)
+    {
+        return _properties.GetProperty(key);
+    }
+
+    public void SetProperty(string key, string? value)
+    {
+        _properties.SetProperty(key, value);
     }
 }

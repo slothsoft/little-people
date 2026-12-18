@@ -31,10 +31,13 @@ public class SelectGameObjectsMouseMode(IGame game, SelectionView selectionView,
             if (mouseButton is { ButtonIndex: MouseButton.Left, Pressed: true })
             {
                 Select();
+            } else if (mouseButton is { ButtonIndex: MouseButton.Right, Pressed: true })
+            {
+                Deselect();
             }
         }
     }
-    
+
     private void Select()
     {
         var mousePosition = selectionView.GetGlobalMousePosition();
@@ -46,8 +49,7 @@ public class SelectGameObjectsMouseMode(IGame game, SelectionView selectionView,
 
         if (construction == null)
         {
-            game.GameContext.GetService<AudioController>().PlaySfx(AudioFiles.SfxError);
-            game.GameContext.GetService<ActionController>().ShowMessage("Hallo Welt!");
+            Deselect();
         } else
         {
             game.GameContext.GetService<AudioController>().PlaySfx(AudioFiles.SfxClick);
@@ -61,4 +63,15 @@ public class SelectGameObjectsMouseMode(IGame game, SelectionView selectionView,
             constructionStatusView.Position = selectionView.Position + new Vector2(selectionView.Size.X * 1.1f, - statusSize.Y / 2);
         }
     }
+    
+    private void Deselect()
+    {
+        if (selectionView.Visible)
+        {
+            game.GameContext.GetService<AudioController>().PlaySfx(AudioFiles.SfxBack);
+            selectionView.Visible = false;
+            constructionStatusView.Visible = false;
+        }
+    }
+
 }

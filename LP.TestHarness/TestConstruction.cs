@@ -3,6 +3,8 @@ namespace LP.TestHarness;
 public class TestConstruction(IStorage<IPeop>? people = null, IStorage<IResource>? inventory = null, Action<IUpdateContext, long>? updateMethod = null)
     : IConstruction {
 
+    private readonly IHasProperties _properties = new HasProperties();
+    
     public TestConstruction() : this(null) {
         // for json serialization
     }
@@ -22,5 +24,15 @@ public class TestConstruction(IStorage<IPeop>? people = null, IStorage<IResource
 
     public bool IsSameAs(IHasId<string> other) {
         return GetType() == other.GetType() && Id == other.Id;
+    }
+    
+    public string? GetProperty(string key)
+    {
+        return _properties.GetProperty(key);
+    }
+
+    public void SetProperty(string key, string? value)
+    {
+        _properties.SetProperty(key, value);
     }
 }

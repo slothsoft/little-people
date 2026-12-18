@@ -1,13 +1,12 @@
 using Godot;
 using LP.GodotGame.BoardVisuals;
 using LP.GodotGame.Common;
-using LP.GodotGame.Common.Hud;
+using LP.GodotGame.Common.Controllers;
 using LP.GodotGame.Common.Physics;
 using LP.GodotGame.PeopVisuals;
 using LP.GodotGame.ResourceVisuals;
 using LP.GodotGame.Utils;
 using LP.Utils;
-using AudioController = LP.GodotGame.Common.Controllers.AudioController;
 
 namespace LP.GodotGame.ConstructionVisuals;
 
@@ -101,10 +100,13 @@ public partial class ConstructionView : StaticBody2D
 		_logger = game.GameContext.Logger;
 		_construction = construction;
 		_resourceContainer = resourceContainer;
-
+		
 		var descriptor = _game.GameContext.Constructions.GetByType(construction.GetType());
 		var visual = _game.GameContext.GetService<ConstructionVisualManager>().Get(descriptor.Id);
-		_constructionVisualView.Initialize(_game.GameContext, visual);
+		
+		var tileIndex = construction.GetOrCreateIntProperty(ConstructionVisual.PropertyTileIndex,() => Random.Shared.Next(visual.TileCount));
+
+		_constructionVisualView.Initialize(_game.GameContext, visual, tileIndex);
 		visual.Physics.ApplyTo(this);
 		visual.Physics.ApplyTo(_acceptanceArea, 0.1f);
 		visual.Physics.ApplyTo(_shadowThrower, -0.3f);

@@ -3,8 +3,12 @@ using LP.GodotGame.Common.Physics;
 
 namespace LP.GodotGame.PeopVisuals;
 
-public record PeopVisual(string Id, Texture2D Texture, PhysicsDefinition Physics) : IHasId<string>
+public record PeopVisual(string Id, Texture2D Texture, PhysicsDefinition Physics, int TileCount = 3) : IHasId<string>
 {
+	public const string PropertyBodyColor = "bodyColor";
+	public const string PropertyTileIndex = "tileIndex";
+	public const string PropertyName = "name";
+		
 	public static readonly PeopVisual Default = new(
 		Id: "any",
 		Texture: GD.Load<Texture2D>($"res://Assets/Peops/unknown.png"),
@@ -32,6 +36,7 @@ public record PeopVisual(string Id, Texture2D Texture, PhysicsDefinition Physics
 
 	public string Id { get; } = Id;
 	public Texture2D Texture { get; } = Texture;
+	public int TileCount { get; } = TileCount;
 	public PhysicsDefinition Physics { get; } = Physics;
 
 	public bool IsSameAs(IHasId<string> other)
