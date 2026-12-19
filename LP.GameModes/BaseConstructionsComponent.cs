@@ -1,13 +1,15 @@
+using LP.Constructions;
 using LP.Constructions.Resources;
+using LP.Services;
 
-namespace LP.Constructions;
+namespace LP.GameModes;
 
-public class BaseConstructionsComponent : IGameComponent {
+public class BaseConstructionsComponent : AbstractGameComponent {
 
-    public string Id { get; } = $"slothsoft.{nameof(BaseConstructionsComponent)}";
-    public ICollection<string> DependsOnExtensions { get; } = Array.Empty<string>();
+    public override string Id { get; } = $"slothsoft.{nameof(BaseConstructionsComponent)}";
+    public override ICollection<string> DependsOnExtensions { get; } = Array.Empty<string>();
 
-    public void RegisterConstructions(IConstructionRegistry constructionRegistry) {
+    public override void RegisterConstructions(IConstructionRegistry constructionRegistry) {
         constructionRegistry.Register(ConstructionDescriptor.OfType<PeopleSource>(new PeopleSourceResourceCost()));
         
         constructionRegistry.Register(ConstructionDescriptor.OfType<WoodenSource>(new Dictionary<string, int>
@@ -36,9 +38,5 @@ public class BaseConstructionsComponent : IGameComponent {
             { ResourceIds.IdLog, 10 },
             { ResourceIds.IdStone, 20 },
         }));
-    }
-
-    public void RegisterServices(IServiceManager serviceManager) {
-        // nothing to do
     }
 }

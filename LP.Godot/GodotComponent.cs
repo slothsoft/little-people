@@ -5,19 +5,16 @@ using LP.GodotGame.Common.Physics;
 using LP.GodotGame.ConstructionVisuals;
 using LP.GodotGame.PeopVisuals;
 using LP.GodotGame.ResourceVisuals;
+using LP.Services;
 
 namespace LP.GodotGame;
 
-public partial class GodotComponent : IGameComponent {
+public partial class GodotComponent : AbstractGameComponent {
 
-    public string Id => $"slothsoft.{nameof(GodotComponent)}";
-    public ICollection<string> DependsOnExtensions { get; } = Array.Empty<string>();
+    public override string Id => $"slothsoft.{nameof(GodotComponent)}";
+    public override ICollection<string> DependsOnExtensions { get; } = Array.Empty<string>();
 
-    public void RegisterConstructions(IConstructionRegistry constructionRegistry)
-    {
-    }
-
-    public void RegisterServices(IServiceManager serviceManager)
+    public override void RegisterServices(IServiceManager serviceManager)
     {
         serviceManager.Register(ServiceDescriptor.ForType(typeof(ConstructionVisualManager)));
         RegisterConstructions(serviceManager.GetSingleton<ConstructionVisualManager>());

@@ -1,4 +1,4 @@
-using LP.Constructions;
+using LP.GameModes;
 
 namespace LP.Services.Tests;
 

@@ -3,6 +3,7 @@
 
     <ItemGroup>
         <ProjectReference Include="..\LP.Constructions\LP.Constructions.csproj"/>
+        <ProjectReference Include="..\LP.GameModes\LP.GameModes.csproj" />
         <ProjectReference Include="..\LP.Services\LP.Services.csproj"/>
         <ProjectReference Include="..\LP.TestHarness\LP.TestHarness.csproj" />
     </ItemGroup>

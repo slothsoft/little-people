@@ -8,5 +8,6 @@
     <ItemGroup>
         <ProjectReference Include="..\LP.Api\LP.Api.csproj"/>
         <ProjectReference Include="..\LP.Constructions\LP.Constructions.csproj"/>
+        <ProjectReference Include="..\LP.Services\LP.Services.csproj" />
     </ItemGroup>
 </Project>

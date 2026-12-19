@@ -61,6 +61,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.Tools", "LP.Tools\LP.Too
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.Godot.IntegrationTests", "LP.Godot.IntegrationTests\LP.Godot.IntegrationTests.csproj", "{5FAD8734-D527-4BAC-84B2-AA845B1C88C1}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.Peops", "LP.Peops\LP.Peops.csproj", "{2FC6C838-E9F7-4FCF-9D70-71D8F6E6AFC7}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -135,6 +137,10 @@ Global
 		{5FAD8734-D527-4BAC-84B2-AA845B1C88C1}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5FAD8734-D527-4BAC-84B2-AA845B1C88C1}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5FAD8734-D527-4BAC-84B2-AA845B1C88C1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2FC6C838-E9F7-4FCF-9D70-71D8F6E6AFC7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2FC6C838-E9F7-4FCF-9D70-71D8F6E6AFC7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2FC6C838-E9F7-4FCF-9D70-71D8F6E6AFC7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2FC6C838-E9F7-4FCF-9D70-71D8F6E6AFC7}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 	EndGlobalSection

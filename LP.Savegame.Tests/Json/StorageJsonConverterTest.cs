@@ -39,15 +39,15 @@ public class StorageJsonConverterTest {
         yield return new TestCaseData("[]", new Storage<IPeop>());
         yield return new TestCaseData("[\"QWERTY:birb:1:::()\"]",
             new Storage<IPeop> {
-                new Peop("QWERTY"),
+                new TestPeop("QWERTY"),
             });
 
         yield return new TestCaseData("[\"ASDFG:birb:1:::(abcdef:1:::)\",\"YXCVB:birb:1:::()\"]",
             new Storage<IPeop> {
-                new Peop("ASDFG") {
+                new TestPeop("ASDFG") {
                     Inventory = new Storage<IResource>([new Resource("abcdef")]),
                 },
-                new Peop("YXCVB"),
+                new TestPeop("YXCVB"),
             });
     }
 
@@ -120,10 +120,10 @@ public class StorageJsonConverterTest {
 
         yield return new TestCaseData("{\"Storage\":[\"ASDFG:birb:1:::(abcdef:1:::)\",\"YXCVB:birb:1:::()\"]}",
             new Wrapper<IPeop>(new Storage<IPeop> {
-                new Peop("ASDFG") {
+                new TestPeop("ASDFG") {
                     Inventory = new Storage<IResource>([new Resource("abcdef")]),
                 },
-                new Peop("YXCVB"),
+                new TestPeop("YXCVB"),
             }));
     }
 }

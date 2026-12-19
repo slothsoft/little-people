@@ -29,7 +29,7 @@ public class PeopSlideTest {
 
     [Test]
     public void UpdateNothingWithOriginNoTarget() {
-        var peop = new Peop();
+        var peop = new TestPeop();
         _origin.People.Add(peop);
         _classUnderTest.Update(0);
 
@@ -46,7 +46,7 @@ public class PeopSlideTest {
 
     [Test]
     public void UpdateHalfWithOriginNoTarget() {
-        var peop = new Peop();
+        var peop = new TestPeop();
         _origin.People.Add(peop);
         _classUnderTest.Update(Length * GeneralSlide.TimeToExecutePerLengthInMs / 2);
 
@@ -64,7 +64,7 @@ public class PeopSlideTest {
 
     [Test]
     public void UpdateTwoHalfsWithOriginNoTarget() {
-        var peop = new Peop();
+        var peop = new TestPeop();
         _origin.People.Add(peop);
         _classUnderTest.Update(Length * GeneralSlide.TimeToExecutePerLengthInMs / 2);
         _classUnderTest.Update(Length * GeneralSlide.TimeToExecutePerLengthInMs / 2);
@@ -84,10 +84,10 @@ public class PeopSlideTest {
     [Test]
     public void UpdateTwoHalfsWithMultiOriginMultiTarget() {
         // first half
-        var oPeop1 = new Peop {Inventory = new Resource(Guid.NewGuid().ToString()).InStorage<IResource>()};
+        var oPeop1 = new TestPeop {Inventory = new Resource(Guid.NewGuid().ToString()).InStorage<IResource>()};
         _origin.People.Add(oPeop1);
 
-        var tPeop = new Peop {Inventory = new Resource(Guid.NewGuid().ToString()).InStorage<IResource>()};
+        var tPeop = new TestPeop {Inventory = new Resource(Guid.NewGuid().ToString()).InStorage<IResource>()};
         _target.People.Add(tPeop);
 
         Assert.Multiple(() => {
@@ -113,7 +113,7 @@ public class PeopSlideTest {
         });
 
         // second half
-        var oPeop2 = new Peop {Inventory = new Resource(Guid.NewGuid().ToString()).InStorage<IResource>()};
+        var oPeop2 = new TestPeop {Inventory = new Resource(Guid.NewGuid().ToString()).InStorage<IResource>()};
         _origin.People.Add(oPeop2);
 
         _classUnderTest.Update(Length * GeneralSlide.TimeToExecutePerLengthInMs / 2);

@@ -17,14 +17,14 @@ public class PeopJsonConverterTest {
 
     internal static IEnumerable<TestCaseData> CreateJsonData() {
         yield return new TestCaseData("\"1234567890:birb:123:456:789:()\"",
-            new Peop("1234567890") {
+            new TestPeop("1234567890") {
                 Count = 123,
                 CurrentProgress = 456,
                 TimeLeftToSimulate = 789,
             });
 
         yield return new TestCaseData("\"1234567890:birb:123:456:789:(abcd:111:::)\"",
-            new Peop("1234567890") {
+            new TestPeop("1234567890") {
                 Count = 123,
                 CurrentProgress = 456,
                 TimeLeftToSimulate = 789,
@@ -34,7 +34,7 @@ public class PeopJsonConverterTest {
             });
 
         yield return new TestCaseData("\"1234567890:fishi:123:456:789:(abcd:111:::|defg:222:::)\"",
-            new Peop("1234567890", "fishi") {
+            new TestPeop("1234567890", "fishi") {
                 Count = 123,
                 CurrentProgress = 456,
                 TimeLeftToSimulate = 789,

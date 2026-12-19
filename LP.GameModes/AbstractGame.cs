@@ -126,4 +126,9 @@ public abstract class AbstractGame<TBoard> : IGame<TBoard>, IUpdateContext
             }
         }
     }
+
+    public PeopDescriptor GetPeopDescriptor(string id)
+    {
+        return GameContext.Peops.Get(id);
+    }
 }

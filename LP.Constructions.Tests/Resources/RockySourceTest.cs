@@ -1,4 +1,5 @@
 using LP.Constructions.Resources;
+using LP.TestHarness;
 
 namespace LP.Constructions.Tests.Resources;
 
@@ -26,7 +27,7 @@ public class RockySourceTest {
     [Test]
     public void UpdateStone_CreatedSingle() {
         var source = new RockySource();
-        source.People.Add(new Peop());
+        source.People.Add(new TestPeop());
 
         source.Update(RockySource.TimeForStoneInMs);
 
@@ -43,7 +44,7 @@ public class RockySourceTest {
     [Test]
     public void UpdateBlock_CreatedSingle() {
         var source = new RockySource();
-        source.People.Add(new Peop {Inventory = new Resource(ResourceIds.IdPickaxe).InStorage<IResource>()});
+        source.People.Add(new TestPeop {Inventory = new Resource(ResourceIds.IdPickaxe).InStorage<IResource>()});
 
         source.Update(RockySource.TimeForPickaxeStoneInMs);
 
@@ -60,7 +61,7 @@ public class RockySourceTest {
     [Test]
     public void UpdateWrongTool_CreatedSingle() {
         var source = new RockySource();
-        source.People.Add(new Peop {Inventory = new Resource(ResourceIds.IdHatchet).InStorage<IResource>()});
+        source.People.Add(new TestPeop {Inventory = new Resource(ResourceIds.IdHatchet).InStorage<IResource>()});
 
         source.Update(Math.Max(RockySource.TimeForStoneInMs, RockySource.TimeForPickaxeStoneInMs));
 
@@ -77,8 +78,8 @@ public class RockySourceTest {
     [Test]
     public void UpdateMoreThanEnoughTime_CreatedMany() {
         var source = new RockySource();
-        source.People.Add(new Peop());
-        source.People.Add(new Peop {
+        source.People.Add(new TestPeop());
+        source.People.Add(new TestPeop {
             Inventory = new Resource(ResourceIds.IdPickaxe).InStorage<IResource>(),
             Count = 2,
         });

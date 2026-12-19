@@ -15,7 +15,7 @@ public class ConstructionsUpdateTestData {
             {
                 MaxCount = 7,
             },
-            expectedPeople: Enumerable.Repeat(string.Empty, 7).Select(_ => new Peop()).ToArray()
+            expectedPeople: Enumerable.Repeat(string.Empty, 7).Select(_ => new TestPeop()).ToArray()
         );
 
         // ResourceSource
@@ -40,7 +40,7 @@ public class ConstructionsUpdateTestData {
         yield return new ConstructionsTestCase(
             construction: new RockySource {
                 People = {
-                    new Peop {Count = rockyPeople},
+                    new TestPeop {Count = rockyPeople},
                 },
             },
             expectedInventory: [
@@ -53,7 +53,7 @@ public class ConstructionsUpdateTestData {
         yield return new ConstructionsTestCase(
             construction: new RockySource {
                 People = {
-                    new Peop {
+                    new TestPeop {
                         Count = betterRockyPeople,
                         Inventory = new Storage<IResource> {
                             new Resource(ResourceIds.IdPickaxe),
@@ -72,8 +72,8 @@ public class ConstructionsUpdateTestData {
         yield return new ConstructionsTestCase(
             construction: new RockySource {
                 People = {
-                    new Peop {Count = rockyPeople},
-                    new Peop {
+                    new TestPeop {Count = rockyPeople},
+                    new TestPeop {
                         Count = betterRockyPeople,
                         Inventory = new Storage<IResource> {
                             new Resource(ResourceIds.IdPickaxe),
@@ -94,7 +94,7 @@ public class ConstructionsUpdateTestData {
         yield return new ConstructionsTestCase(
             construction: new WoodenSource {
                 People = {
-                    new Peop {Count = woodenPeople},
+                    new TestPeop {Count = woodenPeople},
                 },
             },
             expectedInventory: [
@@ -107,7 +107,7 @@ public class ConstructionsUpdateTestData {
         yield return new ConstructionsTestCase(
             construction: new WoodenSource {
                 People = {
-                    new Peop {
+                    new TestPeop {
                         Count = betterWoodenPeople,
                         Inventory = new Storage<IResource> {
                             new Resource(ResourceIds.IdHatchet),
@@ -126,8 +126,8 @@ public class ConstructionsUpdateTestData {
         yield return new ConstructionsTestCase(
             construction: new WoodenSource {
                 People = {
-                    new Peop {Count = woodenPeople},
-                    new Peop {
+                    new TestPeop {Count = woodenPeople},
+                    new TestPeop {
                         Count = betterWoodenPeople,
                         Inventory = new Storage<IResource> {
                             new Resource(ResourceIds.IdHatchet),
@@ -162,7 +162,7 @@ public class ConstructionsUpdateTestData {
             // but after these initial 10 seconds, people should start coming in each second 
             expectedPeople: Enumerable.Repeat(string.Empty, 
                 (int) ((ExecutionTimeInMs - GeneralSlide.TimeToExecutePerLengthInMs * peopSlideLength) / PeopleSource.TimeToExecuteInMs)
-            ).Select(_ => new Peop()).ToArray()
+            ).Select(_ => new TestPeop()).ToArray()
         );
 
         peopSlideOrigin = new PeopleSource();
