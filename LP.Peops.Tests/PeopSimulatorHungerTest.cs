@@ -1,16 +1,8 @@
 ﻿namespace LP.Peops.Tests;
 
 [TestFixture]
-public class PeopSimulatorHungerTest
+public partial class PeopSimulatorTest
 {
-    private PeopSimulator _simulator = null!;
-
-    [SetUp]
-    public void SetUp()
-    {
-        _simulator = new PeopSimulator();
-    }
-
     [Test]
     public async Task UpdateAsync_WithZeroTimePassed_DoesNotChangeHunger()
     {
@@ -32,7 +24,7 @@ public class PeopSimulatorHungerTest
     }
 
     [Test]
-    public async Task UpdateAsync_UsesDifferentDepletionRatesForDifferentPeopTypes()
+    public async Task UpdateAsync_UsesDifferentHungerRatesForDifferentPeopTypes()
     {
         var (slowPeop, slowDesc) = CreateHungryPeop(50f, 1f, "slow");
         var (fastPeop, fastDesc) = CreateHungryPeop(50f, 3f, "fast");
@@ -81,7 +73,7 @@ public class PeopSimulatorHungerTest
     }
 
     [Test]
-    public async Task UpdateAsync_WithMultipleCalls_AccumulatesElapsedTime()
+    public async Task UpdateAsync_HungryWithMultipleCalls_AccumulatesElapsedTime()
     {
         var (peop, descriptor) = CreateHungryPeop(50f, 2f);
 
@@ -103,7 +95,7 @@ public class PeopSimulatorHungerTest
     }
 
     [Test]
-    public async Task UpdateAsync_DoesNotChangePeopWorkTime()
+    public async Task UpdateAsync_HungryDoesNotChangePeopWorkTime()
     {
         var (peop, descriptor) = CreateHungryPeop(50f, 1f);
         peop.TimeLeftToSimulate = 123;
