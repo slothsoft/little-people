@@ -48,7 +48,7 @@ public class PeopSimulatorHungerTest
     }
 
     [Test]
-    public async Task UpdateAsync_DoesNotReduceHungerOver100()
+    public async Task UpdateAsync_DoesNotIncreaseHungerOver100()
     {
         var (peop, descriptor) = CreateHungryPeop(95f, 2f);
 
@@ -58,7 +58,7 @@ public class PeopSimulatorHungerTest
     }
 
     [Test]
-    public async Task UpdateAsync_WithZeroHunger_KeepsHungerAt100()
+    public async Task UpdateAsync_WithZeroHunger_KeepsHungerAtMax()
     {
         var (peop, descriptor) = CreateHungryPeop(100f, 2f);
 
@@ -120,7 +120,7 @@ public class PeopSimulatorHungerTest
             usedTypeId,
             _ => new TestPeop())
         {
-            HungerDepletionPerSecond = depletionRate
+            HungerIncrementPerSecond = depletionRate
         };
 
         return (new HungryPeop(usedTypeId, hunger), descriptor);

@@ -18,6 +18,6 @@ public class PeopSimulator
     
     private void UpdateEater(ICanEat eater, PeopDescriptor descriptor, float timePassedInSecs)
     {
-        eater.IncrementHunger(timePassedInSecs * descriptor.HungerDepletionPerSecond);
+        eater.IncrementHunger(timePassedInSecs * descriptor.HungerIncrementPerSecond);
     }
 }
