@@ -3,8 +3,6 @@ using LP.GodotGame.BoardVisuals;
 using LP.GodotGame.Common.Controllers;
 using LP.GodotGame.ConstructionVisuals;
 using LP.GodotGame.Utils;
-using AudioController = LP.GodotGame.Common.Controllers.AudioController;
-using MouseModeController = LP.GodotGame.Common.Controllers.MouseModeController;
 
 namespace LP.GodotGame.GameVisuals;
 

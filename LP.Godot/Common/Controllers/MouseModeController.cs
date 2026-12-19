@@ -34,20 +34,22 @@ public partial class MouseModeController : Node
 		{
 			if (mouseButton.ButtonIndex == MouseButton.Right && mouseButton.Pressed)
 			{
-				SwitchModeToEmptyIfNecessary();
-				return;
+				if (SwitchModeToEmptyIfNecessary())
+				{
+					return;
+				}
 			}
 		}
 		
 		_activeMode.HandleInput(@event);
 	}
 
-	private void SwitchModeToEmptyIfNecessary()
+	private bool SwitchModeToEmptyIfNecessary()
 	{
-		if (_activeMode != DefaultMouseMode)
-		{
-			OnSwitchToEmpty?.Invoke(this);
-			SwitchMode(DefaultMouseMode);
-		}
+		if (_activeMode == DefaultMouseMode) return false;
+		OnSwitchToEmpty?.Invoke(this);
+		SwitchMode(DefaultMouseMode);
+		return true;
+
 	}
 }

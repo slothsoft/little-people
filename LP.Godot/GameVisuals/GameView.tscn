@@ -18,9 +18,9 @@
 
 [sub_resource type="Resource" id="Resource_f8v2s"]
 script = ExtResource("3_4ou1u")
-Energy = 0.6
-LightColor = Color(1, 0.9411765, 0.8117647, 1)
-ShadowColor = Color(1, 0.95686275, 0.8392157, 1)
+Energy = 0.4
+LightColor = Color(0.9843137, 0.9529412, 0.96862745, 1)
+ShadowColor = Color(0.98578936, 0.93570477, 0.7547355, 1)
 
 [sub_resource type="Resource" id="Resource_q4sph"]
 script = ExtResource("3_4ou1u")
@@ -33,7 +33,7 @@ script = ExtResource("1_heqtg")
 
 [node name="DayNightCycle" parent="." unique_id=1768401123 instance=ExtResource("2_4ou1u")]
 unique_name_in_owner = true
-TimeOfDay = 0.8047
+TimeOfDay = 0.505
 DayLight = SubResource("Resource_f8v2s")
 NightLight = SubResource("Resource_q4sph")
 OrbitCenter = Vector2(500, 500)
