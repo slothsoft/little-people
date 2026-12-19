@@ -1,6 +1,11 @@
-namespace LP;
+namespace LP.Peops;
 
-public record Peop(string? Id = null, string TypeId = PeopIds.IdBirb) : IPeop
+/// <summary>
+/// A general class for the basic peop types.
+/// </summary>
+/// <param name="Id"></param>
+/// <param name="TypeId"></param>
+public record Peop(string? Id = null, string TypeId = PeopIds.IdBirb) : IPeop, ICanEat
 {
     public string Id { get; } = Id ?? Guid.NewGuid().ToString();
     public string TypeId { get; } = TypeId;
@@ -9,6 +14,8 @@ public record Peop(string? Id = null, string TypeId = PeopIds.IdBirb) : IPeop
     public long? TimeLeftToSimulate { get; set; }
     public long? CurrentProgress { get; set; }
     private readonly IHasProperties _properties = new HasProperties();
+    
+    public float Hunger { get; set; }
 
     string IHasStringify.Stringify() {
         var inventoryString = Inventory.Any() ? Inventory.Stringify() : "[]";

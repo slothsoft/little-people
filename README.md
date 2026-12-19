@@ -19,6 +19,8 @@
 
 ## Developer Guide
 
+![Image](./Manual/images/projects.png)
+
 - [Learnings](./Manual/Learnings.md)
 - **Game Design Documents**
     - [Denny's](https://purrfect-bucket-080.notion.site/Game-Design-Document-f5dc38b6f2dd420299a85eea8540d3b2)
