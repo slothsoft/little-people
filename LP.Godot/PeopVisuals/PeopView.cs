@@ -1,13 +1,13 @@
-using Godot;
 using System.Drawing;
-using LP;
+using Godot;
 using LP.GodotGame.BoardVisuals;
 using LP.GodotGame.Common;
+using LP.GodotGame.Common.Controllers;
 using LP.GodotGame.Common.Physics;
-using LP.GodotGame.PeopVisuals;
 using LP.GodotGame.Utils;
-using AudioController = LP.GodotGame.Common.Controllers.AudioController;
 using Color = Godot.Color;
+
+namespace LP.GodotGame.PeopVisuals;
 
 [Tool]
 public partial class PeopView : FallableView

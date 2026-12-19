@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bcpuq2bkms41b" path="res://PeopVisuals/PeopView.cs" id="1_dhqtd"]
 [ext_resource type="Shader" uid="uid://ch3uv5blpc5dr" path="res://PeopVisuals/peops.gdshader" id="2_wbwle"]
 [ext_resource type="Texture2D" uid="uid://qmfnyq4vg0n4" path="res://Assets/Peops/birb.png" id="3_ssi7b"]
-[ext_resource type="Texture2D" uid="uid://irrwkxfy3emy" path="res://Assets/Peops/birb-normal.png" id="4_2u0vn"]
+[ext_resource type="Texture2D" uid="uid://b86ahcamv67t3" path="res://Assets/Peops/birb-normal.png" id="4_2u0vn"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_phuud"]
 shader = ExtResource("2_wbwle")

@@ -7,7 +7,7 @@ public record TestUpdateContext(IEnumerable<IConstruction> GameObjects, IPlayer 
     
     public PeopDescriptor GetPeopDescriptor(string id)
     {
-        return new PeopDescriptor(PeopIds.IdBirb, timeLeftToSimulate => new TestPeop(Guid.NewGuid().ToString())
+        return new PeopDescriptor(id, timeLeftToSimulate => new TestPeop(Guid.NewGuid().ToString())
         {
             TimeLeftToSimulate = timeLeftToSimulate,
         });

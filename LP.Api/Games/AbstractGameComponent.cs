@@ -1,4 +1,4 @@
-﻿namespace LP.Services;
+﻿namespace LP;
 
 public abstract class AbstractGameComponent : IGameComponent
 {

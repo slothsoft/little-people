@@ -12,7 +12,7 @@ public record TestPeop(string? Id = null, string TypeId = PeopIds.IdBirb) : IPeo
 
     string IHasStringify.Stringify() {
         var inventoryString = Inventory.Any() ? Inventory.Stringify() : "[]";
-        return $"Peop(id={Id} (type={TypeId}), timeLeft={TimeLeftToSimulate}, inventory={inventoryString})";
+        return $"TestPeop(id={Id} (type={TypeId}), timeLeft={TimeLeftToSimulate}, inventory={inventoryString})";
     }
 
     bool IHasId<string>.IsSameAs(IHasId<string> other) {

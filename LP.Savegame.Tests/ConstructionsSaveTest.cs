@@ -11,7 +11,7 @@ public class ConstructionsSaveTest {
     private static readonly IGameContext GameContext = new GameContext(
         new BaseConstructionsComponent(), 
         new ClassicConstructionsComponent(), 
-        new TestBaseConstructionsComponent()
+        new TestPeopComponent()
     );
 
     [Test]
