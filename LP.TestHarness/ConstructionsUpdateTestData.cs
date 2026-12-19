@@ -13,17 +13,6 @@ public class ConstructionsUpdateTestData {
         yield return new ConstructionsTestCase(
             construction: new PeopleSource
             {
-                ForceAllowPeopsMerge = true,
-                MaxCount = int.MaxValue,
-            },
-            expectedPeople: [
-                new Peop {Count = (int) (ExecutionTimeInMs / PeopleSource.TimeToExecuteInMs)},
-            ]
-        );
-        yield return new ConstructionsTestCase(
-            construction: new PeopleSource
-            {
-                ForceAllowPeopsMerge = false,
                 MaxCount = 7,
             },
             expectedPeople: Enumerable.Repeat(string.Empty, 7).Select(_ => new Peop()).ToArray()
@@ -169,14 +158,11 @@ public class ConstructionsUpdateTestData {
                 new GeneralSlide(peopSlideOrigin, peopSlideTarget, peopSlideLength, GeneralSlide.SlideType.People),
                 peopSlideTarget,
             ],
-            expectedPeople: [
-                // it takes 1s for the source to start producing people, after that it should be 9 second until they arrive at target
-                // but after these initial 10 seconds, people should start coming in each second 
-                new Peop {
-                    Count = (int) ((ExecutionTimeInMs - GeneralSlide.TimeToExecutePerLengthInMs * peopSlideLength)
-                                   / PeopleSource.TimeToExecuteInMs),
-                },
-            ]
+            // it takes 1s for the source to start producing people, after that it should be 9 second until they arrive at target
+            // but after these initial 10 seconds, people should start coming in each second 
+            expectedPeople: Enumerable.Repeat(string.Empty, 
+                (int) ((ExecutionTimeInMs - GeneralSlide.TimeToExecutePerLengthInMs * peopSlideLength) / PeopleSource.TimeToExecuteInMs)
+            ).Select(_ => new Peop()).ToArray()
         );
 
         peopSlideOrigin = new PeopleSource();

@@ -34,4 +34,4 @@ internal class EditorGame : AbstractGame<EditorBoard> {
     protected override IPosition ToLocalPosition(IPosition position) => position;
 }
 
-internal class EditorBoard : AbstractBoard;
+internal class EditorBoard : Board;

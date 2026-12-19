@@ -12,7 +12,7 @@ public partial class TumbleGameScene : Node2D
 	public override void _Ready()
 	{
 		var landscaper = LandScapers.CreateNewest();
-		var board = landscaper.CreateBoard<TumbleBoard>(new LandScaperConfig
+		var board = landscaper.CreateBoard<Board>(new LandScaperConfig
 		{
 			WidthInTiles = BoardView.WidthInTiles,
 			HeightInTiles = BoardView.HeightInTiles,

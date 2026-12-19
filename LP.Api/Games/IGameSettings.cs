@@ -5,6 +5,5 @@
 /// </summary>
 public interface IGameSettings
 {
-    bool AllowPeopsMerge { get; }
     bool ResourcesAreGameObjects { get; }
 }

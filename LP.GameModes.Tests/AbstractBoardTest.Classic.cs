@@ -1,8 +1,6 @@
-using LP.GameModes.Classic;
-
 namespace LP.GameModes.Tests;
 
-public class ClassicBoardTest : AbstractBoardTest<ClassicBoard, TilePosition> {
+public class ClassicBoardTest : BoardTest<Board, TilePosition> {
     protected override TilePosition CreatePosition(int x, int y)
     {
         return new TilePosition(x, y);

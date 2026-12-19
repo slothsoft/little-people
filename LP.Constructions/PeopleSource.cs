@@ -6,8 +6,6 @@ public class PeopleSource : AbstractConstruction {
     public long LeftOverTimeInMs { get; set; }
     public int MaxCount { get; set; } = 5;
 
-    public bool? ForceAllowPeopsMerge { get; set; } // only for tests
-
     public PeopleSource()
     {
         ProducesPeople = true;
@@ -23,7 +21,6 @@ public class PeopleSource : AbstractConstruction {
             People.Add(new Peop
             {
                 TimeLeftToSimulate = entireWorkingTime - timeItHappened,
-                AllowPeopsMerge = ForceAllowPeopsMerge ?? context.GameSettings.AllowPeopsMerge,
             });
         }
 
