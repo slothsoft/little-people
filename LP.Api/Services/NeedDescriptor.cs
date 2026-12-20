@@ -1,0 +1,16 @@
+﻿namespace LP;
+
+public record NeedDescriptor(string RecoveryState)
+{
+    public string RecoveryState { get; set; } = RecoveryState;
+    /// How the value gets worse during work 
+    public float IncrementPerSecond { get; set; } = 1;
+    /// How the value gets worse during offtime
+    public float PassiveIncrementPerSecond { get; set; } = 0.5f;
+    /// How the value gets better during self-care (e.g. eating, sleeping, ...)
+    public float RecoveryPerSecond { get; set; } = 1;
+    /// When to start self-care
+    public float DoSomethingAboutItLimit { get; set; } = 90;
+    // When to stop self-care
+    public float BackToWorkLimit { get; set; } = 10;
+}

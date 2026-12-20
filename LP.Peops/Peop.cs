@@ -14,7 +14,8 @@ public record Peop(string? Id = null, string TypeId = PeopIds.IdBirb) : IPeop, I
     public long? TimeLeftToSimulate { get; set; }
     public long? CurrentProgress { get; set; }
     private readonly IHasProperties _properties = new HasProperties();
-    
+
+    public string CurrentState { get; set; } = PeopSimulator.StateWorking;
     public float Hunger { get; set; }
 
     string IHasStringify.Stringify() {

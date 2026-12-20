@@ -1,32 +1,57 @@
 ﻿namespace LP.Peops;
 
-public class PeopSimulator
+public class PeopSimulator(PeopDescriptor descriptor)
 {
     internal const float MinValue = 0f;
     internal const float MaxValue = 100f;
-    
-    public Task UpdateAsync(IPeop peop, PeopDescriptor descriptor, float timePassedInSecs)
+    internal const string StateWorking = "working";
+
+    private readonly List<NeedSimulator> _needSimulators =
+    [
+        NeedSimulator.OfHasState<ICanEat>(descriptor.Hunger, p => p.Hunger, (p, v) => p.Hunger = v),
+        NeedSimulator.OfHasState<ICanSleep>(descriptor.Fatigue, p => p.Fatigue, (p, v) => p.Fatigue = v)
+    ];
+
+    public void Update<TPeop>(TPeop peop, float timePassedInSecs)
+        where TPeop : IPeop, IHasState
     {
-        // needs need to be sorted according to importance
-        if (peop is ICanEat eater)
+        peop.TimeLeftToSimulate = (long)(timePassedInSecs * 1_000); // TODO: set this here?
+            
+        var needs = _needSimulators.Where(s => s.HasNeed(peop)).ToArray();
+        if (needs.Length == 0)
         {
-            UpdateEater(eater, descriptor, timePassedInSecs);
-        }
-        if (peop is ICanSleep sleeper)
-        {
-            UpdateSleeper(sleeper, descriptor, timePassedInSecs);
+            // no needs means time changes are irrelevant here
+            return; 
         }
 
-        return Task.CompletedTask;
+        while (timePassedInSecs > 0)
+        {
+            var (timeToStateChange, newState) = needs.Select(n => n.NeedStateChangeInSeconds(peop)).MinBy(ts => ts.timePassedInSecs);
+            if (newState == null)
+            {
+                // this should never happen if needs.Length > 0, but just in case - if no one suggests a state change, just progress time
+                ProgressTime(peop, timePassedInSecs);
+                timePassedInSecs = 0;
+                continue;
+            }
+            // so we  have a state change pending
+            var timeToProgress = Math.Min(timeToStateChange, timePassedInSecs);
+            ProgressTime(peop, timeToProgress);
+            if (peop.CurrentState != StateWorking)
+            {
+                // the peop did not work, so the time is wasted 
+                peop.TimeLeftToSimulate -= (long)(timeToProgress * 1_000); 
+            }
+            peop.CurrentState = newState;
+            timePassedInSecs -= timeToProgress;
+        }
     }
     
-    private void UpdateEater(ICanEat eater, PeopDescriptor descriptor, float timePassedInSecs)
+    internal void ProgressTime(IPeop peop, float timePassedInSecs)
     {
-        eater.IncrementHunger(timePassedInSecs * descriptor.HungerIncrementPerSecond);
-    }
-    
-    private void UpdateSleeper(ICanSleep sleeper, PeopDescriptor descriptor, float timePassedInSecs)
-    {
-        sleeper.IncrementFatigue(timePassedInSecs * descriptor.FatigueIncrementPerSecond);
+        foreach (var needSimulator in _needSimulators.Where(s => s.HasNeed(peop)))
+        {
+            needSimulator.ProgressTime(peop, timePassedInSecs);
+        }
     }
 }

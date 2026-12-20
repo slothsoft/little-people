@@ -4,33 +4,33 @@
 public partial class PeopSimulatorTest
 {
     [Test]
-    public async Task UpdateAsync_WithZeroTimePassed_DoesNotChangeFatigue()
+    public void ProgressTime_WithZeroTimePassed_DoesNotChangeFatigue()
     {
-        var (peop, descriptor) = CreateSleepyPeop(50f, 2f);
+        var (peop, simulator) = CreateSleepyPeop(50f, 2f);
         
-        await _simulator.UpdateAsync(peop, descriptor, 0f);
+        simulator.ProgressTime(peop, 0f);
 
         Assert.That(peop.Fatigue, Is.EqualTo(50f));
     }
 
     [Test]
-    public async Task UpdateAsync_ReducesFatigueAccordingToDepletionRate()
+    public void ProgressTime_ReducesFatigueAccordingToDepletionRate()
     {
-        var (peop, descriptor) = CreateSleepyPeop(50f, 2f);
+        var (peop, simulator) = CreateSleepyPeop(50f, 2f);
 
-        await _simulator.UpdateAsync(peop, descriptor, 5f);
+        simulator.ProgressTime(peop, 5f);
 
         Assert.That(peop.Fatigue, Is.EqualTo(60f).Within(0.001f));
     }
 
     [Test]
-    public async Task UpdateAsync_UsesDifferentFatigueRatesForDifferentPeopTypes()
+    public void ProgressTime_UsesDifferentFatigueRatesForDifferentPeopTypes()
     {
         var (slowPeop, slowDesc) = CreateSleepyPeop(50f, 1f, "slow");
+        slowDesc.ProgressTime(slowPeop,10f);
+        
         var (fastPeop, fastDesc) = CreateSleepyPeop(50f, 3f, "fast");
-
-        await _simulator.UpdateAsync(slowPeop, slowDesc,10f);
-        await _simulator.UpdateAsync(fastPeop, fastDesc,10f);
+        fastDesc.ProgressTime(fastPeop,10f);
 
         Assert.Multiple(() =>
         {
@@ -40,86 +40,89 @@ public partial class PeopSimulatorTest
     }
 
     [Test]
-    public async Task UpdateAsync_DoesNotIncreaseFatigueOver100()
+    public void ProgressTime_DoesNotIncreaseFatigueOver100()
     {
-        var (peop, descriptor) = CreateSleepyPeop(95f, 2f);
+        var (peop, simulator) = CreateSleepyPeop(95f, 2f);
 
-        await _simulator.UpdateAsync(peop, descriptor, 10f);
+        simulator.ProgressTime(peop, 10f);
 
         Assert.That(peop.Fatigue, Is.EqualTo(100f));
     }
 
     [Test]
-    public async Task UpdateAsync_WithZeroFatigue_KeepsFatigueAtMax()
+    public void ProgressTime_WithZeroFatigue_KeepsFatigueAtMax()
     {
-        var (peop, descriptor) = CreateSleepyPeop(100f, 2f);
+        var (peop, simulator) = CreateSleepyPeop(100f, 2f);
 
-        await _simulator.UpdateAsync(peop, descriptor, 10f);
+        simulator.ProgressTime(peop, 10f);
 
         Assert.That(peop.Fatigue, Is.EqualTo(100f));
     }
 
     [Test]
-    public Task UpdateAsync_IgnoresPeopsThatCannotSleep()
+    public void ProgressTime_IgnoresPeopsThatCannotSleep()
     {
         var nonEatingPeop = new TestPeop();
-        var (eatingPeop, descriptor) = CreateSleepyPeop(50f, 1f, nonEatingPeop.TypeId);
+        var (eatingPeop, simulator) = CreateSleepyPeop(50f, 1f, nonEatingPeop.TypeId);
 
-        Assert.DoesNotThrowAsync(async () => await _simulator.UpdateAsync(nonEatingPeop, descriptor, 10f));
-        Assert.DoesNotThrowAsync(async () => await _simulator.UpdateAsync(eatingPeop, descriptor, 10f));
+        Assert.DoesNotThrow(() => simulator.ProgressTime(nonEatingPeop, 10f));
+        Assert.DoesNotThrow(() => simulator.ProgressTime(eatingPeop, 10f));
 
         Assert.That(eatingPeop.Fatigue, Is.EqualTo(60f).Within(0.001f));
-        return Task.CompletedTask;
     }
 
     [Test]
-    public async Task UpdateAsync_SleepyWithMultipleCalls_AccumulatesElapsedTime()
+    public void ProgressTime_SleepyWithMultipleCalls_AccumulatesElapsedTime()
     {
-        var (peop, descriptor) = CreateSleepyPeop(50f, 2f);
+        var (peop, simulator) = CreateSleepyPeop(50f, 2f);
 
-        await _simulator.UpdateAsync(peop, descriptor, 2f);
-        await _simulator.UpdateAsync(peop, descriptor, 3f);
-        await _simulator.UpdateAsync(peop, descriptor, 5f);
+        simulator.ProgressTime(peop, 2f);
+        simulator.ProgressTime(peop, 3f);
+        simulator.ProgressTime(peop, 5f);
 
         Assert.That(peop.Fatigue, Is.EqualTo(70f).Within(0.001f));
     }
 
     [Test]
-    public async Task UpdateAsync_WithLargeTimePassed_ClampsFatigueTo100()
+    public void ProgressTime_WithLargeTimePassed_ClampsFatigueTo100()
     {
-        var (peop, descriptor) = CreateSleepyPeop(0f, 1f);
+        var (peop, simulator) = CreateSleepyPeop(0f, 1f);
 
-        await _simulator.UpdateAsync(peop, descriptor, 10000f);
+        simulator.ProgressTime(peop, 10000f);
 
         Assert.That(peop.Fatigue, Is.EqualTo(100f));
     }
 
     [Test]
-    public async Task UpdateAsync_FatigueDoesNotChangePeopWorkTime()
+    public void ProgressTime_FatigueDoesNotChangePeopWorkTime()
     {
-        var (peop, descriptor) = CreateSleepyPeop(50f, 1f);
+        var (peop, simulator) = CreateSleepyPeop(50f, 1f);
         peop.TimeLeftToSimulate = 123;
 
-        await _simulator.UpdateAsync(peop, descriptor, 10f);
+        simulator.ProgressTime(peop, 10f);
 
         Assert.That(peop.TimeLeftToSimulate, Is.EqualTo(123));
     }
 
-    private (SleepyPeop, PeopDescriptor) CreateSleepyPeop(float hunger, float depletionRate, string? typeId = null)
+    private (SleepyPeop, PeopSimulator) CreateSleepyPeop(float hunger, float depletionRate, string? typeId = null)
     {
         var usedTypeId = typeId?? Guid.NewGuid().ToString();
         var descriptor = new PeopDescriptor(
             usedTypeId,
             _ => new TestPeop())
         {
-            FatigueIncrementPerSecond = depletionRate
+            Fatigue = new NeedDescriptor("napping")
+            {
+                IncrementPerSecond = depletionRate,
+            },
         };
 
-        return (new SleepyPeop(usedTypeId, hunger), descriptor);
+        return (new SleepyPeop(usedTypeId, hunger), new PeopSimulator(descriptor));
     }
 
     private record SleepyPeop(string TypeId, float Fatigue) : TestPeop(TypeId: TypeId), ICanSleep
     {
+        public string CurrentState { get; set; } = PeopSimulator.StateWorking;
         public float Fatigue { get; set; } = Fatigue;
     }
 }
