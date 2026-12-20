@@ -1,8 +1,10 @@
 using LP.TestHarness;
+using LP.Utils;
 
 namespace LP.Constructions.Tests;
 
 public class WarehouseTest : IUpdateContext {
+    public ILogger Logger { get; } = new ConsoleLogger();
     public IEnumerable<IConstruction> GameObjects { get; }
     public IGameSettings GameSettings { get; } = new GameSettings();
     public IPlayer Player { get; }

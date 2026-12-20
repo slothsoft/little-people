@@ -26,7 +26,7 @@ public partial class PeopSimulatorTest
     {
         var (peop, simulator) = CreateNeedsPeop(90f, 0f);
 
-        simulator.Update(peop, 4000);
+        Update(simulator, peop, 4000);
 
         Assert.Multiple(() =>
         {
@@ -43,7 +43,7 @@ public partial class PeopSimulatorTest
     {
         var (peop, simulator) = CreateNeedsPeop(90f, 0f);
 
-        simulator.Update(peop, 5000);
+        Update(simulator, peop, 5000);
 
         Assert.Multiple(() =>
         {
@@ -65,7 +65,7 @@ public partial class PeopSimulatorTest
         // - 4 seconds passed eating => hunger 10f (fine again)
         // - 1 second passed working => hunger 20f
         // in the same time, fatique is increased by working 2 seconds * 5 + passive 4 seconds * 2
-        simulator.Update(peop, 6000);
+        Update(simulator, peop, 6000);
 
         Assert.Multiple(() =>
         {
@@ -82,7 +82,7 @@ public partial class PeopSimulatorTest
     {
         var (peop, simulator) = CreateNeedsPeop(0f, 80f);
 
-        simulator.Update(peop, 2000);
+        Update(simulator, peop, 2000);
 
         Assert.Multiple(() =>
         {
@@ -99,7 +99,7 @@ public partial class PeopSimulatorTest
     {
         var (peop, simulator) = CreateNeedsPeop(0f, 80f);
 
-        simulator.Update(peop, 3000);
+        Update(simulator, peop, 3000);
 
         Assert.Multiple(() =>
         {
@@ -121,7 +121,7 @@ public partial class PeopSimulatorTest
         // - 2 seconds passed sleeping => fatigue 20f (fine again)
         // - 2 second passed working => fatigue 30f
         // in the same time, hunger is increased by working 4 seconds * 10 + passive 2 seconds * 1
-        simulator.Update(peop, 6000);
+        Update(simulator, peop, 6000);
 
         Assert.Multiple(() =>
         {
@@ -144,7 +144,7 @@ public partial class PeopSimulatorTest
         // - 4 seconds passed eating => hunger 10f (fine again) and fatigue 88f (CRITICAL)
         // - 68/30 seconds passed sleeping => hunger 10f + 68/30 and fatigue 20f (fine) 
         // - 2 second passed working => hunger 30f + 68/30 and fatigue 30f 
-        simulator.Update(peop, 8000 + (long) (68000 / 30.0f));
+        Update(simulator, peop, 8000 + (long) (68000 / 30.0f));
 
         Assert.Multiple(() =>
         {

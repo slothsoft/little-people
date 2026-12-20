@@ -2,7 +2,7 @@
 
 public class NeedSimulator(NeedDescriptor needDescriptor, Func<IPeop, bool> hasNeed, Func<IPeop, float> getter, Action<IPeop, float> setter)
 {
-    private const int MilisecondsPerSecond = 1000;
+    internal const int MilisecondsPerSecond = 1000;
     
     public static NeedSimulator OfHasState<TCanDo>(
         NeedDescriptor needDescriptor, 

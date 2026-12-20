@@ -5,7 +5,7 @@ namespace LP.Peops;
 /// </summary>
 /// <param name="Id"></param>
 /// <param name="TypeId"></param>
-public record Peop(string? Id = null, string TypeId = PeopIds.IdBirb) : IPeop, ICanEat
+public record Peop(string? Id = null, string TypeId = PeopIds.IdBirb) : IPeop, ICanEat, ICanSleep
 {
     public string Id { get; } = Id ?? Guid.NewGuid().ToString();
     public string TypeId { get; } = TypeId;
@@ -17,6 +17,7 @@ public record Peop(string? Id = null, string TypeId = PeopIds.IdBirb) : IPeop, I
 
     public string CurrentState { get; set; } = PeopSimulator.StateWorking;
     public float Hunger { get; set; }
+    public float Fatigue { get; set; }
 
     string IHasStringify.Stringify() {
         var inventoryString = Inventory.Any() ? Inventory.Stringify() : "[]";
@@ -36,5 +37,12 @@ public record Peop(string? Id = null, string TypeId = PeopIds.IdBirb) : IPeop, I
     public void SetProperty(string key, string? value)
     {
         _properties.SetProperty(key, value);
+    }
+
+    public Task UpdateSelfAsync(IUpdateContext context, long timePassedInMs)
+    {
+        var simulator = context.GetPeopDescriptor(TypeId).CreateSimulator();
+        simulator.Update(context, this, timePassedInMs);
+        return Task.CompletedTask;
     }
 }

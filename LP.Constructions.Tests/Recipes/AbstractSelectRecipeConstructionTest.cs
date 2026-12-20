@@ -1,11 +1,13 @@
 using LP.Constructions.Recipes;
 using LP.TestHarness;
+using LP.Utils;
 
 namespace LP.Constructions.Tests.Recipes;
 
 public abstract class AbstractSelectRecipeConstructionTest<TConstruction> : IUpdateContext
     where TConstruction : AbstractSelectRecipeConstruction, new() {
-
+    
+    public ILogger Logger { get; } = new ConsoleLogger();
     public IEnumerable<IConstruction> GameObjects { get; }
     public IPlayer Player { get; } = new Player();
     public TConstruction ClassUnderTest;

@@ -1,3 +1,5 @@
+using LP.Utils;
+
 namespace LP.GameModes;
 
 /// <summary>
@@ -8,6 +10,7 @@ namespace LP.GameModes;
 public abstract class AbstractGame<TBoard> : IGame<TBoard>, IUpdateContext
     where TBoard : IBoard, new()
 {
+    public ILogger Logger  => GameContext.Logger;
     public TBoard Board { get; }
     public IBoard BaseBoard => Board;
     public IPlayer Player { get; init; } = new Player();

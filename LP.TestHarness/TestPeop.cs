@@ -29,4 +29,9 @@ public record TestPeop(string? Id = null, string TypeId = PeopIds.IdBirb) : IPeo
     {
         _properties.SetProperty(key, value);
     }
+
+    public Task UpdateSelfAsync(IUpdateContext context, long timePassedInMs)
+    {
+        return Task.CompletedTask;
+    }
 }

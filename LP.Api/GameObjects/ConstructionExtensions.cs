@@ -21,8 +21,14 @@ public static class ConstructionExtension {
 
     public static async Task UpdateAsync(this ICollection<IConstruction> gameObjects, IUpdateContext context, long timePassedInMs) {
         // update the time of all the slidables 
-        foreach (var slidable in gameObjects.FetchPeople().OfType<ISlidable>().Concat(gameObjects.FetchInventory())) {
+        foreach (var slidable in gameObjects.FetchPeople().OfType<ISlidable>().Concat(gameObjects.FetchInventory()).Distinct()) {
             slidable.TimeLeftToSimulate = timePassedInMs;
+
+            if (slidable is IGameObject gameObject)
+            {
+                // Peops are updated here, so they have only their actual work time left
+                await gameObject.UpdateSelfAsync(context, timePassedInMs);
+            }
         }
 
         // now update all game objects themselves

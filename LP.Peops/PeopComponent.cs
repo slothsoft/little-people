@@ -7,11 +7,19 @@ public class PeopComponent : AbstractGameComponent {
 
     public override void RegisterPeops(IPeopRegistry peopsRegistry)
     {
-        peopsRegistry.Register(new PeopDescriptor(
-            PeopIds.IdBirb, 
+        peopsRegistry.Register(CreateBirbDescriptor());
+    }
+
+    private PeopDescriptor CreateBirbDescriptor()
+    {
+        var result = new PeopDescriptor(
+            PeopIds.IdBirb,
             timeLeftToSimulate => new Peop(Guid.NewGuid().ToString())
             {
                 TimeLeftToSimulate = timeLeftToSimulate,
-            }));
+            });
+        result.Hunger.IncrementPerSecond = 1;
+        result.Hunger.RecoveryPerSecond = 2;
+        return result;
     }
 }

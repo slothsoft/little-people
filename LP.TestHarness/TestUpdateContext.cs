@@ -1,6 +1,15 @@
+using LP.Utils;
+
 namespace LP.TestHarness;
 
 public record TestUpdateContext(IEnumerable<IConstruction> GameObjects, IPlayer Player) : IUpdateContext {
+
+    public TestUpdateContext() : this(new List<IConstruction>(), new Player())
+    {
+        
+    }
+
+    public ILogger Logger { get; } = new ConsoleLogger();
     public IEnumerable<IConstruction> GameObjects { get; } = GameObjects;
 
     public IPlayer Player { get; } = Player;

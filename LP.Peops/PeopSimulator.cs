@@ -12,11 +12,9 @@ public class PeopSimulator(PeopDescriptor descriptor)
         NeedSimulator.OfHasState<ICanSleep>(descriptor.Fatigue, p => p.Fatigue, (p, v) => p.Fatigue = v)
     ];
 
-    public void Update<TPeop>(TPeop peop, long timePassedInMs)
+    public void Update<TPeop>(IUpdateContext context, TPeop peop, long timePassedInMs)
         where TPeop : IPeop, IHasState
     {
-        peop.TimeLeftToSimulate = timePassedInMs; // TODO: set this here?
-            
         var needs = _needSimulators.Where(s => s.HasNeed(peop)).ToArray();
         if (needs.Length == 0)
         {
@@ -28,7 +26,7 @@ public class PeopSimulator(PeopDescriptor descriptor)
         {
             // we can go from working to every state, but from these states only back to working
             var allowedStateChanges = StateWorking == peop.CurrentState ? needs : [needs.Single(n => n.RecoveryState == peop.CurrentState)];
-            var (timeToStateChange, newState) = allowedStateChanges.Select(n => n.NeedStateChangeInSeconds(peop)).MinBy(ts => ts.timePassedInMs);
+            var (newTimePassedInMs, newState) = allowedStateChanges.Select(n => n.NeedStateChangeInSeconds(peop)).MinBy(ts => ts.timePassedInMs);
             if (newState == null)
             {
                 // this should never happen if needs.Length > 0, but just in case - if no one suggests a state change, just progress time
@@ -37,7 +35,7 @@ public class PeopSimulator(PeopDescriptor descriptor)
                 continue;
             }
             // so we  have a state change pending
-            var timeToProgress = Math.Min(timeToStateChange, timePassedInMs);
+            var timeToProgress = Math.Min(newTimePassedInMs, timePassedInMs);
             ProgressTime(peop, timeToProgress);
             if (peop.CurrentState != StateWorking)
             {
@@ -48,6 +46,11 @@ public class PeopSimulator(PeopDescriptor descriptor)
             {
                 // no time was progressed AND no state was changed, so we are at an impasse here
                 throw new InvalidOperationException($"Peop simulator cannot make progress from state '{peop.CurrentState}'.");
+            }
+
+            if (peop.CurrentState != newState)
+            {
+                context.Logger.Warning($"After {timeToProgress}ms changed to {newState}");
             }
             peop.CurrentState = newState;
             timePassedInMs -= timeToProgress;
