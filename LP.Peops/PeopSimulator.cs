@@ -27,13 +27,14 @@ public class PeopSimulator(PeopDescriptor descriptor)
             // we can go from working to every state, but from these states only back to working
             var allowedStateChanges = StateWorking == peop.CurrentState ? needs : [needs.Single(n => n.RecoveryState == peop.CurrentState)];
             var (newTimePassedInMs, newState) = allowedStateChanges.Select(n => n.NeedStateChangeInSeconds(peop)).MinBy(ts => ts.timePassedInMs);
-            if (newState == null)
+            if (newState == null || newTimePassedInMs > timePassedInMs)
             {
-                // this should never happen if needs.Length > 0, but just in case - if no one suggests a state change, just progress time
+                // nobody suggests a state change, or it's too far in the future
                 ProgressTime(peop, timePassedInMs);
                 timePassedInMs = 0;
                 continue;
             }
+
             // so we  have a state change pending
             var timeToProgress = Math.Min(newTimePassedInMs, timePassedInMs);
             ProgressTime(peop, timeToProgress);

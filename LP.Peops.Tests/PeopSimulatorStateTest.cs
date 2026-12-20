@@ -157,6 +157,27 @@ public partial class PeopSimulatorTest
         });
     }
     
+    [Test]
+    public void Update_SmallFrames_DoesNotChangeStateBeforeNeedReachesLimit()
+    {
+        var (peop, simulator) = CreateNeedsPeop(0f, 0f);
+
+        // Simulate 100 frames at approximately 60 FPS.
+        for (var i = 0; i < 100; i++)
+        {
+            Update(simulator, peop, 16);
+        }
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(peop.CurrentState, Is.EqualTo(PeopSimulator.StateWorking));
+
+            // 1.6 seconds of work:
+            Assert.That(peop.Hunger, Is.EqualTo(16f).Within(0.001f));
+            Assert.That(peop.Fatigue, Is.EqualTo(8f).Within(0.001f));
+        });
+    }
+    
     private static (NeedsPeop, PeopSimulator) CreateNeedsPeop(
         float hunger,
         float fatigue)
