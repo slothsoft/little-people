@@ -8,7 +8,7 @@ public partial class PeopSimulatorTest
     {
         var (peop, simulator) = CreateSleepyPeop(50f, 2f);
         
-        simulator.ProgressTime(peop, 0f);
+        simulator.ProgressTime(peop, 0);
 
         Assert.That(peop.Fatigue, Is.EqualTo(50f));
     }
@@ -18,7 +18,7 @@ public partial class PeopSimulatorTest
     {
         var (peop, simulator) = CreateSleepyPeop(50f, 2f);
 
-        simulator.ProgressTime(peop, 5f);
+        simulator.ProgressTime(peop, 5000);
 
         Assert.That(peop.Fatigue, Is.EqualTo(60f).Within(0.001f));
     }
@@ -27,10 +27,10 @@ public partial class PeopSimulatorTest
     public void ProgressTime_UsesDifferentFatigueRatesForDifferentPeopTypes()
     {
         var (slowPeop, slowDesc) = CreateSleepyPeop(50f, 1f, "slow");
-        slowDesc.ProgressTime(slowPeop,10f);
+        slowDesc.ProgressTime(slowPeop,10_000);
         
         var (fastPeop, fastDesc) = CreateSleepyPeop(50f, 3f, "fast");
-        fastDesc.ProgressTime(fastPeop,10f);
+        fastDesc.ProgressTime(fastPeop,10_000);
 
         Assert.Multiple(() =>
         {
@@ -44,7 +44,7 @@ public partial class PeopSimulatorTest
     {
         var (peop, simulator) = CreateSleepyPeop(95f, 2f);
 
-        simulator.ProgressTime(peop, 10f);
+        simulator.ProgressTime(peop, 10_000);
 
         Assert.That(peop.Fatigue, Is.EqualTo(100f));
     }
@@ -54,7 +54,7 @@ public partial class PeopSimulatorTest
     {
         var (peop, simulator) = CreateSleepyPeop(100f, 2f);
 
-        simulator.ProgressTime(peop, 10f);
+        simulator.ProgressTime(peop, 10_000);
 
         Assert.That(peop.Fatigue, Is.EqualTo(100f));
     }
@@ -65,8 +65,8 @@ public partial class PeopSimulatorTest
         var nonEatingPeop = new TestPeop();
         var (eatingPeop, simulator) = CreateSleepyPeop(50f, 1f, nonEatingPeop.TypeId);
 
-        Assert.DoesNotThrow(() => simulator.ProgressTime(nonEatingPeop, 10f));
-        Assert.DoesNotThrow(() => simulator.ProgressTime(eatingPeop, 10f));
+        Assert.DoesNotThrow(() => simulator.ProgressTime(nonEatingPeop, 10_000));
+        Assert.DoesNotThrow(() => simulator.ProgressTime(eatingPeop, 10_000));
 
         Assert.That(eatingPeop.Fatigue, Is.EqualTo(60f).Within(0.001f));
     }
@@ -76,9 +76,9 @@ public partial class PeopSimulatorTest
     {
         var (peop, simulator) = CreateSleepyPeop(50f, 2f);
 
-        simulator.ProgressTime(peop, 2f);
-        simulator.ProgressTime(peop, 3f);
-        simulator.ProgressTime(peop, 5f);
+        simulator.ProgressTime(peop, 2000);
+        simulator.ProgressTime(peop, 3000);
+        simulator.ProgressTime(peop, 5000);
 
         Assert.That(peop.Fatigue, Is.EqualTo(70f).Within(0.001f));
     }
@@ -88,7 +88,7 @@ public partial class PeopSimulatorTest
     {
         var (peop, simulator) = CreateSleepyPeop(0f, 1f);
 
-        simulator.ProgressTime(peop, 10000f);
+        simulator.ProgressTime(peop, 10_000_000);
 
         Assert.That(peop.Fatigue, Is.EqualTo(100f));
     }
@@ -99,7 +99,7 @@ public partial class PeopSimulatorTest
         var (peop, simulator) = CreateSleepyPeop(50f, 1f);
         peop.TimeLeftToSimulate = 123;
 
-        simulator.ProgressTime(peop, 10f);
+        simulator.ProgressTime(peop, 10_000);
 
         Assert.That(peop.TimeLeftToSimulate, Is.EqualTo(123));
     }

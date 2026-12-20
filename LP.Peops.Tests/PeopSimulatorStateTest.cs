@@ -26,7 +26,7 @@ public partial class PeopSimulatorTest
     {
         var (peop, simulator) = CreateNeedsPeop(90f, 0f);
 
-        simulator.Update(peop, 4f);
+        simulator.Update(peop, 4000);
 
         Assert.Multiple(() =>
         {
@@ -43,7 +43,7 @@ public partial class PeopSimulatorTest
     {
         var (peop, simulator) = CreateNeedsPeop(90f, 0f);
 
-        simulator.Update(peop, 5f);
+        simulator.Update(peop, 5000);
 
         Assert.Multiple(() =>
         {
@@ -65,7 +65,7 @@ public partial class PeopSimulatorTest
         // - 4 seconds passed eating => hunger 10f (fine again)
         // - 1 second passed working => hunger 20f
         // in the same time, fatique is increased by working 2 seconds * 5 + passive 4 seconds * 2
-        simulator.Update(peop, 6f);
+        simulator.Update(peop, 6000);
 
         Assert.Multiple(() =>
         {
@@ -82,7 +82,7 @@ public partial class PeopSimulatorTest
     {
         var (peop, simulator) = CreateNeedsPeop(0f, 80f);
 
-        simulator.Update(peop, 2f);
+        simulator.Update(peop, 2000);
 
         Assert.Multiple(() =>
         {
@@ -99,7 +99,7 @@ public partial class PeopSimulatorTest
     {
         var (peop, simulator) = CreateNeedsPeop(0f, 80f);
 
-        simulator.Update(peop, 3f);
+        simulator.Update(peop, 3000);
 
         Assert.Multiple(() =>
         {
@@ -121,12 +121,36 @@ public partial class PeopSimulatorTest
         // - 2 seconds passed sleeping => fatigue 20f (fine again)
         // - 2 second passed working => fatigue 30f
         // in the same time, hunger is increased by working 4 seconds * 10 + passive 2 seconds * 1
-        simulator.Update(peop, 6f);
+        simulator.Update(peop, 6000);
 
         Assert.Multiple(() =>
         {
             Assert.That(peop.Hunger, Is.EqualTo(42f).Within(0.001f));
             Assert.That(peop.Fatigue, Is.EqualTo(30f).Within(0.001f));
+            
+            // time spent working: 4 seconds
+            Assert.That(peop.TimeLeftToSimulate, Is.EqualTo(4000));
+        });
+    }
+    
+
+    [Test]
+    public void Update_NeedsReachLimit_DoSomethingAndThenResumeWorking()
+    {
+        var (peop, simulator) = CreateNeedsPeop(70f, 70f);
+
+        // Hunger and fatigue are not critical on start
+        // - 2 second passed working => hunger = 90f and fatigue 80f (BOTH CRITICAL)
+        // - 4 seconds passed eating => hunger 10f (fine again) and fatigue 88f (CRITICAL)
+        // - 68/30 seconds passed sleeping => hunger 10f + 68/30 and fatigue 20f (fine) 
+        // - 2 second passed working => hunger 30f + 68/30 and fatigue 30f 
+        simulator.Update(peop, 8000 + (long) (68000 / 30.0f));
+
+        Assert.Multiple(() =>
+        {
+            // these values are a bit off because we are converting floats to longs
+            Assert.That(peop.Hunger, Is.EqualTo(32.267f).Within(0.001f));
+            Assert.That(peop.Fatigue, Is.EqualTo(30f).Within(0.02f));
             
             // time spent working: 4 seconds
             Assert.That(peop.TimeLeftToSimulate, Is.EqualTo(4000));
