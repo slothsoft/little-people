@@ -17,14 +17,6 @@ public class PeopSimulatorUpdateTest
         DoSomethingAboutItLimit = 30,
         BackToWorkLimit = 10,
     };
-
-    // this need will not be taken into account in the calculation, because it will not change at all
-    private NeedDescriptor CreateEmptyNeed(string recoveryState) => new(recoveryState)
-    {
-        IncrementPerSecond = 0,
-        PassiveIncrementPerSecond = 0,
-        RecoveryPerSecond = 0,
-    };
     
     [Test]
     [TestCase(1)]
@@ -49,7 +41,7 @@ public class PeopSimulatorUpdateTest
         var descriptor = new PeopDescriptor(typeId, _ => peop)
         {
             Hunger = CreateEasyNeed("eating"),
-            Fatigue = CreateEmptyNeed("sleeping"),
+            Fatigue = NeedDescriptor.NoNeed("sleeping"),
         };
 
         long actualWorkingTimeInMs = 0;
@@ -106,7 +98,7 @@ public class PeopSimulatorUpdateTest
 
         var descriptor = new PeopDescriptor(typeId, _ => peop)
         {
-            Hunger = CreateEmptyNeed("eating"),
+            Hunger = NeedDescriptor.NoNeed("eating"),
             Fatigue = CreateEasyNeed("sleeping"),
         };
 

@@ -11,14 +11,17 @@ public record TestUpdateContext(IEnumerable<IConstruction> GameObjects, IPlayer 
 
     public ILogger Logger { get; } = new ConsoleLogger();
     public IEnumerable<IConstruction> GameObjects { get; } = GameObjects;
-
     public IPlayer Player { get; } = Player;
     
-    public PeopDescriptor GetPeopDescriptor(string id)
+    public virtual PeopDescriptor GetPeopDescriptor(string id)
     {
         return new PeopDescriptor(id, timeLeftToSimulate => new TestPeop(Guid.NewGuid().ToString())
         {
             TimeLeftToSimulate = timeLeftToSimulate,
-        });
+        })
+        {
+            Hunger = NeedDescriptor.NoNeed("feeding"),
+            Fatigue = NeedDescriptor.NoNeed("resting"), 
+        };
     }
 }

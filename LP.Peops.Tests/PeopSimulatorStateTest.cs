@@ -146,7 +146,7 @@ public partial class PeopSimulatorTest
         // - 4 seconds passed eating => hunger 10f (fine again) and fatigue 88f (CRITICAL)
         // - 68/30 seconds passed sleeping => hunger 10f + 68/30 and fatigue 20f (fine) 
         // - 2 second passed working => hunger 30f + 68/30 and fatigue 30f 
-        Update(simulator, peop, 8000 + (long) (68000 / 30.0f));
+        Update(simulator, peop, 8000 + (long) Math.Round(68000 / 30.0f));
 
         Assert.Multiple(() =>
         {
