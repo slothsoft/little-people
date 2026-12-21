@@ -1,6 +1,6 @@
 namespace LP;
 
-public static class UpdateContextUtils {
+public static class UpdateContextExtensions {
     public static async Task UpdateGameObjectsFollowingAsync(this IUpdateContext context, IConstruction origin) {
         var followingGameObjects = context.GameObjects.FetchGameObjectsFollowing(origin).ToList();
         foreach (var followingGameObject in followingGameObjects) {

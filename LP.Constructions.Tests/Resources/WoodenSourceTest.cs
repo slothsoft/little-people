@@ -1,4 +1,5 @@
 using LP.Constructions.Resources;
+using LP.TestHarness;
 
 namespace LP.Constructions.Tests.Resources;
 
@@ -26,7 +27,7 @@ public class WoodenSourceTest {
     [Test]
     public void UpdateBranch_CreatedSingle() {
         var source = new WoodenSource();
-        source.People.Add(new Peop());
+        source.People.Add(new TestPeop());
 
         source.Update(WoodenSource.TimeForLogInMs);
 
@@ -43,7 +44,7 @@ public class WoodenSourceTest {
     [Test]
     public void UpdateLog_CreatedSingle() {
         var source = new WoodenSource();
-        source.People.Add(new Peop {Inventory = new Resource(ResourceIds.IdHatchet).InStorage<IResource>()});
+        source.People.Add(new TestPeop {Inventory = new Resource(ResourceIds.IdHatchet).InStorage<IResource>()});
 
         source.Update(Math.Max(WoodenSource.TimeForHatchetLogInMs, WoodenSource.TimeForLogInMs));
 
@@ -60,7 +61,7 @@ public class WoodenSourceTest {
     [Test]
     public void UpdateWrongTool_CreatedSingle() {
         var source = new WoodenSource();
-        source.People.Add(new Peop {Inventory = new Resource(ResourceIds.IdPickaxe).InStorage<IResource>()});
+        source.People.Add(new TestPeop {Inventory = new Resource(ResourceIds.IdPickaxe).InStorage<IResource>()});
 
         source.Update(WoodenSource.TimeForLogInMs);
 
@@ -77,8 +78,8 @@ public class WoodenSourceTest {
     [Test]
     public void UpdateMoreThanEnoughTime_CreatedMany() {
         var source = new WoodenSource();
-        source.People.Add(new Peop {Count = 2});
-        source.People.Add(new Peop {Inventory = new Resource(ResourceIds.IdHatchet).InStorage<IResource>()});
+        source.People.Add(new TestPeop {Count = 2});
+        source.People.Add(new TestPeop {Inventory = new Resource(ResourceIds.IdHatchet).InStorage<IResource>()});
 
         source.Update(2 * WoodenSource.TimeForHatchetLogInMs);
 

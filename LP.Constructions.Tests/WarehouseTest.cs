@@ -1,6 +1,10 @@
+using LP.TestHarness;
+using LP.Utils;
+
 namespace LP.Constructions.Tests;
 
 public class WarehouseTest : IUpdateContext {
+    public ILogger Logger { get; } = new ConsoleLogger();
     public IEnumerable<IConstruction> GameObjects { get; }
     public IGameSettings GameSettings { get; } = new GameSettings();
     public IPlayer Player { get; }
@@ -37,5 +41,11 @@ public class WarehouseTest : IUpdateContext {
             Assert.That(Player.Inventory.Count(), Is.EqualTo(1));
             Assert.That(Player.Inventory.Single(), Is.EqualTo(resource));
         });
+    }
+    
+    public PeopDescriptor GetPeopDescriptor(string id)
+    {
+        Assert.Fail("Should never have been called!");
+        throw new Exception();
     }
 }

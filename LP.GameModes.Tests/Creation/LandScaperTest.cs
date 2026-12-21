@@ -5,7 +5,7 @@ using static LP.GameModes.Creation.PartOfBoard;
 namespace LP.GameModes.Tests.Creation;
 
 public abstract class LandScaperTest<TBoard>
-    where TBoard : AbstractBoard, new() {
+    where TBoard : Board, new() {
     private static readonly string Seed = Guid.NewGuid().ToString();
 
     private static readonly Biome BiomeCliffDummy = new(nameof(BiomeCliffDummy).PascalCaseToKebabCase(), 7);

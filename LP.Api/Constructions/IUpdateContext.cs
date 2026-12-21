@@ -1,9 +1,12 @@
+using LP.Utils;
+
 namespace LP;
 
 public interface IUpdateContext {
+    public ILogger Logger { get; }
+    
     IPlayer Player { get; }
     IEnumerable<IConstruction> GameObjects { get; }
-    
-    // configs set by the game itself
-    IGameSettings GameSettings { get; }
+
+    PeopDescriptor GetPeopDescriptor(string id);
 }

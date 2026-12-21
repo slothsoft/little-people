@@ -1,10 +1,13 @@
 using LP.Constructions.Recipes;
+using LP.TestHarness;
+using LP.Utils;
 
 namespace LP.Constructions.Tests.Recipes;
 
 public abstract class AbstractSelectRecipeConstructionTest<TConstruction> : IUpdateContext
     where TConstruction : AbstractSelectRecipeConstruction, new() {
-
+    
+    public ILogger Logger { get; } = new ConsoleLogger();
     public IEnumerable<IConstruction> GameObjects { get; }
     public IPlayer Player { get; } = new Player();
     public TConstruction ClassUnderTest;
@@ -18,7 +21,7 @@ public abstract class AbstractSelectRecipeConstructionTest<TConstruction> : IUpd
     [Test]
     public void BeforeUpdate_Empty() {
         ClassUnderTest = new TConstruction();
-        ClassUnderTest.People.Add(new Peop());
+        ClassUnderTest.People.Add(new TestPeop());
 
         Assert.That(ClassUnderTest.Inventory, Is.Empty);
     }
@@ -26,7 +29,7 @@ public abstract class AbstractSelectRecipeConstructionTest<TConstruction> : IUpd
     [Test]
     public async Task UpdateZero_Empty() {
         ClassUnderTest = new TConstruction();
-        ClassUnderTest.People.Add(new Peop());
+        ClassUnderTest.People.Add(new TestPeop());
 
         await ClassUnderTest.UpdateAsync(0);
 
@@ -35,7 +38,7 @@ public abstract class AbstractSelectRecipeConstructionTest<TConstruction> : IUpd
 
     protected async Task TestRecipe(ICollection<IResource> inputResources, long time, ICollection<IResource> expectedResources) {
         ClassUnderTest = new TConstruction();
-        ClassUnderTest.People.Add(new Peop());
+        ClassUnderTest.People.Add(new TestPeop());
 
         // set correct recipe
         var inputIds = inputResources.Select(r => r.Id).ToArray();
@@ -65,5 +68,11 @@ public abstract class AbstractSelectRecipeConstructionTest<TConstruction> : IUpd
                 Assert.Fail($"{expectedResource} was present, but not expected");
             }
         });
+    }
+    
+    public PeopDescriptor GetPeopDescriptor(string id)
+    {
+        Assert.Fail("Should never have been called!");
+        throw new Exception();
     }
 }

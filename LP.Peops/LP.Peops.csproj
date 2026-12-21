@@ -1,0 +1,11 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+    <Import Project="../Build/Common.targets"/>
+
+    <PropertyGroup>
+        <RootNamespace>LP.Peops</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\LP.Api\LP.Api.csproj"/>
+    </ItemGroup>
+</Project>

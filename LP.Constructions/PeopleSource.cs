@@ -3,13 +3,19 @@ namespace LP.Constructions;
 public class PeopleSource : AbstractConstruction {
     public const long TimeToExecuteInMs = 1000;
 
+    private readonly string _descriptorId;
+    private PeopDescriptor? _descriptor;
     public long LeftOverTimeInMs { get; set; }
     public int MaxCount { get; set; } = 5;
 
-    public bool? ForceAllowPeopsMerge { get; set; } // only for tests
-
-    public PeopleSource()
+    public PeopleSource() : this(PeopIds.IdBirb)
     {
+    }
+
+    public PeopleSource(string descriptorId)
+    {
+        _descriptorId = descriptorId;
+        
         ProducesPeople = true;
         NeedsPeople = 0;
     }
@@ -20,11 +26,9 @@ public class PeopleSource : AbstractConstruction {
         foreach (var timeItHappened in timesItHappened)
         {
             if (People.CountElements() >= MaxCount) break;
-            People.Add(new Peop
-            {
-                TimeLeftToSimulate = entireWorkingTime - timeItHappened,
-                AllowPeopsMerge = ForceAllowPeopsMerge ?? context.GameSettings.AllowPeopsMerge,
-            });
+
+            _descriptor ??= context.GetPeopDescriptor(_descriptorId);
+            People.Add(_descriptor.Factory(entireWorkingTime - timeItHappened));
         }
 
         if (timesItHappened.Count != 0) {

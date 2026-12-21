@@ -74,7 +74,7 @@ public class DualGridTilemapTest {
         AddTwoRows(biomes, tile[0], 0); 
         AddTwoRows(biomes, tile[1], 1);
         
-        return new ClassicBoard
+        return new Board
         {
             Biomes = biomes,
         };
@@ -205,7 +205,7 @@ public class DualGridTilemapTest {
         AddTwoKindRows(kinds, tile[0], tileKind, 0); 
         AddTwoKindRows(kinds, tile[1], tileKind, 1);
         
-        return new ClassicBoard
+        return new Board
         {
             Biomes = biomes,
             TileKinds = kinds,

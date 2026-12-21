@@ -1,13 +1,18 @@
 [gd_scene format=3 uid="uid://b7pa476hmrlot"]
 
 [ext_resource type="Script" uid="uid://bcpuq2bkms41b" path="res://PeopVisuals/PeopView.cs" id="1_dhqtd"]
-[ext_resource type="Texture2D" uid="uid://dik6huyb4y80j" path="res://Assets/Peops/unknown.png" id="1_nfhur"]
 [ext_resource type="Shader" uid="uid://ch3uv5blpc5dr" path="res://PeopVisuals/peops.gdshader" id="2_wbwle"]
+[ext_resource type="Texture2D" uid="uid://qmfnyq4vg0n4" path="res://Assets/Peops/birb.png" id="3_ssi7b"]
+[ext_resource type="Texture2D" uid="uid://b86ahcamv67t3" path="res://Assets/Peops/birb-normal.png" id="4_2u0vn"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_phuud"]
 shader = ExtResource("2_wbwle")
-shader_parameter/birb_color = Color(1.540184e-06, 0.7888203, 0.57846016, 1)
+shader_parameter/birb_color = Color(0.6550744, 0.61891425, 0.9641145, 1)
 shader_parameter/color_tolerance = 0.2
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_fgpp4"]
+diffuse_texture = ExtResource("3_ssi7b")
+normal_texture = ExtResource("4_2u0vn")
 
 [node name="PeopView" type="RigidBody2D" unique_id=1088255556]
 input_pickable = true
@@ -15,7 +20,7 @@ script = ExtResource("1_dhqtd")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=364256445]
 material = SubResource("ShaderMaterial_phuud")
-texture = ExtResource("1_nfhur")
+texture = SubResource("CanvasTexture_fgpp4")
 centered = false
 region_enabled = true
-region_rect = Rect2(0, 0, 128, 128)
+region_rect = Rect2(128, 0, 128, 128)

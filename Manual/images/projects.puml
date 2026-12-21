@@ -1,0 +1,51 @@
+@startuml LittlePeople_Project_Architecture
+title Project Architecture
+
+<style>
+  element {
+    BackGroundColor: #C7B99B;
+  }
+</style>
+
+skinparam componentStyle uml2
+skinparam packageStyle uml2
+skinparam linetype ortho
+left to right direction
+
+package "Core / Domain" #E8E1C9 {
+  [LP.Api] as Api
+  [LP.Constructions] as Constructions
+  [LP.Peops] as Peops
+  [LP.Savegame] as Savegame
+  [LP.Services] as Services
+  [LP.GameModes] as GameModes
+}
+
+package "Presentation / Tools" #E8E1C9 {
+  [LP.Godot] as Godot
+  [LP.Tools] as Tools
+  [LP.Ui] as Ui
+}
+
+' ProjectReference dependencies (A --> B means A references B)
+Constructions --> Api
+Peops --> Api
+Savegame --> Api
+Services --> Api
+
+GameModes --> Constructions
+GameModes --> Services
+
+Ui --> GameModes
+Ui --> Services
+
+Godot --> Peops
+Godot --> Savegame
+Godot --> Ui
+
+Tools --> Ui
+
+legend bottom
+  🌍 Hello World! 
+endlegend
+@enduml

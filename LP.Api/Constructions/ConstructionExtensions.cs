@@ -3,28 +3,11 @@ namespace LP;
 /// <summary>
 /// Defines some handy shortcut methods for using the <b><tt>IConstruction</tt></b>.
 /// </summary>
-public static class ConstructionExtension {
+public static class ConstructionExtensions {
     extension(IConstruction construction)
     {
-        public Task UpdateSelfAsync(long timePassedInMs) {
-            return construction.UpdateSelfAsync(new UpdateContext([construction], new Player()), timePassedInMs);
-        }
-
-        public void UpdateSelf(long timePassedInMs) {
-            construction.UpdateSelf(new UpdateContext([construction], new Player()), timePassedInMs);
-        }
-
         public void UpdateSelf(IUpdateContext context, long timePassedInMs) {
             construction.UpdateSelfAsync(context, timePassedInMs).Wait();
-        }
-
-        public void Update(long timePassedInMs) {
-            construction.UpdateAsync(timePassedInMs).Wait();
-        }
-
-        public Task UpdateAsync(long timePassedInMs) {
-            var gameObjects = new List<IConstruction> {construction};
-            return gameObjects.UpdateAsync(timePassedInMs);
         }
 
         public void MovePeopleTo(IConstruction target) {
@@ -36,38 +19,16 @@ public static class ConstructionExtension {
         }
     }
 
-    /// <param name="gameObjects"></param>
-    extension(IEnumerable<IConstruction> gameObjects)
-    {
-        /// <summary>
-        /// Updates the game objects and the people they contain. 
-        /// </summary>
-        /// <param name="timePassedInMs"></param>
-        public void Update(long timePassedInMs) {
-            gameObjects.UpdateAsync(timePassedInMs).Wait();
-        }
-
-        /// <summary>
-        /// Updates the game objects and the people they contain. 
-        /// </summary>
-        /// <param name="timePassedInMs"></param>
-        public Task UpdateAsync(long timePassedInMs) {
-            // try to fetch the entire network of game objects
-            var gameObjectsArray = gameObjects.ToArray();
-            var gameObjectsWithOriginsAndTargets =
-                gameObjectsArray.FetchOrigins()
-                    .Concat(gameObjectsArray)
-                    .Concat(gameObjectsArray.FetchTargets())
-                    .Distinct().ToArray();
-
-            return gameObjectsWithOriginsAndTargets.UpdateAsync(new UpdateContext(gameObjectsWithOriginsAndTargets, new Player()), timePassedInMs);
-        }
-    }
-
     public static async Task UpdateAsync(this ICollection<IConstruction> gameObjects, IUpdateContext context, long timePassedInMs) {
         // update the time of all the slidables 
-        foreach (var slidable in gameObjects.FetchPeople().OfType<ISlidable>().Concat(gameObjects.FetchInventory())) {
+        foreach (var slidable in gameObjects.FetchPeople().OfType<ISlidable>().Concat(gameObjects.FetchInventory()).Distinct()) {
             slidable.TimeLeftToSimulate = timePassedInMs;
+
+            if (slidable is IGameObject gameObject)
+            {
+                // Peops are updated here, so they have only their actual work time left
+                await gameObject.UpdateSelfAsync(context, timePassedInMs);
+            }
         }
 
         // now update all game objects themselves

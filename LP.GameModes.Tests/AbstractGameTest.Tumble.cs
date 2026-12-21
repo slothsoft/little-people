@@ -2,7 +2,7 @@ using LP.GameModes.Tumble;
 
 namespace LP.GameModes.Tests;
 
-public class TumbleGameTest() : AbstractGameTest<TumbleGame, TumbleBoard, WorldPosition>((c, s) => new TumbleGame(c)
+public class TumbleGameTest() : AbstractGameTest<TumbleGame, Board, WorldPosition>((c, s) => new TumbleGame(c)
 {
     Player = new Player
     {

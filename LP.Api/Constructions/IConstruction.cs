@@ -5,7 +5,7 @@ namespace LP;
 /// of one or more <b><tt>IPeop</tt></b>.
 /// </summary>
 
-public interface IConstruction : IGameObject, IHasId, IHasInventory, IHasPeople {
+public interface IConstruction : IGameObject, IHasId, IHasInventory, IHasPeople, IHasProperties {
     new string Id { get; set; }
     
     public bool ProducesPeople { get; }

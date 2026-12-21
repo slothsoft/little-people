@@ -6,5 +6,6 @@ public interface IGameComponent {
     ICollection<string> DependsOnExtensions { get; }
 
     void RegisterConstructions(IConstructionRegistry constructionRegistry);
+    void RegisterPeops(IPeopRegistry peopsRegistry);
     void RegisterServices(IServiceManager serviceManager);
 }

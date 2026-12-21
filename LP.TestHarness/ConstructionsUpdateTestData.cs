@@ -3,7 +3,7 @@ using LP.Constructions.Resources;
 
 namespace LP.TestHarness;
 
-public class ConstructionsUpdateTestData {
+public static class ConstructionsUpdateTestData {
     // The tests contain the expected output after 100 seconds!
     public const int ExecutionTimeInSec = 100;
     public const int ExecutionTimeInMs = ExecutionTimeInSec * 1000;
@@ -13,20 +13,9 @@ public class ConstructionsUpdateTestData {
         yield return new ConstructionsTestCase(
             construction: new PeopleSource
             {
-                ForceAllowPeopsMerge = true,
-                MaxCount = int.MaxValue,
-            },
-            expectedPeople: [
-                new Peop {Count = (int) (ExecutionTimeInMs / PeopleSource.TimeToExecuteInMs)},
-            ]
-        );
-        yield return new ConstructionsTestCase(
-            construction: new PeopleSource
-            {
-                ForceAllowPeopsMerge = false,
                 MaxCount = 7,
             },
-            expectedPeople: Enumerable.Repeat(string.Empty, 7).Select(_ => new Peop()).ToArray()
+            expectedPeople: Enumerable.Repeat(string.Empty, 7).Select(_ => new TestPeop()).ToArray()
         );
 
         // ResourceSource
@@ -51,7 +40,7 @@ public class ConstructionsUpdateTestData {
         yield return new ConstructionsTestCase(
             construction: new RockySource {
                 People = {
-                    new Peop {Count = rockyPeople},
+                    new TestPeop {Count = rockyPeople},
                 },
             },
             expectedInventory: [
@@ -64,7 +53,7 @@ public class ConstructionsUpdateTestData {
         yield return new ConstructionsTestCase(
             construction: new RockySource {
                 People = {
-                    new Peop {
+                    new TestPeop {
                         Count = betterRockyPeople,
                         Inventory = new Storage<IResource> {
                             new Resource(ResourceIds.IdPickaxe),
@@ -83,8 +72,8 @@ public class ConstructionsUpdateTestData {
         yield return new ConstructionsTestCase(
             construction: new RockySource {
                 People = {
-                    new Peop {Count = rockyPeople},
-                    new Peop {
+                    new TestPeop {Count = rockyPeople},
+                    new TestPeop {
                         Count = betterRockyPeople,
                         Inventory = new Storage<IResource> {
                             new Resource(ResourceIds.IdPickaxe),
@@ -105,7 +94,7 @@ public class ConstructionsUpdateTestData {
         yield return new ConstructionsTestCase(
             construction: new WoodenSource {
                 People = {
-                    new Peop {Count = woodenPeople},
+                    new TestPeop {Count = woodenPeople},
                 },
             },
             expectedInventory: [
@@ -118,7 +107,7 @@ public class ConstructionsUpdateTestData {
         yield return new ConstructionsTestCase(
             construction: new WoodenSource {
                 People = {
-                    new Peop {
+                    new TestPeop {
                         Count = betterWoodenPeople,
                         Inventory = new Storage<IResource> {
                             new Resource(ResourceIds.IdHatchet),
@@ -137,8 +126,8 @@ public class ConstructionsUpdateTestData {
         yield return new ConstructionsTestCase(
             construction: new WoodenSource {
                 People = {
-                    new Peop {Count = woodenPeople},
-                    new Peop {
+                    new TestPeop {Count = woodenPeople},
+                    new TestPeop {
                         Count = betterWoodenPeople,
                         Inventory = new Storage<IResource> {
                             new Resource(ResourceIds.IdHatchet),
@@ -169,14 +158,11 @@ public class ConstructionsUpdateTestData {
                 new GeneralSlide(peopSlideOrigin, peopSlideTarget, peopSlideLength, GeneralSlide.SlideType.People),
                 peopSlideTarget,
             ],
-            expectedPeople: [
-                // it takes 1s for the source to start producing people, after that it should be 9 second until they arrive at target
-                // but after these initial 10 seconds, people should start coming in each second 
-                new Peop {
-                    Count = (int) ((ExecutionTimeInMs - GeneralSlide.TimeToExecutePerLengthInMs * peopSlideLength)
-                                   / PeopleSource.TimeToExecuteInMs),
-                },
-            ]
+            // it takes 1s for the source to start producing people, after that it should be 9 second until they arrive at target
+            // but after these initial 10 seconds, people should start coming in each second 
+            expectedPeople: Enumerable.Repeat(string.Empty, 
+                (int) ((ExecutionTimeInMs - GeneralSlide.TimeToExecutePerLengthInMs * peopSlideLength) / PeopleSource.TimeToExecuteInMs)
+            ).Select(_ => new TestPeop()).ToArray()
         );
 
         peopSlideOrigin = new PeopleSource();

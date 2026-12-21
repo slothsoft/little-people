@@ -1,6 +1,4 @@
-using LP.GameModes.Classic;
-
 namespace LP.GameModes.Tests.Creation;
 
-public class LandScaperClassicTest : LandScaperTest<ClassicBoard> {
+public class LandScaperClassicTest : LandScaperTest<Board> {
 }

@@ -16,6 +16,7 @@ public partial class ConstructionVisualView : Node2D
 {
 	private ILogger _logger = null!;
 	private Sprite2D _sprite = null!;
+	private int _tileIndex;
 
 	[Export] public Vector2 DisplaySize
 	{
@@ -37,11 +38,11 @@ public partial class ConstructionVisualView : Node2D
 		{
 			var gameContext = EditorGame.CreateGameContext();
 			var visual = gameContext.GetService<ConstructionVisualManager>().Get(typeof(Warehouse).GetGameObjectId());
-			Initialize(gameContext, visual);
+			Initialize(gameContext, visual, 0);
 		}
 	}
 
-	public void Initialize(IGameContext gameContext, ConstructionVisual visual)
+	public void Initialize(IGameContext gameContext, ConstructionVisual visual, int tileIndex)
 	{
 		_logger = gameContext.Logger.OfType<ConstructionVisualView>();
 		if (_sprite is null)
@@ -50,11 +51,13 @@ public partial class ConstructionVisualView : Node2D
 			return;
 		}
 		_sprite.Texture = visual.Texture;
+		_tileIndex = tileIndex;
+		
 		UpdateSize();
 	}
 	
 	private void UpdateSize()
 	{
-		_sprite?.SetScaledTextureRegion(_sprite.Texture, new Rectangle(0, 0, 256, 256), DisplaySize);
+		_sprite?.SetScaledTextureRegion(_sprite.Texture, new Rectangle(_tileIndex * 256, 0, 256, 256), DisplaySize);
 	}
 }

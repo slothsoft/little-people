@@ -21,7 +21,7 @@ public class BuildMouseMode(
 	
 	public void Activate()
 	{
-		constructionPreview.Initialize(game.GameContext, visual);
+		constructionPreview.Initialize(game.GameContext, visual, 0);
 		UpdateConstructionPreview();
 		constructionPreview.Visible = true;
 	}

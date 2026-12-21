@@ -1,8 +1,9 @@
 using Godot;
-using LP.Constructions;
+using LP.GameModes;
 using LP.GodotGame.BoardVisuals;
 using LP.GodotGame.Common;
 using LP.GodotGame.Utils;
+using LP.Peops;
 
 namespace LP.GodotGame.GameVisuals;
 
@@ -41,7 +42,11 @@ public partial class GameView : Node2D
 
 	public IGameContext CreateGameContext(params IGameComponent[] gameExtensions)
 	{
-		var result = new GodotGameContext(gameExtensions.Concat([new BaseConstructionsComponent(), new GodotComponent()]).ToArray());
+		var result = new GodotGameContext(gameExtensions.Concat([
+			new BaseConstructionsComponent(), 
+			new PeopComponent(),
+			new GodotComponent()
+		]).ToArray());
 		result.RegisterSingleton(_actionController);
 		result.RegisterSingleton(_actionController.AudioController);
 		result.RegisterSingleton(_actionController.MouseModeController);

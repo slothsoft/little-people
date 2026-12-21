@@ -2,7 +2,7 @@ using LP.GameModes.Classic;
 
 namespace LP.GameModes.Tests;
 
-public class ClassicGameTest() : AbstractGameTest<ClassicGame, ClassicBoard, TilePosition>((c, s) => new ClassicGame(c)
+public class ClassicGameTest() : AbstractGameTest<ClassicGame, Board, TilePosition>((c, s) => new ClassicGame(c)
 {
     Player = new Player
     {

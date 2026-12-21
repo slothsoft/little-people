@@ -3,7 +3,7 @@
 public static class LandScaperExtensions
 {
     public static TBoard CreateBoard<TBoard>(this ILandScaper landScaper, LandScaperConfig config) 
-        where TBoard : AbstractBoard, new()
+        where TBoard : Board, new()
     {
         var data = landScaper.CreateBiomeMap(config);
         return new TBoard

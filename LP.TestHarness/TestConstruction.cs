@@ -1,8 +1,10 @@
 namespace LP.TestHarness;
 
-public class TestConstruction(IStorage<IPeop>? people = null, IStorage<IResource>? inventory = null, Action<IUpdateContext, long>? updateMethod = null)
+public class TestConstruction(IStorage<IPeop>? people = null, IStorage<IResource>? inventory = null, Action<TestConstruction, IUpdateContext, long>? updateMethod = null)
     : IConstruction {
 
+    private readonly IHasProperties _properties = new HasProperties();
+    
     public TestConstruction() : this(null) {
         // for json serialization
     }
@@ -16,11 +18,21 @@ public class TestConstruction(IStorage<IPeop>? people = null, IStorage<IResource
     public IStorage<IPeop> People { get; set; } = people ?? new Storage<IPeop>();
 
     public Task UpdateSelfAsync(IUpdateContext context, long timePassedInMs) {
-        updateMethod?.Invoke(context, timePassedInMs);
+        updateMethod?.Invoke(this, context, timePassedInMs);
         return Task.CompletedTask; // nothing to do
     }
 
     public bool IsSameAs(IHasId<string> other) {
         return GetType() == other.GetType() && Id == other.Id;
+    }
+    
+    public string? GetProperty(string key)
+    {
+        return _properties.GetProperty(key);
+    }
+
+    public void SetProperty(string key, string? value)
+    {
+        _properties.SetProperty(key, value);
     }
 }

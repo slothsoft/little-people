@@ -1,3 +1,5 @@
+using LP.GameModes;
+using LP.GameModes.Classic;
 using LP.TestHarness;
 
 namespace LP.Savegame.Tests;
@@ -6,7 +8,11 @@ public class ConstructionsSaveTest {
     private static int ExecutionTimeInMs => ConstructionsUpdateTestData.ExecutionTimeInMs;
     private static readonly int Seed = (int) DateTime.Now.ToBinary();
     private static readonly Random Random = new(Seed);
-    private static readonly IGameContext GameContext = new GameContext(typeof(ConstructionsSaveTest).Assembly);
+    private static readonly IGameContext GameContext = new GameContext(
+        new BaseConstructionsComponent(), 
+        new ClassicConstructionsComponent(), 
+        new TestPeopComponent()
+    );
 
     [Test]
     [TestCaseSource(nameof(CreatePipelineData))]

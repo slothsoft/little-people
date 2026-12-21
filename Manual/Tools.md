@@ -69,3 +69,15 @@ The result looks something like this:
 
 ![](./images/palette.png) 
 
+
+## Normal Map
+
+
+```
+cd .\LP.Tools\ 
+dotnet run -- normalmap "C:\Development\workspaces\slothsoft\little-people\LP.Godot\Assets\Peops\birb-height.png"
+```
+
+| Before                        | After                         |
+|-------------------------------|-------------------------------|
+| ![](./images/birb-height.png) | ![](./images/birb-normal.png) |

@@ -1,6 +1,6 @@
 namespace LP;
 
-public static class ManagerExtensions {
+public static class ConstructionManagerExtensions {
     extension(IConstructionProvider service)
     {
         public ConstructionDescriptor GetByType(Type constructionType) {

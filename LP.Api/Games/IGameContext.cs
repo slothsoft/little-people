@@ -14,6 +14,6 @@ public interface IGameContext {
     public ILogger Logger { get; }
 
     public IConstructionProvider Constructions { get; }
-
+    public IPeopManager Peops { get; }
     public IServiceProvider Services { get; }
 }
