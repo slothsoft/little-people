@@ -1,5 +1,10 @@
-namespace LP;
+namespace LP.TestHarness;
 
+/// <summary>
+/// Test peop have no needs, so we can better calculate what is happening to their constructions.
+/// </summary>
+/// <param name="Id"></param>
+/// <param name="TypeId"></param>
 public record TestPeop(string? Id = null, string TypeId = PeopIds.IdBirb) : IPeop
 {
     public string Id { get; } = Id ?? Guid.NewGuid().ToString();

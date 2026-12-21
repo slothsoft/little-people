@@ -27,12 +27,12 @@ public class PeopSimulator(PeopDescriptor descriptor)
             // we can go from working to every state, but from these states only back to working
             var allowedStateChanges = StateWorking == peop.CurrentState ? needs : [needs.Single(n => n.RecoveryState == peop.CurrentState)];
             var (newTimePassedInMs, newState) = allowedStateChanges.Select(n => n.NeedStateChangeInSeconds(peop)).MinBy(ts => ts.timePassedInMs);
+            
             if (newState == null || newTimePassedInMs > timePassedInMs)
             {
                 // nobody suggests a state change, or it's too far in the future
-                ProgressTime(peop, timePassedInMs);
-                timePassedInMs = 0;
-                continue;
+                newTimePassedInMs = timePassedInMs;
+                newState = peop.CurrentState;
             }
 
             // so we  have a state change pending
@@ -47,11 +47,6 @@ public class PeopSimulator(PeopDescriptor descriptor)
             {
                 // no time was progressed AND no state was changed, so we are at an impasse here
                 throw new InvalidOperationException($"Peop simulator cannot make progress from state '{peop.CurrentState}'.");
-            }
-
-            if (peop.CurrentState != newState)
-            {
-                context.Logger.Warning($"After {timeToProgress}ms changed to {newState}");
             }
             peop.CurrentState = newState;
             timePassedInMs -= timeToProgress;

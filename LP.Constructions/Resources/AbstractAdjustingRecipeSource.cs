@@ -10,7 +10,7 @@ public abstract class AbstractAdjustingRecipeSource : AbstractConstruction {
         _recipes = recipes;
     }
 
-    public override Task UpdateSelfAsync(IUpdateContext context, long timePassedInMs) {
+    public override Task UpdateSelfAsync(IUpdateContext context, long _) {
         var remainingPeople = People.ToList();
         for (var i = 0; i < _recipes.Length; i++) {
             var recipe = _recipes[i];
