@@ -69,12 +69,12 @@ public class NeedSimulator(NeedDescriptor needDescriptor, Func<IPeop, bool> hasN
             // since we are decrementing, we compare the value to the back to work limit
             var diffWorking = needDescriptor.BackToWorkLimit - currentValue; // diff < 0
             var secondsNeededWorking =  MilisecondsPerSecond * diffWorking / incrementPerSecond;
-            return ((long) Math.Max(0, secondsNeededWorking), PeopSimulator.StateWorking);
+            return ((long) Math.Round(Math.Max(0, secondsNeededWorking)), PeopSimulator.StateWorking);
         }
         
         // since we are incrementing, we compare the value to the do something limit
         var diff = needDescriptor.DoSomethingAboutItLimit - currentValue; // diff > 0
         var secondsNeeded = MilisecondsPerSecond * diff / incrementPerSecond;
-        return ((long) Math.Max(0, secondsNeeded), needDescriptor.RecoveryState);
+        return ((long) Math.Round(Math.Max(0, secondsNeeded)), needDescriptor.RecoveryState);
     }
 }

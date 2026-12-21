@@ -3,7 +3,7 @@ namespace LP;
 /// <summary>
 /// Defines some handy shortcut methods for using the <b><tt>IConstruction</tt></b>.
 /// </summary>
-public static class ConstructionExtension {
+public static class ConstructionExtensions {
     extension(IConstruction construction)
     {
         public void UpdateSelf(IUpdateContext context, long timePassedInMs) {

@@ -3,7 +3,7 @@ using LP.Constructions.Resources;
 
 namespace LP.TestHarness;
 
-public class ConstructionsUpdateTestData {
+public static class ConstructionsUpdateTestData {
     // The tests contain the expected output after 100 seconds!
     public const int ExecutionTimeInSec = 100;
     public const int ExecutionTimeInMs = ExecutionTimeInSec * 1000;

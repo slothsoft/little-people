@@ -27,7 +27,7 @@ public abstract class AbstractGameTest<TGame, TBoard, TPosition>(Func<IGameConte
     [Test]
     public void TestUpdate() {
         var wasUpdated = new[] {false};
-        var construction = new TestConstruction(updateMethod: (_, _) => wasUpdated[0] = true);
+        var construction = new TestConstruction(updateMethod: (_, _, _) => wasUpdated[0] = true);
         Game.Board.AddConstruction(CreatePosition(0, 0), construction);
 
         Assert.That(wasUpdated[0], Is.False);
@@ -40,7 +40,7 @@ public abstract class AbstractGameTest<TGame, TBoard, TPosition>(Func<IGameConte
     [Test]
     public async Task TestUpdateAsync() {
         var wasUpdated = new[] {false};
-        var construction = new TestConstruction(updateMethod: (_, _) => wasUpdated[0] = true);
+        var construction = new TestConstruction(updateMethod: (_, _, _) => wasUpdated[0] = true);
         Game.Board.AddConstruction(CreatePosition(1, 1), construction);
 
         Assert.That(wasUpdated[0], Is.False);

@@ -1,6 +1,6 @@
 namespace LP.TestHarness;
 
-public static class TestConstructionExtension
+public static class TestConstructionExtensions
 {
     extension(IConstruction construction)
     {
