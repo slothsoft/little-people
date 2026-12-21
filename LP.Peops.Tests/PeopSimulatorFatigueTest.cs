@@ -1,4 +1,6 @@
-﻿namespace LP.Peops.Tests;
+﻿using LP.TestHarness;
+
+namespace LP.Peops.Tests;
 
 [TestFixture]
 public partial class PeopSimulatorTest
@@ -118,11 +120,5 @@ public partial class PeopSimulatorTest
         };
 
         return (new SleepyPeop(usedTypeId, hunger), new PeopSimulator(descriptor));
-    }
-
-    private record SleepyPeop(string TypeId, float Fatigue) : TestPeop(TypeId: TypeId), ICanSleep
-    {
-        public string CurrentState { get; set; } = PeopSimulator.StateWorking;
-        public float Fatigue { get; set; } = Fatigue;
     }
 }

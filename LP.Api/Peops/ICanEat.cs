@@ -1,4 +1,4 @@
-﻿namespace LP.Peops;
+﻿namespace LP;
 
 public interface ICanEat : IHasState
 {

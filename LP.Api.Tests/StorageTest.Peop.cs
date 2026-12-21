@@ -1,3 +1,5 @@
+using LP.TestHarness;
+
 namespace LP.Api.Tests;
 
 public class PeopleStorageTest : AbstractStorageTest<IPeop> {

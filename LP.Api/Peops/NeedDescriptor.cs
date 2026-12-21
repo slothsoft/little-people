@@ -8,7 +8,7 @@ public record NeedDescriptor(string RecoveryState)
     /// How the value gets worse during offtime
     public float PassiveIncrementPerSecond { get; set; } = 0.5f;
     /// How the value gets better during self-care (e.g. eating, sleeping, ...)
-    public float RecoveryPerSecond { get; set; } = 1;
+    public float RecoveryPerSecond { get; set; } = 10;
     /// When to start self-care
     public float DoSomethingAboutItLimit { get; set; } = 90;
     // When to stop self-care

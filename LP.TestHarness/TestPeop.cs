@@ -7,6 +7,8 @@ namespace LP.TestHarness;
 /// <param name="TypeId"></param>
 public record TestPeop(string? Id = null, string TypeId = PeopIds.IdBirb) : IPeop
 {
+    internal const string StateWorking = "working";
+    
     public string Id { get; } = Id ?? Guid.NewGuid().ToString();
     public string TypeId { get; } = TypeId;
     public int Count { get; set; } = 1;
