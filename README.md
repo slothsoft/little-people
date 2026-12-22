@@ -34,5 +34,7 @@
 
 ### How Tos
 - [How to Create Biome](./Manual/CreateBiome.md)
-- [How to Create Constructions](./Manual/CreateConstruction.md)
+- [How to Create Constructions](./Manual/CreateGameObjects.md)
+- [How to Create Resources](./Manual/CreateGameObjects.md)
+- [How to Create Peops](./Manual/CreateGameObjects.md)
 - [How to Write Godot Tests](./Manual/GodotTest.md)

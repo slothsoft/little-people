@@ -5,7 +5,7 @@ namespace LP.Peops;
 /// </summary>
 /// <param name="Id"></param>
 /// <param name="TypeId"></param>
-public record Peop(string? Id = null, string TypeId = PeopIds.IdBirb) : IPeop, ICanEat, ICanSleep
+public record Peop(string? Id = null, string TypeId = PeopIds.IdBirb) : IPeop, ICanEat, ICanSleep, ICanBreathe
 {
     public string Id { get; } = Id ?? Guid.NewGuid().ToString();
     public string TypeId { get; } = TypeId;
@@ -18,6 +18,7 @@ public record Peop(string? Id = null, string TypeId = PeopIds.IdBirb) : IPeop, I
     public string CurrentState { get; set; } = PeopSimulator.StateWorking;
     public float Hunger { get; set; }
     public float Fatigue { get; set; }
+    public float Suffocation { get; set; }
 
     string IHasStringify.Stringify() {
         var inventoryString = Inventory.Any() ? Inventory.Stringify() : "[]";
