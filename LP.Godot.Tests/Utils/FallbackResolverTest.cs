@@ -5,7 +5,7 @@ namespace LP.Godot.Tests.Utils;
 [TestFixture]
 public class FallbackResolverTest {
     
-    private FallbackResolver<string> _classUnderTest = null!;
+    private FallbackResolver<string, string> _classUnderTest = null!;
     
     [SetUp]
     public void SetUp() {

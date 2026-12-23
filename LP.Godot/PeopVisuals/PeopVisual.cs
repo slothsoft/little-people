@@ -1,4 +1,5 @@
 using Godot;
+using LP.GodotGame.Common.Animations;
 using LP.GodotGame.Common.Physics;
 
 namespace LP.GodotGame.PeopVisuals;
@@ -38,6 +39,8 @@ public record PeopVisual(string Id, Texture2D Texture, PhysicsDefinition Physics
 	public Texture2D Texture { get; } = Texture;
 	public int TileCount { get; } = TileCount;
 	public PhysicsDefinition Physics { get; } = Physics;
+	public ICollection<KeyValuePair<PeopAnimationView.Type, IAnimation>> Animations { get; set; } =
+		new List<KeyValuePair<PeopAnimationView.Type, IAnimation>>();
 
 	public bool IsSameAs(IHasId<string> other)
 	{

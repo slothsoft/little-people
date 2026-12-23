@@ -3,31 +3,31 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace LP.GodotGame.Utils;
 
-public class FallbackResolver<TElement> : IDictionary<string, TElement>
+public class FallbackResolver<TKey, TElement> : IDictionary<TKey, TElement> where TKey : notnull
 {
-    public readonly IDictionary<string, string> Fallbacks = new Dictionary<string, string>();
-    private readonly IDictionary<string, TElement> _elements = new Dictionary<string, TElement>();
+    public readonly IDictionary<TKey, TKey> Fallbacks = new Dictionary<TKey, TKey>();
+    private readonly IDictionary<TKey, TElement> _elements = new Dictionary<TKey, TElement>();
     
-    public TElement this[string key]
+    public TElement this[TKey key]
     {
         get => _elements[FallbackKeyIfNecessary(key)];
         set => _elements[key] = value;
     }
     public bool IsReadOnly => false;
 
-    public ICollection<string> Keys => AllSpecifiedKeys().ToHashSet();
+    public ICollection<TKey> Keys => AllSpecifiedKeys().ToHashSet();
     public int Count => AllSpecifiedKeys().Count();
     public ICollection<TElement> Values => _elements.Values;
 
-    public void Add(string key, TElement value) =>  _elements.Add(key, value);
-    public void Add(KeyValuePair<string, TElement> item) => _elements.Add(item);
-    public bool Remove(KeyValuePair<string, TElement> item) => _elements.Remove(item);
-    public bool Remove(string key) =>  _elements.Remove(key);
+    public void Add(TKey key, TElement value) =>  _elements.Add(key, value);
+    public void Add(KeyValuePair<TKey, TElement> item) => _elements.Add(item);
+    public bool Remove(KeyValuePair<TKey, TElement> item) => _elements.Remove(item);
+    public bool Remove(TKey key) =>  _elements.Remove(key);
     public void Clear() => _elements.Clear();
-    public bool ContainsKey(string key) => _elements.ContainsKey(FallbackKeyIfNecessary(key));
-    public bool TryGetValue(string key, [MaybeNullWhen(false)] out TElement value) => _elements.TryGetValue(FallbackKeyIfNecessary(key), out value);
+    public bool ContainsKey(TKey key) => _elements.ContainsKey(FallbackKeyIfNecessary(key));
+    public bool TryGetValue(TKey key, [MaybeNullWhen(false)] out TElement value) => _elements.TryGetValue(FallbackKeyIfNecessary(key), out value);
 
-    private string FallbackKeyIfNecessary(string initialKey)
+    private TKey FallbackKeyIfNecessary(TKey initialKey)
     {
         var result = initialKey;
         while (result != null && !_elements.ContainsKey(result))
@@ -38,9 +38,9 @@ public class FallbackResolver<TElement> : IDictionary<string, TElement>
         return result ?? initialKey;
     }
 
-    private IEnumerable<string> AllSpecifiedKeys() => _elements.Keys.SelectMany(SpecifiedKeys).Distinct();
+    private IEnumerable<TKey> AllSpecifiedKeys() => _elements.Keys.SelectMany(SpecifiedKeys).Distinct();
     
-    private IEnumerable<string> SpecifiedKeys(string initialKey)
+    private IEnumerable<TKey> SpecifiedKeys(TKey initialKey)
     {
         yield return initialKey;
         
@@ -56,11 +56,11 @@ public class FallbackResolver<TElement> : IDictionary<string, TElement>
         }
     }
 
-    public IEnumerator<KeyValuePair<string, TElement>> GetEnumerator()
+    public IEnumerator<KeyValuePair<TKey, TElement>> GetEnumerator()
     {
         foreach (var key in AllSpecifiedKeys())
         {
-            yield return new KeyValuePair<string, TElement>(key, this[key]);
+            yield return new KeyValuePair<TKey, TElement>(key, this[key]);
         }
     }
 
@@ -69,13 +69,13 @@ public class FallbackResolver<TElement> : IDictionary<string, TElement>
         return GetEnumerator();
     }
 
-    public bool Contains(KeyValuePair<string, TElement> item)
+    public bool Contains(KeyValuePair<TKey, TElement> item)
     {
         return TryGetValue(item.Key, out var value)
                && EqualityComparer<TElement>.Default.Equals(value, item.Value);
     }
 
-    public void CopyTo(KeyValuePair<string, TElement>[] array, int arrayIndex)
+    public void CopyTo(KeyValuePair<TKey, TElement>[] array, int arrayIndex)
     {
         ArgumentNullException.ThrowIfNull(array);
 

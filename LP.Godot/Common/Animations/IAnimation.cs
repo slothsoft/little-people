@@ -2,7 +2,6 @@
 
 public interface IAnimation
 {
-    void Initialize(AnimationViewContext context);
-    void Start();
-    void Stop();
+    void Start(IAnimationViewContext context);
+    void Stop(IAnimationViewContext context);
 }

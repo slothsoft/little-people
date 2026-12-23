@@ -1,9 +1,256 @@
 [gd_scene format=3 uid="uid://u1oo5bdtppia"]
 
-[ext_resource type="Script" uid="uid://bqiepniyg340e" path="res://Editor/AnimationPoC.cs" id="1_idq1b"]
+[ext_resource type="Script" uid="uid://gnx5ye421qp8" path="res://Common/Animations/AnimationView.cs" id="1_072nv"]
 [ext_resource type="Texture2D" uid="uid://dik6huyb4y80j" path="res://Assets/Peops/unknown.png" id="1_oh785"]
+[ext_resource type="Texture2D" uid="uid://3fppx471rkqj" path="res://Assets/Trash/rocky-peop.png" id="3_delke"]
 [ext_resource type="Texture2D" uid="uid://cwv5gwa8n0eej" path="res://Assets/Trash/drop.png" id="3_e10g6"]
 [ext_resource type="PackedScene" uid="uid://dq20s1q5geenq" path="res://Common/Animations/AnimationView.tscn" id="4_hsdmd"]
+[ext_resource type="Script" uid="uid://bjnp5txfq2w54" path="res://PeopVisuals/PeopAnimationView.cs" id="6_delke"]
+
+[sub_resource type="Animation" id="Animation_trmfn"]
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.08, 0.92), Vector2(0.94, 1.06), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_im2hq"]
+_data = {
+&"working": SubResource("Animation_trmfn")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2s2bf"]
+atlas = ExtResource("3_delke")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g0awe"]
+atlas = ExtResource("3_delke")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pikcw"]
+atlas = ExtResource("3_delke")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q1375"]
+atlas = ExtResource("3_delke")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pjkrk"]
+atlas = ExtResource("3_delke")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qpcyp"]
+atlas = ExtResource("3_delke")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ovlva"]
+atlas = ExtResource("3_delke")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xqffd"]
+atlas = ExtResource("3_delke")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ur3yk"]
+atlas = ExtResource("3_delke")
+region = Rect2(128, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wnegh"]
+atlas = ExtResource("3_delke")
+region = Rect2(144, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e3ilu"]
+atlas = ExtResource("3_delke")
+region = Rect2(160, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iylp2"]
+atlas = ExtResource("3_delke")
+region = Rect2(176, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1gww6"]
+atlas = ExtResource("3_delke")
+region = Rect2(192, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_po4x1"]
+atlas = ExtResource("3_delke")
+region = Rect2(208, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nuccw"]
+atlas = ExtResource("3_delke")
+region = Rect2(224, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wihhb"]
+atlas = ExtResource("3_delke")
+region = Rect2(240, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2yfc"]
+atlas = ExtResource("3_delke")
+region = Rect2(256, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c5t8a"]
+atlas = ExtResource("3_delke")
+region = Rect2(272, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ywxbe"]
+atlas = ExtResource("3_delke")
+region = Rect2(288, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bbymh"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2s2bf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g0awe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pikcw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q1375")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pjkrk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qpcyp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ovlva")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xqffd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ur3yk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wnegh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e3ilu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iylp2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1gww6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_po4x1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nuccw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wihhb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d2yfc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c5t8a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ywxbe")
+}],
+"loop": 1,
+"name": &"working",
+"speed": 8.0
+}]
+
+[sub_resource type="Animation" id="Animation_d0xrq"]
+length = 1.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.04, 0.97), Vector2(0.98, 1.03), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(335, 477), Vector2(336, 478), Vector2(334, 476), Vector2(335, 477)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:rotation")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.1, -0.1, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_p6vwh"]
+_data = {
+&"working": SubResource("Animation_d0xrq")
+}
+
+[sub_resource type="Animation" id="Animation_g4xlq"]
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(60, 0), Vector2(60, 70)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bq4jg"]
+_data = {
+&"sweat": SubResource("Animation_g4xlq")
+}
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_e10g6"]
 particle_flag_disable_z = true
@@ -14,28 +261,56 @@ gravity = Vector3(0, 100, 0)
 scale_min = 3.0
 scale_max = 5.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_delke"]
+atlas = ExtResource("1_oh785")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_trmfn"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_delke")
+}],
+"loop": 1,
+"name": &"single_texture_",
+"speed": 5.0
+}]
+
 [node name="AnimationPoC" type="Node2D" unique_id=1295668351]
-script = ExtResource("1_idq1b")
+script = ExtResource("1_072nv")
 
 [node name="Stretch" type="Sprite2D" parent="." unique_id=56026066]
 position = Vector2(320, 271)
+scale = Vector2(0.9949193, 1.0050807)
 texture = ExtResource("1_oh785")
 region_enabled = true
 region_rect = Rect2(0, 0, 128, 128)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Stretch" unique_id=1141106006]
+libraries/ = SubResource("AnimationLibrary_im2hq")
 
 [node name="FrameByFrame" type="AnimatedSprite2D" parent="." unique_id=1773217943]
 position = Vector2(590, 250.99998)
 scale = Vector2(10, 10)
+sprite_frames = SubResource("SpriteFrames_bbymh")
+animation = &"working"
+frame_progress = 0.08324317
 
 [node name="Bob" type="Sprite2D" parent="." unique_id=1925178991]
-position = Vector2(335, 477)
+position = Vector2(334.19638, 476.19638)
+rotation = -0.080362484
+scale = Vector2(0.986125, 1.0241086)
 texture = ExtResource("1_oh785")
 region_enabled = true
 region_rect = Rect2(0, 0, 128, 128)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Bob" unique_id=1454086034]
+libraries/ = SubResource("AnimationLibrary_p6vwh")
 
 [node name="Drop" type="Sprite2D" parent="." unique_id=1330322556]
 position = Vector2(584, 489)
@@ -44,12 +319,13 @@ region_enabled = true
 region_rect = Rect2(0, 0, 128, 128)
 
 [node name="Sweat" type="Sprite2D" parent="Drop" unique_id=2121282918]
-position = Vector2(63, -64)
+position = Vector2(60, 26.776611)
 texture = ExtResource("3_e10g6")
 region_enabled = true
 region_rect = Rect2(0, 0, 128, 128)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Drop/Sweat" unique_id=941441957]
+libraries/ = SubResource("AnimationLibrary_bq4jg")
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1265659293]
 position = Vector2(818, 252)
@@ -61,3 +337,12 @@ process_material = SubResource("ParticleProcessMaterial_e10g6")
 
 [node name="AnimationView" parent="." unique_id=1452850491 instance=ExtResource("4_hsdmd")]
 position = Vector2(885, 484)
+script = ExtResource("6_delke")
+InitialType = 0
+
+[node name="Body" parent="AnimationView" index="0" unique_id=1174617162]
+sprite_frames = SubResource("SpriteFrames_trmfn")
+animation = &"single_texture_"
+frame_progress = 0.964326
+
+[editable path="AnimationView"]
