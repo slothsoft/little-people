@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dq20s1q5geenq"]
+
+[ext_resource type="Script" uid="uid://gnx5ye421qp8" path="res://Common/Animations/AnimationView.cs" id="1_b0iml"]
+
+[node name="AnimationView" type="Node2D" unique_id=1452850491]
+script = ExtResource("1_b0iml")
+
+[node name="Body" type="AnimatedSprite2D" parent="." unique_id=1174617162]
+unique_name_in_owner = true
+
+[node name="BodyAnimationPlayer" type="AnimationPlayer" parent="." unique_id=1395352119]
+unique_name_in_owner = true
+
+[node name="Overlay" type="AnimatedSprite2D" parent="." unique_id=1823586334]
+unique_name_in_owner = true
+
+[node name="OverlayAnimationPlayer" type="AnimationPlayer" parent="." unique_id=797860795]
+unique_name_in_owner = true
+
+[node name="Particles" type="GPUParticles2D" parent="." unique_id=1673272767]
+unique_name_in_owner = true
