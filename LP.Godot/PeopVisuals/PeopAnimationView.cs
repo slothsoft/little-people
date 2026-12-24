@@ -21,7 +21,7 @@ public partial class PeopAnimationView : AnimationView<PeopAnimationView.Type>
 	}
 
 	[Export]
-	public Type InitialType { get; set; } = Type.Default;
+	public Type Animation { get; set; } = Type.Default;
 	
 	public override void _Ready()
 	{
@@ -42,26 +42,26 @@ public partial class PeopAnimationView : AnimationView<PeopAnimationView.Type>
 		
 		if (Engine.IsEditorHint())
 		{
-			Initialize(PeopVisual.Default);
 		}
+		Initialize(PeopVisual.Default);
 	}
 
 	public void Initialize(PeopVisual visual)
 	{
 		// add all the animations we can do
 		var animations = CreateDefaultAnimations(visual);
-		animations.AddRange(visual.Animations);
+		// animations.AddRange(visual.Animations);
 		Initialize(animations);
 		
 		// set default animation
-		PlayAnimation(Type.Default);
+		PlayAnimation(Animation);
 	}
 
 	private static IDictionary<Type, IAnimation> CreateDefaultAnimations(PeopVisual visual)
 	{
 		return new Dictionary<Type, IAnimation>
 		{
-			{ Type.Default, new SingleTextureAnimation(visual.Texture) },
+			{ Type.Default, new SingleTextureAnimation(visual.Texture, new Rect2(0, 0, 128, 128)) },
 		};
 	}
 }

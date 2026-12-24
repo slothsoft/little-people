@@ -2,6 +2,9 @@
 
 namespace LP.GodotGame.Common.Animations.Impl;
 
+/// <summary>
+/// Shows a single texture and nothing more.
+/// </summary>
 public class SingleTextureAnimation : IAnimation
 {
     private readonly string _id;

@@ -82,10 +82,8 @@ public partial class AnimationPoC : Node2D
 		animation.TrackInsertKey(track, 0.6, Vector2.One);
 
 
-		var library = new AnimationLibrary();
+		var library = _stretchAnimationPlayer.GetAnimationLibrary("");
 		library.AddAnimation("working", animation);
-
-		_stretchAnimationPlayer.AddAnimationLibrary("", library);
 		_stretchAnimationPlayer.Play("working");
 	}
 
@@ -126,14 +124,12 @@ public partial class AnimationPoC : Node2D
 		animation.TrackSetInterpolationType(rotationTrack, Animation.InterpolationType.Cubic);
 
 		animation.TrackInsertKey(rotationTrack, 0.0, 0.0f);
-		animation.TrackInsertKey(rotationTrack, 0.3, 0.1f);
-		animation.TrackInsertKey(rotationTrack, 0.6, -0.1f);
+		animation.TrackInsertKey(rotationTrack, 0.3, 0.3f);
+		animation.TrackInsertKey(rotationTrack, 0.6, -0.3f);
 		animation.TrackInsertKey(rotationTrack, 1.2, 0.0f);
 
-		var library = new AnimationLibrary();
+		var library = _bobAnimationPlayer.GetAnimationLibrary("");
 		library.AddAnimation("working", animation);
-
-		_bobAnimationPlayer.AddAnimationLibrary("", library);
 		_bobAnimationPlayer.Play("working");
 	}
 	
@@ -164,11 +160,8 @@ public partial class AnimationPoC : Node2D
 		animation.TrackInsertKey(opacityTrack, 0.6, 1.0f);
 		animation.TrackInsertKey(opacityTrack, 0.8, 0.0f);
 
-		var library = new AnimationLibrary();
+		var library = _dropAnimationPlayer.GetAnimationLibrary("");
 		library.AddAnimation("sweat", animation);
-		
-		_dropAnimationPlayer.RootNode = new NodePath("..");
-		_dropAnimationPlayer.AddAnimationLibrary("", library);
 		_dropAnimationPlayer.Play("sweat");
 	}
 }

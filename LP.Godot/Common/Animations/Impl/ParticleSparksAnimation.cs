@@ -2,9 +2,8 @@
 
 namespace LP.GodotGame.Common.Animations.Impl;
 
-
 /// <summary>
-/// Sparks to the top while gravity pulls down.
+/// Sparks to the top while gravity pulls down. 
 /// </summary>
 [Tool]
 public class ParticleSparksAnimation : IAnimation
