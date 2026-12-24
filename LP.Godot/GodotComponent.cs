@@ -29,6 +29,6 @@ public partial class GodotComponent : AbstractGameComponent {
     private static void RegisterPeops(PeopVisualManager visualManager)
     {
        visualManager.Register(PeopVisual.OfId(PeopIds.IdBirb, 
-           new PhysicsDefinition(new PolygonShapeDefinition(0.66f, 0.04f, 0.87f, 0.89f, 0.08f, 0.67f))));
+           new PhysicsDefinition(new PolygonShapeDefinition(0.05f, 0.81f, 0.95f, 0.84f, 0.50f, 0.10f))));
     }
 }
