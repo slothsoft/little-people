@@ -1,6 +1,8 @@
 using Godot;
+using LP.GodotGame.BoardVisuals;
 using LP.GodotGame.Common.Animations;
 using LP.GodotGame.Common.Animations.Impl;
+using LP.GodotGame.Utils;
 using LP.Utils;
 
 namespace LP.GodotGame.PeopVisuals;
@@ -42,23 +44,34 @@ public partial class PeopAnimationView : AnimationView<PeopAnimationView.Type>
 		
 		if (Engine.IsEditorHint())
 		{
+			Initialize(PeopVisual.Default);
 		}
-		Initialize(PeopVisual.Default);
 	}
-
-	public void Initialize(PeopVisual visual)
+	
+	public void Initialize(PeopVisual visual, Color? bodyColor = null, int tileIndex = 0)
 	{
+		if (Material != null)
+		{
+			var material = (ShaderMaterial) Material.Duplicate();
+			material.SetShaderParameter("birb_color", bodyColor ?? Colors.Crimson);
+			Body.Material = material;
+		}
+		
 		// add all the animations we can do
 		var animations = CreateDefaultAnimations(visual);
 		animations.AddRange(visual.Animations);
 		
-		var textures = CreateDefaultTextures(visual);
+		var textures = CreateDefaultTextures(visual, tileIndex);
 		textures.AddRange(visual.AnimationTextures);
 		
 		Initialize(animations, textures);
 
 		// set default animation
 		PlayAnimation(Animation);
+		
+		// set correct size
+		var displaySize = BoardView.PeopDisplaySize.ToVector2();
+		Body.SetScaleToTargetSize(displaySize);
 	}
 
 	private static IDictionary<Type, IAnimation> CreateDefaultAnimations(PeopVisual visual)
@@ -71,11 +84,11 @@ public partial class PeopAnimationView : AnimationView<PeopAnimationView.Type>
 		};
 	}
 	
-	private IDictionary<Type, IAnimationTexture> CreateDefaultTextures(PeopVisual visual)
+	private IDictionary<Type, IAnimationTexture> CreateDefaultTextures(PeopVisual visual, int  tileIndex)
 	{
 		return new Dictionary<Type, IAnimationTexture>
 		{
-			{ Type.Default, new SingleTextureAnimationTexture(visual.Texture, new Rect2(0, 0, 128, 128)) },
+			{ Type.Default, new SingleTextureAnimationTexture(visual.Texture, new Rect2(tileIndex * 128, 0, 128, 128)) },
 		};
 	}
 }

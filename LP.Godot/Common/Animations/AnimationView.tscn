@@ -14,6 +14,7 @@ script = ExtResource("1_b0iml")
 [node name="Body" type="AnimatedSprite2D" parent="." unique_id=1174617162]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_delke")
+centered = false
 
 [node name="BodyAnimationPlayer" type="AnimationPlayer" parent="." unique_id=1395352119]
 unique_name_in_owner = true
