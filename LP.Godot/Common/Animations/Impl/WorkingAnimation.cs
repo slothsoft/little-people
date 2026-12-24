@@ -30,11 +30,11 @@ public class WorkingAnimation : IAnimation
         animation.TrackSetPath(positionTrack, ".:position");
         animation.TrackSetInterpolationType(positionTrack, Animation.InterpolationType.Cubic);
 
-        var startPosition = context.Body.Position;
+        var startPosition = context.Body.GetParent<Node2D>().Position;
 
         animation.TrackInsertKey(positionTrack, 0.0, startPosition);
-        animation.TrackInsertKey(positionTrack, 0.3, startPosition + new Vector2(1, 1));
-        animation.TrackInsertKey(positionTrack, 0.6, startPosition + new Vector2(-1, -1));
+        animation.TrackInsertKey(positionTrack, 0.3, startPosition + new Vector2(10, 10));
+        animation.TrackInsertKey(positionTrack, 0.6, startPosition + new Vector2(-10, -10));
         animation.TrackInsertKey(positionTrack, 1.2, startPosition);
 
         // Rotation track
@@ -47,7 +47,7 @@ public class WorkingAnimation : IAnimation
         animation.TrackInsertKey(rotationTrack, 0.6, -0.3f);
         animation.TrackInsertKey(rotationTrack, 1.2, 0.0f);
 
-        var library = context.BodyAnimationPlayer.GetAnimationLibrary("");
+        var library = context.BodyAnimationPlayer.GetSafeGlobalAnimationLibrary();
         library.AddAnimation("working", animation);
         context.BodyAnimationPlayer.Play("working");
     }

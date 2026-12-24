@@ -50,9 +50,13 @@ public partial class PeopAnimationView : AnimationView<PeopAnimationView.Type>
 	{
 		// add all the animations we can do
 		var animations = CreateDefaultAnimations(visual);
-		// animations.AddRange(visual.Animations);
-		Initialize(animations);
+		animations.AddRange(visual.Animations);
 		
+		var textures = CreateDefaultTextures(visual);
+		textures.AddRange(visual.AnimationTextures);
+		
+		Initialize(animations, textures);
+
 		// set default animation
 		PlayAnimation(Animation);
 	}
@@ -61,7 +65,17 @@ public partial class PeopAnimationView : AnimationView<PeopAnimationView.Type>
 	{
 		return new Dictionary<Type, IAnimation>
 		{
-			{ Type.Default, new SingleTextureAnimation(visual.Texture, new Rect2(0, 0, 128, 128)) },
+			{ Type.Default, new NoAnimation() },
+			{ Type.Idle, new IdleAnimation() },
+			{ Type.Working, new WorkingAnimation() },
+		};
+	}
+	
+	private IDictionary<Type, IAnimationTexture> CreateDefaultTextures(PeopVisual visual)
+	{
+		return new Dictionary<Type, IAnimationTexture>
+		{
+			{ Type.Default, new SingleTextureAnimationTexture(visual.Texture, new Rect2(0, 0, 128, 128)) },
 		};
 	}
 }

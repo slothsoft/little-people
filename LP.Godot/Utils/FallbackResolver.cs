@@ -5,7 +5,7 @@ namespace LP.GodotGame.Utils;
 
 public class FallbackResolver<TKey, TElement> : IDictionary<TKey, TElement> where TKey : notnull
 {
-    public readonly IDictionary<TKey, TKey> Fallbacks = new Dictionary<TKey, TKey>();
+    public IDictionary<TKey, TKey> Fallbacks { get; set; } = new Dictionary<TKey, TKey>();
     private readonly IDictionary<TKey, TElement> _elements = new Dictionary<TKey, TElement>();
     
     public TElement this[TKey key]

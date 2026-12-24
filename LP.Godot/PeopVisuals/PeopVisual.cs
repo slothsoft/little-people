@@ -39,8 +39,14 @@ public record PeopVisual(string Id, Texture2D Texture, PhysicsDefinition Physics
 	public Texture2D Texture { get; } = Texture;
 	public int TileCount { get; } = TileCount;
 	public PhysicsDefinition Physics { get; } = Physics;
+	
 	public ICollection<KeyValuePair<PeopAnimationView.Type, IAnimation>> Animations { get; set; } =
 		new Dictionary<PeopAnimationView.Type, IAnimation>
+		{
+			//{ PeopAnimationView.Type.Default , Default },
+		};
+	public ICollection<KeyValuePair<PeopAnimationView.Type, IAnimationTexture>> AnimationTextures { get; set; } =
+		new Dictionary<PeopAnimationView.Type, IAnimationTexture>
 		{
 			//{ PeopAnimationView.Type.Default , Default },
 		};

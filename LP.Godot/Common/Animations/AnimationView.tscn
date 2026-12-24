@@ -1,12 +1,19 @@
 [gd_scene format=3 uid="uid://dq20s1q5geenq"]
 
 [ext_resource type="Script" uid="uid://gnx5ye421qp8" path="res://Common/Animations/AnimationView.cs" id="1_b0iml"]
+[ext_resource type="Shader" uid="uid://ch3uv5blpc5dr" path="res://PeopVisuals/peops.gdshader" id="2_nagq7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_delke"]
+shader = ExtResource("2_nagq7")
+shader_parameter/birb_color = Color(0.7133647, 0.6863796, 0.23993781, 1)
+shader_parameter/color_tolerance = 0.12
 
 [node name="AnimationView" type="Node2D" unique_id=1452850491]
 script = ExtResource("1_b0iml")
 
 [node name="Body" type="AnimatedSprite2D" parent="." unique_id=1174617162]
 unique_name_in_owner = true
+material = SubResource("ShaderMaterial_delke")
 
 [node name="BodyAnimationPlayer" type="AnimationPlayer" parent="." unique_id=1395352119]
 unique_name_in_owner = true
