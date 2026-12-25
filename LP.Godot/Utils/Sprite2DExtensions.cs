@@ -37,4 +37,30 @@ public static class Sprite2DExtensions
             );
         }
     }
+    
+    extension(AnimatedSprite2D sprite)
+    {
+        public void SetScaleToTargetSize(Vector2 targetSize)
+        {
+            var actualSize = sprite.GetTextureSize();
+
+            sprite.Scale = new Vector2(
+                targetSize.X / actualSize.X,
+                targetSize.Y / actualSize.Y);
+        }
+        
+        public Vector2 GetTextureSize()
+        {
+            var texture = sprite.SpriteFrames.GetFrameTexture(
+                sprite.Animation,
+                sprite.Frame);
+
+            return texture.GetSize();
+        }
+        
+        public Vector2 GetSize()
+        {
+            return sprite.GetTextureSize() * sprite.Scale;
+        }
+    }
 }

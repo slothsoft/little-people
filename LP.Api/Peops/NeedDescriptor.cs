@@ -12,7 +12,7 @@ public record NeedDescriptor(string RecoveryState)
     
     public string RecoveryState { get; set; } = RecoveryState;
     /// How the value gets worse during work 
-    public float IncrementPerSecond { get; set; } = 1;
+    public float IncrementPerSecond { get; set; } = 3;
     /// How the value gets worse during offtime
     public float PassiveIncrementPerSecond { get; set; } = 0.5f;
     /// How the value gets better during self-care (e.g. eating, sleeping, ...)

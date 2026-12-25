@@ -112,4 +112,48 @@ public partial class FallableView : RigidBody2D
 		LinearVelocity = _dragVelocity;
 		OnStopDragging?.Invoke(this);
 	}
+	
+	public void CancelDragging()
+	{
+		_dragging = false;
+		_dragVelocity = Vector2.Zero;
+	}
+	
+	public bool Static
+	{
+		get;
+		set
+		{
+			if (field == value) return;
+ 			field = value;
+		    if (field)
+		    {
+			    MakeStatic();
+		    }
+		    else
+		    {
+			    MakeDynamic();
+		    }
+		}
+	}
+
+	private void MakeStatic()
+	{
+		if (_dragging)
+		{
+			CancelDragging();
+		}
+		
+		LinearVelocity = Vector2.Zero;
+		AngularVelocity = 0;
+		FreezeMode = FreezeModeEnum.Static;
+		Freeze = true;
+		CollisionLayer = 0;
+	}
+
+
+	private void MakeDynamic()
+	{
+		Freeze = false;
+	}
 }

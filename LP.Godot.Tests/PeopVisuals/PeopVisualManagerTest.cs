@@ -8,11 +8,11 @@ public class PeopVisualManagerTest() : AbstractManagerTest<string, PeopVisual>((
 {
     protected override PeopVisual CreateDescriptor1()
     {
-        return new PeopVisual("id1", null!, null!);
+        return new PeopVisual("id1", null!, null!, null!);
     }
 
     protected override PeopVisual CreateDescriptor2()
     {
-        return new PeopVisual("id2", null!, null!);
+        return new PeopVisual("id2", null!,null!,  null!);
     }
 }

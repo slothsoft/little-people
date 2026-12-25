@@ -27,10 +27,6 @@ public class ResourceViewFactory(IGame game, Node2D resourceContainer)
         resourceContainer.AddChild(resourceView);
         resourceView.Initialize(game.GameContext, resource);
         resourceView.DestroyIfFallsBelow(() => game.BaseBoard.CalculateMaxY() * BoardView.TileDisplaySize.Y);
-        resourceView.OnDestroy += _ =>
-        {
-            GD.Print($"Removed resource view {resource.Id}");
-        };
         // move from top left to center of the construction
         resourceView.Position = position;
 

@@ -19,12 +19,14 @@ public partial class ConstructionView : StaticBody2D
 	private ConstructionVisualView _constructionVisualView = null!;
 	private Area2D _acceptanceArea = null!;
 	private LightOccluder2D _shadowThrower = null!;
+	private Container _peopContainer = null!;
 
 	// initialized in Initialize()
 	private IGame? _game;
 	private ILogger _logger = new GodotLogger();
 	private IConstruction? _construction;
 	private Node? _resourceContainer;
+	private CollisionShape2D? _collisionShape;
 	
 	public IConstruction? Construction => _construction;
 
@@ -37,6 +39,8 @@ public partial class ConstructionView : StaticBody2D
 		_acceptanceArea.BodyEntered += OnBodyEntered;
 		
 		_shadowThrower = GetNode<LightOccluder2D>("ShadowThrower");
+		
+		_peopContainer= GetNode<Container>("PeopContainer");
 	}
 
 	private void OnBodyEntered(Node2D body)
@@ -67,7 +71,44 @@ public partial class ConstructionView : StaticBody2D
 		{
 			_construction.People.Add(peopView.Peop);
 		}
-		DestroyAcceptedNode(peopView);
+		CallDeferred(nameof(ReparentAcceptedNode), peopView);
+	}
+
+	private void ReparentAcceptedNode(PeopView node)
+	{
+		// reparent and freeze in place
+		node.Reparent(_peopContainer);
+		node.Static = true;
+
+		// move to correct position
+		var bounds = _collisionShape?.Shape.GetRect() ?? new Rect2();
+		var targetPosition = new Vector2(
+			BoardView.TileDisplaySize.X / 2.0f - BoardView.PeopDisplaySize.X / 2.0f,
+			bounds.Position.Y + BoardView.PeopDisplaySize.Y / 2.0f
+		);
+
+		// animation and player feedback
+		_game?.GameContext.GetService<AudioController>().PlaySfx(AudioFiles.SfxSlurp, 2.0f);
+		var tween = CreateTween();
+		tween.SetParallel(true);
+
+		tween.TweenProperty(node, "rotation", 0f, 0.25f)
+			.SetTrans(Tween.TransitionType.Quad)
+			.SetEase(Tween.EaseType.Out);
+
+		tween.TweenProperty(node, "position", targetPosition, 0.25f)
+			.SetTrans(Tween.TransitionType.Quad)
+			.SetEase(Tween.EaseType.Out);
+	}
+
+	private void AcceptResource(ResourceView resourceView)
+	{
+		if (_construction is null) throw new ArgumentException("Construction cannot be null here!");
+		if (resourceView.Resource is not null)
+		{
+			_construction.Inventory.Add(resourceView.Resource);
+		}
+		DestroyAcceptedNode(resourceView);
 	}
 
 	private void DestroyAcceptedNode(FallableView node)
@@ -83,17 +124,7 @@ public partial class ConstructionView : StaticBody2D
 		_game?.GameContext.GetService<AudioController>().PlaySfx(AudioFiles.SfxSlurp, 2.0f);
 		tween.Chain().TweenCallback(Callable.From(node.Destroy));
 	}
-
-	private void AcceptResource(ResourceView resourceView)
-	{
-		if (_construction is null) throw new ArgumentException("Construction cannot be null here!");
-		if (resourceView.Resource is not null)
-		{
-			_construction.Inventory.Add(resourceView.Resource);
-		}
-		DestroyAcceptedNode(resourceView);
-	}
-
+	
 	public void Initialize(IGame game, IConstruction construction, Node resourceContainer)
 	{
 		_game = game;
@@ -107,7 +138,7 @@ public partial class ConstructionView : StaticBody2D
 		var tileIndex = construction.GetOrCreateIntProperty(ConstructionVisual.PropertyTileIndex,() => Random.Shared.Next(visual.TileCount));
 
 		_constructionVisualView.Initialize(_game.GameContext, visual, tileIndex);
-		visual.Physics.ApplyTo(this);
+		_collisionShape = visual.Physics.ApplyTo(this);
 		visual.Physics.ApplyTo(_acceptanceArea, 0.1f);
 		visual.Physics.ApplyTo(_shadowThrower, -0.3f);
 		

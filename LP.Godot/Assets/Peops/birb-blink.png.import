@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://clmpeuip8mmtt"
-path="res://.godot/imported/birb-height.png-bbffd759e850fda3c3f31ccb0fd5b173.ctex"
+uid="uid://do00ouy84jy42"
+path="res://.godot/imported/birb-blink.png-ebbfde107b9459c16591e84f7d2e94ed.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Peops/birb-height.png"
-dest_files=["res://.godot/imported/birb-height.png-bbffd759e850fda3c3f31ccb0fd5b173.ctex"]
+source_file="res://Assets/Peops/birb-blink.png"
+dest_files=["res://.godot/imported/birb-blink.png-ebbfde107b9459c16591e84f7d2e94ed.ctex"]
 
 [params]
 

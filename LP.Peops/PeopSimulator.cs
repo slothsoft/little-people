@@ -4,12 +4,13 @@ public class PeopSimulator(PeopDescriptor descriptor)
 {
     internal const float MinValue = 0f;
     internal const float MaxValue = 100f;
-    internal const string StateWorking = "working";
+    public const string StateWorking = "working";
 
     private readonly List<NeedSimulator> _needSimulators =
     [
         NeedSimulator.OfHasState<ICanEat>(descriptor.Hunger, p => p.Hunger, (p, v) => p.Hunger = v),
-        NeedSimulator.OfHasState<ICanSleep>(descriptor.Fatigue, p => p.Fatigue, (p, v) => p.Fatigue = v)
+        NeedSimulator.OfHasState<ICanSleep>(descriptor.Fatigue, p => p.Fatigue, (p, v) => p.Fatigue = v),
+        NeedSimulator.OfHasState<ICanBreathe>(descriptor.Suffocation, p => p.Suffocation, (p, v) => p.Suffocation = v),
     ];
 
     public void Update<TPeop>(IUpdateContext context, TPeop peop, long timePassedInMs)

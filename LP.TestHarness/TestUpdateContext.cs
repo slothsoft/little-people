@@ -22,6 +22,7 @@ public record TestUpdateContext(IEnumerable<IConstruction> GameObjects, IPlayer 
         {
             Hunger = NeedDescriptor.NoNeed("feeding"),
             Fatigue = NeedDescriptor.NoNeed("resting"), 
+            Suffocation = NeedDescriptor.NoNeed("gasping"), 
         };
     }
 }
