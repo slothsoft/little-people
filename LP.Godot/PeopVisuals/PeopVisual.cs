@@ -1,6 +1,7 @@
 using Godot;
 using LP.GodotGame.Common.Animations;
 using LP.GodotGame.Common.Physics;
+using LP.GodotGame.Utils;
 
 namespace LP.GodotGame.PeopVisuals;
 
@@ -10,15 +11,14 @@ public record PeopVisual(string Id, Texture2D Texture, Texture2D TextureBlink, P
 	public const string PropertyTileIndex = "tileIndex";
 	public const string PropertyName = "name";
 		
-	public static readonly PeopVisual Default = OfId(
-		"unknown",
+	public static readonly PeopVisual Default = OfId(PeopIds.IdUnknown,
 		new PhysicsDefinition(new CircleShapeDefinition(new Vector2(0.06f, 0.06f), 0.45f)));
 
 	public static PeopVisual OfId(string id, PhysicsDefinition physics)
 	{
 		var diffuse = GD.Load<Texture2D>($"res://Assets/Peops/{id}.png");
-		var normal = GD.Load<Texture2D>($"res://Assets/Peops/{id}-normal.png");
-		var blink = GD.Load<Texture2D>($"res://Assets/Peops/{id}-blink.png");
+		var normal = GodotUtils.LoadOptionalResource<Texture2D>($"res://Assets/Peops/{id}-normal.png");
+		var blink = GodotUtils.LoadOptionalResource<Texture2D>($"res://Assets/Peops/{id}-blink.png");
 
 		var texture = normal == null
 			? diffuse
@@ -29,10 +29,10 @@ public record PeopVisual(string Id, Texture2D Texture, Texture2D TextureBlink, P
 			};
 		
 		var blinkTexture = normal == null
-			? blink
+			? blink ?? diffuse
 			: new CanvasTexture
 			{
-				DiffuseTexture = blink,
+				DiffuseTexture = blink ?? diffuse,
 				NormalTexture = normal
 			};
 
