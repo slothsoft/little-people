@@ -29,11 +29,7 @@ public class PeopViewFactory(IGame game, Node2D peopleContainer)
         peopleContainer.AddChild(peopView);
         peopView.Initialize(game.GameContext, peop);
         peopView.DestroyIfFallsBelow(() => game.BaseBoard.CalculateMaxY() * BoardView.TileDisplaySize.Y);
-        peopView.OnDestroy += _ =>
-        {
-            _peopleViews.Remove(peop.Id);
-            GD.Print($"Removed people view {peop.Id}");
-        };
+        peopView.OnDestroy += _ => _peopleViews.Remove(peop.Id);
         peopView.Position = position;
         _peopleViews.Add(peop.Id, peopView);
 

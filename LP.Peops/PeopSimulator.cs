@@ -4,7 +4,7 @@ public class PeopSimulator(PeopDescriptor descriptor)
 {
     internal const float MinValue = 0f;
     internal const float MaxValue = 100f;
-    internal const string StateWorking = "working";
+    public const string StateWorking = "working";
 
     private readonly List<NeedSimulator> _needSimulators =
     [

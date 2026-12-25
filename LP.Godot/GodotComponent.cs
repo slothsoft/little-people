@@ -26,6 +26,13 @@ public partial class GodotComponent : AbstractGameComponent {
         RegisterPeops(serviceManager.GetSingleton<PeopVisualManager>());
     }
     
+    internal static PeopVisualManager CreateEditorPeopVisualManager()
+    {
+        var result = new PeopVisualManager();
+        RegisterPeops(result);
+        return result;
+    }
+    
     private static void RegisterPeops(PeopVisualManager visualManager)
     {
        visualManager.Register(PeopVisual.OfId(PeopIds.IdBirb, 

@@ -1,4 +1,5 @@
 ﻿using Godot;
+using LP.GodotGame.Utils;
 
 namespace LP.GodotGame.Common.Animations.Impl;
 
@@ -30,11 +31,14 @@ public class WorkingAnimation : IAnimation
         animation.TrackSetPath(positionTrack, ".:position");
         animation.TrackSetInterpolationType(positionTrack, Animation.InterpolationType.Cubic);
 
-        var startPosition = context.Body.GetParent<Node2D>().Position;
-
+        var bodyParent = context.Body.GetParent<Node2D>();
+        var startPosition = bodyParent.Position;
+        var size = context.Body.GetSize();
+        var attack = size / 120;
+        
         animation.TrackInsertKey(positionTrack, 0.0, startPosition);
-        animation.TrackInsertKey(positionTrack, 0.3, startPosition + new Vector2(10, 10));
-        animation.TrackInsertKey(positionTrack, 0.6, startPosition + new Vector2(-10, -10));
+        animation.TrackInsertKey(positionTrack, 0.3, startPosition + attack);
+        animation.TrackInsertKey(positionTrack, 0.6, startPosition - attack);
         animation.TrackInsertKey(positionTrack, 1.2, startPosition);
 
         // Rotation track
@@ -54,5 +58,6 @@ public class WorkingAnimation : IAnimation
 
     public void Stop(IAnimationViewContext context)
     {
+        context.BodyAnimationPlayer.Stop();
     }
 }

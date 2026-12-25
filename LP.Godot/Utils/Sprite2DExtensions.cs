@@ -42,15 +42,25 @@ public static class Sprite2DExtensions
     {
         public void SetScaleToTargetSize(Vector2 targetSize)
         {
-            var texture = sprite.SpriteFrames.GetFrameTexture(
-                sprite.Animation,
-                sprite.Frame);
-
-            var actualSize = texture.GetSize();
+            var actualSize = sprite.GetTextureSize();
 
             sprite.Scale = new Vector2(
                 targetSize.X / actualSize.X,
                 targetSize.Y / actualSize.Y);
+        }
+        
+        public Vector2 GetTextureSize()
+        {
+            var texture = sprite.SpriteFrames.GetFrameTexture(
+                sprite.Animation,
+                sprite.Frame);
+
+            return texture.GetSize();
+        }
+        
+        public Vector2 GetSize()
+        {
+            return sprite.GetTextureSize() * sprite.Scale;
         }
     }
 }

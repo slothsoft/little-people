@@ -1,4 +1,5 @@
 using Godot;
+using LP.GodotGame.PeopVisuals;
 
 namespace LP.GodotGame.Editor;
 
@@ -14,6 +15,16 @@ public partial class AnimationPoC : Node2D
 
 		_dropAnimationPlayer = GetNode<AnimationPlayer>("Drop/Sweat/AnimationPlayer");
 
+		var peopVisualManager = GodotComponent.CreateEditorPeopVisualManager();
+		var peopVisuals = peopVisualManager.FindAll().ToArray();
+		var animationViews = GetChildren().OfType<PeopAnimationView>().ToArray();
+		
+		for (var i = 0; i < animationViews.Length; i++)
+		{
+			var animationView = animationViews[i];
+			animationView.Initialize(peopVisuals[i % peopVisuals.Length]);
+		}
+		
 		CreateFrameByFrameAnimation();
 		CreateSweatDropAnimation();
 	}
@@ -42,7 +53,7 @@ public partial class AnimationPoC : Node2D
 
 		// config
 		frames.SetAnimationSpeed("working", 8);
-		frames.SetAnimationLoop("working", true);
+		frames.SetAnimationLoopMode("working", SpriteFrames.LoopMode.Linear);
 
 		_frameByFrame.SpriteFrames = frames;
 

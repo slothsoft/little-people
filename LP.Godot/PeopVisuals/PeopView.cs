@@ -5,6 +5,8 @@ using LP.GodotGame.Common;
 using LP.GodotGame.Common.Controllers;
 using LP.GodotGame.Common.Physics;
 using LP.GodotGame.Utils;
+using LP.Peops;
+using LP.Utils;
 using Color = Godot.Color;
 
 namespace LP.GodotGame.PeopVisuals;
@@ -17,6 +19,9 @@ public partial class PeopView : FallableView
 	private PeopAnimationView _sprite = null!;
 	public IPeop? Peop { get; private set; }
 
+	private ILogger _logger = new GodotLogger();
+	private string? _lastState;
+
 	public override void __Ready()
 	{
 		_sprite = GetNode<PeopAnimationView>("Sprite");
@@ -26,6 +31,7 @@ public partial class PeopView : FallableView
 	
 	public void Initialize(IGameContext gameContext, IPeop peop)
 	{
+		_logger = gameContext.Logger.OfType<PeopView>();
 		Peop = peop;
 		
 		// this is not the correct place to set these values, but it'll do for now
@@ -48,5 +54,65 @@ public partial class PeopView : FallableView
 		var saturation = 0.65f + (float)Random.NextDouble() * 0.25f;
 		var value = 0.75f + (float)Random.NextDouble() * 0.2f;
 		return Color.FromHsv(hue, saturation, value);
+	}
+
+	public override void __Process(double delta)
+	{
+		if (!Static)
+		{
+			if (_lastState != null)
+			{
+				// we only show animations while static
+				PlayOrStopAnimationForState(null);
+				_lastState = null;
+			}
+			return;
+		} 
+		
+		var currentState = (Peop as IHasState)?.CurrentState;
+		if (currentState != _lastState)
+		{
+			PlayOrStopAnimationForState(currentState);
+			_lastState = currentState;
+			_logger.Info($"Peop {Peop?.GetProperty(PeopVisual.PropertyName)} changed state to {_lastState}");
+		}
+	}
+
+	private void PlayOrStopAnimationForState(string? currentState)
+	{
+		if (currentState == null)
+		{
+			_sprite.PlayAnimation(PeopAnimationView.Type.Default);
+			return;
+		}
+		PlayAnimationForState(currentState);
+	}
+
+	private void PlayAnimationForState(string currentState)
+	{
+		switch (currentState)
+		{
+			case ICanEat.DefaultState:
+			{
+				_sprite.PlayAnimation(PeopAnimationView.Type.Eating);
+				break;
+			}
+			case ICanSleep.DefaultState:
+			{
+				_sprite.PlayAnimation(PeopAnimationView.Type.Sleeping);
+				break;
+			}
+			case PeopSimulator.StateWorking:
+			{
+				_sprite.PlayAnimation(PeopAnimationView.Type.Working);
+				break;
+			}
+			default:
+			{
+				_logger.Error("Unknown state: " + currentState);
+				_sprite.PlayAnimation(PeopAnimationView.Type.Default);
+				break;
+			}
+		}
 	}
 }

@@ -2,6 +2,7 @@ using Godot;
 using LP.GodotGame.BoardVisuals;
 using LP.GodotGame.Common.Animations;
 using LP.GodotGame.Common.Animations.Impl;
+using LP.GodotGame.PeopVisuals.Animations;
 using LP.GodotGame.Utils;
 using LP.Utils;
 
@@ -48,7 +49,7 @@ public partial class PeopAnimationView : AnimationView<PeopAnimationView.Type>
 		}
 	}
 	
-	public void Initialize(PeopVisual visual, Color? bodyColor = null, int tileIndex = 0)
+	public void Initialize(PeopVisual visual, Color? bodyColor = null, int tileIndex = 0, Vector2? displaySize = null)
 	{
 		if (Material != null)
 		{
@@ -70,8 +71,8 @@ public partial class PeopAnimationView : AnimationView<PeopAnimationView.Type>
 		PlayAnimation(Animation);
 		
 		// set correct size
-		var displaySize = BoardView.PeopDisplaySize.ToVector2();
-		Body.SetScaleToTargetSize(displaySize);
+		displaySize ??= BoardView.PeopDisplaySize.ToVector2();
+		Body.SetScaleToTargetSize(displaySize.Value);
 	}
 
 	private static IDictionary<Type, IAnimation> CreateDefaultAnimations(PeopVisual visual)
@@ -86,9 +87,11 @@ public partial class PeopAnimationView : AnimationView<PeopAnimationView.Type>
 	
 	private IDictionary<Type, IAnimationTexture> CreateDefaultTextures(PeopVisual visual, int  tileIndex)
 	{
+		var tileRegion = new Rect2(tileIndex * 128, 0, 128, 128);
 		return new Dictionary<Type, IAnimationTexture>
 		{
-			{ Type.Default, new SingleTextureAnimationTexture(visual.Texture, new Rect2(tileIndex * 128, 0, 128, 128)) },
+			{ Type.Default, new BlinkAnimationTexture(visual.Texture, visual.TextureBlink, tileRegion) },
+			{ Type.Sleeping, new SingleTextureAnimationTexture(visual.TextureBlink, tileRegion) },
 		};
 	}
 }

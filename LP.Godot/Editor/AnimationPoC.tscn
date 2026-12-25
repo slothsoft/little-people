@@ -7,83 +7,83 @@
 [ext_resource type="PackedScene" uid="uid://dq20s1q5geenq" path="res://Common/Animations/AnimationView.tscn" id="4_hsdmd"]
 [ext_resource type="Script" uid="uid://bjnp5txfq2w54" path="res://PeopVisuals/PeopAnimationView.cs" id="6_delke"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_im2hq"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_delke"]
 atlas = ExtResource("3_delke")
 region = Rect2(0, 0, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_2s2bf"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_trmfn"]
 atlas = ExtResource("3_delke")
 region = Rect2(16, 0, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_g0awe"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_im2hq"]
 atlas = ExtResource("3_delke")
 region = Rect2(32, 0, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_pikcw"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_2s2bf"]
 atlas = ExtResource("3_delke")
 region = Rect2(48, 0, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_q1375"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_g0awe"]
 atlas = ExtResource("3_delke")
 region = Rect2(64, 0, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_pjkrk"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_pikcw"]
 atlas = ExtResource("3_delke")
 region = Rect2(80, 0, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_qpcyp"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_q1375"]
 atlas = ExtResource("3_delke")
 region = Rect2(96, 0, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ovlva"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_pjkrk"]
 atlas = ExtResource("3_delke")
 region = Rect2(112, 0, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_xqffd"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_qpcyp"]
 atlas = ExtResource("3_delke")
 region = Rect2(128, 0, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ur3yk"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ovlva"]
 atlas = ExtResource("3_delke")
 region = Rect2(144, 0, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_wnegh"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_xqffd"]
 atlas = ExtResource("3_delke")
 region = Rect2(160, 0, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_e3ilu"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ur3yk"]
 atlas = ExtResource("3_delke")
 region = Rect2(176, 0, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_iylp2"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_wnegh"]
 atlas = ExtResource("3_delke")
 region = Rect2(192, 0, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_1gww6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_e3ilu"]
 atlas = ExtResource("3_delke")
 region = Rect2(208, 0, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_po4x1"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_iylp2"]
 atlas = ExtResource("3_delke")
 region = Rect2(224, 0, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_nuccw"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_1gww6"]
 atlas = ExtResource("3_delke")
 region = Rect2(240, 0, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_wihhb"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_po4x1"]
 atlas = ExtResource("3_delke")
 region = Rect2(256, 0, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_d2yfc"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_nuccw"]
 atlas = ExtResource("3_delke")
 region = Rect2(272, 0, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_c5t8a"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_wihhb"]
 atlas = ExtResource("3_delke")
 region = Rect2(288, 0, 16, 16)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_ywxbe"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_d2yfc"]
 animations = [{
 "frames": [],
 "loop": 1,
@@ -91,6 +91,12 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_delke")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_trmfn")
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_im2hq")
 }, {
@@ -141,19 +147,13 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_wihhb")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_d2yfc")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_c5t8a")
 }],
 "loop": 1,
 "name": &"working",
 "speed": 8.0
 }]
 
-[sub_resource type="Animation" id="Animation_bbymh"]
+[sub_resource type="Animation" id="Animation_c5t8a"]
 length = 0.8
 loop_mode = 1
 tracks/0/type = "value"
@@ -183,7 +183,7 @@ tracks/1/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_bq4jg"]
 _data = {
-&"sweat": SubResource("Animation_bbymh")
+&"sweat": SubResource("Animation_c5t8a")
 }
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_e10g6"]
@@ -196,31 +196,31 @@ scale_min = 3.0
 scale_max = 5.0
 
 [node name="AnimationPoC" type="Node2D" unique_id=1295668351]
+scale = Vector2(4, 4)
 script = ExtResource("1_delke")
 
 [node name="FrameByFrame" type="AnimatedSprite2D" parent="." unique_id=1773217943]
-position = Vector2(590, 250.99998)
+position = Vector2(68.75006, 103.000015)
 scale = Vector2(10, 10)
-sprite_frames = SubResource("SpriteFrames_ywxbe")
+sprite_frames = SubResource("SpriteFrames_d2yfc")
 animation = &"working"
-frame_progress = 0.4269694
+frame_progress = 0.43021837
 
 [node name="Drop" type="Sprite2D" parent="." unique_id=1330322556]
-position = Vector2(584, 489)
+position = Vector2(185.25, 98.5)
 texture = ExtResource("1_oh785")
 region_enabled = true
 region_rect = Rect2(0, 0, 128, 128)
 
 [node name="Sweat" type="Sprite2D" parent="Drop" unique_id=2121282918]
-modulate = Color(1, 1, 1, 0.7668861)
-position = Vector2(60, 20.108616)
+position = Vector2(60, 30.4291)
 texture = ExtResource("3_e10g6")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Drop/Sweat" unique_id=941441957]
 libraries/ = SubResource("AnimationLibrary_bq4jg")
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1265659293]
-position = Vector2(818, 252)
+position = Vector2(251.75, 33.75)
 amount = 6
 lifetime = 0.6
 explosiveness = 0.2
@@ -228,22 +228,16 @@ collision_base_size = 10.0
 process_material = SubResource("ParticleProcessMaterial_e10g6")
 
 [node name="AnimationView" parent="." unique_id=1452850491 instance=ExtResource("4_hsdmd")]
-position = Vector2(150, 100)
-rotation = -0.3356361
-scale = Vector2(0.9736922, 1.0335636)
+position = Vector2(30, 30)
 script = ExtResource("6_delke")
 Animation = 2
 
 [node name="AnimationView2" parent="." unique_id=2005542029 instance=ExtResource("4_hsdmd")]
-position = Vector2(350, 100)
-rotation = 0.1745602
-scale = Vector2(1.0282899, 0.982544)
+position = Vector2(60, 30)
 script = ExtResource("6_delke")
 Animation = 0
 
 [node name="AnimationView3" parent="." unique_id=115779288 instance=ExtResource("4_hsdmd")]
-position = Vector2(550, 100)
-rotation = 0.1745602
-scale = Vector2(1.0282899, 0.982544)
+position = Vector2(90, 30)
 script = ExtResource("6_delke")
 Animation = 1
