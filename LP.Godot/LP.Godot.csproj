@@ -21,4 +21,9 @@
             <_Parameter1>$(AssemblyName).IntegrationTests</_Parameter1>
         </AssemblyAttribute>
     </ItemGroup>
+    
+    <ItemGroup>
+        <None Include="Assets\**\*" />
+        <None Include="Locale\**\*" />
+    </ItemGroup>
 </Project>

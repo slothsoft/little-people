@@ -74,7 +74,10 @@ public partial class PeopView : FallableView
 		{
 			PlayOrStopAnimationForState(currentState);
 			_lastState = currentState;
-			_logger.Info($"Peop {Peop?.GetProperty(PeopVisual.PropertyName)} changed state to {_lastState}");
+			// _logger.Info($"Peop {Peop?.GetProperty(PeopVisual.PropertyName)} changed state to {_lastState}");
+			// _logger.Info($"    hunger: {(Peop as ICanEat)?.Hunger}");
+			// _logger.Info($"    suffocation: {(Peop as ICanBreathe)?.Suffocation}");
+			// _logger.Info($"    fatigue: {(Peop as ICanSleep)?.Fatigue}");
 		}
 	}
 

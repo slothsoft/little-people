@@ -8,9 +8,10 @@ public class PeopComponent : AbstractGameComponent {
     public override void RegisterPeops(IPeopRegistry peopsRegistry)
     {
         peopsRegistry.Register(CreateBirbDescriptor());
+        peopsRegistry.Register(CreateUnknownDescriptor());
     }
 
-    private PeopDescriptor CreateBirbDescriptor()
+    private static PeopDescriptor CreateBirbDescriptor()
     {
         var result = new PeopDescriptor(
             PeopIds.IdBirb,
@@ -18,8 +19,22 @@ public class PeopComponent : AbstractGameComponent {
             {
                 TimeLeftToSimulate = timeLeftToSimulate,
             });
-        result.Hunger.IncrementPerSecond = 1;
-        result.Hunger.RecoveryPerSecond = 2;
+        return result;
+    }
+    
+    private static PeopDescriptor CreateUnknownDescriptor()
+    {
+        const string id = "unknown";
+        var result = new PeopDescriptor(
+            id,
+            timeLeftToSimulate => new Peop(Guid.NewGuid().ToString(), TypeId: id)
+            {
+                TimeLeftToSimulate = timeLeftToSimulate,
+            });
+        result.Hunger.IncrementPerSecond *= 2;
+        result.Hunger.PassiveIncrementPerSecond *= 2;
+        result.Fatigue.IncrementPerSecond /= 2;
+        result.Fatigue.PassiveIncrementPerSecond /= 2;
         return result;
     }
 }

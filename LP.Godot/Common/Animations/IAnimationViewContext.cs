@@ -8,4 +8,5 @@ public interface IAnimationViewContext {
     AnimatedSprite2D Overlay { get; }  
     AnimationPlayer OverlayAnimationPlayer { get; }  
     GpuParticles2D Particles { get; } 
+    AudioStreamPlayer2D AudioPlayer { get; } 
 }

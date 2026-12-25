@@ -7,4 +7,5 @@ public record AnimationViewContext(
     AnimationPlayer BodyAnimationPlayer, 
     AnimatedSprite2D Overlay, 
     AnimationPlayer OverlayAnimationPlayer, 
-    GpuParticles2D Particles) : IAnimationViewContext;
+    GpuParticles2D Particles,
+    AudioStreamPlayer2D AudioPlayer) : IAnimationViewContext;

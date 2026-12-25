@@ -27,3 +27,6 @@ unique_name_in_owner = true
 
 [node name="Particles" type="GPUParticles2D" parent="." unique_id=1673272767]
 unique_name_in_owner = true
+
+[node name="AudioPlayer" type="AudioStreamPlayer2D" parent="." unique_id=683502703]
+unique_name_in_owner = true

@@ -35,6 +35,32 @@ public static class ConstructionsUpdateTestData {
             ]
         );
 
+        // UnknownPeopleSource
+        yield return new ConstructionsTestCase(
+            construction: new UnknownPeopleSource
+            {
+                MaxCount = 2,
+            },
+            expectedPeople: Enumerable.Repeat(string.Empty, 2).Select(_ => new TestPeop(TypeId: PeopIds.IdUnknown)).ToArray()
+        );
+
+        // ResourceSource
+        resourceId = ResourceIds.IdHatchet;
+        yield return new ConstructionsTestCase(
+            construction: new ResourceSource(resourceId),
+            expectedInventory: [
+                new Resource(resourceId, (int) (ExecutionTimeInMs / PeopleSource.TimeToExecuteInMs)),
+            ]
+        );
+
+        resourceId = ResourceIds.IdLog;
+        yield return new ConstructionsTestCase(
+            construction: new ResourceSource(resourceId),
+            expectedInventory: [
+                new Resource(resourceId, (int) (ExecutionTimeInMs / PeopleSource.TimeToExecuteInMs)),
+            ]
+        );
+
         // RockySource
         var rockyPeople = 3;
         yield return new ConstructionsTestCase(

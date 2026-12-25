@@ -60,10 +60,10 @@ public partial class PeopAnimationView : AnimationView<PeopAnimationView.Type>
 		
 		// add all the animations we can do
 		var animations = CreateDefaultAnimations(visual);
-		animations.AddRange(visual.Animations);
+		animations.AddOrReplaceRange(visual.Animations);
 		
 		var textures = CreateDefaultTextures(visual, tileIndex);
-		textures.AddRange(visual.AnimationTextures);
+		textures.AddOrReplaceRange(visual.AnimationTextures);
 		
 		Initialize(animations, textures);
 
@@ -82,10 +82,17 @@ public partial class PeopAnimationView : AnimationView<PeopAnimationView.Type>
 			{ Type.Default, new NoAnimation() },
 			{ Type.Idle, new IdleAnimation() },
 			{ Type.Working, new WorkingAnimation() },
+			{ Type.Eating, new EatingCrumbsAnimation
+			{
+				Color = Colors.Crimson,
+				Position = BoardView.PeopDisplaySize.ToVector2() / 2,
+			}
+			},
+			{ Type.Sleeping, new SleepingAnimation() },
 		};
 	}
 	
-	private IDictionary<Type, IAnimationTexture> CreateDefaultTextures(PeopVisual visual, int  tileIndex)
+	private static IDictionary<Type, IAnimationTexture> CreateDefaultTextures(PeopVisual visual, int  tileIndex)
 	{
 		var tileRegion = new Rect2(tileIndex * 128, 0, 128, 128);
 		return new Dictionary<Type, IAnimationTexture>

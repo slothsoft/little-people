@@ -51,15 +51,9 @@ public record PeopVisual(string Id, Texture2D Texture, Texture2D TextureBlink, P
 	public PhysicsDefinition Physics { get; } = Physics;
 	
 	public ICollection<KeyValuePair<PeopAnimationView.Type, IAnimation>> Animations { get; set; } =
-		new Dictionary<PeopAnimationView.Type, IAnimation>
-		{
-			//{ PeopAnimationView.Type.Default , Default },
-		};
+		new Dictionary<PeopAnimationView.Type, IAnimation>();
 	public ICollection<KeyValuePair<PeopAnimationView.Type, IAnimationTexture>> AnimationTextures { get; set; } =
-		new Dictionary<PeopAnimationView.Type, IAnimationTexture>
-		{
-			//{ PeopAnimationView.Type.Default , Default },
-		};
+		new Dictionary<PeopAnimationView.Type, IAnimationTexture>();
 
 	public bool IsSameAs(IHasId<string> other)
 	{

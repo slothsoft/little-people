@@ -15,6 +15,7 @@ RESOURCE_log,Stamm,
 # Constructions
 # -------------
 CONSTRUCTION_PeopleSource,Nest
+CONSTRUCTION_UnknownPeopleSource,Höhle
 CONSTRUCTION_WoodenSource,Holzfäller
 CONSTRUCTION_RockySource,Steinmetz
 CONSTRUCTION_ResourceSource,Ressourcenquelle

@@ -13,6 +13,7 @@ public abstract partial class AnimationView<TKey> : Node2D
 	private AnimatedSprite2D _overlay = null!;
 	private AnimationPlayer _overlayAnimationPlayer = null!;
 	private GpuParticles2D _particles = null!;
+	private AudioStreamPlayer2D _audioPlayer = null!;
 
 	private readonly FallbackResolver<TKey, IAnimation> _animations;
 	private readonly FallbackResolver<TKey, IAnimationTexture> _textures;
@@ -36,6 +37,7 @@ public abstract partial class AnimationView<TKey> : Node2D
 		_overlay = GetNode<AnimatedSprite2D>("%Overlay");
 		_overlayAnimationPlayer = GetNode<AnimationPlayer>("%OverlayAnimationPlayer");
 		_particles = GetNode<GpuParticles2D>("%Particles");
+		_audioPlayer = GetNode<AudioStreamPlayer2D>("%AudioPlayer");
 	}
 
 	public void Initialize(ICollection<KeyValuePair<TKey, IAnimation>> animations, ICollection<KeyValuePair<TKey, IAnimationTexture>> textures)
@@ -73,6 +75,7 @@ public abstract partial class AnimationView<TKey> : Node2D
 			_bodyAnimationPlayer,
 			_overlay,
 			_overlayAnimationPlayer,
-			_particles);
+			_particles,
+			_audioPlayer);
 	}
 }

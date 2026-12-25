@@ -14,4 +14,12 @@ public static class CollectionExtensions
             dictionary.Add(item.Key, item.Value);
         }
     }
+    
+    public static void AddOrReplaceRange<TKey, TValue>(this IDictionary<TKey, TValue> dictionary, IEnumerable<KeyValuePair<TKey, TValue>> items)
+    {
+        foreach (var item in items)
+        {
+            dictionary[item.Key] = item.Value;
+        }
+    }
 }

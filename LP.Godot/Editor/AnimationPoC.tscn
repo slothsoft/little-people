@@ -188,12 +188,13 @@ _data = {
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_e10g6"]
 particle_flag_disable_z = true
-direction = Vector3(0, -1, 0)
-initial_velocity_min = 40.0
-initial_velocity_max = 80.0
-gravity = Vector3(0, 100, 0)
-scale_min = 3.0
-scale_max = 5.0
+angle_min = 1.0728835e-05
+angle_max = 602.80005
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_max = 10.0
+gravity = Vector3(0, 0, 0)
+scale_max = 2.0
 
 [node name="AnimationPoC" type="Node2D" unique_id=1295668351]
 scale = Vector2(4, 4)
@@ -220,10 +221,18 @@ texture = ExtResource("3_e10g6")
 libraries/ = SubResource("AnimationLibrary_bq4jg")
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1265659293]
-position = Vector2(251.75, 33.75)
+position = Vector2(111.5, 141.25)
 amount = 6
 lifetime = 0.6
 explosiveness = 0.2
+collision_base_size = 10.0
+process_material = SubResource("ParticleProcessMaterial_e10g6")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="GPUParticles2D" unique_id=1675272752]
+position = Vector2(13.5, 5)
+amount = 6
+lifetime = 0.6
+explosiveness = 0.9
 collision_base_size = 10.0
 process_material = SubResource("ParticleProcessMaterial_e10g6")
 
@@ -241,3 +250,13 @@ Animation = 0
 position = Vector2(90, 30)
 script = ExtResource("6_delke")
 Animation = 1
+
+[node name="AnimationView4" parent="." unique_id=1755259302 instance=ExtResource("4_hsdmd")]
+position = Vector2(120, 30)
+script = ExtResource("6_delke")
+Animation = 6
+
+[node name="AnimationView5" parent="." unique_id=1636838572 instance=ExtResource("4_hsdmd")]
+position = Vector2(150, 30)
+script = ExtResource("6_delke")
+Animation = 5

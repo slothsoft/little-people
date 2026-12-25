@@ -38,3 +38,5 @@ public class PeopleSource : AbstractConstruction {
         return Task.CompletedTask;
     }
 }
+
+public class UnknownPeopleSource() : PeopleSource(PeopIds.IdUnknown);

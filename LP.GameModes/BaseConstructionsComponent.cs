@@ -4,14 +4,16 @@ using LP.Services;
 
 namespace LP.GameModes;
 
-public class BaseConstructionsComponent : AbstractGameComponent {
 
+public class BaseConstructionsComponent : AbstractGameComponent
+{
     public override string Id { get; } = $"slothsoft.{nameof(BaseConstructionsComponent)}";
     public override ICollection<string> DependsOnExtensions { get; } = Array.Empty<string>();
 
     public override void RegisterConstructions(IConstructionRegistry constructionRegistry) {
         constructionRegistry.Register(ConstructionDescriptor.OfType<PeopleSource>(new PeopleSourceResourceCost()));
-        
+        constructionRegistry.Register(ConstructionDescriptor.OfType<UnknownPeopleSource>(new PeopleSourceResourceCost()));
+
         constructionRegistry.Register(ConstructionDescriptor.OfType<WoodenSource>(new Dictionary<string, int>
         {
             { ResourceIds.IdStone, 10 },
