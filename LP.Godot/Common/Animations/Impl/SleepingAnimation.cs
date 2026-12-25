@@ -96,6 +96,7 @@ public class SleepingAnimation : IAnimation
 
     public void Stop(IAnimationViewContext context)
     {
+        context.AudioPlayer.Stop();
         context.Particles.Emitting = false;
     }
 }
